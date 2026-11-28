@@ -1,19 +1,82 @@
 {
   "slug": "liverpool",
-  "updated": "2026-11-28T14:47:14.256Z",
+  "updated": "2026-11-28T23:11:51.016Z",
   "articles": [
     {
-      "title": "U18s match report: Liverpool come back to beat Everton in mini-Merseyside derby",
+      "title": "Everton v Liverpool: Merseyside derby team news",
       "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQNjdjN3lrZGNMdmJxamtvQlhoX0RyT0tKRVBESVdrUUQ5SmVjVGxqczE1Sld0eVg1akNXaUpPR0tXcjh5eGZKQktGVzI0TmxuTkhyVEpLY3hTUlFVZV95VVgtbGtqR1lOR3czME4xdkk1Uko4N2FnSVFpS0RBYzhJZUpFcVB6Zw?oc=5",
-      "pubDate": "Sat, 28 Nov 2026 13:08:51 GMT",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOcTF6MG0yMmJ2aHRiWEJkZ253VjF3V1ctTXdQd0hnanZvVnpxcFVucTVobXVnSGNxekw4TE44TjNVaEhjQU1KclBmTlRtdlYyQXg2dHVaTVRjTmE2aXFOWE9LYTRtT2xZQVVKUXM3dURObkZIYWl6a1BIRENPdWZMVTFMNkl2VzBEYkVBWFNuaw?oc=5",
+      "pubDate": "Sat, 28 Nov 2026 08:37:10 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Jayden Danns and Will Wright score as 10-man Liverpool win big",
+      "source": "This Is Anfield",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRnZ2WGo1UzR2T3FpWFJSemlJTnF0NmVCNnQta1RfYTc0dzY1dF80QjgwNzMyUmUyVnlRazlLRjl3V2RRZUh2UjVhWUhDRy1sOTk5X3BiODRMa1FyRE15ak1TQ2tQYjZTb0JzSEZNeGQ3WmhiVlVnbGx3WXhYN0RfMWszd3ZycEdvYXVEbFduN1NjcVFFUkprQXpYaFRWck12WjJPaGNLWjZmZw?oc=5",
+      "pubDate": "Sat, 28 Nov 2026 18:01:11 GMT",
       "category": "match"
     },
     {
-      "title": "Liverpool’s ridiculous running stats show Andoni Iraola’s work paying off",
-      "source": "This Is Anfield",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcHlheDdleGd6ZkJRMmdFQUpMSEFUQVptalFabVJWOUNhYmxuNmFfTGwtLWJhWUxDQUk2eDdSSUtoWjlkUlBNS196cXd6NjQ2MWE5SkJaVlBZdUZleWdJaFRubnIzM0Q5NU1DMW9yTDdBYjRRQVlZMk9CUnk0aHBDaml4ZWRFSFJQUE00Z091Q3M3dVJpeTZjRC16Z24?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 13:14:23 GMT",
+      "title": "'These conversations' - Inside Nyoni and Ngumoha's talks over Liverpool future",
+      "source": "Liverpool Echo",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOcHdKbTh5ZGYtMFRtQXlVTE1CR29jRjlmVHdaazJRNHAxajBJTG1IaEo5Nl9mVnRzNmt6YkdfNVBwRjE4S2V5elVCQ2NxeE5zZnNDMDdDUnI0SjVEV0xDWXVzZnk0WVl3QXdUeUExd2ZoUWNMMk0wQVpPdEdNT04yeVRNT0Q0cXhxR2hJM2otWUVGX1Nsd21CQTZTaG55T2hWWjhr?oc=5",
+      "pubDate": "Sat, 28 Nov 2026 12:10:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "German journalist reveals Rio Ngumoha from Liverpool to Bayern Munich twist",
+      "source": "TEAMtalk",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONTVCdnBSSnZRbzN4WFhYRHVNUkd4UlEzcktONjg5STQyM09haHZwSTlrLVdrZVJuVk92WWRRcndjbzlpMXhZOXZtbmZZcXBpVlBuUGE3U25Td3ptbGlieW1xdzUtWlVfcUtnQ3ZuNm4tZ3hLbmVLQTA0VG5lejdPWXBQWEVnNk1oSE1Cc1dWNDJKUXJnc0E?oc=5",
+      "pubDate": "Sat, 28 Nov 2026 20:44:20 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Steven Gerrard compares Rio Ngumoha to Man Utd legend after spotting change - 'World at his feet'",
+      "source": "Liverpool.com",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVUltOGljWkI4ZElGdE11UEpHQTE3MHlPTnk4VzlsdkF2YmNyR1VYbDAwTGljRHdVOWsxNXpKQXNSNnpJa3ZxSkdjVXdZd3BVU0xYTm9ac1MyUDhBcU9JT3Q3Q243Z2h5dkpHUzZQX0ZuMmlMRXRTTlBFbnB2VDBpZHpoTzBMcy1QLTZUTUoyZUJJZ2FXU05rRVA4bHQ0RTjSAaQBQVVfeXFMTkNneGxYNUhmTW1NaHlZaWpROS1SNUdtTm1zblowV3UzUzBNNWxBVVNlVFppVjJPZ0xwWUxVVXpxOWVTdWluc3hocHoxeGtZbjJlTnRjRnA5cmtRUDNmQVd6b0pvaGhFd0RRZlh4b0ZERldlSDllbnFDZ1hEeWlSYUFIWWFOeldZVGg2VHVCRU9HU0otU1Z6RnViU2ptWURzcGtBOFI?oc=5",
+      "pubDate": "Sat, 28 Nov 2026 14:01:26 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Liverpool handed major boost as new three-man injury update revealed",
+      "source": "London Evening Standard",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOcS1oX0p1cFVtNERuQ3IzMXJGUDNQNHhpaEpQVzRobWd2MVZtcTBvVG1teTNkQUZkOEstaEt5UGhWZVNibmN3RHk4Wkt2c3pRa09vVUN3UUozNDNzdnU3QkRzdmlNSlFqak45YWRnbnRCYUdQdXNYQmhscDFPVE14WkplczNMYy1aNFlkWkxka0RMTHVJUUQ2cmhob1RzaThlWG9VMHN3?oc=5",
+      "pubDate": "Fri, 27 Nov 2026 14:22:08 GMT",
+      "category": "fitness"
+    },
+    {
+      "title": "Pre-Everton injury update: Victor Munoz, Cody Gakpo and Ryan Gravenberch",
+      "source": "Liverpool FC",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZHRLRkplcU9nUWw4Qmo4ZngxeEM2QW9aRlBFV2ZKc1ZoZjdZcW05bUxVcExyLVgybEZwemdHT0FWRjdtRnlRQmcwdG9fWlJHSmEzTElmM1N6VzNsWjlfcm0yQUF0RVFsY25DNHlrWkRWUEFjNnRUSTBhaWZMb3lCcGNoX1ZCaUwwd2pzRlZ5U0RnZ1Fjd1NSbnNXTndMOEhsTnpzWFlB?oc=5",
+      "pubDate": "Fri, 27 Nov 2026 13:59:46 GMT",
+      "category": "fitness"
+    },
+    {
+      "title": "Andoni Iraola Liverpool press conference - Victor Munoz, Ryan Gravenberch injury news",
+      "source": "Liverpool Echo",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPN3RnZ2lpeGxVM0dJelU1dWVYRnhxQ2k3eUlzREtjVXNDcE4xZjZlSkMybk15TU1KLXVYSURfN3lfeEg2aVFVdnBTMzR2RFZlcjlpUTlURmlOeFhFQ3htZUFLamlGN2g5ZVIyU2xwdXN1bFBRMTQ2Q1ZTNmJFSVBvX3U1akUtUnhJb18tXzdQaGtlREpwYlNLUXVzSUlKdGZvWDFaVTg2SkZta3ZE?oc=5",
+      "pubDate": "Fri, 27 Nov 2026 16:39:40 GMT",
+      "category": "fitness"
+    },
+    {
+      "title": "Talks confirmed: Liverpool intensifying move to sign superstar left-back",
+      "source": "Anfield Watch",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOOC1wRGRwSXJGUWx1aXc2bGZNRzNSUW5ma21jeUJKRHV1N0YzSmQ0TDFNbzA1M3A3YWZwQ3JUVU9kQWxNaEV2YXRpX3gxX1NVR3JxVUFjLUNxbUttaWdrTFp3S1NkbkFjSkloX1dfZW5jeE9ET2hfcWVzMXFwTlFOVnBJVEdBcDJHYy1MUldyZ3JIRTlyUndUWFQ3Q1c4eUZZbUZHRmt3NGNjeUF1dHVhME5IWWZsU3RHSWJTQ0dB?oc=5",
+      "pubDate": "Sat, 28 Nov 2026 19:30:00 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Liverpool handed new suspension risk ahead of Chelsea clash",
+      "source": "London Evening Standard",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOVFBVaERZNlZFcjB4dzZKNG8wVWJNV2ZNdWI1ZElRaEhLcVJvbkZSaEl0OFRZWklTSVV3UWJlMkdSZE1SWV9XYzZPNEN5bkRrdTZhcnQ4cDlnWFlkbDRJdl83R0V0bmRBY2UtSU1YM09xZndHNlg1azVxU1NKRFBod3pOTk02dV96RU5KaWdQcjRTbDdGZHVFOXhSek90c2EzMmxsYU1lSlUzTElZeGVFNFc4WlFYd2RoUnJBUXdBMjN3a3lLQTVv?oc=5",
+      "pubDate": "Fri, 27 Nov 2026 17:54:52 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Alexander Isak is finally showing why Liverpool paid £125m for him",
+      "source": "The Telegraph",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPYzUtYTV6X3Q4bmhGV2JuaFZmSHd4aVk3OHp5SzB2VVgxalZBbk1TdHVuZ0dJcVh1endGSm9Sd0xoZDI0M2t5R0VlOF84clp1UzMzQ044OXFjWVVSOF9uOEJWMmk2Y3hTS0VJZlh0cnpsakJkMUFyWmMxSXdhRXYyYW93dG5FdllHSG1RRFEyTU85Y0ZuUU93ZTM5djhRNlhJT3IwRTZmNzNmQQ?oc=5",
+      "pubDate": "Sat, 28 Nov 2026 12:00:00 GMT",
       "category": "general"
     },
     {
@@ -24,87 +87,24 @@
       "category": "transfer"
     },
     {
-      "title": "'These conversations' - Inside Nyoni and Ngumoha's talks over Liverpool future",
+      "title": "Gary Neville explains why Ronald Araujo’s Liverpool form has him worried",
+      "source": "Rousing The Kop",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPblppeHlUNkd2aG9jam1DNVItcm93V25ISDBfMzdJcDJpOWNacW40OG0zbEk5Nk14M1RXQlRlR1lNRVVKdGRvdEZmc25ZeXRMN244c0lIUW1MNlhKQ0VyYnNWN0lKLW05eWpVbkN6OXRuRjF3dkxBWDVhekNJcGhlN0J3QmVpZ21vWjRZSmxqV0szdEo3OWY5aHZnSTVzaWdiSW9GaGlfZm8xZk01OXc?oc=5",
+      "pubDate": "Thu, 26 Nov 2026 09:00:35 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Xabi Alonso under fire at Chelsea: “Liverpool dodged a bullet!” fans declare",
+      "source": "This Is Anfield",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUk9KSVZUb1JCeFp3RERFeklTcFF6SVB6TWhhbUZKS09tOXRMOEtKUHVMQmtkWHQwbTNZRDBJQ0xveFE0ZUR1elFBcTd6UU5QOE5GZ0xWd1dMT2JuSzVqWFZOTnYycXd4LUdpZTViSloyUVE0d3lHQlI0RzMzWmJoc3hZR29rTFRPUDBvQ1B1VGZxX0JpakR1VDhzMGt6emc?oc=5",
+      "pubDate": "Sat, 28 Nov 2026 10:24:29 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Xabi Alonso and Jamie Carragher in disagreement as ex-Liverpool team-mates clash over Chelsea",
       "source": "Liverpool Echo",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOcHdKbTh5ZGYtMFRtQXlVTE1CR29jRjlmVHdaazJRNHAxajBJTG1IaEo5Nl9mVnRzNmt6YkdfNVBwRjE4S2V5elVCQ2NxeE5zZnNDMDdDUnI0SjVEV0xDWXVzZnk0WVl3QXdUeUExd2ZoUWNMMk0wQVpPdEdNT04yeVRNT0Q0cXhxR2hJM2otWUVGX1Nsd21CQTZTaG55T2hWWjhr?oc=5",
-      "pubDate": "Sat, 28 Nov 2026 12:10:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Manchester United, Liverpool and Spurs using same law firm to set up legal claim against City",
-      "source": "The Guardian",
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQb01xcTVvRmh4S0ZFbnNLVTQ5ZEZSLWhWRGhXUzRqazEyc3hnbl9Ra25SbU5nSm1wUF9VSURrX0ViZWdwMEFJdmZVeGlwbTBRN29UR3I4eWl5c29WNzlxNzdRWGJXTV9pLUV2alFZR25YXzRZbU5fOTFqWTdGcDZOM0s5bkJ1SGgtQkg1SE5RSTNMV1dRU1R3ZjZJSlBYTzBXTU5oS3lkcVo0R3Uxb3hXNF8zanVTYVVuLUJpRkhXSEVMVVQyeFlwRTgtNHdIblp2NWNFbw?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 02:30:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "The 2027 Transfer DealSheet: Latest on Man Utd, Arsenal, Liverpool, Real Madrid and more - The Athletic",
-      "source": "The New York Times",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYzdTTkxpcFB2ckI4clNvX0E5OG0xd1VWY1ZFd2V1TlZadExPM3FiWlRNRGprY0Ixd3FpRkhwSTFDVkZoRnR4SWszbE93Rmd2Z2N3LUFXSW5ZbEpTTGJTQVFpdWIxT2RhTmxnUkxicWRIUkNvQkVYV1l3cnJJTUx5U2dfdk41TXBXd2xuZWY1b0FfZUpnSU5UYTNTTUVsNVJhcHU3QV9mblJYYWVJck9FZ01fSUpUd2JVQkY4Y21DdjVvUWtvc2d4bFV5WEkyaGNzbUE?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 07:50:46 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Liverpool and Man United transfer target revealed to have bargain €23m release clause",
-      "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPNXhzdERvNjNhellpUHRWX1FCR3NCXzJyVkdEYk9JOWRUcnktNC1jYjN1cU1WN2hhUUVWVEVqNTVGY09RaXdpbU41T3V3TGNLOTFPODN3WFQ2Sks4ZkZoTFpxNjJPV2VpVG0zUk5Dbk50aDFjX3FPaVpOdTZmQ3Rka0Vyc3dCZWZJWmpDdUJDWW1CUHBuNHJtVWtUdFYtNV85MnV2SnhwRnVDV2ItcFZIekNuRmZYQkxmNjZfTg?oc=5",
-      "pubDate": "Thu, 26 Nov 2026 20:56:33 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Alex Scott Transfer Claim Dismissed by Senior Liverpool Sources",
-      "source": "This Is Anfield",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOUDBGR0RXRUY3SXNBdTk0ZV9JWElGMUVFbGR0ZFhyd0llSG1CelFNbGNkMTUxR1NxSG45dWlPWXJ4NzBPYWVsdzBkY2VGYk1GeHNfVXFkQjdIQUNsRWQ5eTR0ZXJHY3c4Ul9JNkZhUWp6M0kyZnljMFdFNlliaW5TRFhMOUhFWFd2aVVhbTB0ZkFJVFdnUVBpbg?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 10:24:12 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Nine players could now leave Liverpool including Van Dijk as FSG face breaking golden rule",
-      "source": "Daily Express",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOZlpxRUJibHc1d29PcF83cFU4cnpKNnBPakE4dVNuWlpOeGNHZXoyUjkydVFEdk02SW5aUFZLbGYzelZnY2x2Z0xsWXR3dk5ha1hxejhrcktxZXFGYmhqWDJZckl3VEg5RHJLSnpCWjFod3k2ZTd2bHZrbnY0QTRjX25wMGYxbjVxd21fMjM5YUxUUdIBlwFBVV95cUxQQlliakFhQ3lwcU42eWpCVlZ0cC1YOXlQVFU0eFNDUlMyYXk4SlNxT1NXMTZwVl9Ja0VMN3BmZDVDTmdDbDdrZWJfVi1vc0ZYcXJfUUc5V0hDNjZ6aGtPWTJiTnk3amtlUm16V0tXNHV6QjRJczBJa3Zjc1BVVUpBUi1najY0WUZWRzZvTWxjanEtNm9paUFZ?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 15:01:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Champions League highlights and round-up: Liverpool and Barça win well, Roma end Paris' perfect record, Bayern beaten",
-      "source": "UEFA.com",
-      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNZGZzTWs3a21nTmtGTkg0ekljaWV5ZGp4QTVXbVZNdUVhMlZ6M1Q1SGdIQ1NTVmE4YVdSQUNzX0piVFlyMEJ1T0Q0SERXb29LMkxfN1oyb04wTGFuNXV0OVFtNWsyTVQySjNQVFNLRjdSMkFvQ05hc1RMYmdFQV80X1h1c2NpZG9WTUotVGJKZTdhUEx5RlYxbS0wU3VabGpRQS1teGlYdW1COUh1T3lhMmRrU0FBVjdOR3FwMzhCZG1UMkJ5bUUxWEI5eWFOd2tsMnZBdTRzbmljdw?oc=5",
-      "pubDate": "Wed, 25 Nov 2026 22:47:53 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Alisson sets new all-time Liverpool record as Pepe Reina eclipsed",
-      "source": "This Is Anfield",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOM1RfLXlKQVcwQ3E5a3RFZU9XRDJPSXdidjFOTUhpT0RJanlRRHVxMzVrd251a3hKRXFKWHV6QUxzc1RoeWJqMy1MZkViNHlLcDNkbmNmYm9DT3Q4U1NCTm9tU09CNW1sb2pUbmZxNTFieEFOV2VSd3JrQlNldXJvMEhwaHV0b1QtZTlv?oc=5",
-      "pubDate": "Thu, 26 Nov 2026 11:29:12 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Alisson Becker interview | 350 games for Liverpool, Merseyside derby, assisting Isak and more",
-      "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcllVN1FwbDExR1BCNHdwQ0I4dnZNaUtzTzZUVlRLWWk0TEtlWnRjX2tuZUlMWk9DMlZISjU0bGt4X29wQzY5RGw5QWEyOEJFYWwtSmJEOHQwOGdSWW5ublFXRGN4VzA0WGpZMDQwSkhxTGZzVUJYMFkzbUxfdThpNFNneGdqaEhKVXlNM290Z0ZtckRfR1J4MUFwNkxjWU1RTzYwZXA1N2R0cXJQQXIwakZYdw?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 18:11:54 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Liverpool: Legendary superstar to sign in 2027 and squad discontent is inevitable",
-      "source": "TEAMtalk",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQbjBmelRSM1ZTcFhfTUhqb2g4OGdIM1NpLTdOTWJ6T09aZjhBQlBmX3ROYkxmekEzVTF2blVLTjVQZU1Ba1I3dnU2RE1TWF9uT0sxSFk1Q0R6Z0kyempHWlRnMFRmOXhoWG5zX0U1NGNkNlA2ZnZFNG9NX1E4RlBRZkJ3OTRqa1M3NkdEb19GUVJKMlIta0tv?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 11:19:26 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Xabi Alonso problems at Chelsea could get even worse with star at risk of Liverpool ban",
-      "source": "Liverpool.com",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPc2RIU1AwWU0tRTR6SHpZRFlUNlNtcVJQWDdHOEljMlY2eGVXNWh6U2FHSnQtaW5KejAxRHlrLW9kcHNkQkg5em5kUUJlb29pU1ZDM3libWdsdjg0aHpWTmw2Q205ZzBVNmRRcVdVU01DMVMtOGdhUTVLZ1FPTWJhWVBTaGtpdW4teWJiSjgyX0FyTTE5eFRoVzdBVdIBoAFBVV95cUxNM20xQVkwaFNTdmZXUXB6ZW9mTVNIbWZqU3M4QXFvZ3VHdG1KVUZXVlpzZVBKSF9hVHJMM29TQzh0ZWw4Z2lzWkJIVnpSR1BIZUFzYzh5YWxvVUJ1QkZCb05Tb0tQX2c5VWQycllTdTMyWDQwV3JxZ0NreHJIb1RyaktsUWw4N1ZjNGN1eXFmMWdFMEFFS1dxOGRnblRrOWJl?oc=5",
-      "pubDate": "Sat, 28 Nov 2026 10:25:22 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Everton v Liverpool: Merseyside derby team news",
-      "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOcTF6MG0yMmJ2aHRiWEJkZ253VjF3V1ctTXdQd0hnanZvVnpxcFVucTVobXVnSGNxekw4TE44TjNVaEhjQU1KclBmTlRtdlYyQXg2dHVaTVRjTmE2aXFOWE9LYTRtT2xZQVVKUXM3dURObkZIYWl6a1BIRENPdWZMVTFMNkl2VzBEYkVBWFNuaw?oc=5",
-      "pubDate": "Sat, 28 Nov 2026 08:37:10 GMT",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQMVNNRWlWSHpuSkZrbTc5a3lIejJGck5uNnBuUi1QVEIzOThlUmh6WC1lODl5V3AyTTJhc0dDQTIyUmhybFZocERFMl9jRHJqVWxXQWhMVFVrS2pGdDJYUmktY21hTkJhVmtZRkJTd0VXTG1kMG53TEhQcWpqVDdpV0d0ei16bFI4RW5BMTRYN0d0TmNDVHJrNUNLUlA2a2RPUWtYc1BLNGlITkV6eFEw0gG0AUFVX3lxTFBEODYyQ3MwZzljUlAwaFZ5SEsxdnpGelk0Znh5SE9aYjdNcFk2VnlpVHI0ZkJUc0pKZlJVRmJMRXNYalpack91TmpzcHFDUk1NSV9VN1I5UUd6NEVGZHBRdzk0S3ZoYlJKNmtkb3JjOE5kM1dMc1BZTlNRd2JMN01hRFdIc200NmQtM2Z6TGNib3hZNmtfb3FLY1FCVmlCaUhOMFktQlV6MEplWmhrdlhrXzdsag?oc=5",
+      "pubDate": "Fri, 27 Nov 2026 09:46:00 GMT",
       "category": "general"
     }
   ],
