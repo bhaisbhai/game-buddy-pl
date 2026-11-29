@@ -1,33 +1,19 @@
 {
   "slug": "aston-villa",
-  "updated": "2026-11-29T14:47:14.165Z",
+  "updated": "2026-11-29T23:35:15.122Z",
   "articles": [
+    {
+      "title": "Ipswich vs Aston Villa | Joao Gomes restores Villa's lead",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQS0xZbEtic0lfZXBKSUwzNzZJUlVlRVhaWGM2eEkxMzhVb1lEOUtVZ1ZYTVFWeS1hSnRjTlhidVVvTzJtZU1XNTJFeXR5LVk5TUtUR0J6LXNIWm1BUnB2OUw4ekhXczRocHp4Z2MtNktncTVLSW9nU1kzMkJxaG9MX2VpTDBUT2tYVVZ6V3l4NE5udjg?oc=5",
+      "pubDate": "Sat, 28 Nov 2026 18:08:04 GMT",
+      "category": "match"
+    },
     {
       "title": "Team news for Tractor Boys test",
       "source": "Aston Villa",
       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNcUNiRWJrZlV1Tm1rbTI1VWtHbjhNR09IaV91eGVwaFpyYmhBQUV6d3RSVEJoeC1yNVFPYmtnV3hSYUh4QW14UGhvODBZMWpBZS1MOXNHbDNDWXFyLVhLeTItQzhWdV9xU056TnFmZGt0enlKNld3VUg4RGNmeWNrNkdaNWM0emRVaUtLdi02dw?oc=5",
       "pubDate": "Sat, 28 Nov 2026 08:24:52 GMT",
-      "category": "general"
-    },
-    {
-      "title": "A point apiece at Portman Road",
-      "source": "Aston Villa",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQb1Z2Rm5FWExtVEoyU2s3Yk5yQVNRTkVIRDZxblJVNjFkREYzc0lJU1JWS0JyeV9DWnNueW5aMWZVVWgtUTlBcmU0eWxubG5UU1BRSzVQV2hKNXZicHczRE9FUEY5VGREWVMweEpRcHFuRmwyb3hISGh0MlcwbUE5NkJHLUFJUUdkWDRvag?oc=5",
-      "pubDate": "Sun, 29 Nov 2026 14:30:47 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Manchester United",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1YUUlYY2RNWUFhWXRCZndXclN0dEpnYWRITUFhRW9RTzlNQlh6aUc5WFFWaFJ6QTk3VDNSaTRMTHZJX2U2ejZ5WUhoNGsteW1IQlRVS0hoT0o0X1R0cEU1aXZkb2lGZw?oc=5",
-      "pubDate": "Sun, 08 Nov 2026 08:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Premier League: Man United thrashed by Brentford — as it happened",
-      "source": "The Times",
-      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQOE5oNDZRQ3kyOFdsNEtrQkV4bGtwc0VmUHdoazBQMDlIMldjczdCaVlQQWRIX0RwRGRJMnliZXI2NEp4TUh3TlVldUdmcmFHM1AyLVdEVjlyclJsWUZ6UXZ5UXRscTZ2N0haRlhiNU1abmh4cFZYaWd3VVRJNV95LXBkUVBsUXhqNVlHMWFqZTV2UFo3T1NKVEFoOWJDMmJyV0VuYTRDOUp3VlNfUHZxRHZFN2RIUmdSdXluYUhCVTYxa1JEcW5tdVRzbzJLcUhMTU90QkxIaTlNbU5FR3lYSkhqem5mZw?oc=5",
-      "pubDate": "Sat, 28 Nov 2026 19:25:39 GMT",
       "category": "general"
     },
     {
@@ -38,10 +24,31 @@
       "category": "general"
     },
     {
-      "title": "Five observations as Town twice come from behind to draw 2-2 with Villa",
-      "source": "East Anglian Daily Times",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbk9FeDhtc01kS2E2bFUzWEpQQmNhVlppdkhuWm01c05JOHFzZl94bHd1OXRxSmFvMFhqQ0FlNWJUOVpZV2pEM3UxREREQS1yMF9tSGh0US01V0RSN05tcnVMN1k5bjdkdVNUdzd6UWxkY0VOZ0NkeUNBWWMzOXNVbkVHcEIzOGhQVWhRLTk1UnEzNTdoeW9PZzRpUTJYeWs?oc=5",
-      "pubDate": "Sat, 28 Nov 2026 19:20:00 GMT",
+      "title": "Premier League: Man United thrashed by Brentford — as it happened",
+      "source": "The Times",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQOE5oNDZRQ3kyOFdsNEtrQkV4bGtwc0VmUHdoazBQMDlIMldjczdCaVlQQWRIX0RwRGRJMnliZXI2NEp4TUh3TlVldUdmcmFHM1AyLVdEVjlyclJsWUZ6UXZ5UXRscTZ2N0haRlhiNU1abmh4cFZYaWd3VVRJNV95LXBkUVBsUXhqNVlHMWFqZTV2UFo3T1NKVEFoOWJDMmJyV0VuYTRDOUp3VlNfUHZxRHZFN2RIUmdSdXluYUhCVTYxa1JEcW5tdVRzbzJLcUhMTU90QkxIaTlNbU5FR3lYSkhqem5mZw?oc=5",
+      "pubDate": "Sat, 28 Nov 2026 19:25:39 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Aston Villa make decision on Alejandro Garnacho as Unai Emery completes huge U-turn",
+      "source": "The Mirror",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQSnNSUndzcUlWcXcxaUVCRXJST3dhd2RFQU1maThRYkNHcTVKaEtmSFJuNVdvVDJScW9zVUtwZmVkVERNNjd0U05NRTV0VmZZZTRPSWdFaW5RSWtweEk4OU1RT1VxZU45VlFYNkZUbjU1RF9XeS0zM3NaajdIb0d5Wmg4X1Yya1BiM29hZUY5Y3pxVnBlRlNDSFR3QVdzSGNHZHdkNTdzMNIBrAFBVV95cUxQMi10OWdYbEJFSUwxZFRrRm42M0c3S2lXM3YyVnp2VmhzTkRiWVZUamN0a0hiWGM3bDU4WFhiSkNJR2dSNFNjTTJGc09ZU2lhdHdzVy14MVNZTWREZ1hjLXd5NjhOTllDUkRELUl3T3lBNTRUekE3bkdrdkwyNVB2NGhxXzdKNzhZYlhhc2Q5M01ZQWZjSVlCT1ZDQjhEMGk2Wjl0akdQZmx5NnVS?oc=5",
+      "pubDate": "Fri, 27 Nov 2026 09:33:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Manchester United 4-4 Aston Villa: Premier League – as it happened",
+      "source": "The Guardian",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOMm5XM0FwdUQ0bksxY1phU1RSR0FuX1QzdnJsdDZlRjhEaFhxRmpNWGJtNWl2M1M2SVNhYUcxd01RTnc5VDlKOU5XOV8tdzEwMDNPVnNiRWxCOWdubFNIV2d2dUN2aElEMXV1ejBMSVBtcDh1UnlUVmpfUExfWVp3b3pKRG90b3VkWExadnlZbW1PQ01zc2RuNFRfSQ?oc=5",
+      "pubDate": "Sun, 08 Nov 2026 08:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Alejandro Garnacho's Premier League career may be over as Aston Villa loan descends into farce",
+      "source": "Goal.com",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPblpZUFA5RDdNcXh6RWptd3dCMG5JTDFqMkNMdERPc2Nkc2FLai1LeTItS09iT2lTYjc0NWJTQWlVOFRTdURITlcxVVF4VTNyaTFvc092UzFpSnBZT3lXY05OZk53TFZBQVFwdVZjX0QxSFh5NkNOZEVxdk1DbU1WQjN0VkdRbGoySlZLU2p2X1pnY1FhVFF4bzc1eG5JajRZT091Q2xkQkN2WHRUT1pxZ0FLQ3hoQlFydFV2Ync3eTNDb2JMSE1LNk5zX2pVU0JmUXotQjlRTGZ0NHE0X0VIbXJB?oc=5",
+      "pubDate": "Fri, 27 Nov 2026 07:00:03 GMT",
       "category": "match"
     },
     {
@@ -55,14 +62,7 @@
       "title": "João Gomes and Johan Manzambi on Ipswich draw",
       "source": "Aston Villa",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPYVpiRlNxblNGQ19jLXAzYzBKX2gxU0dqWkYzNmI0dkhON0JCaU9PMzA4RUJCY1JpWGVueF9WOVpiT3dTZEx5bER0ZUxKRkR1U09NRHVMdkhyNlh3bW9oclFzaGJjcXJMZVVuc01ma3ZfUGt4UUJOOW9Fc0hGS2tYMVpURHhTdEhlLUR5TVdPY1FDV1hm?oc=5",
-      "pubDate": "Sun, 29 Nov 2026 08:05:26 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Ipswich vs Aston Villa | Joao Gomes restores Villa's lead",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQS0xZbEtic0lfZXBKSUwzNzZJUlVlRVhaWGM2eEkxMzhVb1lEOUtVZ1ZYTVFWeS1hSnRjTlhidVVvTzJtZU1XNTJFeXR5LVk5TUtUR0J6LXNIWm1BUnB2OUw4ekhXczRocHp4Z2MtNktncTVLSW9nU1kzMkJxaG9MX2VpTDBUT2tYVVZ6V3l4NE5udjg?oc=5",
-      "pubDate": "Sat, 28 Nov 2026 18:08:04 GMT",
+      "pubDate": "Sun, 29 Nov 2026 07:54:28 GMT",
       "category": "match"
     },
     {
@@ -76,14 +76,21 @@
       "title": "Ipswich Town 2-2 Aston Villa",
       "source": "Aston Villa",
       "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5rMW9tS3ZxOG1QVTd2N18zX0VkWVV3UUE5U3JRdmJhbjZGRDJSYmFaUzFpQm5weDhKYUJyVGpGUldrRnpIcVZ6c3k0R2J1SXdYYUhEU21LVjRnSjhzd05ocWlzN05zTk1Ha3hiUEdfR0I4VFpUclBn?oc=5",
-      "pubDate": "Sun, 29 Nov 2026 09:19:10 GMT",
+      "pubDate": "Sun, 29 Nov 2026 16:12:11 GMT",
       "category": "general"
     },
     {
-      "title": "Saturday night action at Portman Road",
+      "title": "A point apiece at Portman Road",
       "source": "Aston Villa",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRFVLdGpPNzdERU1YNjA2TnB2b2hvWDFFMzFQTW5XdDFPa2VSSzI4VTN4WEE0Y1A5Z3lKUV92Y2E4Vkw2V3QxR2gySTE4QXRzMWdmU19KazVRUGVpZGtOZmo5UWpjSThqMVdweXFBQWVNbXZCQkhRWmJVSngxR3R3bTE0SjFlS0gtVEFMUVRpY0djNER1TXpv?oc=5",
-      "pubDate": "Sat, 28 Nov 2026 21:19:32 GMT",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQb1Z2Rm5FWExtVEoyU2s3Yk5yQVNRTkVIRDZxblJVNjFkREYzc0lJU1JWS0JyeV9DWnNueW5aMWZVVWgtUTlBcmU0eWxubG5UU1BRSzVQV2hKNXZicHczRE9FUEY5VGREWVMweEpRcHFuRmwyb3hISGh0MlcwbUE5NkJHLUFJUUdkWDRvag?oc=5",
+      "pubDate": "Sun, 29 Nov 2026 15:18:36 GMT",
+      "category": "general"
+    },
+    {
+      "title": "If only Aston Villa matches were 45 minutes long",
+      "source": "The New York Times",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNSEtWUWZIMjU4UmNJb0xBaHd3bGJlMVM1N3V6VmlmR2wxMWk3ZXlzWkpEUzFySl9QX1Zob2RUQ1RaOUxhOC1Ieks4S2hDWVFwYzVoVW9VR0o5YW8wQ0RXR1RVNzhyRll0ZjJwOGc1eHllVnEzQzIxVE9rN0JVQzJKVXBmeFdpekNPaU1XbzNyMGZRLUg4?oc=5",
+      "pubDate": "Sun, 29 Nov 2026 13:15:00 GMT",
       "category": "general"
     },
     {
@@ -94,17 +101,10 @@
       "category": "general"
     },
     {
-      "title": "WSL save of the month recognition for Okuma",
+      "title": "Preparing for Portman Road",
       "source": "Aston Villa",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZlNDZmZYZWpYT2tuOFFGVDFwa241VzZIUDZRZVJIZWZIenZwT3FwU0h5QklTXzlmeFU2MXJPZFdPRkxpOUZKVTlWd0tkQjM0RHJFa0VuLW8zWFNYSUhLdm9GRUh4d1VtTHBlSk5jR1g1bFVZVklJREFMUnUwaDdFZjVPaXJwcnhWSVoyZEZpQkVSWVJiY0dhVGp1dXg?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 10:20:44 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Aston Villa Football Club - The Official Club Website",
-      "source": "Aston Villa",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5PRDNSWWc2c0czVXN1dUE5ZC1oYUxpcXU1aTAwWGNaRGZ5NElxSGc5cC1velBfbW9XdEkxM0h4dlNKeFdkbXJUbGJwRUxyRFlfLWpEQk5OdVZQZ0Ryem9HNVlHU0VHaW1wOGw3eXRwcy1yaTFP?oc=5",
-      "pubDate": "Sat, 28 Nov 2026 20:30:38 GMT",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPb1djd0MzQk5Ca0o5QVRhQW4zQ0JvTENFdHM0WS12MUpRTkVrVTJhRDRiYnRSMGJvdlFSekNXN3hpdlhzem5rQmRrUHpsR2NvZHRkNTNkRFN3OHBabml4MlF1TVRuVWdYS2hBakVCTjFWckZqNElqOVJUNEpTWG0yVnlOb1FfbnpUR251T3ZubkYwZlk?oc=5",
+      "pubDate": "Sat, 28 Nov 2026 09:34:36 GMT",
       "category": "general"
     }
   ],
