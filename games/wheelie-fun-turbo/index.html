@@ -12767,7 +12767,7 @@ function raceCoinsAward(){
   const order=G.karts.slice().sort((a,b)=>(b.finished-a.finished)||(a.finishTime-b.finishTime)||(b.progress-a.progress));
   const place=order.indexOf(me);const fromPlace=WALLET.place[Math.min(place,WALLET.place.length-1)];
   const fromCoins=Math.round((me.coins||0)*WALLET.perCoin),fromHits=(me.hitsLanded||0)*WALLET.perHit;
-  const base=fromPlace+fromCoins+fromHits;const day=dailyClaim();const dayBonus=day?Math.min(base,DAILY.cap):0,total=base+dayBonus+(day&&day.gift?DAILY.gift:0);G.coinPaid=true;const bank=walletAdd(total);G.lastAward={total,fromPlace,fromCoins,fromHits,day,dayBonus};
+  const base=fromPlace+fromCoins+fromHits;const day=dailyClaim();if(day){try{trk('dly',{st:day.streak>=5?'5+':String(day.streak)});}catch(e){}}const dayBonus=day?Math.min(base,DAILY.cap):0,total=base+dayBonus+(day&&day.gift?DAILY.gift:0);G.coinPaid=true;const bank=walletAdd(total);G.lastAward={total,fromPlace,fromCoins,fromHits,day,dayBonus};
   const chip=(icon,n)=>n>0?`<span class="ceChip">${icon} +${n}</span>`:'';
   const dayChip=day?`<span class="ceChip day">🎁 +${dayBonus}</span>${day.gift?`<span class="ceChip day">🔥 ${day.streak} +${DAILY.gift}</span>`:''}`:'';
   const html=`<div class="coinEarn"><div class="ceMain"><span class="ceCoin"></span>+${total}</div>
@@ -12901,7 +12901,7 @@ function mkBuild(){if($('#mykart'))return;
   S.addEventListener('click',e=>{audioInit();const tab=e.target.closest('[data-mktab]');if(tab){MK.cat=tab.dataset.mktab;MK.try=null;mkPreview();mkRender();SFX.menu&&SFX.menu();return;}
     const tile=e.target.closest('[data-mki]');if(tile){mkTap(+tile.dataset.mki);return;}
     if(e.target.closest('#mkBack')){mkClose(false);return;}if(e.target.closest('#mkGo'))mkGo();});}
-function mkOpen(from,focus){mkBuild();cancelAutoNext&&cancelAutoNext();MK.from=from;MK.sel=cosmLoad();MK.try=null;
+function mkOpen(from,focus){try{trk('mk',{from});}catch(e){}mkBuild();cancelAutoNext&&cancelAutoNext();MK.from=from;MK.sel=cosmLoad();MK.try=null;
   if(from==='results'&&G.humans_k&&G.humans_k[0])MK.ci=Math.max(0,CHARS.indexOf(G.humans_k[0].ch));else{let run=null;try{run=loadCupRun();}catch(e){}MK.ci=run&&okRacer(run.racer)?run.racer:lastRacer();}
   if(focus){MK.cat=focus.cat;const i=COSM[focus.cat].items.findIndex(x=>x.id===focus.id);if(i>=0)MK.try=i;}
   podium.visible=true;G.state='mykart';document.body.classList.add('mk');show('mykart');mkPreview();mkRender();}
@@ -12920,7 +12920,7 @@ function mkGo(){const cat=MK.cat,it=MK.try!=null?COSM[cat].items[MK.try]:null;
   if(!it){mkClose(true);return;}
   if(it.lock||!it.p||walletGet()<it.p)return;
   if(!walletSpend(it.p))return;const own=cosmOwned();own.add(cat+':'+it.id);store.set('wheeliefun.owned',JSON.stringify([...own]));
-  MK.sel[cat]=it.id;cosmSave(MK.sel);MK.try=null;try{const w=JSON.parse(store.get('wheeliefun.wish')||'null');if(w&&w.cat===cat&&w.id===it.id)store.set('wheeliefun.wish','');}catch(e){}
+  MK.sel[cat]=it.id;cosmSave(MK.sel);MK.try=null;try{trk('buy',{cat});}catch(e){}try{const w=JSON.parse(store.get('wheeliefun.wish')||'null');if(w&&w.cat===cat&&w.id===it.id)store.set('wheeliefun.wish','');}catch(e){}
   try{SFX.coin();SFX.box();}catch(e){}if(preview){const p=podium.position;for(let n=0;n<40;n++)burst(FX,p.x+rr(-3,3),p.y+4+rr(0,2),p.z+rr(-3,3),1,18,1,1.2,R(),R(),R(),10,8);}
   MK.rot=preview?preview.root.rotation.y:null;mkPreview();mkRender(i=>i===COSM[cat].items.indexOf(it));}
 function mkRender(popAt){const own=cosmOwned(),bank=walletGet(),cat=MK.cat;$('#mkBank').textContent=bank.toLocaleString();
@@ -13017,6 +13017,45 @@ function resV2(){const R=$('#results'),card=R&&R.querySelector('.card');if(!card
     <div class="r2Sub">${qual?'<span class="r2Q">Qualified ✓</span>':`<span class="r2Q no">Top ${QUAL_PLACE} to qualify</span>`}${qual?`<span class="r2Cup">🏆 Cup ${ord(cupPos)}</span>`:''}</div>
     ${coins}${rows?`<div class="r2Rows">${rows}</div>`:''}</div>`;
   card.insertAdjacentHTML('afterbegin',html);const rd=$('#resBtns [data-act="restart"]');if(rd&&qual)rd.textContent='Redo race';}
+// ---- anonymous play counters: how far players get, where they quit. Counts only: no IDs, names or cookies. ----
+// Events are batched and sent quietly to /api/wf-track on game-buddy.co.uk; any failure is ignored. Nothing is
+// sent from a downloaded copy (file://), from localhost, from automated browsers, or with ?notrack in the URL.
+const WFTRK={q:[],races:0,secs:0,ms:new Set(),seDone:false,dev:isTouch?'m':'d'};
+function trkOn(){try{if(window.__wfTrackForce)return true;if(location.protocol==='file:'||/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname))return false;if(/[?&]notrack\b/.test(location.search)||navigator.webdriver)return false;return true;}catch(e){return false;}}
+function trkUrl(){return window.__wfTrackUrl||(/(^|\.)game-buddy\.co\.uk$/.test(location.hostname)?location.origin:'https://www.game-buddy.co.uk')+'/api/wf-track';}
+function trk(e,d){try{if(WFTRK.q.length>80)return;const o={dev:WFTRK.dev};for(const k in(d||{}))if(d[k]!=null)o[k]=String(d[k]).toLowerCase().replace(/[^a-z0-9_+.-]/g,'').slice(0,24);WFTRK.q.push({e,d:o});if(WFTRK.q.length>=12)trkFlush();}catch(err){}}
+function trkFlush(beacon){if(!WFTRK.q.length)return;const ev=WFTRK.q.splice(0,40);if(!trkOn())return;const body=JSON.stringify({v:1,events:ev});
+  try{if(beacon&&navigator.sendBeacon&&navigator.sendBeacon(trkUrl(),new Blob([body],{type:'text/plain'})))return;fetch(trkUrl(),{method:'POST',body,headers:{'Content-Type':'text/plain'},keepalive:true,mode:'cors'}).catch(()=>{});}catch(err){}}
+setInterval(()=>trkFlush(),20000);
+const trkN=n=>n>=10?'10+':String(n);
+const trkMins=m=>m<1?'0':m<3?'1':m<5?'3':m<10?'5':m<20?'10':m<30?'20':'30';
+const trkRacesB=n=>n>=10?'10+':n>=6?'6-9':n>=4?'4-5':String(n);
+function trkMode(){return G.onlineGrid?'online':G.battle?'battle':G.death?'death':G.timeTrial?'tt':G.humans.length>1?'mp':G.cup?'cup':'single';}
+function trkTrk(){try{return LV&&LV.id||'x';}catch(e){return 'x';}}
+// session start (after boot, so saves synced from CrazyGames' cloud are in)
+Promise.resolve(window.WFSave&&window.WFSave.ready).catch(()=>{}).then(()=>setTimeout(()=>{try{const today=dayKey(),first=store.get('wheeliefun.firstSeen');if(!first)store.set('wheeliefun.firstSeen',today);
+  const dd=first?Math.round((new Date(today)-new Date(first))/864e5):0;trk('s',{ret:first&&first!==today?'ret':'new',day:dd<=0?'0':dd===1?'1':dd<7?'2-6':'7+'});}catch(e){}},1500));
+// minutes actually played (page visible)
+setInterval(()=>{if(document.visibilityState!=='visible')return;WFTRK.secs+=5;const m=WFTRK.secs/60;for(const t of[1,3,5,10,20,30])if(m>=t&&!WFTRK.ms.has(t)){WFTRK.ms.add(t);trk('pt',{m:t});}},5000);
+// race started / finished / left
+const _startRaceTrk=startRace;
+startRace=function(){const r=_startRaceTrk.apply(this,arguments);try{WFTRK.races++;G.trkRace={n:trkN(WFTRK.races),mode:trkMode(),trk:trkTrk(),done:false};trk('rs',{n:G.trkRace.n,mode:G.trkRace.mode,trk:G.trkRace.trk,cup:G.cup&&G.cup.ci!=null&&CUPS[G.cup.ci]?CUPS[G.cup.ci].id:'none'});}catch(e){}return r;};
+function trkLeft(why){const R=G.trkRace;if(!R||R.done)return;R.done=true;trk('rq',{n:R.n,mode:R.mode,trk:R.trk,why});}
+const _showResultsTrk=showResults;
+showResults=function(){const r=_showResultsTrk.apply(this,arguments);try{const R=G.trkRace;if(R&&!R.done&&G.humans_k&&G.humans_k[0]){R.done=true;const me=G.humans_k[0];
+  const order=G.karts.slice().sort((a,b)=>(b.finished-a.finished)||(a.finishTime-b.finishTime)||(b.progress-a.progress));const pl=order.indexOf(me)+1;
+  R.q=G.cup?(G.cup.qual?'y':'n'):'na';trk('rf',{n:R.n,mode:R.mode,trk:R.trk,place:pl<=4?String(pl):'5-8',q:R.q});}}catch(e){}return r;};
+const _quitTrk=quit;
+quit=function(){try{if(['race','countdown','paused'].includes(G.state))trkLeft('menu');}catch(e){}return _quitTrk.apply(this,arguments);};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act="restart"]');if(!b)return;try{
+  if(G.state==='results'&&G.trkRace)trk('rt',{trk:G.trkRace.trk,q:G.trkRace.q||'na'});else if(['race','countdown','paused'].includes(G.state))trkLeft('restart');}catch(err){}},true);
+const _showCupTrk=showCup;
+showCup=function(){const r=_showCupTrk.apply(this,arguments);try{if(G.cup&&G.cup.ci!=null&&G.humans_k&&G.humans_k[0]){const P=G.cup.pts||{},mine=CHARS.indexOf(G.humans_k[0].ch);
+  const pl=1+Object.keys(P).filter(k=>+k!==mine&&(P[k]||0)>(P[mine]||0)).length;trk('cc',{cup:CUPS[G.cup.ci]?CUPS[G.cup.ci].id:'x',place:pl<=3?String(pl):'4+'});}}catch(e){}return r;};
+// leaving the page: tab hidden mid-race, session summary, send everything
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='hidden')return;try{if(['race','countdown','paused'].includes(G.state))trkLeft('hidden');
+  if(!WFTRK.seDone){WFTRK.seDone=true;trk('se',{races:trkRacesB(WFTRK.races),mins:trkMins(WFTRK.secs/60)});}}catch(e){}trkFlush(true);});
+addEventListener('pagehide',()=>{try{if(['race','countdown','paused'].includes(G.state))trkLeft('close');}catch(e){}trkFlush(true);});
 // ---- a brand-new player's first race: gentle and scripted (race 1 of the first cup, one player) ----
 // Three AI instead of seven; the pack starts slow and builds to a touch under normal pace; the
 // player's first item box is always a bee; one "rabbit" car stays ahead so the bee has someone to

@@ -16,7 +16,9 @@
     { "src": "api/team-news.js", "use": "@vercel/node" },
     { "src": "api/roster.js", "use": "@vercel/node" },
     { "src": "api/player.js", "use": "@vercel/node" },
-    { "src": "api/fpl.js", "use": "@vercel/node" }
+    { "src": "api/fpl.js", "use": "@vercel/node" },
+    { "src": "api/wf-track.js", "use": "@vercel/node" },
+    { "src": "api/wf-stats.js", "use": "@vercel/node" }
   ],
   "routes": [
     { "src": "/api/fpl-(.*)", "dest": "/api/fpl.js" },
