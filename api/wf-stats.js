@@ -44,6 +44,10 @@ function page(T, perDay, dayList, n, key) {
     return `<tr><th>${d}</th><td>${s}</td><td>${h['s|ret=ret'] || 0}</td><td>${h.rs || 0}</td><td>${s ? ((h.rs || 0) / s).toFixed(1) : '–'}</td><td>${pct(h['pt|m=10'] || 0, s)}</td><td>${h.mk || 0}</td></tr>`; }).join('');
   const tiles = [['Sessions', g('s')], ['Races started', g('rs')], ['Races / session', g('s') ? (g('rs') / g('s')).toFixed(1) : '–'], ['Reached 10 min', pct(g('pt|m=10'), g('s'))], ['Returning sessions', pct(g('s|ret=ret'), g('s'))], ['Cups completed', g('cc')]]
     .map(([l, v]) => `<div class=tile><b>${v}</b><span>${l}</span></div>`).join('');
+  const plats = [...new Set(Object.keys(T).map((x) => (x.match(/^s\|plat=([a-z]+)$/) || [])[1]).filter(Boolean))].sort((a, b) => g('s|plat=' + b) - g('s|plat=' + a));
+  const PN = { web: 'Website', app: 'Android app', pwa: 'Home-screen app', cg: 'CrazyGames', itch: 'itch.io', poki: 'Poki', other: 'Other' };
+  const platRows = plats.map((p) => { const s = g('s|plat=' + p);
+    return `<tr><th>${esc(PN[p] || p)}</th><td>${s}</td><td>${pct(g('s|plat=' + p + '|ret=ret'), s)}</td><td>${s ? (g('rs|plat=' + p) / s).toFixed(1) : '–'}</td><td>${pct(g('rf|plat=' + p + '|n=1'), s)}</td><td>${pct(g('pt|plat=' + p + '|m=5'), s)}</td><td>${pct(g('pt|plat=' + p + '|m=10'), s)}</td><td>${g('mk|plat=' + p)}</td></tr>`; }).join('');
   const k = encodeURIComponent(key);
   const nav = [7, 14, 30, 90].map((d) => `<a href="?key=${k}&days=${d}"${d === n ? ' class=on' : ''}>${d} days</a>`).join('');
   return `<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Wheelie Fun stats</title>
@@ -57,6 +61,7 @@ nav{display:flex;gap:8px;margin:12px 0 18px;flex-wrap:wrap}nav a{padding:6px 12p
 td small{display:block;color:var(--mut);font-size:11px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}</style></head><body><main>
 <h1>Wheelie Fun stats</h1><p class=mut>Anonymous counts from every copy of the game (site, CrazyGames, portals). UK days. Percentages are of sessions in the same column.</p>
 <nav>${nav}</nav><div class=tiles>${tiles}</div>
+<h2>Where it's played</h2><div class=wrap><table><thead><tr><th></th><th>Sessions</th><th>Returning</th><th>Races / session</th><th>Finished race 1</th><th>Reached 5 min</th><th>Reached 10 min</th><th>My Kart opens</th></tr></thead><tbody>${platRows || '<tr><td colspan=8 class=mut>No data yet</td></tr>'}</tbody></table></div>
 <h2>How far players get (race by race)</h2><div class=wrap><table><thead><tr><th></th><th colspan=2>All</th><th colspan=2>Phone</th><th colspan=2>Desktop</th></tr><tr><th></th>${devs.map(() => '<th>started</th><th>finished</th>').join('')}</tr></thead><tbody>${funnel}</tbody></table></div>
 <h2>Minutes played in a session</h2><div class=wrap><table><thead><tr><th></th><th>All</th><th>Phone</th><th>Desktop</th></tr></thead><tbody>${mins}</tbody></table></div>
 <h2>Tracks: where people fail and quit</h2><div class=wrap><table><thead><tr><th>Track</th><th>Started</th><th>Finished</th><th>Missed the cut</th><th>Retries</th><th>Left mid-race</th></tr></thead><tbody>${trkRows || '<tr><td colspan=6 class=mut>No data yet</td></tr>'}</tbody></table></div>

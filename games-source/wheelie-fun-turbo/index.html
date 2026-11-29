@@ -6527,11 +6527,20 @@ function resV2(){const R=$('#results'),card=R&&R.querySelector('.card');if(!card
 // ---- anonymous play counters: how far players get, where they quit. Counts only: no IDs, names or cookies. ----
 // Events are batched and sent quietly to /api/wf-track on game-buddy-pl.vercel.app; any failure is ignored. Nothing is
 // sent from a downloaded copy (file://), from localhost, from automated browsers, or with ?notrack in the URL.
-const WFTRK={q:[],races:0,secs:0,ms:new Set(),seDone:false,dev:isTouch?'m':'d'};
+// where this copy is running: the Android app (launched with ?src=app, or opened from the app), an installed
+// home-screen app, CrazyGames, itch, our own site, or somewhere else
+function trkPlat(){try{const S=window.sessionStorage;
+  if(/[?&]src=app\b/.test(location.search)||/^android-app:\/\/uk\.co\.gamebuddy\./.test(document.referrer||'')){try{S.setItem('wf.plat','app');}catch(e){}return 'app';}
+  try{const v=S.getItem('wf.plat');if(v)return v;}catch(e){}
+  if(window.WFSave&&window.WFSave.onCrazyGames)return 'cg';
+  const h=location.hostname;if(/(^|\.)(itch\.io|itch\.zone|hwcdn\.net)$/.test(h))return 'itch';if(/poki/.test(h))return 'poki';
+  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return 'pwa';
+  if(/(^|\.)game-buddy\.co\.uk$|game-buddy-pl.*\.vercel\.app$/.test(h))return 'web';return 'other';}catch(e){return 'other';}}
+const WFTRK={q:[],races:0,secs:0,ms:new Set(),seDone:false,dev:isTouch?'m':'d',plat:trkPlat()};
 function trkOn(){try{if(window.__wfTrackForce)return true;if(location.protocol==='file:'||/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname))return false;if(/[?&]notrack\b/.test(location.search)||navigator.webdriver)return false;return true;}catch(e){return false;}}
 // the counters live in the game-buddy-pl Vercel project (game-buddy.co.uk itself is the worldcup2026 project)
 function trkUrl(){return window.__wfTrackUrl||'https://game-buddy-pl.vercel.app/api/wf-track';}
-function trk(e,d){try{if(WFTRK.q.length>80)return;const o={dev:WFTRK.dev};for(const k in(d||{}))if(d[k]!=null)o[k]=String(d[k]).toLowerCase().replace(/[^a-z0-9_+.-]/g,'').slice(0,24);WFTRK.q.push({e,d:o});if(WFTRK.q.length>=12)trkFlush();}catch(err){}}
+function trk(e,d){try{if(WFTRK.q.length>80)return;const o={dev:WFTRK.dev,plat:WFTRK.plat};for(const k in(d||{}))if(d[k]!=null)o[k]=String(d[k]).toLowerCase().replace(/[^a-z0-9_+.-]/g,'').slice(0,24);WFTRK.q.push({e,d:o});if(WFTRK.q.length>=12)trkFlush();}catch(err){}}
 function trkFlush(beacon){if(!WFTRK.q.length)return;const ev=WFTRK.q.splice(0,40);if(!trkOn())return;const body=JSON.stringify({v:1,events:ev});
   try{if(beacon&&navigator.sendBeacon&&navigator.sendBeacon(trkUrl(),new Blob([body],{type:'text/plain'})))return;fetch(trkUrl(),{method:'POST',body,headers:{'Content-Type':'text/plain'},keepalive:true,mode:'cors'}).catch(()=>{});}catch(err){}}
 setInterval(()=>trkFlush(),20000);

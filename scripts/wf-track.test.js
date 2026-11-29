@@ -12,3 +12,8 @@ test('unknown events, unknown dimensions and odd values are dropped', () => {
   assert.ok(!f.some((k) => k.includes('script') || k.includes('who')));
   assert.ok(f.includes('rs|n=1'));
 });
+test('platform is counted on its own and split by race number', () => {
+  const f = fieldsFor({ e: 'rs', d: { dev: 'm', plat: 'app', n: '1', trk: 'beach' } });
+  assert.ok(f.includes('rs|plat=app') && f.includes('rs|plat=app|n=1'));
+  assert.ok(!fieldsFor({ e: 'rs', d: { plat: 'APP!!' } }).some((k) => k.includes('plat')));
+});

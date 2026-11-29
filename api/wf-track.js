@@ -43,6 +43,9 @@ function fieldsFor(ev) {
   const dev = d.dev === 'm' || d.dev === 'd' ? d.dev : 'x';
   const ok = (k) => typeof d[k] === 'string' && VAL.test(d[k]);
   const f = [e, `${e}|dev=${dev}`];
+  // where it's played (site / android app / CrazyGames / itch ...): totals per event, and split like the device
+  const plat = typeof d.plat === 'string' && /^[a-z]{2,8}$/.test(d.plat) ? d.plat : null;
+  if (plat) { f.push(`${e}|plat=${plat}`); for (const k of PAIRS[e] || []) if (ok(k)) f.push(`${e}|plat=${plat}|${k}=${d[k]}`); }
   for (const k of EVENTS[e]) if (ok(k)) f.push(`${e}|${k}=${d[k]}`);
   for (const k of PAIRS[e] || []) if (ok(k)) f.push(`${e}|dev=${dev}|${k}=${d[k]}`);
   if ((e === 'rf' || e === 'rq' || e === 'rt') && ok('trk') && ok('q')) f.push(`${e}|trk=${d.trk}|q=${d.q}`);
