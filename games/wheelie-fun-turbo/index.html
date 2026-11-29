@@ -13018,11 +13018,12 @@ function resV2(){const R=$('#results'),card=R&&R.querySelector('.card');if(!card
     ${coins}${rows?`<div class="r2Rows">${rows}</div>`:''}</div>`;
   card.insertAdjacentHTML('afterbegin',html);const rd=$('#resBtns [data-act="restart"]');if(rd&&qual)rd.textContent='Redo race';}
 // ---- anonymous play counters: how far players get, where they quit. Counts only: no IDs, names or cookies. ----
-// Events are batched and sent quietly to /api/wf-track on game-buddy.co.uk; any failure is ignored. Nothing is
+// Events are batched and sent quietly to /api/wf-track on game-buddy-pl.vercel.app; any failure is ignored. Nothing is
 // sent from a downloaded copy (file://), from localhost, from automated browsers, or with ?notrack in the URL.
 const WFTRK={q:[],races:0,secs:0,ms:new Set(),seDone:false,dev:isTouch?'m':'d'};
 function trkOn(){try{if(window.__wfTrackForce)return true;if(location.protocol==='file:'||/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname))return false;if(/[?&]notrack\b/.test(location.search)||navigator.webdriver)return false;return true;}catch(e){return false;}}
-function trkUrl(){return window.__wfTrackUrl||(/(^|\.)game-buddy\.co\.uk$/.test(location.hostname)?location.origin:'https://www.game-buddy.co.uk')+'/api/wf-track';}
+// the counters live in the game-buddy-pl Vercel project (game-buddy.co.uk itself is the worldcup2026 project)
+function trkUrl(){return window.__wfTrackUrl||'https://game-buddy-pl.vercel.app/api/wf-track';}
 function trk(e,d){try{if(WFTRK.q.length>80)return;const o={dev:WFTRK.dev};for(const k in(d||{}))if(d[k]!=null)o[k]=String(d[k]).toLowerCase().replace(/[^a-z0-9_+.-]/g,'').slice(0,24);WFTRK.q.push({e,d:o});if(WFTRK.q.length>=12)trkFlush();}catch(err){}}
 function trkFlush(beacon){if(!WFTRK.q.length)return;const ev=WFTRK.q.splice(0,40);if(!trkOn())return;const body=JSON.stringify({v:1,events:ev});
   try{if(beacon&&navigator.sendBeacon&&navigator.sendBeacon(trkUrl(),new Blob([body],{type:'text/plain'})))return;fetch(trkUrl(),{method:'POST',body,headers:{'Content-Type':'text/plain'},keepalive:true,mode:'cors'}).catch(()=>{});}catch(err){}}
