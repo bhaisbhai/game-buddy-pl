@@ -6573,6 +6573,18 @@ showCup=function(){const r=_showCupTrk.apply(this,arguments);try{if(G.cup&&G.cup
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='hidden')return;try{if(['race','countdown','paused'].includes(G.state))trkLeft('hidden');
   if(!WFTRK.seDone){WFTRK.seDone=true;trk('se',{races:trkRacesB(WFTRK.races),mins:trkMins(WFTRK.secs/60)});}}catch(e){}trkFlush(true);});
 addEventListener('pagehide',()=>{try{if(['race','countdown','paused'].includes(G.state))trkLeft('close');}catch(e){}trkFlush(true);});
+// ---- sound on/off: a button in the pause menu and Settings (the M key still works); remembered between visits ----
+function sndApply(){try{if(AU.master)AU.master.gain.value=AU.muted?0:.82;}catch(e){}
+  document.querySelectorAll('[data-act="sound"]').forEach(b=>{b.textContent=AU.muted?'🔇 Sound: Off':'🔊 Sound: On';b.setAttribute('aria-pressed',String(!AU.muted));});}
+function sndSet(on){AU.muted=!on;store.set('wheeliefun.sound',on?'1':'0');sndApply();}
+AU.muted=store.get('wheeliefun.sound')==='0';
+const _audioInitSnd=audioInit;
+audioInit=function(){const r=_audioInitSnd.apply(this,arguments);sndApply();return r;};
+{const mk=()=>{const b=document.createElement('button');b.className='btn ghost';b.dataset.act='sound';return b;};
+  const pr=document.querySelector('#pause [data-act="restart"]');if(pr)pr.after(mk());
+  const gx=document.querySelector('#settings [data-act="gfx"]');if(gx)gx.after(mk());sndApply();}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act="sound"]');if(!b)return;e.stopPropagation();audioInit();sndSet(AU.muted);},true);
+addEventListener('keydown',e=>{if(e.code==='KeyM'&&!(e.target&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)))setTimeout(()=>sndSet(!AU.muted),0);});
 // ---- a brand-new player's first race: gentle and scripted (race 1 of the first cup, one player) ----
 // Three AI instead of seven; the pack starts slow and builds to a touch under normal pace; the
 // player's first item box is always a bee; one "rabbit" car stays ahead so the bee has someone to
