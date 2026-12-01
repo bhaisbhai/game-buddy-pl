@@ -1,19 +1,33 @@
 {
   "slug": "southampton",
-  "updated": "2026-11-30T17:51:50.401Z",
+  "updated": "2026-12-01T08:14:55.096Z",
   "articles": [
-    {
-      "title": "Hampshire police investigating report of assault at full-time of Middlesbrough match",
-      "source": "Daily Echo",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOeVBvZWt2cWJ3WUxWODkxOXd5Q253ZmVRRHcxMDlpMjdQOUR5dTVhWVIwdDRXX0tJX1hIbWJTMUhScmt2SjV3RmRFeVlfdVNPTm9LYXVnWnJ4aUJvejU1cWpUbTFYUlNJbjdJTmg4OHhfc3pXOS01a1lOdm15RlVxMEJHc0pvbWJzY3V5eE1keUFhV09XWlQwMDl6NmJ1YU5FMkJvVC11ckx2MURZ?oc=5",
-      "pubDate": "Sat, 28 Nov 2026 17:34:00 GMT",
-      "category": "match"
-    },
     {
       "title": "Southampton will be delighted with returning midfielder after Shea Charles’ sale: Opinion",
       "source": "The72",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOV3cyMVdGSWI1UzJ4cGNyQ056QklCYlZ0ckhKVHlfMjBucmc3NlQ3alEzZ2JPd0Z5QjRKb0tFU0E2SzZBMUhRMEdNR2d5dzQ4WHlEcF8wdnJiX04xSmFEeVhoaHZ3emlFQmNENFR2N1A5Q3VEcjdSTm85c0RCR2ZLcXZFMWt5ZEx2MnhVWjVZWTk2em03?oc=5",
       "pubDate": "Sun, 29 Nov 2026 09:30:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "'I backed myself' - Ramsdale has no hard feelings as he opens up on Saints return",
+      "source": "Daily Echo",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNYzJOQUo0S0pmNk5tR2ZtSk82a09sazNIYlFEUFEyWWJ0VnBzYXdQU0FtU1dmUmlIN3dIVnJHb0lVVFNPRVdqSUxqeWtKT2lZVDFNbmNTVUtJTkUyMFpSZWx1VlRwU0FfRXJxUUxEUTFCdXhfU1ExbF9XRVBMSFVSblV1RUxGUHBzSWpjaHNqWVdlRlpoUTlGQ2FSOFAzdw?oc=5",
+      "pubDate": "Tue, 01 Dec 2026 03:30:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Middlesbrough chairman 'in altercation with fan', reports say",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9sOHNJdXlta293b1BRdGxwS3p3eGFGdmRwTDFPUVYwSDVqbC1hUEVNNGdtb2NYN1NzTndRb0xiZzVuaHlRa2NVQ2JfS0pZVmc2ZnljMmRKd090YklhWmc?oc=5",
+      "pubDate": "Mon, 30 Nov 2026 16:44:10 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Middlesbrough chairman ‘grabbed fan by throat’ in altercation at Southampton",
+      "source": "The Telegraph",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPR0ZWT1dfLUtRQ2k5cXlnMEE2eDYyR3ppYVRHQThyR2ZHSUhkRTYyRW5PeUREbVNqY3pNWjlIYWlUMkNSSzRrT0xSY1I3N1hCUjZnNjlHOWswQU1uLU5mWXZQTDFtR1lSQUNraTZKX3ZJUzhmcEU0WnRzVUdFVlFSSDJ6d29uUDFmbHdMV1FIbUtsak9EejhTd1ZCaWdZamJGUmtXeU92OHVBblE?oc=5",
+      "pubDate": "Sun, 29 Nov 2026 12:39:00 GMT",
       "category": "general"
     },
     {
@@ -24,45 +38,17 @@
       "category": "manager"
     },
     {
-      "title": "Middlesbrough chairman ‘grabbed fan by throat’ in altercation at Southampton",
-      "source": "The Telegraph",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPR0ZWT1dfLUtRQ2k5cXlnMEE2eDYyR3ppYVRHQThyR2ZHSUhkRTYyRW5PeUREbVNqY3pNWjlIYWlUMkNSSzRrT0xSY1I3N1hCUjZnNjlHOWswQU1uLU5mWXZQTDFtR1lSQUNraTZKX3ZJUzhmcEU0WnRzVUdFVlFSSDJ6d29uUDFmbHdMV1FIbUtsak9EejhTd1ZCaWdZamJGUmtXeU92OHVBblE?oc=5",
-      "pubDate": "Sun, 29 Nov 2026 12:39:00 GMT",
+      "title": "Verdict: Saints reunion with Middlesbrough lived up to the hype in classic",
+      "source": "Daily Echo",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPUHR4OF9NenhaQmgzcGExUk9uT0N2eWZNb2gyUDZpUlJBcGRTUGZadmdaRXlFTjZfWXJPeWVMSi03R3B4T3Foa2k0cGhNWGRtd0x6QTlQRVdpb2ZzUEVEN3Zwa1dYU3pybFplUW5yYVBBNE5OaGVTemFvVUVGamFjRjZNeXRENDU2MThqZnBHOHRtYXE2YzdrRWtmd0cyejVOTE5aVDNzeE90VWE2Ny13Mg?oc=5",
+      "pubDate": "Sat, 28 Nov 2026 12:47:00 GMT",
       "category": "general"
     },
     {
-      "title": "Tonda Eckert removes box of tissues as Southampton taunt Middlesbrough over Spygate",
-      "source": "The Independent",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQT0RBUlNpcldFa1EyVU5pbWhnMVE4c2tOWWdSZVhNSGtoLWZVMndNN1BmSzdJQzJmLUU4VnIxSTItTUJxaUdJTV9ycXZVc2ZpNDFURDNJdWxlZVowcnhDWGViTDZNVzJHdnI5SlhkdkpPTVl1R3ExU0xRUjFYblVRZW0yWFVray1Sb0hWZWdKTVZIWEhuOTZ4T3pRSHZ6U0xMNzNTZUlNdWllZDNQNGNxTWdiVGUwQQ?oc=5",
-      "pubDate": "Sat, 28 Nov 2026 09:22:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "WOMEN'S TICKET DETAILS | SOUTHAMPTON (H) (FA CUP)",
-      "source": "Ipswich Town FC",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOdmJHdm14V19lQUNNblFuRmhIOXNlSkc4MXVnZm9aQTVWVDZJMnVwWklmQ3JGQU1fZEZaeEJiWXZya18zWHY4Uy1yYTZKMXREbGpxYjBNcWpjbTFIOGNhMjBaVDJIREdQamxib0I0ZkhicXZjeXJtU0RGNEFhVjdCRF95ektsLVJuOUtPWTE1My1scGQ2X3lpeEcwcw?oc=5",
-      "pubDate": "Mon, 30 Nov 2026 16:23:10 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Southampton vs Middlesbrough: Second causes CHAOS after Finn Azaz GOADS Boro fans!",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNTlN5cVhucXJGQ0dSRWRvRFRjRGtuemFKVzNRNTJVdW00NUdJaG9FdVQ0SGRvVjItN0JadEZIRDBCc0o1QkRRX20zczNiV0lCM2hsdmNUaDZhTUNVaDQxaXVXTWhUTi0xRDlOa0E4TWpCakVwY29DVXBDWlNSZVloV0I1T3VrNkNxVjB6QXB5alNiWWtsZFhNRE9wU1B4LXZtbU1tZGNkWXBxQzdGLTV0cHFCRTItb2pjVV9SYjEySGlpUHZIbXRXVGFnQQ?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 21:47:12 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Middlesbrough chairman allegedly grabbed Southampton fan by throat after loss",
-      "source": "The Times",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOV0VsUDljLWxnb0wzNWNHZ09MN0VvbWQxU2s5VDZ0SjRjMFFuYUdSNnhLVFRwMFpER1B2UWtUSlZjLWNZNnptTU53VnczTEY2T3daYncwckhpbGNuYjdvT3FXVm9xZXhuVWlRclBYMWtCb0RNYkNNVDROdzFaWGhBYTQyLUlyMW5rRElybkctTFZKMFFNbHZ2WlpSenRPdmxEN2g1aG00enk5elpoUWNheUlpb2MxMU9tYnZWY3RLSUc?oc=5",
-      "pubDate": "Sun, 29 Nov 2026 10:52:53 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Ex-Southampton defender Mark Dennis opens up on mental health",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8tZ0RvbVBhd3M3TTdfUFh6SXVfa3NSRE1DSVhPY1kteE41RFpRN193TC1id3FmZDNQOU1SWFh6eEVjMFFucl9KTVBJLVBhcmhfUHRPZEViRzRFNk0?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 18:01:46 GMT",
+      "title": "Southampton live score, schedule & player stats",
+      "source": "Sofascore",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB5V1pmcm01dzMtcHA0eDV6V2VFUTcycDBKbklubHA1TjJ0VWlMXzZfdU9JUm0zdDBLcmpCZGZBRE8tYXJlUFdpQnBCczJqVnRSSkx4WFVrRXZCOFB1MDdfRk1nN04?oc=5",
+      "pubDate": "Wed, 05 Nov 2025 14:40:15 GMT",
       "category": "general"
     },
     {
@@ -73,10 +59,24 @@
       "category": "match"
     },
     {
-      "title": "Black Friday Starts Now",
+      "title": "Hampshire police investigating report of assault at full-time of Middlesbrough match",
+      "source": "Daily Echo",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOeVBvZWt2cWJ3WUxWODkxOXd5Q253ZmVRRHcxMDlpMjdQOUR5dTVhWVIwdDRXX0tJX1hIbWJTMUhScmt2SjV3RmRFeVlfdVNPTm9LYXVnWnJ4aUJvejU1cWpUbTFYUlNJbjdJTmg4OHhfc3pXOS01a1lOdm15RlVxMEJHc0pvbWJzY3V5eE1keUFhV09XWlQwMDl6NmJ1YU5FMkJvVC11ckx2MURZ?oc=5",
+      "pubDate": "Sat, 28 Nov 2026 17:34:00 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Middlesbrough owner Steve Gibson in furious altercation with Southampton fan with security forced to step in",
+      "source": "The Sun",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbmlQSHRNNnVZS1JuZ093UF9vVWVQYlpBR3JjRnpJSXZwVVl2M045XzUteWp3S2RfTk5NNnV5M2VYMEhneWM1RXR3WjZEV1AzSjVMT0d4SFppVHVWVHNGejFRTktWRnR4ekhkNTNWdm1rdGMtaklUcnVVejFvU08tWkNQanJPRmRFb2wwWnd4c25GdzZhSEI0MTk2MDdhM3k3ZkdXUFl3NlBqSjZjcHc?oc=5",
+      "pubDate": "Sun, 29 Nov 2026 13:31:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Max Little",
       "source": "Southampton FC Official Site",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBRZUZOalVYQ1psZVFkYm01QUJuOU9KVFpoQ05GbngtWGgwYjdJWkt0V3ZIRHZfV2xSN2cxeHdzMEFtLXNPdTYtVWJpWXF2ZERrQkFjanozUlFYbkhxMnpQSndJb1NDR3V0WDRtMmk2R2dGbms2Vndsbw?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 09:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5SUkczVUpDZ25iZUpPZ095RkxSRnlJVHktbl9TWUk1Y1ZqUmFzWU9UMFJsVnBqUVlQTnRVUXZRLWwzN1R3VDI1UU9lcUFkZHJUblJmZ1hPczhuakhwWmwwUUlSN1M4WXVR?oc=5",
+      "pubDate": "Tue, 01 Dec 2026 03:12:57 GMT",
       "category": "general"
     },
     {
@@ -85,6 +85,13 @@
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQjk4aGlDX2FhRDNyU00teUJCdUhuR2tSbjFhZzQ2cGV2cFQ1X3dwV3BWcEtQRzdQZTc2X0VsOW5GVFRKbWRLQ1VuVzFqVmZacFF1SnhlR0FjRnRxUEhuc1I4SmRwbEVPclpRUUJYRHo2b3gxNFU3TXJDeTd0YjlTYXM2VzlKRC0wOVNrN1Nn?oc=5",
       "pubDate": "Fri, 27 Nov 2026 21:50:00 GMT",
       "category": "match"
+    },
+    {
+      "title": "Final Chance to Shop Black Friday Offers",
+      "source": "Southampton FC Official Site",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxONHZrb3NmSElpSFNwZi1Ia1NlMklxUGdNaTZkdUJPdUtsODBibDFxMXBHRGdiQy1KRGJGMXpWMEdXVDAxczByZ00zR0hDSTAyOFMxOFMtYnlMcHdrb21zMVMyb2lsSGNEUGVsMWJrUkIzb0NfZDR1aHhha3FoWU4wWDY0Y2FYYXNxWWNFdEZJTQ?oc=5",
+      "pubDate": "Mon, 30 Nov 2026 09:35:00 GMT",
+      "category": "general"
     },
     {
       "title": "Southampton FC x Admiral: The Heritage Collection",
@@ -99,13 +106,6 @@
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOT0Y2SkdKaEJBNzZud2U1Tk1pWFpNTUlYOFY4WFdKc1l6Vm1TcnpscC1fczAwNC12a3FJTGQwNUhjNkg2NkI2VDVtRnM0U0xxYUtINFhaYno0MEIzaWpLaVlHM01Pc2ctNlo3LUZDVlU5TWlkQWZtN2JzUGxkaWRYMDlkUEk5N1pkcDNQbk9hNWNDS1c3?oc=5",
       "pubDate": "Fri, 27 Nov 2026 22:50:00 GMT",
       "category": "general"
-    },
-    {
-      "title": "Eckert: The whole club deserved this win",
-      "source": "Southampton FC Official Site",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVEVRMkxpcjVMTnk4WUFXMnhwUjNJVWNFNFF4czA4SmRDRW8tQmY3UDJ1andJMU12dWhFMEFuMkNCVjRJTGNtUGVRSFhWZWVpN0FLd1BtdXYzUEcyTEZoX2s3eEpMWlJ5cjkxRjFNVXllTmFtYjlEUzhycDZtRndrVWR0TjlYVTE1X3dRQTRR?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 22:47:00 GMT",
-      "category": "match"
     }
   ],
   "reddit": []

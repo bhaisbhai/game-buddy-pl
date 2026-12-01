@@ -1,34 +1,83 @@
 {
   "slug": "liverpool",
-  "updated": "2026-11-30T17:51:50.401Z",
+  "updated": "2026-12-01T08:14:55.096Z",
   "articles": [
-    {
-      "title": "Everton 1-1 Liverpool: Watch free highlights",
-      "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNbVpDVUFSWENNU2xRMERLU0VkWFNMdnQteXI1U2ItZWFwdFhGc0JmaE9CcDN6MHFpMmc5RFBuYkRXSmp2MElaaWxja0gwZjl3Uk1BWVZodnppb3lma2tZVXdLMU5HdjMzWjlfb1JXRXZBRjF0elZFeVEwanpGbzREcmdnNnU5TFpIbkctal9jWmhMYTNxdV8yTw?oc=5",
-      "pubDate": "Sun, 29 Nov 2026 19:27:19 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Two Liverpool players now at risk of missing Chelsea clash",
-      "source": "This Is Anfield",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNT256T0NSTG16al9XbHM1c1VlVGh4NUJDTktLVm0xYklZbkY3T2d0UWw0dzVzTjB1WUg0U3A5NWNzbWJONUxDWXc3RTJYeDBPakJzV1IxSGVfZTg4ZkpVcEE4ckZZU2RzcURGVGE3SWc3emw5dEdTejNXV3hKQldfNlp5Y2lJV25PNHV2VU1sbXFVUm5PYzAwNC1Cci1wUQ?oc=5",
-      "pubDate": "Mon, 30 Nov 2026 11:56:52 GMT",
-      "category": "general"
-    },
     {
       "title": "Man City star to be contacted for Liverpool transfer amid appeal verdict update",
       "source": "London Evening Standard",
       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZDlUSzE0LVN2Y01mYzRvdmxIem8tak1VU0YtU01SeHlFM1JLRlFjckx1ZjJoMXVvaU9XRDAxczRsZTZZanY2cEx6V3F0REJ1cU5waTF1N1U2S0FGS2JhOTRyTURMZEhQczJSUndVNWppcV9wUk5nWFpqdXhReW11X0U1cllnZGczRFNkY01qRHhzcy1fWHh3cFlOSlpyWGdLVmJN?oc=5",
-      "pubDate": "Mon, 30 Nov 2026 13:27:20 GMT",
+      "pubDate": "Mon, 30 Nov 2026 14:28:19 GMT",
       "category": "transfer"
     },
     {
-      "title": "New football project set up in honour of Liverpool's Diogo Jota",
+      "title": "Liverpool serious about re-signing Jarell Quansah in 2027",
+      "source": "Liverpool FC",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOWmxlWEFBZmR2YnlHa0NjbTFCRDZPV3pNMUQxVldMSktOeTBUdV92M1ZUcUZJV3EzR29XbTVyaXBvZHF4NC0xcVpnWlFFUEJEZHlqNmRhTTBZd1dESFVVMzlwcFBoUUNiNVB5Mm1MbHZFZEZaU2V3a2lvZUlqSUoyVVA1Q3Rld1JVbTNLRXAtWmdGOTd0?oc=5",
+      "pubDate": "Sat, 28 Nov 2026 14:25:16 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "‘I will call him’ – Dejan Lovren pledges to try and convince former teammate to join Liverpool",
+      "source": "The Empire of The Kop",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNMlNrR2ZYRlFyLTVnNEMxYXRLSEszVS1MNXFPSkVidVJUN1NCdWZyUGRFY0daTWV3RHNkVWdlTUxDQXJoRzd4QWh4NzU1TVFyOGJPUGgxcDd6Zmx5eEVMTzZOek5FRldDdzRpUTFFQnktUFFleEt6clBDdmdQM3pfS3daMTYyb3hTV0NxZTJQRTAxSnJYWkNCTFFBaDNJV0VCZEY3UzlR0gGrAUFVX3lxTFAzQVkydGtmRHZuM2xES1VMQlphLVMtZkN2bTRvSFdxUlRFc0dheFVWZ0lTZG9ZN2NWZklYWkplc3JvZEpTaUtjMlZENnZuSENfTTF4N3hKY21MZUhNUU5acEwzSGdmOC0tQVROaHVlb3JDRllFVTh3allEM2lBdDZZemZxS0lSaS05MmVrOS1UaWltMzdqUUhKNmpWNEVmMTVVSWtYZmh6MzRocw?oc=5",
+      "pubDate": "Mon, 30 Nov 2026 15:36:40 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Milos Kerkez on Merseyside derby frustration and why Liverpool must 'keep going'",
+      "source": "Liverpool FC",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQLW1uRnlTUEpoNThjRHZ5WW5Td2JiLVYxbkJkempFRDBUcUdLYS1tOGJfeExxcXBfSl8zcmI1YmNENGgzRHU5S2swaXNranVRLXNOdUJxZVAtM2pXTjVodGdfM3pYbUQ4Tml6NVhRRmRhUTMxaUh2Y0FRdVJpQVhBbTIyLWt4YlpfalR0ZjJpNVdqc2tIdFduTF92cw?oc=5",
+      "pubDate": "Mon, 30 Nov 2026 16:43:11 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Sunderland could be without 8 players vs. Liverpool – Latest LFC News",
+      "source": "This Is Anfield",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeERJWHhMUnRDSmszcXRDTmdOdnZKQjJXQWgyeVRsNUwtNXU1TTRrQndLODFnUEk1SFRZTHVldWFCaXFmY1BhaDZmMmx6ZFNJbEdWc1JnYThxSGxVRjRYLUdmYkpucUsxX19mWE5OZi1GRDlkZ1R6NW9FMjloZjZYVlE5OXZ0UTVCX1o4SE01NngxdGRqVF9qRFg0OE5WNDA4dlBWUzZTZlA?oc=5",
+      "pubDate": "Mon, 30 Nov 2026 17:04:44 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Tuesday | Watch Andoni Iraola's pre-Sunderland press conference live",
+      "source": "Liverpool FC",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPbkttWXRwOGVMM1lRTnlrS3o3UEtJRjRyRzB1Nm5ucUtlOGM4RmVkU0piTXlIMXlwWXBqUWtzdnRfcHo1eW9MU3ZKUkhhbElndjIybjJmT1lwQU1PTjNEMXlrR2ppeVVWdTBmYWhiTTRtVmdSTXQ1VTZWOEJPakhmeE11aWJmS1BfRE5Mbg?oc=5",
+      "pubDate": "Mon, 30 Nov 2026 16:04:10 GMT",
+      "category": "manager"
+    },
+    {
+      "title": "Two Liverpool stars at risk of missing Chelsea showdown as Sunderland concern emerges",
+      "source": "Liverpool.com",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNzRJNklnZi1OMUpYZ2JzVG9WTG5EUmMtN0JnSm9uZlk5ZWcwYWFkZlFDM0FoWXdiSW9DSEpuN1pVSkViZXlSM2JiTXdYSUpuQV9XN3NFX0lOaTgtN2Y5WUpyRWFRTmhTQUx2SEd3aVUwVmxqdDM0Qm9lZGJSTm96aHJRZnIyWE9HLVk0SFhjMlVPWFlGR3ptdW5yc1NoOHo0VE9nbFpqRWHSAa4BQVVfeXFMUFBvU1ZNU1Jpa3RDb09aamh5WDBEMkNKaTNHcnQwRTV4LVIybHF5d053cGlxLWp1d3BSNklMUUYwZlQtVjlmYUFyVm9IbVdkZXRDaUZSeFZMemVYcnN5R29oTjIyT2t0WmlrTHRmR3o0U3NtNUJidTZQU21YMG1zVG1xZVBZTmstV0hFck9Rc3ItTFVOUk43VXVWaDhMUE9tUzJWcnMzZ1pwUVRRT2d3?oc=5",
+      "pubDate": "Tue, 01 Dec 2026 06:11:15 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Tuesday’s Everton News: Merseyside Derby reaction, Hackney offer, Brown link",
+      "source": "Yahoo Sports",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOeWJXZFpWbmg4c1dHZlMzdHl2UXgzdXUxLXJoNzNNWktGd1kyeG5TVWZvYlF5X0NuN2xRMjJYR2w2T1F0XzVoeFBUb2dGTXhNbzhlbEdWNjhWWm5palo1VHR6REdhTVUyTWtKeFVHVjJpOE45SG56S2gtbVFGdml1aUJHbXpwSWRBSmtUNUtkbHNwTkJMQ0hKSA?oc=5",
+      "pubDate": "Tue, 01 Dec 2026 07:23:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Liverpool transfer news as Jamal Musiala decision made and new centre-back scouted",
+      "source": "Liverpool.com",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcFhMX2RCc3JmbjRxTDVYeW1fdmc1NGlyMkR1WjYyUlVjZDFScVFTajYxUHM4LWhNcHFWdDh2RE1vRUM5dGd4eU01eTNGSmpMS1R5YnA3RHhrbHp5MHI2VGZ5V2ZiVkF2dUpuc1BxazNyMVhFVnNlZUtxNnFpWklhYWJBYWhBR0E2d3dqZ3RWakJiSGd1R1B1b2xmcmhMWWJmMk15YzkyY9IBrAFBVV95cUxNcW5VeDNlSk45Y21uRHIzSG1xSmdrSVctMFJfM0VIRFdOaGN2azl1T0JUN2Z5ejNuUVpKdzl1LVRxU2JibUZkNXRiUnc4MVBHZDM2MUwyWGRDQ3EtMFhBb081bzE3X0ltWTJOZ0Z2OEhGV2duM0wxV3VzTW5tU2hzS1UyVTJhTkRLVnEycldWd3FZUGh2NmYtcXZMU19ZamNWSjRseTFSdktLNHRU?oc=5",
+      "pubDate": "Tue, 01 Dec 2026 05:41:30 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "New football project set up in honour of Diogo Jota",
       "source": "BBC",
       "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBoeEhkR0NnZkdhZ0lwSkpvRmdSMUpwWWdrb3E5bEgzOU5iR0dGc1RESHluM3BVV1R5MW1rUEd6T1dzazVCdVhFUnpabG9iUHdDRnRvTl90SF9ERE9DTXc?oc=5",
       "pubDate": "Mon, 30 Nov 2026 16:42:30 GMT",
       "category": "general"
+    },
+    {
+      "title": "Virgil van Dijk allays Liverpool fitness fears",
+      "source": "Click Liverpool",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVTBXODRLcVU3bHAyNHYwMWRUVEdjbUY5UWl1VlFhcjhuV1hyODh5ejYwWDVvUGlXTU9EaG96Q21EZklMQjByRF9hWHNkdGNUY2thaHUzSWJHMDFFaWpYa00xdmJkek1Id2tmZVRjTHhXWklDRWx2QkRlYlF1bV9VNFhoeVhoUTd4Y1YtemtRam1rWDR1X0N0ZFBYdEx6Uk95RmZuRUlrWTFOdw?oc=5",
+      "pubDate": "Mon, 30 Nov 2026 21:59:02 GMT",
+      "category": "fitness"
     },
     {
       "title": "Liverpool have a Dominik Szoboszlai problem but there is one clear solution",
@@ -45,13 +94,6 @@
       "category": "transfer"
     },
     {
-      "title": "Carragher pulls no punches as he tears down ‘poor’ Kerkez and Frimpong",
-      "source": "Rousing The Kop",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUkdYSG90UUIxajl0bGhueEJNQkRKNTNjaXZzQlRQQXF5VjF0M3ZQNDg0LUh3U1ZwdnVrcWlNUXZzWWRJSXd1eGlhT20zQTZ0bjNRVjFuZkgzSnZUNUdIZnV4VWtrV2RVbVlXdG9wQTBjNVEzWDQ1MEZ2NTBKLU1wcmZ4UnhPSTNHYU1SSkdnN1JRZ1RBT2VpczBqT3ZIZll1?oc=5",
-      "pubDate": "Mon, 30 Nov 2026 12:32:48 GMT",
-      "category": "general"
-    },
-    {
       "title": "Two Liverpool sources beg Iraola to drop huge name and never look back",
       "source": "TEAMtalk",
       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPa0Y2RmpheU4wbG12aWFoR3YwLTdOWTRGXzVoTGxWSHktei1nQXJiYWkzb0tfYlZNa2lIZE5ReGFTVG1sRUN5YTBjUnZCaXc4QzJkWk1Qd3ljU3R4VERocGx5MS1EbFBEWW9lMFJOVThEei1EUVNMV0Y3aXkzU0lGUVRLUTZVN1ZNd1VzWURieElsdjdMdGRsb1pqQTRkU05sSklwVlJncHg?oc=5",
@@ -59,52 +101,10 @@
       "category": "general"
     },
     {
-      "title": "Fenerbahçe vs Liverpool",
-      "source": "UEFA.com",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNdjdlTXQ2SmdhNWhKbkktbHVkMjloamI5b0pEUVlGWXlUVUZGT3hMeXJwUjlOWUo2WTNHX2d0ZGtUaEduclc2VHdsWHI0MEw4dGFMeERMdTNwYzBDVUl0bkxfZURfRmQ2bzlGdE92Q0h0R0xzUm5wZVg2ejRaekN6eXJ3MlZNbmc?oc=5",
-      "pubDate": "Sat, 29 Aug 2026 13:26:42 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Ryan Giggs' Prediction About Man Utd and Liverpool From 2011 Now Looks Eye-Opening",
-      "source": "GiveMeSport",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQeHZqR1VOR19qR0hSeEV5dS0zTkRhZldxMDkteUNyb0lPZjlENE5sXy1YZ3pGR1pYeTc5aTVIMmpaeUxHeUtzV2JiV2FFN25LQWpwbkRXWDYwVzloMkMtYXd1TEdoZEZwRzNDRnM0d1NXRWZnNTd0eTk3Mm5GVEYtazVBU01MaEtsdTRN?oc=5",
-      "pubDate": "Mon, 30 Nov 2026 11:43:22 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Milos Kerkez on Merseyside derby frustration and why Liverpool must 'keep going'",
-      "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQLW1uRnlTUEpoNThjRHZ5WW5Td2JiLVYxbkJkempFRDBUcUdLYS1tOGJfeExxcXBfSl8zcmI1YmNENGgzRHU5S2swaXNranVRLXNOdUJxZVAtM2pXTjVodGdfM3pYbUQ4Tml6NVhRRmRhUTMxaUh2Y0FRdVJpQVhBbTIyLWt4YlpfalR0ZjJpNVdqc2tIdFduTF92cw?oc=5",
-      "pubDate": "Mon, 30 Nov 2026 14:13:13 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Liverpool XI vs Sunderland: Confirmed team news and predicted lineup",
-      "source": "London Evening Standard",
-      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQVWU5UU1acjhUY2h6eVZjUUlGZEZ1b2g1b0pTb0NNaFcxRGdVMzVQbDVoaDdpRlBfaXJDejRlVmdPSVd1VUtSWDdQOXRBeFZ1NWw5cE1fSlhwemtZc01WVmppNkpJb0lHbnlqV1VmMnRFV2JHOFBxdFRwcVIwMFIxSkZUaFpYM2FPUkxoMEhBNENrbUhDXzR1S2pJUlVHcDRsM29MVzNCWXFNcGdmUlhqWHF5NXhrQUxnd1NTNFA3YkdDendIUWdhYlFpSVAxRGdlU2hYTi1lLUZsX3RZQXExaXhXSDVhbG5jbUxTWA?oc=5",
-      "pubDate": "Mon, 30 Nov 2026 12:37:11 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Virgil van Dijk: Disappointed with our performance - but we have to go again",
-      "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9fVENVMHRnS05hOE5SVWw1Mi1pb21UVGoyeEhYQks0NHg4MUtzQnNsNW5wWldUeW1JVjNLcUhWd0xFSXhLZjR2VjVGOVBRNXh1Wk9wVS1oWDB2T2owX0FBQ1VpZWxfYkNNbVZBZm5FVGY5YmE2UDRhM1drcEwxMzA?oc=5",
-      "pubDate": "Mon, 30 Nov 2026 11:26:49 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Liverpool injury update: Gravenberch, Gakpo, Ekitike latest return dates",
-      "source": "London Evening Standard",
-      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWTJMb0FHT2cyY1FlXzdhSlVXT2dOZ1Fzc2I2N3pNVDdZMkdNVEVKcHpkX3NCdVhYM2h1bS1hZkdLWUtONWRhbWppeW5acURtMnF3d25POG1HOXhTU3FXRl9WOEtxdWN2UmQ5SHRnODhKQ05iNVNBalVVNnhXS3VzWWVoVkhueS1mS2tZWnYwenpKbnlYbEZlNU5lZ244R0dfWUNqcXdzZHdjRmtWOUJjLVFyNmdYSGNrN0VrM0p6VUU3RjBLRUI1MEFWZ0V5dw?oc=5",
-      "pubDate": "Mon, 30 Nov 2026 08:36:41 GMT",
-      "category": "fitness"
-    },
-    {
       "title": "Liverpool v Sunderland: TV channels, live commentary and highlights guide",
       "source": "Liverpool FC",
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNcVpSaXNDajl6QmI2Q3lfbGpKS0J2WF9zc3JjNEp2VTFQZlp5R2FvNWRmdlNjQXN4LWE3VnRianJoQUhhWExGMVBheW9ERVgwcXNZbUd6Rnh4N0E4aWg2aDRKNS1aZlpZLU9KckUyOGdrOVhqZ2FfLWNtQ296S2JmMTViQXpSa2E3VEVzdkthZzFTNW5ack9CWjlkWl9UVzBhWkE?oc=5",
-      "pubDate": "Mon, 30 Nov 2026 15:44:17 GMT",
+      "pubDate": "Mon, 30 Nov 2026 16:04:08 GMT",
       "category": "general"
     }
   ],
