@@ -19,9 +19,10 @@ const EVENTS = {
   buy: ['cat'],                     // item bought
   dly: ['st'],                      // daily bonus claimed (streak bucket)
   se: ['races', 'mins'],            // session ended (tab hidden / closed)
+  ad: ['k', 'r'],                   // portal ads: k = rwo (offer shown) / rw (rewarded) / mid (between races), r = ok / no
 };
 // combinations worth splitting by device (the funnel and quit points)
-const PAIRS = { rs: ['n', 'trk'], rf: ['n', 'trk', 'q'], rq: ['n', 'trk', 'why'], pt: ['m'], s: ['ret', 'day'], se: ['races', 'mins'] };
+const PAIRS = { rs: ['n', 'trk'], rf: ['n', 'trk', 'q'], rq: ['n', 'trk', 'why'], pt: ['m'], s: ['ret', 'day'], se: ['races', 'mins'], ad: ['k'] };
 const VAL = /^[a-z0-9_+.-]{1,24}$/;
 const MAX_EVENTS = 40;
 
@@ -49,6 +50,7 @@ function fieldsFor(ev) {
   for (const k of EVENTS[e]) if (ok(k)) f.push(`${e}|${k}=${d[k]}`);
   for (const k of PAIRS[e] || []) if (ok(k)) f.push(`${e}|dev=${dev}|${k}=${d[k]}`);
   if ((e === 'rf' || e === 'rq' || e === 'rt') && ok('trk') && ok('q')) f.push(`${e}|trk=${d.trk}|q=${d.q}`);
+  if (e === 'ad' && ok('k') && ok('r')) f.push(`ad|k=${d.k}|r=${d.r}`);
   return f;
 }
 

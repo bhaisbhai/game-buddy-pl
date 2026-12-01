@@ -331,6 +331,7 @@ button.r2Row{cursor:pointer}
   #cup .res td{padding:4px 8px;font-size:14px}
 }
 @media (max-width:480px){#cup .btns .btn{white-space:normal;font-size:12px;padding:9px 6px 8px;min-width:0}#cup .btns{grid-template-columns:1fr 1fr}}
+#results .adOffer{display:block;margin:10px auto 2px;background:linear-gradient(#3fd17a,#1fa85a);font-size:16px;padding:10px 18px}#results .adOffer:disabled{background:#3a2a55;color:#fff;opacity:1;box-shadow:none}
 @media (max-height:700px) and (max-width:480px){#results .btns{flex-wrap:wrap}#results .btns .btn[data-act="next"],#results .btns .btn[data-act="podium"]{flex-basis:100%}}
 @media (max-width:480px){.res.cupRes td{padding:6px 5px;font-size:14px}.res.cupRes th{padding:0 5px 4px}}
 .ugBar{height:8px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}
@@ -12914,6 +12915,7 @@ function trkPlat(){try{const S=window.sessionStorage;
   if(/[?&]src=app\b/.test(location.search)||/^android-app:\/\/uk\.co\.gamebuddy\./.test(document.referrer||'')){try{S.setItem('wf.plat','app');}catch(e){}return 'app';}
   try{const v=S.getItem('wf.plat');if(v)return v;}catch(e){}
   if(window.WFSave&&window.WFSave.onCrazyGames)return 'cg';
+  if(window.WFAds&&/^[a-z]{2,8}$/.test(window.WFAds.portal||''))return window.WFAds.portal;
   const h=location.hostname;if(/(^|\.)(itch\.io|itch\.zone|hwcdn\.net)$/.test(h))return 'itch';if(/poki/.test(h))return 'poki';
   if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return 'pwa';
   if(/(^|\.)game-buddy\.co\.uk$|game-buddy-pl.*\.vercel\.app$/.test(h))return 'web';return 'other';}catch(e){return 'other';}}
@@ -12966,6 +12968,38 @@ audioInit=function(){const r=_audioInitSnd.apply(this,arguments);sndApply();retu
   const gx=document.querySelector('#settings [data-act="gfx"]');if(gx)gx.after(mk());sndApply();}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act="sound"]');if(!b)return;e.stopPropagation();audioInit();sndSet(AU.muted);},true);
 addEventListener('keydown',e=>{if(e.code==='KeyM'&&!(e.target&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)))setTimeout(()=>sndSet(!AU.muted),0);});
+// ---- portal ads (only when a portal build provides window.WFAds; our own site, the app, itch and CrazyGames have none) ----
+// WFAds = {portal, rewarded():Promise<bool watched>, midroll():Promise}. The portal glue calls __wfAdPause(true/false)
+// around every ad: mute, and pause a race in progress. Offers: "watch an ad for +N coins" on the results card (once per
+// race, N = the race's coins before the daily bonus), and an ad between races (not after the first, at most every 3 min).
+const ADS={gap:180000,last:0,results:0,busy:false};
+window.__wfAdPause=function(on){try{if(on){if(AU.master)AU.master.gain.value=0;if(G.state==='race'||G.state==='countdown')pauseGame();}else sndApply();}catch(e){}};
+function adsOn(){return !!(window.WFAds&&!G.onlineGrid);}
+function adBase(A){return A?A.fromPlace+A.fromCoins+A.fromHits:0;}
+function adOffer(){document.querySelectorAll('#results .adOffer').forEach(e=>e.remove());const A=G.lastAward;
+  if(!adsOn()||!A||!G.coinPaid)return;const n=adBase(A);if(n<=0)return;
+  const chips=$('#rc2 .ceChips')||$('#results .coinEarn .ceChips');
+  if(A.adBonus){if(chips&&!chips.querySelector('.adChip'))chips.insertAdjacentHTML('beforeend',`<span class="ceChip day adChip">📺 +${A.adBonus}</span>`);return;}
+  const at=chips||$('#rc2 .r2Coins')||$('#results .coinEarn');if(!at)return;
+  at.insertAdjacentHTML('afterend',`<button class="btn adOffer">📺 Watch an ad: <span class="ceCoin sm"></span> +${n}</button>`);
+  try{trk('ad',{k:'rwo'});}catch(e){}}
+function adFail(b){if(b&&b.isConnected){b.disabled=true;b.textContent='No ad right now, sorry';}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#results .adOffer');if(!b||b.disabled||ADS.busy)return;e.stopPropagation();
+  try{cancelAutoNext();}catch(err){}const A=G.lastAward;if(!A||A.adBonus)return;ADS.busy=true;b.disabled=true;b.textContent='Loading ad…';
+  let p;try{p=window.WFAds.rewarded();}catch(err){p=Promise.resolve(false);}
+  Promise.resolve(p).then(ok=>{ADS.busy=false;ADS.last=Date.now();try{trk('ad',{k:'rw',r:ok?'ok':'no'});}catch(err){}
+    if(!ok||G.lastAward!==A){adFail(b);return;}const n=adBase(A);A.adBonus=n;A.total+=n;const bank=walletAdd(n);
+    try{if($('#rc2'))resV2();else{const m=$('#results .coinEarn .ceMain');if(m)m.innerHTML=`<span class="ceCoin"></span>+${A.total}`;const k=$('#results .coinEarn .ceBank');if(k)k.innerHTML=`Bank <span class="ceCoin sm"></span> ${bank.toLocaleString()}`;}}catch(err){}
+    adOffer();try{walletChip();}catch(err){}},()=>{ADS.busy=false;adFail(b);});},true);
+const _showResultsAd=showResults;
+showResults=function(){const r=_showResultsAd.apply(this,arguments);if(adsOn())ADS.results++;try{adOffer();}catch(e){}return r;};
+// between races: Next race / Try again / Redo (also when the countdown presses it) shows an ad first, if one is due
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#resBtns [data-act="next"],#resBtns [data-act="restart"]');
+  if(!b||b.dataset.adPass||!adsOn()||ADS.busy||!window.WFAds.midroll)return;
+  if(ADS.results<2||Date.now()-ADS.last<ADS.gap)return;
+  e.stopPropagation();e.preventDefault();try{cancelAutoNext();}catch(err){}ADS.busy=true;ADS.last=Date.now();
+  const go=r=>{ADS.busy=false;try{trk('ad',{k:'mid',r});}catch(err){}if(G.state!=='results'||!b.isConnected)return;b.dataset.adPass='1';b.click();delete b.dataset.adPass;};
+  let p;try{p=window.WFAds.midroll();}catch(err){p=Promise.resolve();}Promise.resolve(p).then(()=>go('ok'),()=>go('no'));},true);
 // ---- a brand-new player's first race: gentle and scripted (race 1 of the first cup, one player) ----
 // Three AI instead of seven; the pack starts slow and builds to a touch under normal pace; the
 // player's first item box is always a bee; one "rabbit" car stays ahead so the bee has someone to
