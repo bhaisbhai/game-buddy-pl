@@ -11766,7 +11766,11 @@ Object.assign(NEW_AI,{slowmo:k=>G.battle||k.rank>0,swap:k=>!G.battle&&k.rank>=1}
 // Death Race: a normal race, but everyone carries 3 balloons. Item hits, boosted rams and falls pop one; lose them all and you're out.
 // Win by crossing the line first, or by being the last kart still in.
 const DIFFS=['Easy','Normal','Hard','Expert'];
-function diffLvl(){const raw=store.get('wheeliefun.diff');if(raw==null||raw==='')return 1;const v=+raw;return isFinite(v)&&v>=0&&v<4?v:1;}
+// until the player picks a difficulty themselves: Easy, then Normal once they've won (1st place) 4 cups
+const DIFF_NORMAL_AFTER=4;
+function cupsWon(){try{return CUPS.filter(c=>+(store.get('wheeliefun.trophy.'+c.id)||0)===1).length;}catch(e){return 0;}}
+function diffDefault(){return cupsWon()>=DIFF_NORMAL_AFTER?1:0;}
+function diffLvl(){const raw=store.get('wheeliefun.diff');if(raw==null||raw==='')return diffDefault();const v=+raw;return isFinite(v)&&v>=0&&v<4?v:diffDefault();}
 const DIFF={skill:[[.84,.9],[.93,1],[.98,1.03],[1.02,1.07]],rubber:[[.84,1.03],[.9,1.1],[.94,1.13],[.97,1.16]],itemWait:[2,1,.7,.5],battle:[.85,.95,1.02,1.08]};
 function diffLabel(){const b=$('#diffBtn');if(b)b.textContent='Difficulty: '+DIFFS[diffLvl()];}
 function cycleDiff(){store.set('wheeliefun.diff',String((diffLvl()+1)%4));diffLabel();}
