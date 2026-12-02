@@ -1,7 +1,14 @@
 {
   "slug": "leicester",
-  "updated": "2026-12-02T00:45:34.942Z",
+  "updated": "2026-12-02T14:45:05.036Z",
   "articles": [
+    {
+      "title": "Report: Cambridge United 3-0 Leicester City",
+      "source": "Cambridge United",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaWtneW83bFhuOVhvMUk1VU1jZHEtSmJTUnBKRGl3UkVSZEJJTUd1bTdnVHJTdHJxWUgtUjB6eW1uQklaRnRZMzRwRzQwVEdsclNqcDlyNktheEk3aDNreTFEdi1xZWpBdkotR2YwRTV5bkNEYzE1bDNqSy1IWWZabWN1SGFzQQ?oc=5",
+      "pubDate": "Tue, 01 Dec 2026 21:54:49 GMT",
+      "category": "match"
+    },
     {
       "title": "‘Leicester City are crumbling!’ – Cambridge double their lead against Foxes",
       "source": "Sky Sports",
@@ -10,17 +17,38 @@
       "category": "general"
     },
     {
-      "title": "Preview: Cambridge United vs Leicester City - prediction, team news, lineups",
-      "source": "Sports Mole",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNDJOQnpzSWpyU2s1X21lZ0NTRV8zRGpTV2VveEw0QW1TWFp3MWZBZjlHYTV3a3hhdjJiQ0N6UWtKRVB1SDZTVnVfNlFOU1hUeHFRQUZmY2thUUxiQVpMVEhPS2s3ZjBkZHBEN2lFNUZPNWU4bHlxUVlwM01USnhPWkJEUVl2ZGYxNGRtZ1BuTjV1Zjh1YWk0Rm1Tb0JlVzNQUVdzVFNJVi1tc2lNX3RZTjE0WGZQN0xzZXozTDdXbGUzNmlM?oc=5",
-      "pubDate": "Sun, 29 Nov 2026 20:31:13 GMT",
-      "category": "match"
-    },
-    {
       "title": "U21s: Leicester City 2-0 Aston Villa",
       "source": "Aston Villa",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQNXFoTGlhc3hzck9kVjdRc1FvQ3FMTTZhUk5iUmtJTXB4ZWlLQUZ2Tzc1ZXE1WXd3WlNJekR3UUlFRHpSZnl0Tk5LNk81c2tzXzJOZU1KRnFJS0E1M2MybUNfOUstT2FCa0NPNDVvTXRLYV8xUGZtT09MQTZQRjNhM00xNU5vSEZYME1Nak4yYW0?oc=5",
-      "pubDate": "Mon, 30 Nov 2026 22:26:59 GMT",
+      "pubDate": "Tue, 01 Dec 2026 12:26:59 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Russell Martin: Leicester defeat at Cambridge shows manager on 'thin ice' with Foxes fans, says ex-defender Heath",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5PV2pqMkc0WnBtYnoxVTBqU3doZnhLN2trUlpxZFJ3OTRib19OY1libnlfV0ZlLWp3SDU0WENGMGZUejNqSXdwVWJjUkZQT2hoMVdWX1VJS2tYUjVTUWlpSFNtZFZVU0Qtb2R3?oc=5",
+      "pubDate": "Wed, 02 Dec 2026 13:53:04 GMT",
+      "category": "manager"
+    },
+    {
+      "title": "Leicester's record in a back three vs back four this season as Martin's side lose 3-0 to Cambridge",
+      "source": "Leicester City News",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTGs0RjRkbkROQkE2cHFRYTlrMG5rM21BME9OZXNJTklqWDY0ZDNxVm5EZWpDT2ExLWljVlc4UWx5eHRqc0E4SzZnZG9VQlQ2Vk5oNUZXeFk3bkduX09sSnFKc0FuVlRaSGZpM3REcmxzeUs2cmxaYzVPNE5KQ2hkcDdqSHkyaV9mRG1jeVpLdlVhYlpZMFZQXzRjbDVkQ0dmTmxHbnNEb25ZeHhPd1JHNTFKTVNiWGNMUTdqSlhnX1ZkV2VPbkk0?oc=5",
+      "pubDate": "Wed, 02 Dec 2026 10:03:53 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Important Matchday Information: Dover Athletic v Leicester City",
+      "source": "DOVER ATHLETIC FC",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQS0NwVTBBQTdQdFRqWFNyV3hXbThNWUNyeWFKRVhGQmJtTWY1aVhhV0w3cWx1TUNrSGoxemNtYVRtNDhhODM2RVJNS1BzU0ZnbmxBTXEwbndpdEtESzY5WGlCVFdNcmtRMUd6ZFpOMlVBQkFqeVRMb2ZGOEFlVnRLWEpCUjY0ZVpuWUNudk9oa0dXaXBkMGhieGdn?oc=5",
+      "pubDate": "Sun, 29 Nov 2026 12:06:08 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Leicester City not for sale as owners take club off market",
+      "source": "The Telegraph",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOQ0VNd1VabW1Tb2g4Z3dGUnhjeUpwRFQzREJaNllZUDZ5anJyYTVBblFwV1RtTnMtcGZUVm85dE1GQTZCNm5UOUptTVIxMmVTS0lkQmRrQ1BCTW9KX0ltZFY4TVk3cE5nY29aeFdjdmIxRDBxNlhTbEVzM0ZhTGhqVmsyZmdKMDdLRzY3cUl5ZFVQdzBZX2tPQUhJMnl6Q0hydVZuQldrNHd5TmM?oc=5",
+      "pubDate": "Thu, 19 Nov 2026 08:00:00 GMT",
       "category": "general"
     },
     {
@@ -31,53 +59,11 @@
       "category": "general"
     },
     {
-      "title": "Important Matchday Information: Dover Athletic v Leicester City",
-      "source": "DOVER ATHLETIC FC",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQS0NwVTBBQTdQdFRqWFNyV3hXbThNWUNyeWFKRVhGQmJtTWY1aVhhV0w3cWx1TUNrSGoxemNtYVRtNDhhODM2RVJNS1BzU0ZnbmxBTXEwbndpdEtESzY5WGlCVFdNcmtRMUd6ZFpOMlVBQkFqeVRMb2ZGOEFlVnRLWEpCUjY0ZVpuWUNudk9oa0dXaXBkMGhieGdn?oc=5",
-      "pubDate": "Sun, 29 Nov 2026 12:06:08 GMT",
+      "title": "Nowhere Near Good Enough, Says Martin",
+      "source": "LCFC | Official Website",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNeU9lX0hLazFXaG52RU9oNHY0dHJmaWVtb1pGckt2MlZrZzJ4ZUhGXzBvZFpmc01KX2xJLThwLVZuSDVvMzRwY3JxWUdNeG15REt2TzQzMlVmOXZCcjFuUmQtdUxOOGJYY0NBLUthZ1pkWThJV1A4ZjJMeV8zemRhakNXVWxwN1lfbVhaTjVEa3ZjTmxJa25Zcl9sM2NXOWt1cXRZTnZ0Ujg3bVJ1cUhvb2N3NFpVMDdC?oc=5",
+      "pubDate": "Wed, 02 Dec 2026 09:33:18 GMT",
       "category": "general"
-    },
-    {
-      "title": "Leicester City Boss Sets Out Challenge As Promotion Push Gathers Pace",
-      "source": "Football Lowdown",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOOU5wYkVRTTdLRXlpQVR6NjU4RE9BVUxGWTIxUXNTdGt0ZGdfTmlkbzB2blhvNXFmT1Ffbk9NYzlVcEQ0V1NrbFJCWk1EbEFUVkZ6akNyam9ycUJGSVQtTkVxR0VkdkZvdjlQbkszWUlEU3FGdVY5RThvZmhBN3Vjdm1GRHdha2lra0F5Wk5TR1k4RFktU3RDX0hDci0tczg?oc=5",
-      "pubDate": "Tue, 01 Dec 2026 13:29:16 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Leicester City set to take part in VAR alternative trial as date confirmed",
-      "source": "Leicester Mercury",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOYWFrR084bUE4djlXT2dtc0ZjSU9UWk9kY2VXb0E1U2Z0eVRHNmxYZFhxQ3g2a3FRMC1iS3lfM0pOWGJabjFHM3R4OEZhM2JnUENiOU16LWNEbzJYbnBwdW9WMy1aUG1oSmwxVjZxSVpSZDl2cDNMcEluQ3pKNWU3QWZBV1JkUk9Cb0pIYmRmOUhMVUw1amxheHI4bVMxbE9qbmNwRw?oc=5",
-      "pubDate": "Tue, 01 Dec 2026 12:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Inside Jeremy Monga's 'very odd' Swansea City nightmare after Leicester City transfer",
-      "source": "Leicester Mercury",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPS0d3b3BNRFgtZURtb05jdG1YNEZUcEpMOTFkOTN4R3hUV3E3dEhLMTRid0VibXEtcUduRWRvaUtJWGpkR0hVWEwxNE5ramhxTVFralFHMlRrRXZTUUZVcTZQSDFfbUJSLWJSQVpDSVhXYjZoM0dhUFl5ekRlU2dGeXBfUVdEazl0azhuaHZXWk5USlU2aVJWMExvTDZpNHdteF9hRmhOaXVmYVgw?oc=5",
-      "pubDate": "Mon, 30 Nov 2026 11:00:00 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Russell Martin sends clear message as Leicester City play-off challenge set",
-      "source": "Leicester Mercury",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYzdrM09fWURXZlJWeEh6bXZCcW5Kck1XSDcyNGhIQk9oVmxGTW9hYzJ3bmp5aGJBaGd4OVpRMmpRQ3ZTcWRxWlI5STJwRzdxbWF2eTh6TDB0b3ZKMXlaNVFsVDdJREtMY1JFcE5FQ1Iwa09RWEtiZGdBbzhwOFpDVkZEdUxxbm5KWGk1Mm1xN2FwRmxnM2VqaTNlX3ZhTVF5R3d1QUJRWkdsNF9rVlFTaHZn?oc=5",
-      "pubDate": "Mon, 30 Nov 2026 07:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "King Power appoint new manager at Leicester City sister club as ex-Liverpool star brought in",
-      "source": "Leicester Mercury",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbFA1LTUzOWd4RGp6TEVFd3BWeTBpTWVMSTBkZ2xwOTZTTFFST1RZWm5nRnVNRE83azl6Z3ZvWkQ3aWdKTExJR1lZa2FaUE8wYy1HUkFVSnRWT2hEenBOMWtKMTBDdEtITU01b0VwcDF3Ry1tNEFkNTAtSi1YN0VRX3ZEMEZEUC1ZMzFiaXg4YU9oSDNLTmZlTkxJQ09jSUdJYkE?oc=5",
-      "pubDate": "Mon, 30 Nov 2026 11:43:00 GMT",
-      "category": "manager"
-    },
-    {
-      "title": "Report: Cambridge United 3-0 Leicester City",
-      "source": "Cambridge United",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaWtneW83bFhuOVhvMUk1VU1jZHEtSmJTUnBKRGl3UkVSZEJJTUd1bTdnVHJTdHJxWUgtUjB6eW1uQklaRnRZMzRwRzQwVEdsclNqcDlyNktheEk3aDNreTFEdi1xZWpBdkotR2YwRTV5bkNEYzE1bDNqSy1IWWZabWN1SGFzQQ?oc=5",
-      "pubDate": "Tue, 01 Dec 2026 21:50:45 GMT",
-      "category": "match"
     },
     {
       "title": "Cambridge United v Leicester City confirmed lineups and team news",
@@ -87,25 +73,39 @@
       "category": "general"
     },
     {
-      "title": "Leicester City To Wear Special Community Shirts Against Mansfield",
+      "title": "Cambridge United 3-0 Leicester City | League One highlights",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWlZtSE5MU3lpV2RJc2Y1N2IyWlhteEZZanVYSzVpb0V5Zi0yZVJCaWgtaEVUbDgySEFGczNfTGhvdGwtZ0stb2RnMWtyZ0xwYlZPMklzeURwOVdSdFBKVVRybWZvM1R6NHR2emtwSEI1LWhnODVDTlJieUc4U290MkhFdEFSRkFfNWI5ZXo0bzYzMklucGoxcnFKZ3M5N2NOaFBaS1k2aEFGTEk?oc=5",
+      "pubDate": "Tue, 01 Dec 2026 21:46:18 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Team News: Leicester City (H)",
+      "source": "Cambridge United",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE85WjN3SzlKSjVFaG1WcFlXXzFvNDhWODNlTlV3UEdKSWNtaTZPQUNBcW1sSElzYWFlYWZySmVCUWZVc2drTEN3d1lxT01hZFM2M3JDXy1pNklLVHZkMzhURW1YT0pVUVBzaDBuLVRDdDI?oc=5",
+      "pubDate": "Tue, 01 Dec 2026 19:39:03 GMT",
+      "category": "general"
+    },
+    {
+      "title": "THE LEICESTER LINK",
+      "source": "DOVER ATHLETIC FC",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5ZaV82MVJjTzFGTzQzb3ZuU2tSX24xS2l6S3llT0w4TGl0ZXRabXMwOExkbDdPRng2Y002V2o3cHlzb09oejRvYWl2RzdMblJ6QXk4cTA4SzNkWGdTZ2E4?oc=5",
+      "pubDate": "Mon, 30 Nov 2026 14:51:29 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Date Confirmed For Barnet Jersey Mike's Trophy Tie",
       "source": "LCFC | Official Website",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOeDZhQVh1ZTQwQjAzb1E5VTdDSGpOY21UemZrMDFTcWJRanlwS3lkRy0wbWE4eXA3V2E5anJCUzVqSVZxRlh2aW1pbE52RVhrRTJDNC00MXkwOTZ2LUw1dkdTSjFERzFoU2VpZUNxMUVJbXR5S2xseVFHQ1I1bmVVVmtTUGdzaFA3UFI5dXlQUW1Qb21xelRmaDdR?oc=5",
-      "pubDate": "Sat, 28 Nov 2026 16:22:06 GMT",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTlp5ZlYzOXhDS0xIbkdWdzNWZXRoekc2SzRsVWE5N2ZfMUtfOFgzNXZTTS1oTVhPd1JveWVMNG9LQzc2bV8tUk5QczBxQ3JUdFVOMU1wTnVEM0NISDRZMDBUVGJCY25CejFHcHg3OEZ1LS1Kel8wZTRkVjhMbm5IN2RfcWtuNGFxelJMYzZJS0lJaVE4X3B0RzN4TEd0RkQ2ZFpzYlNR?oc=5",
+      "pubDate": "Wed, 02 Dec 2026 09:33:18 GMT",
       "category": "general"
     },
     {
-      "title": "The numbers behind Russell Martin’s Leicester City turnaround, promotion now looks likely",
-      "source": "Leicester City News",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOa2w0ZUpjSjZzdUt0S0FqWHFsYjE2alpCOUw2bmd3amdmTU1tUGtFaWkyRmdQdjk3UGRpVE9faFI0WURnbEtsbDh0cklqbXNzMzZWWnpwZWgtQWJjU1FBMGg5Z3oxZW1McUZkOEFVSjJtdXhyMlVuRHBYaDVDLVNrX25DRmdKdTlibGw3cUM1RlFzbTB4S0Nic0dhT1kyZXp4b3hoaWNvWVZIeHliUjdQU3BXNU9Ka1I2LUpTQTB4YlludkdTREE?oc=5",
-      "pubDate": "Mon, 30 Nov 2026 10:15:05 GMT",
+      "title": "Cambridge 3-0 Leicester",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA0OG9UcWNiemoyQjU1ZVhybGdqNnM2Z0xqeXFLWHR6OE05Q0VpYUJYeXhqNFQ4Unk4SW5Ya0ViYzFEY1FOQUthdGgxZll5eG1FWkI2bndtdXk0M3hLVVhDbnNiOGd5Rl9OekZ1TEhWY2VaRmJNZ2owZzJOaw?oc=5",
+      "pubDate": "Tue, 01 Dec 2026 22:18:14 GMT",
       "category": "general"
-    },
-    {
-      "title": "Leicester City set for FVS trial as manager-challenge VAR alternative confirmed",
-      "source": "懂球帝",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5YUDBOMFhaYjZWRlppZUNHVHJiVXl5MnVnQ2RkeHRVZUI3QUFnakJHUWZLTE5ORHJUNXZtcmNQbzZwSGE5cmcxeDdpbkhRVVE?oc=5",
-      "pubDate": "Tue, 01 Dec 2026 12:04:00 GMT",
-      "category": "manager"
     }
   ],
   "reddit": []
