@@ -1,6 +1,6 @@
 {
   "slug": "liverpool",
-  "updated": "2026-12-03T19:11:43.369Z",
+  "updated": "2026-12-04T06:36:27.681Z",
   "articles": [
     {
       "title": "Florian Wirtz nominated for Premier League Player of the Month award",
@@ -10,67 +10,46 @@
       "category": "general"
     },
     {
-      "title": "Luke Chambers signs new Liverpool FC contract",
+      "title": "Match report: Liverpool start FA Youth Cup journey with 3-2 win at Ipswich",
       "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQd1pnRXJWNFJGZFJpeGlpMmZfcnozUC1JNlpTeFFOTVpmOFBjcURmbFBpYTY2eWViVVl2ZXBhLVZSdW1NRHhMM2xHVUw1QXlfZ2lmSExkR1Roc3otRjQ5UW1sZlNWUTFUN1hjWTdlWEdtdlFDUVMtMHFuTks3cUdBQ0RaSDBuT1NBR3NYM3ln?oc=5",
-      "pubDate": "Thu, 03 Dec 2026 16:13:58 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Liverpool left-back signs new contract as ‘fully-fledged first-team player’",
-      "source": "This Is Anfield",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNalpSbUkyZXY1N1piSFhKMjlCSndRV3NRVll0ZnR1VVFQY28zZnItNTg0WWpDdUFQXzk4TmlVQkQ5NnFsYWVwMEZrbkk4dkJ1NFpZRF9ldE02ZXM4Y01aMFNpUXhKa0xoZ1JQak1nZXY1aVB2aGQ2YVJudE9zckw4TUJCSmxnQ2tfQ1Z2aFd6VjV1clRI?oc=5",
-      "pubDate": "Thu, 03 Dec 2026 16:13:43 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Luke Chambers signs new Liverpool contract as left-back transfer plan detailed",
-      "source": "Liverpool Echo",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTzFVajNhWGxBQmVjTjRCdnBrczlwR215RW02V3p3cDBJdTBlemRsMm11dXBzTEp5Mjd5cGh0dzNfMTZjYzhlVWpTSEdxdW5fRnNjNF9xMktvdXZrMlpfZy1oY1k4WEFYQk5NRmdoakI4YTBEM0ZpRF96SnhnV0NRTmdHR0cyZXhwR1lTTnBrUGVBVGpPWkZiOXJBMHBydi1jZ0ZSV0VR?oc=5",
-      "pubDate": "Thu, 03 Dec 2026 16:02:00 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Sources: Tottenham “aware” of Liverpool & Chelsea transfer interest in star player",
-      "source": "CaughtOffside",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQUExYMlBoNk1OLXF6aXI4UFNOZUFBRW9PMkJ0ejlYUW1YNkN5Zk0yQWJJZm5HdnZXZzZPOC1HWGFKYzV5YTBpcVh6d2VfYnpBcDMwMEZXV09pMFZBY3BiWHpFTVhScW1rdzFvMFQ2dThoamtRaWN3RVE5WWR3SW9zZVlQRWZVNFc2cS1Vc2NPTWxpQ21iWFd0TXdBQ3hGM1Q30gGmAUFVX3lxTE1HY2JiSjNuMTk1TDhfWEpkbTE1N0Rvd0lvTjIyemJhR2h5NkgxMWdqVXVzY1hCTXR1N2FGWU5nUEtxZ3d1aXk3YVFYTk5JRzBORDJ0NUhXSUFReGdjbFFSdUJCZEo1VU1yQ29aNWZQWXByZFExeGpsT1JVZEVkZ3c1dVB0REFsT1ctMi0xak80RmZlcHgtRGExRERXSDY5eVpwSVRsSnc?oc=5",
-      "pubDate": "Thu, 03 Dec 2026 15:02:39 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Chelsea v Liverpool: TV channels, how to follow and highlights guide",
-      "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTHpvdjVHazBIYnBlVmVJZmxISTZWZDZNNEZfMGVPQmUzNzlkN0VwaW9vbVBFdGZIRUZrZTNzM05QcVFyeWVYX3ZQZjBHUGF0QThOejVOV3IyNXZEZjNDVDRydzhNdnZYTjNjb1FHcDZRTnpkUWJNc3hwQVNuNk1uc09LdjhvWXpKY0F5OTQ5bjZ5alRnNzRPSWk1SWFXWm94?oc=5",
-      "pubDate": "Thu, 03 Dec 2026 14:50:38 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Chelsea XI vs Liverpool: Confirmed team news and predicted lineup",
-      "source": "London Evening Standard",
-      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNcVdvRnd3anhkSkRCZzd1ellGZ1Z5WlQzZTNNQTRhejl2SS1aYlZ2aHYxck82OUptZHRFMGhLdG5xa2ZaMTNSX2Y4ZWwzU0xqVjBYYUlqRXZRNk5DdDhHUVZoOWF2MllCSHRZZmdYMnh1TTBXTl9RdmREQy05akk1Y0hyaVVEVTJ1RjZzdEZlN2ZZTWpzLUdFbWxTMWppdUFvbEd4RGZpTmtkbFFLR1ptTXlrOTlYZDVLZUI5OUlFV3pVNTl0UElHQ2lfdUxuNGh2R3c4TF9ENm9RTk1oSF9rQ2dxMFlmaWti?oc=5",
-      "pubDate": "Thu, 03 Dec 2026 16:05:32 GMT",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQeE1jX29WczBmQnNZTFNBNlVlNXlUTXRQX1ZobmxCaGo5OVl6V21XUjJoeEFzWW5EUDk4YUhMeWtZWTI0bU44WVFXMFg3YndtRVNxZDU3eDlKN2IxcE1adVZkdmtWeWY5Vkd5ZWtVSW43Y3NXR3NWZUJvMmtpUWZsQw?oc=5",
+      "pubDate": "Thu, 03 Dec 2026 21:10:59 GMT",
       "category": "match"
     },
     {
-      "title": "Liverpool 2-1 Sunderland - Premier League highlights",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZGFqTHc4MjcwMm5mUXpRNW5FVUhYSlhKTC1FQ21RNERldUtEeFZpREp5RkItWW56R3l6M285MXNZMmpVei1JR0x0RFk2WGx4R0ZIZU1wb0tXcEt0YnZJQnU2aVNZM1NQU2J3Wll0cldZNlQ3dXltRlRfajZ2M2ZIUXhjRUhwNGNtSGF6bXp1WGMxTDQ5bjhSMDE4QjZsUjlTdXc?oc=5",
-      "pubDate": "Wed, 02 Dec 2026 22:03:10 GMT",
+      "title": "I wanted Alonso at Liverpool but Iraola looks like the right appointment",
+      "source": "The Telegraph",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNekhLVDRNczdRRU9IUnRSOHd5cXZBeW90anBQdE1wLTNoZ3o5VWRhOHZZd2VlZ2xPQm9PUkNBSGZyNi1va1JqaU81STVFb2drU01HeEs2WURfVmhZSm5USmlJUExqVlJHVldRYml4MEJYZXpPbkhsdjF4b1d4R3QwTTNNeVhxc2ZoanNlV3g1MzhEZXl3OS1Hc2RiaVRIWUVSQmk4bjM4cG5oY0py?oc=5",
+      "pubDate": "Fri, 04 Dec 2026 06:00:00 GMT",
+      "category": "manager"
+    },
+    {
+      "title": "Alexander Isak decision that Andoni Iraola can't avoid is staring Liverpool in the face",
+      "source": "Liverpool Echo",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOT1dodnVmWFJjVi1NUjc2bEM4VHpLTnJpbGZPTnFxTGhxZTBfTUJ1Mk5nb0tjeDU2VjdqcWN3VE00YWdnTXJrRGFmWjh6U2NXaGRDcXJ3b083c2VFbDBIdGNBYlBsRHhGekRCLWx5YUZlMlY3QnZrZkotUlpHTUcwRWV4aUJEcXBCaUpiaHdYUXZxVGJZdmp5RzRUbzRYdmVRQzdUUjdBVlU3RWM?oc=5",
+      "pubDate": "Fri, 04 Dec 2026 05:00:00 GMT",
       "category": "general"
     },
     {
-      "title": "Wataru Endo ‘wanted’ by 5 clubs as Liverpool exit looms in January",
+      "title": "Liverpool 2-1 Sunderland: Watch extended highlights and full match",
+      "source": "Liverpool FC",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNbXhwODdIejBLVWlTd2VZY0lpS2ZlQlVGU3ljWjJrcEdKODdxSHR4dE1KNXJPaFh3a1NUc0wwRXZDdV9YT0IyWk45T0t5Y1Z5QnFfU3c3ZGtUaGxBWGZXdU5UaXZad0VFcFY5djR6cm43d0RIbVdTejFRb25CTUlORTZZVkEtNEhaelZXQk0yWm5JNWtw?oc=5",
+      "pubDate": "Thu, 03 Dec 2026 20:40:13 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Liverpool 2-1 Sunderland: Player Ratings",
       "source": "This Is Anfield",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQYThFRElQdVY5bDZLSDF3cWRMTlZxYW1FWHBNTlNnZUNpWTc2X2VBcVltaExPdk8yUWF6eXdYV3B6X0tPYmVQUTdGWURNOFNXUHZrRTcwdGJqdFhXRTRJMURNZ2RwT1ZkcnhoaDBFQmpadlpRTURHLVFoQ1VRMC0yMGNXYw?oc=5",
-      "pubDate": "Thu, 03 Dec 2026 15:13:06 GMT",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTEUyTkRBdGE5ZGZnNnpxOEwxSW0yU3g3UzlvNmJJNGsycDBrY19wMTNmMFBUT2VFSFphMzA2NUlCQ01KLTk4THp3ZXE1M0l4TzhudThLbDZLVjVOWU00dXgtanAxS1RBWFJtcWVqRGtCT1NWcUxnbzFlbGxXNllheTMyWEVyUGpEc2VPQktiSVRxS01BVjhiRA?oc=5",
+      "pubDate": "Wed, 02 Dec 2026 21:54:24 GMT",
       "category": "general"
     },
     {
-      "title": "Liverpool 4-0 Manchester United: Nightmare start to Mauricio Pochettino's reign after Anfield hammering",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5NZ3BQWE15cHdxYWFWZU9ENUx1VTc2TExjakk3amo3emRZMUF4ZVBNRmVuNGJLNUpPdWkzd1hDR1pjT0ZuZzQzcDJFRXhCLVNKWmFxOUNYU1FuS2lLX21Ydm9tN1hNQQ?oc=5",
-      "pubDate": "Sun, 22 Nov 2026 08:00:00 GMT",
-      "category": "general"
+      "title": "Sunderland Fans React as PGMOL Admit Anfield Officiating Error",
+      "source": "Roker Report",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRFB6TnFWcW1kUzRYcG1YSjR5VGplT3Z0MHpkSVczOHRVM0ExTFRoNUtoeGlUZ1N5TFctZktpY00xWjBpeGxpQ3MyU1lKN2kya0RMelU0OVR2cDJuZ1FPX254b09ZdDhURnlRWDNzemdoWTRpZ19UVTFfdkpOZGdPSC1KX3J2ZkRJal82QjAyOWdrN0EwaWFtZXZqc1NhaWRJMFdfY2hwaDlvVjk1SzMxazhpMlU0bkRydHNZ?oc=5",
+      "pubDate": "Fri, 04 Dec 2026 06:00:00 GMT",
+      "category": "match"
     },
     {
       "title": "Giovanni Leoni hits milestone in recovery with Liverpool U21s appearance",
@@ -80,31 +59,52 @@
       "category": "general"
     },
     {
-      "title": "Hands off: Liverpool adamant they won’t let ‘amazing’ powerhouse depart in January",
-      "source": "The Empire of The Kop",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ0hCYm0tay1rNThSYkZFWndSVUdrODNVclk1ZlRfVHNvdUR6RWVKWUxHVGVfZU4xTlFYVzd0RXNEX1hWUHI0S2d5VlpDRGRKajN0Vkx5UFlObklISC1lalc2TVFWdFFPY09IM0hSdlI1LXF1MHJkdkY4dFh5b25WUFJvSjdQblBkZmVhYXNxY19IcjEzWVFCUlAxaERKRFFKMWfSAacBQVVfeXFMTU9uazRXUXBKeGtIejZnb04wNTZMc2pfVVVWMFl0dzgtUlMtZlVteHJRMkpPbGRCLUh5V2dBdTZmUVRMWW5hWklzMnpPcGpCcGVlZXNnWkpMYnFSY1l6YzZjNjd0d2VVSi1LSlQ2djY4SWxpcWNibmNlRVdlZi0zVG12eE90UnFYWWtUb01rMnpsZnB3Q3VSeGV5bElySkl4RXdVckVQcVE?oc=5",
-      "pubDate": "Thu, 03 Dec 2026 15:30:51 GMT",
-      "category": "general"
-    },
-    {
       "title": "Liverpool handed major injury boost as ‘amazing’ return confirmed",
       "source": "London Evening Standard",
       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSVBYN0VDNFduVFJYTkJyVHNIRk9tM3ZmaXY5VGVObWxuM2htSjZDS1N0UzdyLVpEWkIxbm5JdUtJaHVJLUdTakVzTTl1bV9DbXVBVncxRTlkaEVYX0dUY3RxMzNPU1c4d1VYUlo3NGJZRHRaajBKZnRtTXF3aDJxMjBDank2LUQ1WEppN09uRXlROEgwTDhTaFF6M0pqQQ?oc=5",
-      "pubDate": "Thu, 03 Dec 2026 09:49:11 GMT",
+      "pubDate": "Wed, 02 Dec 2026 15:57:46 GMT",
       "category": "fitness"
     },
     {
-      "title": "Micah Richards says Iraola’s “ferocious” system can fire Liverpool to the title",
-      "source": "Rousing The Kop",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZFMxLVRsa0xjRjh4V1BWbTFEZWk0X1BWcUVsNE9JSVRXTTFEWGUySE1UVU5JMklrNENTYlUxWUlqcm05bjIyUUdGUmJLY3h6SlZDZzh0V2ZiUUU4QWZELWlZYlVuQ1JCVUFzZnFQek81a0R6NndHOGZHbHJXTTRTZXU2d3JwaGg5T0RESFl2RWlZY3F4REpGSGtYT0FTSzZpMUJoWlF2ME1uelhZYVdNSjVYd1VOa3A4NXc?oc=5",
-      "pubDate": "Thu, 03 Dec 2026 13:15:00 GMT",
+      "title": "Giovanni Leoni plays first Liverpool game for 14 months in 4-0 win",
+      "source": "This Is Anfield",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQby05SFNpbE1vQkwxNXViRENwRFM0WFRuX2NqSkpqNk9xYm9zVFFjM2NLc05vbE51YzZwemNLdlR1bHdTbnhDN19lX3NROXRCLWd5ZGt6UXNZZlQ1M2FLMTBRQlNMMDI5dGdpdkhlY3J3b0VnQXBVbFoyZU82bXhDQWJsMzdpTzhieDFQdA?oc=5",
+      "pubDate": "Wed, 02 Dec 2026 18:23:47 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Liverpool 4-0 Manchester United: Nightmare start to Mauricio Pochettino's reign after Anfield hammering",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5NZ3BQWE15cHdxYWFWZU9ENUx1VTc2TExjakk3amo3emRZMUF4ZVBNRmVuNGJLNUpPdWkzd1hDR1pjT0ZuZzQzcDJFRXhCLVNKWmFxOUNYU1FuS2lLX21Ydm9tN1hNQQ?oc=5",
+      "pubDate": "Sun, 22 Nov 2026 08:00:00 GMT",
       "category": "general"
     },
     {
-      "title": "Yankuba Minteh makes feelings clear after Liverpool summer transfer interest",
-      "source": "Liverpool.com",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQck9FWGwxMVNneGp6OGNuajQxaE1zaDA2TTF0Sl9xVWhKMXBKSWZaQVptbnJLNkhCS3loeGdZeVQ0UHViLUE2eHBYLUx1cnl4OUZTRW05cWIybC1EYWg3RC1sT2NpT2V5NzZzY2RDbXVQdkFIRGtoOVZfUmtzY0pmNEJmTklGcUQ1NXduVDBSdUlYaVRWZUVkY2ZxdjE4MXVNMVHSAacBQVVfeXFMTUpxX2RSaEdhamx1OVJzTkdnbUxma3pOZ2UxWjVVQlJ5WF9UN29tNHBjdkt0LWs3eFJIbzdzR05aek9TbEZ4bjc5bVRUaHlzNEt6QnAyMnNDV3Z4WGJXSXZweXdHT0lyUkZOeHpnTC1DNHNUTzZMRERsaGFDa0V1ZnBtSXplQ2UtTWZNUnVGeER3dkNaLXNmN3ZCY3lCdnJiR2FVZVVmakE?oc=5",
-      "pubDate": "Thu, 03 Dec 2026 17:19:37 GMT",
+      "title": "Lewis Hall Liverpool transfer links dismissed as Newcastle insist ‘no sale’",
+      "source": "This Is Anfield",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZ1BoYmNldFp1MncyNmFIWDZvY3JuUjlOT3M4aXZFSWI3STNxNTZSZW1PYmwxYTR5aVVXLVlOd2NzNm8xOEVhTUh3Q2ctdHo1bVhvWGhEWTU5X0FJTjd5c0phYjdMRFV3Sl9HeW9mSjZQc2I2ZDl4NGZRLVdTRHJycG9GUHRnSC12SDZUaHdCQQ?oc=5",
+      "pubDate": "Thu, 03 Dec 2026 11:48:48 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Liverpool left-back transfer plan detailed as young star signs new Anfield deal",
+      "source": "Liverpool Echo",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTzFVajNhWGxBQmVjTjRCdnBrczlwR215RW02V3p3cDBJdTBlemRsMm11dXBzTEp5Mjd5cGh0dzNfMTZjYzhlVWpTSEdxdW5fRnNjNF9xMktvdXZrMlpfZy1oY1k4WEFYQk5NRmdoakI4YTBEM0ZpRF96SnhnV0NRTmdHR0cyZXhwR1lTTnBrUGVBVGpPWkZiOXJBMHBydi1jZ0ZSV0VR?oc=5",
+      "pubDate": "Thu, 03 Dec 2026 16:35:00 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Luke Chambers signs new Liverpool FC contract",
+      "source": "Liverpool FC",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQd1pnRXJWNFJGZFJpeGlpMmZfcnozUC1JNlpTeFFOTVpmOFBjcURmbFBpYTY2eWViVVl2ZXBhLVZSdW1NRHhMM2xHVUw1QXlfZ2lmSExkR1Roc3otRjQ5UW1sZlNWUTFUN1hjWTdlWEdtdlFDUVMtMHFuTks3cUdBQ0RaSDBuT1NBR3NYM3ln?oc=5",
+      "pubDate": "Thu, 03 Dec 2026 16:13:58 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Liverpool make decision on Lewis Hall January transfer after striking agreement",
+      "source": "Daily Express",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOV1NWc243S1VYLUZNNUh1SW53Tndoa283bVdSNWZzdkUtdTFBRDY5Rk1EZzFHMjlsSm96SGFpMjFUa1R5YTBwZXphcFlJNmdCamdTTWtSck1GWlJsSDhhQW1SajJ2eks1Y1JiQlhGWTRJTXlNYkYzYjRUVE93Rm5GbWg5YThZX3FTbm9KQ0xLc9IBlAFBVV95cUxNNkItLWIwWktmc1VCQ0JWTWhTMWhTWU5nOHF5bE54empLLTRHZUl4RVB1bm1NOWNqS2FGM0RUTUtlRVFPc1JieEY5NTM5QnpMVmJ6QVU2OVBhTXdDZ205dUVHRjRUS2NJVjVobEowclFRS2NxUmFLTXYtY3YxZ2sxWVo2Skpta3Y3bzNMNjFKSHVETzJC?oc=5",
+      "pubDate": "Thu, 03 Dec 2026 21:05:00 GMT",
       "category": "transfer"
     }
   ],
