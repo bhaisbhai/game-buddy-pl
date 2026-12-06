@@ -1,12 +1,47 @@
 {
   "slug": "nottm-forest",
-  "updated": "2026-12-06T14:54:57.947Z",
+  "updated": "2026-12-06T23:47:39.028Z",
   "articles": [
+    {
+      "title": "Morgan Gibbs-White reveals the clever nickname Forest players have for James McAtee",
+      "source": "Nottingham Forest News",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQQWF1c1VGdmVQSUtqVmhvUy0tRnBKVldqVkxkUnhjZlU3WHhNenE1d2JZbUVFZnlaWG9odk5KdGZ4bHctWS1ieElkTlF4a28tS3dlUEFPZmZHclZnTzhBZGY3N0xxbEtxVXlWM2RXSU5BU0ljYWo3bXd3R01LeUdxOWpNZzBETWItdUtvTjdnZjZ2SGVHcEtvbGt0M0s0Rjk1TDRFUDIxUEYwLXA2Q2U5UkJjZ2l0VUJiYkhZ?oc=5",
+      "pubDate": "Sat, 05 Dec 2026 10:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Crystal Palace fans dealt fresh blow as £35 club shorts arrive bearing rival club’s name",
+      "source": "The Sun",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNdzZHSmp3MTJoSHQ0c19rM1BVX3Rhb1VwWm1DRmp1M1Rua3hwZmhOVXo4LV93eVZFRFRnYzNjWFpGcTFBVGNwRHhuRmUxaTcyOFlYemh5UkVXbFhJSXRJeU44RVI3My14RzRZdzBXQ3VFR2I2MHp6Y052ckpRWHU3N1ZTcl9YQ0pBcGhFdA?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 21:18:00 GMT",
+      "category": "general"
+    },
     {
       "title": "Nottingham Forest 0-0 Brighton & Hove Albion: Both spurn chances in goalless Premier League draw",
       "source": "BBC",
       "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE4wNGhIQVZFYTUxWjhEMXB0OVhOcXZGX0luUzE1dERyREZ0dExsZVpGaWNUekg3anhTckpGU2pYWVhhbUdKbUtMUk5iU0FnYmZ0MFZ0aktvVkNxSWlYVDBpb1draw?oc=5",
       "pubDate": "Sat, 05 Dec 2026 17:03:34 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Nottingham Forest vs Brighton - Premier League match updates, news and score",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRDhWQmJyS2M1M1N5enJRanRDd3U0TGtBNk9uYVdJbHdyUE5NMmhRVWhwcjI2WHd6SkwzbE9zUzNwcVVIemF4cUlJcDlJVVRwTExrRWNZcUFuQmlRUHg3ZWM3aGVjbjdmQkctVE9KMFp6LVFZd3JZOGN5YkdRLWl6enR2dnI3Ukk3OEpuekgxRWJkZzhKR2VReG1Ja01wRmxCdW1MOEVXSnBZQVJDZktHelh3RG8ycWdiT25NRDFVbkw3T1Npc1VNLVNSV3g?oc=5",
+      "pubDate": "Sat, 05 Dec 2026 19:47:56 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Forest fans got it wrong when Dan Ndoye’s number went up",
+      "source": "Nottingham Forest News",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNbl9hOUFJX3oxSDJxUmxTVnJ0cWhjNERhS2tmMUN0c2oyRVJhRXRKckxDWHNKWGZ2MFFFTzY5ZGxaS01hdUVaeHRxR0FzdzdLeDJEa3RodkYweG1hUXhIU0RuekZEeTVDTDJhRkNEcmNZSk1wWlRWRDJ2RVFtZWRvdk5leVJ1TW9tNDRjTnpJc0gxa1VTcVlyTUE0QktQalhMazBZ?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 14:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Nottingham Forest 3-2 Chelsea: Morgan Gibbs-White scores twice in Forest win",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE80M0RiLUNaZGVxQUNtWG9qbGVlT3l1R1JMWW41Q3Q1c3Baa3hoNl85eTNBOFk0eHk5ZjR1UWhwbGF4RFlhbkNqa3VMUmtybXVEbHo4c1BzTkZXWjI4eGt0ekNHZEJEZw?oc=5",
+      "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT",
       "category": "match"
     },
     {
@@ -17,95 +52,60 @@
       "category": "general"
     },
     {
-      "title": "Furious Nottingham Forest to make Pro Ref complaint after Hull draw",
+      "title": "Nottingham Forest ready to bid £20m for Liverpool player in ‘surprise raid’",
+      "source": "TEAMtalk",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcVNhdEdJdmswc3JQSE8wa0FEUU5wWEQ4aVRwRVozV1U3eVpoeFFrdXNWdXQ5V0lveWx4TGxYcTg4YVcxNEZJZzN4U2ZoM05hLXFaRUpyRjZRVkhiMWVWeWY0bnNwSGdrWU5jR2QzNjUxa3hPbGVJTm5JWEExaTlBT2QwaFhxcGJnOHhJbnI4OXRmUmF1YXdTNkdxYnZ1YWlEQVJLdGJLREFJSUJQcUlDWFZMQVNHdw?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 11:35:44 GMT",
+      "category": "general"
+    },
+    {
+      "title": "‘Silky smooth’ - Brighton player ratings at Nottingham Forest: £20m man shines despite fourth blank for Seagulls",
+      "source": "SussexWorld",
+      "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQVkhieU8tc2pPR1BDWDZ1VFVYdFlxc19BMFNqM3ptZU9ZQVhKQXd6Y3owVFlpWXlOWms0bWJ4LUFleDNGdlMzODdjNk1VVTR5RnFLLW9lOWZCSURDN1dWeTAxRU9xX3FsQUFpb2NFV0xpRk44ZEpla1BSZ09JTTItTVdlLU9OUlhYY21MMnpFNm85U1JSQ1R3UmJUdUt6ZFNLcnByU3pndUpkcGlCa0NzRjJqRm1aVG5DTWNiOUJMQk1WUk1BN0pkMXBjUU4yOE05d3VXbkZOc0dHQV9yUlZneVFsRkN1cWhKQkNYZnZMX0NuX3g0Vzdvc0tTWUVBZm1iUmliTlVfWEVaaGNMTWpicXlEOHVTX1E?oc=5",
+      "pubDate": "Sat, 05 Dec 2026 19:28:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Under 21s Suffer Narrow Defeat Away At Nottingham Forest",
+      "source": "Peterborough United",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOVUNUMmNBSDh5UnBGNmZFYVp0dlVSb2xmY3ZqZndiX0xwUmJZdUoyRHU0Wjd0MVF1ZXJMNm11b0JqY1lxMHBGcFdidjlDTVlNLVdjazYyN0cySi10Y0IycnFXWFJYU2JqemRxWnEzN2RDWVRkMVRmQWFHTnlTLVdqVFkxYVBMRW1aT3c?oc=5",
+      "pubDate": "Sat, 05 Dec 2026 11:08:08 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Brighton’s woes continue as blunt attack draws blank at Forest",
       "source": "The Telegraph",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQUEFQUG00SUFZWUVjdjIwVWxOODhWaS1EeXgwMDNfUUJxUDNXX1FvVnpnWV9rR210a0tQYUpGXzAxY0ZOeEtOSGZpeTl3QUMyOHZ3N0VOQjlKeS0wN2VpbzJpQnI4dV8waVhVWXFSNEtHVFFkYUdfVWVLaUJqWW5Qc1RSdG9IYVE4SjRhTjV6TXNYenVyaFZMNU9hUDl5SGNyanloWmgzdTczNms?oc=5",
-      "pubDate": "Wed, 02 Dec 2026 23:58:00 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Premier League highlights: Nottingham Forest 3-2 Chelsea",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1mZHBjZEpDNDFYcUFGZEhDN1FLQkUyNFJ0cl9DR0pxYWdtUDEtREpORV9OWFNmTk13UFRBUWNuRU5oNjlkTmljS1JFNFBHaWdydGdBT2poTmVQNjBmMXE3S1M3LU9MTkll?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYmFuS1U4akFNaktSbVlRc2lCeVVEX1RmZE03ekdjVDhHcnk5cm44VGIyLUN3WGJHbVF2WFNqMWotOS14MUxSeHd5VWNaa19QczNKNnBHcmpKZ05sQURhbTNrWEMwT1A3VjNmbEkybGk1XzN5Mi00T1NzQm9iVW1JZnJiRlJSSWpjdDhIbHM3Ymk2OEcwMEhPMGthSVM5V3gtUFBfZFRGQQ?oc=5",
+      "pubDate": "Sat, 05 Dec 2026 20:22:00 GMT",
       "category": "general"
     },
     {
-      "title": "Nottingham Forest target move for Premier League goalkeeper",
-      "source": "news.bet365.com",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNSmRRVkdkMktNUWhWbElpTHl1bHdmMXpLZVEtc1Bzd3FFcU5CeThsVXAzZlZGMXhiNXlFRVNRT2JxR0xTUmR0cnRCQ0dJSUpscXE5akRNVHNidWFwUEpQQzlBci05UnQ5UGh1TGZxSFJYQmJ0UHd3Yk02OEJhVE92anIxVl9QLVlvVXNKLWg2bXJzSk14OVB0XzRtRXVFZ01VYmpjSmF3Z1l0VEZNdE1MenY0VVk4Y2Y5?oc=5",
-      "pubDate": "Sun, 06 Dec 2026 09:12:49 GMT",
-      "category": "rumour"
+      "title": "Nottingham Forest vs Brighton predictions: 10-1 Bet Builder tip, team news and odds",
+      "source": "Racing Post",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPTS1LTm5LMmpXbm5qM0ZkZ1ZGT0dSbEdLNktSc2lpM3FGbTFxNUZhZFRDMXRua2hEZmRCQnJld29KVG5UVFNGSElqQjc1RmktbzluY0R3b3l4WnpwbGt5NmJVSU5TVTdPS1U3SDJvUmxEcmZnMmxBRHVpMFNmZk1abmZfSER1M2ZNcTJxbThjWVpJTVpLdkFudXFReFpBdDFJektSaWVpRDdpTGdlSVBLUDBpOWlnc3hPaHVOYl9SUUxvSzBJaDJ5dnRjVlpWeTlCd3NHaGJ2ZXd2ajVpcDZrMHZ3NWVKX1V3eV9yWEdR?oc=5",
+      "pubDate": "Fri, 04 Dec 2026 18:27:07 GMT",
+      "category": "match"
     },
     {
-      "title": "Nottingham Forest are stuck in a familiar rut. Glasner has to wrest them free - The Athletic",
+      "title": "Crewe Alexandra Football Club",
+      "source": "Swfc.co.uk",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQR1p3WFljbmhLZG9WTTV0VTBSVmZFQmgzb3dEQm1PdGp5bkIxai1DVGFTREJHemxaQktjSm1MVDNXQWlTZENkSUwxSVFtRlI4V0pDNTVZRld5SEU5RnVWYzV5NEk3eGVhZEIwQ2FZMUFFbGc0VTJnc2l4LWM5ZTlEclBKVl9ya1dNNVB0SjZFV3lndEhTZXpUei1qN0pvRGlmek5WNVM1dWo0WkdheEUzSA?oc=5",
+      "pubDate": "Fri, 04 Dec 2026 16:04:39 GMT",
+      "category": "general"
+    },
+    {
+      "title": "20 years on: Salisbury’s ‘explosion of euphoria’ against Forest",
+      "source": "Salisbury Journal",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdEVPVF93akZuRkpMX0d6NkJRV3p3elB1RFo2R0FJUlZhQ0QwWjZwSzU0VndEZXhjNTh0M2M0S0dtY1RUa3AyaXZNV1dyY0xMSk5QaTdYSk43bkZHOVFHRXdYME1SR3dBZDVWVTRqR3FFMW9ibDdwRkY1OW9LZ1k4cHVKaFdhMXl6LUhJTkdCX3dtbXJVSEd2dm16Skw1VWlCcktfWk9zdVRJM2l0QkY4U3k5a3E?oc=5",
+      "pubDate": "Sat, 05 Dec 2026 12:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Nottingham Forest’s James McAtee out for around four weeks with hamstring injury",
       "source": "The New York Times",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQejh4OXN5VmFFeVRLUzFjT00yRi1LTGJ6NTRfb1BReTR1Qk1wbE0wd08yOU1xQkNNb1M0eS1HNzZsMFlhUGZxYXdjb1JnMDV4bGNPQ1NkOXFfX1F6RloxcmpjSldTZUdhQUxKekNLQkwyNm5yLUUtRDRaNmIwVGo1NmxVZ044NDBIcmM0cFJCRkZ1ckZyVUVEWG9kb3ItS20yVXNVSw?oc=5",
-      "pubDate": "Sat, 28 Nov 2026 08:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "FOREST PREVIEW | TO HULL AND BACK",
-      "source": "Nottingham Forest",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPb2hBTmJTMThyTFFHOEttZmFyRkZjVFBxMmsxY2U0M1NKdm56SDlyOWIxUnpZTG5pVEZPbW5lZXJlS3NBemliSmV1aXhrUHZ4Nnk4MWdaZGFWOWNnUFFkNTdqWXJTeVBNV1QzQ3lvUy1fNXRxSy1PVUFRS3R4U3M5Wld1d1MycG5MVGhLMmY1ajR4a2Z1ZVE?oc=5",
-      "pubDate": "Tue, 01 Dec 2026 23:22:45 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Nottingham Forest vs Chelsea: Key statistics and facts | News | Official Site",
-      "source": "Chelsea Football Club",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNGQ0c0xxeE9yUGl6dTlBSVNKclVPNTJjaVhwZTNLbFNLQ3o1Ui1lZ2RXV3NveXByaEljbEU5RWt2aUkzRnkwUXVxV0Y0NmdpNU16WXkwejE3Z2dXdU9RNjhXMTB2WHoxQ3V1bHJzb3NOeTdNTTJJRnhHNm43Zy1qYjlxT0g2UGlraUFmSGp4Zlc1b2YyRzZwallKcFRxRFRFZEdJ?oc=5",
-      "pubDate": "Wed, 25 Nov 2026 08:00:00 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Nottingham Forest 0-0 Brighton | Premier League highlights",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNdlZXNGFTcm5wZU5lY09Ba2piNWFmX2dkN3YyUkxUd1ZjNjREYzlmLU5xTEIwRTg4MThrcDF0M1FfeGRJeHgxeVJUSTlid0NkbU5NTWlPYXhBdzN5VG92VlYtYUhwU1NLV21KanJMb1NMREp4eDVQTm4xVWt1eVUxUTJ1YlRTbFVHYVRYT0VCWmxKODNiV2VndlhYZXRjUGRMZkRhYURsTHcyUQ?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 19:40:13 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Nottingham Forest vs Brighton: How to watch Saturday evening Premier League game online from anywhere",
-      "source": "FourFourTwo",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbFRiRXV5YzNVblVTbGdhTG9ua1RhRTgxdnF2WktEYjFXTTAyc2FoZ1BjUTQyYl8xTlpWbVd4UFg4ZmdIazZDSWNUeEl3SUZzSFQ5eTQtT1NXaWplVFpsMmE1REtyYW9XQ010NDVLUUE4VVRpZkEya2NxcDRWT2lCejZIOEZoQmNxOVRKN0dyazZjREstcTVPZDNPMFI5MzQ?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 14:30:00 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Nottingham Forest v Brighton confirmed lineups and team news - Sports & Betting News",
-      "source": "Sports & Betting News - bet365",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTHdrQ1cyNzZ3VU1DdGViNjF0eW5MbnpOak1FS1BGdmtSVUhVb1JzTDJzNjhoS3BOR3EzQU5QeXdyNGlYTU5pLW51T0h5U2wwYkJqdzNNS0dzV3pMMlNnQVl5Y2l2SkFYMVNRRHVFdjdyRDc4bHdGSnlNeHhZOVBCa05XaFhrX0ZPbWllaHo2azd4UUtVUWdiRjJYb0h1X3A4XzZIVXdiRlI3cWNFdkg0Q09PUlEydUFRUnc?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 16:17:17 GMT",
-      "category": "general"
-    },
-    {
-      "title": "GLASNER'S HULL REACTION & UPDATE ON MCATEE & MILENKOVIĆ",
-      "source": "Nottingham Forest",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObkt1VUt3TmlGYTNyRHh6eW9rMHpYT1lnLW5mUVJnOEpZdTFhWFg2MlRyMF8yUUt0YUwwVnp4MHpyOXZvblpTTXpaLTNrSWFkSmlkV2lGc1dwcUFibmVnYXBicnRzYkkxYWw2bU9TYkNibWR2a2xFMWF3WU1YSk85cUpyOWRDZzZRWGNvbW9qc1c4aUIyZW5mN0xiZjNwNUVLai0yckJkUjZINGN4UGFEQ1FXaw?oc=5",
-      "pubDate": "Wed, 02 Dec 2026 21:58:20 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Nottingham Forest vs Chelsea preview: TV channel, kick-off time and how to watch | News | Official Site",
-      "source": "Chelsea Football Club",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbjNGVk5zWmQ2bWxYYzg4Y1l1VWF2dlY2Wkg0alFkUlczcWxTOG4yYWJtOW9KNXJCVjJGODlTMWNKajBMVmpUUjVkYjlPY1FNNUZHUVJ2WWlOcTlEZl9uVkgxS2Y3QzFKdkM3Y0NjOHM4eWdNamgzUXpjbWtTd2JyTnZsWG00RmxnNmxsZVF1aS1menFjRVdIT2tCSHE2UlM1dkJRWEp1ZUx5b2k5bTA5V3dRS1pJZw?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 16:00:00 GMT",
-      "category": "match"
-    },
-    {
-      "title": "PL Highlights: Nottingham Forest 3-2 Chelsea | Video | Official Site",
-      "source": "Chelsea Football Club",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOTmdVQXpUdko2cGM2M0pXVU5JUEttUjMzdm9qazdkNS1COGRXZGJSdkZTd0tZc2tlemoxcjc2VVRENGcxalJkLVNQMWZyVlBTd0ZBamxBdVRQYUFNVnVReDlnTmo2MEsxc3B5TmVVMlU5MGxKazdLcW85UHdrVFA1bF8xclhqNy1xZTdZMEN5M2VJbzZ6R2RWei1DNkVMME5FWVQyRnRMNEJ0TWs?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Nottingham Forest vs Brighton - Premier League match updates, news and score",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQbVpXWW5rTVdDQkUwN0VEdzNXeWFYUkszOGQ0YVk2bFU3M1dLOGVWZ21yZXRiaS1ZNVZiWXkyNm5neGUta0ZGRG9uWFlTV2VsMklUR0tlMGN0dUo4S2gzOEJIUWlsUVN4WHB2NWpZN2hReWFSc3M5SHdhenFtd1dBaXB6aUZ4QTFoSV9jcTlwWl9zOHk4V0dZalNuQVpSVmRyR2I5VWZ6TE5IeXFxalNWY19xWDZoVWlhN1ZJc3RWMkMtWm1FSHc?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 19:03:38 GMT",
-      "category": "match"
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQWWRMeE1mZUlldl96NlJHR1pvSFlHbTFGQ3BlUTRRRnU0MmJHS3VpclYzNjYyZXdST0JaRlNMUF9ralVTcmQ4NmV2bzh3QjdHMXlhcU9HamZocTJuWWVxNEliVUxyWmxMRThXSFZwVFBqSGNyeVMwdXBUY1BfWFdqeG9uaDlaNWpuWkFYS1c0WUdZMkd4SkZVbW83cVE1VGluamhGZzI5UTU?oc=5",
+      "pubDate": "Fri, 04 Dec 2026 14:50:56 GMT",
+      "category": "fitness"
     }
   ],
   "reddit": []

@@ -1,27 +1,69 @@
 {
   "slug": "liverpool",
-  "updated": "2026-12-06T14:54:57.947Z",
+  "updated": "2026-12-06T23:47:39.028Z",
   "articles": [
     {
-      "title": "Chelsea 3-0 Liverpool: Moses Caicedo sets up victory as Bradley Barcola sent off",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1ubS1qQ2Vwd1MxT1dnNXdEVk1LT3l6eDEtS2hDaFctVVg5SWVKOC1tZ3hrRXQxLUFSUmJNMXJ3YXQ4Tmx5dkFKZlZnXzlIZUZvQl9VRFJmNGVGMkY0VVdCdDlGaw?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 03:04:42 GMT",
+      "title": "Andoni Iraola press conference: Verdict on Chelsea 3-0 Liverpool",
+      "source": "Liverpool FC",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPcklhQmJkNXhRN2trdGdraW5STFdiWWgxd0ZwVFpDLVV2Q2F0cWhGVUpsUGhYQ0xQUVI5YTNHMnplbmZ5VkFtMy1vZUc2M2xGQTBud01hUDY4WThzZHhjQzk4TG9FcFNlal81ZUN5bFI0WEhiNmcxU0Q3UWktaXZNMm41ZmYzU3V0UFZZR2xNbEd5YXdwZ3c?oc=5",
+      "pubDate": "Sat, 05 Dec 2026 15:48:21 GMT",
+      "category": "manager"
+    },
+    {
+      "title": "'I lost myself, my confidence, my happiness and my love for football since Liverpool exit'",
+      "source": "Liverpool Echo",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOc3dTdk1oNFFLaUZZWEZ2N0VfUHFKS0FTakRJaXN0ZnBkUWlYeUI5Y3U0MG14dlRoQVVEZTBVaU42dHNPX1l5VklZX01NOUFGWjdQNTI0MF9ScG9xb1Y4MlNtUWZUV1dYLXlqS2VJR2JHbnBSTExfSGIyYWQyX1FZRTFDckZfR2hhSDFHeS1NN0ZZNXAyZFczcHFYWmp4NGFwZ2VJa3VOOA?oc=5",
+      "pubDate": "Sat, 05 Dec 2026 07:01:04 GMT",
       "category": "general"
     },
     {
-      "title": "6 players who should leave Liverpool in the January transfer window",
+      "title": "Liverpool fans fume after Andy Robertson equals all-time PL record",
+      "source": "Rousing The Kop",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNcUV3ZHJQTF9yalRBS28xNVh3U0ZGSFVoV1l1cWo1bTQ4TldsLWp1c0hydkdRYlVManM0V3lnQWZjQmV4VWNxcVg2ZmdmYkpfWWplWGhjb1hCNXV2a1l1UE1Jc2lPSDAtRUFhVFdlOE9sUk4wdGtCQVRSLVRrOG1nLVRTUGFISUlTMWRuVUw1a09fQUthYUpVdUFIcVZEcEhZNzFuZVFmcDktVTBS?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 19:28:47 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Barcelona join Arsenal and Liverpool in race for £60m-rated England international",
+      "source": "CaughtOffside",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZEZ0dW96WGkwYzRWdEpMQnhtQnFVZXVtcjZ2eExUYXB5TV9zNThvV3RHOUNqVkhUcDJlUGJlTUVuSk51dHdIakxISWc0X1BiZU1hVmhNelFqRHVNN1NvcEk3RnZVYmZVVG1SVHhDN1V6YnRRQXJCbkRMUVpTcTlab0swdzdCalBia2t5aFRQUER0cTBXZk1VajZWcTZxd1JodktNNmxGMEtEOXcySUxLMVQ0ODRjekJHcHVFZGdRTdIBxAFBVV95cUxNV1pGT2Y5NGVfT1NkZ0ZUd1JwUDMwZU10Q2ZQNU5ibENTQ0FRYTRJRjhRcmx2bE9iclR1OWlxM2laNVRZbVM5Zlo5bk9GMl9abEJrSXQ0QmdfZ2pDbHNxWUtQZDBhcG1xWFJNYmNvUEVhdVpQaTN2V0ppY0ktc19iUUJmWFM4NjdIS2ZBRGg1b1J5aERqNG0yanFwRmQ4REpVS3VNblQ0UExINUZlc0dCck9Na2ZrZGllQUJxMFZwcllvbWVJ?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 22:30:30 GMT",
+      "category": "general"
+    },
+    {
+      "title": "It's happening, Liverpool now ready to sign next Fabinho",
+      "source": "Anfield Watch",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNYjhTRGloQzJqRDdwc0Ywcm83bzBLcFRQNVlTVmJCdUgwSlFsTVNKejVBLWctemZZZXdaVHplLXFVelBaX3BjS0UtaExPU0ZTTU9oQ3dINFYzWFkybnM0U3lhaWt3Y3g0MndaZlRPbUlJSnhjU2pxMW5kX3M4RWIyQkt3R2ZkRzlnZG5jMTlmVDB3Q0E3aTJPYi1SZDRsSEtOLTQ3aEVlaw?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 22:00:00 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Liverpool: Hansi Flick makes 23-word Barcelona statement as Reds transfer chances revealed",
+      "source": "Football365",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPZkU5OFhQVXY1UF9heFoyNFhxcGsyNmtSU2pwN3ppMUlUdWswRkZNbHNQbXlQYURkS1F6eC1abzREZWN2SWtoekQwR2RwbDhRX3RCb3A2NV9GUXNpd1Y1RUZMWG04MEF4Sm8yb3ZKblBLVU9mX2JlZUZMZXBCYU4ySXF6S1hPNTVxS2o3d1J4Yzd4bDlv?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 15:16:40 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Liverpool January transfer move now clear and £172m missed targets have proven it",
+      "source": "Liverpool Echo",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORDZHZVBMdVMwWUFvZDNxbWI2T0htMThWODJFQkNPVkFqYlVwa013bVZleC1VcUFKb0haLWtTUWNyWlNsNkEtSW5ieTVGVWdTc1ExaDZSTF9wdzdQcnF6d2E3QkJOd1h1bDdJQkFrVjNkWkhWU09xcm5MV0xkeFc3TDlkaVBNZ1dMMFVLNGpwZjdJVm05eXNYanFEMFpZNXhYVkFpdzZ5RmI?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 17:59:00 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Liverpool: 6 players who should leave the club in January transfer window",
       "source": "Planet Football",
       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONXQzOU52WHVvN1JFTEZpMWx6YjJ2a0lDeFpCX0k3ajNDTl9xcmJlZC13TXlCeEJDTkJZNFo4bi12RF9fb1RXWGl6NXpxQ3NUYlVxeEc4cDczckhSbkUxOTFDLWE1VnMtaDhFakRHWm9QVWNtaUNFS1hlaG5pRHhKOFhsN1dReURlZm5iQkdQdzVIU0Z4V2pKOVlYa2dIc0I4?oc=5",
       "pubDate": "Sun, 06 Dec 2026 11:00:00 GMT",
       "category": "transfer"
     },
     {
-      "title": "Andoni Iraola hoping for injured players’ return to cover Liverpool suspensions",
-      "source": "This Is Anfield",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZmtVZDdnN0U1Zm5JckVoNExIN3FPemVqeXBTWkJfOUQ1TnRieUJiX01fMHNVVmpJVTBUR1Nmb1Y5OEx3Z1pwWjVpV0U0Y0tJaTZyVzB4cU5Yd2Nia3VJdTdhYjQ2R3FpaXgxTlZKUWU4blM0LTFvUFh2MkY2OGgzVllJTWVnZVB2YWZzckx5ZmRQR3hGV1dYNG5kQkplYXVI?oc=5",
-      "pubDate": "Sun, 06 Dec 2026 09:33:28 GMT",
-      "category": "fitness"
+      "title": "Liverpool handed Lamine Camara setback as Monaco 'outlines January transfer plans'",
+      "source": "Liverpool.com",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPaFVSZTVEaUlwT2NiakNJcUdSeEJTdDRDMjlVOUdGeHpndzUxOUU0dHVZaWlnNEZldU44UkxTUEd5MXJvX3lHLUEtMU1oMG1BdV9WaldiRDZHZlhkWDlHM1FVUFBrSDlMakVVaHpybDd5UjJkaUdYc1NlYkpmS3VyZG5QdDZ4SUNOZWZNOW1kN3d5bi1KckJWVTlDTnhHdWpRdFctSmJfaWjSAa4BQVVfeXFMUDhpMmlCRDhXS3lUeHY2N3NRNFFfbnFFOUJUUHh3VHhTeHl2OVp3SWRUYWVBSDhpZUFTOW9jMktEVXpGNTd3Wk9TTlJBRDEzYU9OcmdBMTduLXp5OVg4U0tIcVQ1c0h6d2tkdTJJQTU4dFRXdVhKOV8zLUZ5cURRSWtqbVE3RHdfa185cmc5R2JheDB3bVo3U19xdUVvdUhvSnhEVGxCejhDU291a0hB?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 16:09:57 GMT",
+      "category": "transfer"
     },
     {
       "title": "'That's me done at Liverpool' - Heartbreaking star's comment and horror year in football",
@@ -31,67 +73,32 @@
       "category": "general"
     },
     {
-      "title": "Liverpool join Man Utd in race for Jobe Bellingham as star makes decision on Dortmund exit",
-      "source": "Football365",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxON2JMQlNaUW9DRFkzNnhLTi1CR0VNSk1ubko4MV9IVUpFV3dzNWxCRF8wdl9LYlhtc1ZzSWpMMlo1TEY5QTlDVWtpR1pXeVJEQjBPOU1JRWpNYUozR2tvOU9WTFhqS0xvX1J0MnRmdlpyY0VjRHpqSVBCNFZHRkNiREhacHdOa0IyelNzNW15WkdndE5YNWk5Yg?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 13:40:38 GMT",
+      "title": "Liverpool 4-0 Manchester United: Nightmare start to Mauricio Pochettino's reign after Anfield hammering",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5NZ3BQWE15cHdxYWFWZU9ENUx1VTc2TExjakk3amo3emRZMUF4ZVBNRmVuNGJLNUpPdWkzd1hDR1pjT0ZuZzQzcDJFRXhCLVNKWmFxOUNYU1FuS2lLX21Ydm9tN1hNQQ?oc=5",
+      "pubDate": "Sun, 22 Nov 2026 08:00:00 GMT",
       "category": "general"
     },
     {
-      "title": "Man United identify versatile midfielder as long-term signing, Liverpool and Chelsea join race",
-      "source": "utdreport",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZTZNU3F0QVNvNmZlenlVSFpkUnVBOTBXbHVfUmJEcGkyNjJndElPV25uQURiLS1CLXVqZHBDcmdxSU5LMVBpc1E3TzZITUlYQTdWMDdULVBYVWFvMXhOWFRsY0k1RThlaFFWeURod085S0phdkh2T0JmUWprT0xtTjNIS1BiclU3Skp5U2MtSldPdmtNMDFEbzkyam1GZWhDQUxQZ0hQUVNHZ1g2bzZlaWJnaDZXWUp3SWxkSnJqM3BpYmFzS3JveNIBzgFBVV95cUxOR2RPUVg4RGtyUjhGWVRuTVZTUVBuS19GN21HZVlRT0I5ZjI4XzhjVVJnaHNaVnF2azRWUDIwZko2SEI4ajVBcWI0TDE1NUNocC1rbGlqMmxSRVA4alNFdzllNXJ1OGFvbWpkUDYwWXNyNG96OUkzeUttUE85c0xydEJIWlpzcHRrZVU3eks3R0o1MzBURW9WRGZTZURFWmw0RVp2TlVxalZlRWJXNzZxOWRMSHlCRkhuTmtzWnRhTDFJMWhPZVRlNjBMY1k4UQ?oc=5",
-      "pubDate": "Sun, 06 Dec 2026 07:01:46 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Jobe Bellingham reaches decision on joining Liverpool or Man Utd as scouting ramps up",
-      "source": "TEAMtalk",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPWVRmYy1hMjZJRGZJek9yanB1bXVEWDhJSGhhMnduRFpSVVc5b3Z1UkpYbXF4WUIwOW5sb2Z1MjBPMW5OclNSdHotNnc1R1N1ZGR4VHZncEpKV2lsVjc1ejU3MHA4REROYTBsLVNjeE5HZTd6aVFhclczTVlSVXNucERqVmZ6NlBZT1c1N1MwUGduQ2pOcF96ZjZFU0NUZw?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 12:34:41 GMT",
+      "title": "Barcola risks second Liverpool suspension",
+      "source": "Click Liverpool",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQmliVGFSMnN3Vmcyd1ZQRG1Ldk1BUDVRX3hOYWJDWnFhM2pVbkp2NUNpNmtzamQtX2RuUVBleE84R3pkMlRVQkxyRFpjZm4zMVo0VjFMSUhkbFl4V3B5bTZjbDFKQ0hBdU5VWkR1T2FIUC1IZ0RiVE5YTGxOM09WOFIzbWxrWHI1WGY0ZGRIYUJrUURSOHY3Mk1TRFNPbDNUS2FKWFIxNjVvZw?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 21:23:57 GMT",
       "category": "general"
     },
     {
-      "title": "4 Liverpool deals Julian Ward must complete after new Trey Nyoni contract",
-      "source": "Liverpool.com",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMlhRTERJZzlrVlBTNUhGdDNOZ1Q2YU55TklmSmgzU0VwS0VabXRiemlUY2FmWkFUVEx4SUhmNmZnMEZ5WHcweE1RWFdrNUxWVkNpRnFhNG1KYkFFcWhpWnEydVd6OExDSkJ5dTdmb2R1Yk5lNlYzVzRiTVYzak1icmxGN1hBVDBIdTNKOXQ3QWJCRjFBNnYzQXptWmlLd9IBowFBVV95cUxOWE8tNTNPaU5rVENJNGwzV0RQSklKX282VVlvZHFGdVFSalV1WHFkb2loekx0anpzY2JQcmhxcFpEZVJwcUpONk5hOWxieEpITkZ4YWdxQjNaNm5Qc3pYdkhITVNNb1duV3p1bHFrSnZVZ1F4cmVZYng5VTl6X1ZnVkxibkswaUJpZFV0Q1RIWmJ5RDJ2czBCdkJmZXZkZXdrOUdR?oc=5",
-      "pubDate": "Sun, 06 Dec 2026 06:05:16 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Liverpool must sign ridiculous 20-year-old, he's set to be the best in the world",
-      "source": "Anfield Watch",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOWU1STkxHR2o1dk5zbjNmaUhmLUNhNXRCTFNRZkdfUThESlVWLUtqanlneDBkQXFNX2QtTVEzSnZwUGR2czE1Wk9kRWcxa2U2WHJLeGE3bThTWDl3ZS1fTWxOUDZCZGV0OFh2STRsUkZFQzEwd1liRUpvZ2R5T25odHJjWExsUGozakNmTk5YMnQwNDFwcTAzeFp3cUJPQ3d0TkJGc2ZHclhNZ0IzOHBPMGg2amctVDFhZG9qM0dkR1NTMXFjaTVJ?oc=5",
-      "pubDate": "Sun, 06 Dec 2026 08:30:17 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Liverpool face Spanish competition for French defender with €65m release clause",
-      "source": "CaughtOffside",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdEh5eGRfeHB5OEVuTlA0bVJoVTBRM3dqVGVaMldiUGVaX2JJN3JhYXRqVzJwVXVyd3lYY2VSMzN5T2J1X3ZJeklVSUp2X2g1bG03dlNXaTRhc2ZydnVoOTJ2c1U3ODZuTUJfdzNiUDF4MXBoRmdCTFBaN1JLT0JQbmlTVGo4U3owU21ZNWh2MTgwdFMwV1lsd2k0LXDSAaIBQVVfeXFMTjhFQkNscXQ3RHJVc0tGMGxkMFBseXhwa0ZnWHJsNm5UNVluQjFvTTNIN3B6X3FhTE5XUC1mSm04YTRDVlEyWmNMNHFqWEZPRjV0Nnd0S2dRSWllZUtpRmZiMGxnVGVWaUsxSUc0dzdXTVRWZHlPNkxDWmNkRXNTVEUyUDdibnFZdWM3a1d6SlNjcHdoZV9nSjZxak1wbnBOc1BB?oc=5",
-      "pubDate": "Sun, 06 Dec 2026 09:07:39 GMT",
-      "category": "general"
-    },
-    {
-      "title": "FA Youth Cup reaction: 'The lads absolutely worked their socks off - we're delighted'",
+      "title": "Team news: Confirmed Liverpool line-up v Chelsea",
       "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPbXdRQVZjbTZzejUxaFU4cUl2OXhlMmc0dVV4bDhVRE1weE82WHlUWHRNTmt4XzJ2RENKYUlpVjg0X3NVYWVKaTAzM1h1S0RZbF9rNjlkdjQzemplbFducnAwbTNmcE1xREFvbndNWTBYTVE1dHFKTWtzMUg3QzlBVE1ad29FUQ?oc=5",
-      "pubDate": "Sun, 06 Dec 2026 10:04:34 GMT",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQcmJtbXhZZzgzRVVLbWliQ0l5RVU1Qjd0dnZ4SnVyNloxaXlIR1BzcHZmOTlXc1ZOVjF4a0RPcXhsRzA5ajhaRW1WYWdiOHg5SGNGaE81QTNEUk9NNlJGYzZDN2NjOEJEODdJVjBTaDBHQlBHeDN5TWoxOUdPejRHTmZsN0diWE1FNkRzMlFBM1c?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 11:20:50 GMT",
       "category": "general"
     },
     {
-      "title": "Andoni Iraola explains Jeremie Frimpong's absence on Saturday",
+      "title": "Bradley Barcola and Alexis Mac Allister suspended for Liverpool v Leeds",
       "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcEw3QzJxcDI4WUljVkFMQ1ZpVGRnYll6R2hvRDI4VVZJejBhWDNLdWM3dUFSZHVZVzNCX3ZFMjZYU0d5S3hJbHBaTm84VS1lMHFDNzgyaXVRamY5WUNIMWxhajVxN0VBandoOWV4aEFQc2czTkZoQ2w1M1I2SXhzVUVxYnc2RnVZZkptOWhvRUxYS2RTMmI0?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 16:27:28 GMT",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPN0VxUE92dlJUcTdrVDNjbjBpNlhIOTRnWDJQdDR6ek8zMFR4ZlI4bGdIb1Z6ZHV0YTNJYldKVl9uREViX1JySE5GRHJkbjRpT3VaWXlURkhYTXBMOHRnRWljUWZUR1B0MkdKZ05WX3Y5MkdnT2dpcDdIZ3dOd2NiY2pwaEZ4V2UwWU1RUnV6Z0VuTElNOEwwOFc0Z1BMejNIZnk3WXdpTQ?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 04:05:02 GMT",
       "category": "general"
-    },
-    {
-      "title": "'Very disappointing' - Virgil van Dijk reflects on Liverpool's defeat at Chelsea",
-      "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTWNkd1NfRTk2YVdMb0tQQkxPVllZS0owcGtzUjgycG5jUXRoOHk4MUtLQUpBLWVZZzFHemNjYW9LakstYnNmVlF2dExMXzlOMmFpSjNQNUVremRMMDZmOU9WS0pGcHdvb0czanQtNUluSGV4ckwydGotTzYwVTlQR0VxOWZjeVIyZ2NmQV9jNGp5SXlsLUhyX3ZR?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 15:42:24 GMT",
-      "category": "match"
     },
     {
       "title": "Match report: Liverpool beaten at Chelsea in Premier League",
@@ -99,13 +106,6 @@
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQb214VjZuUGxfTlV0cTczdzR0SGRZZHRUUTNLUTBFZGJqSXlhNmNCOWVGbTBXTXdZblpLQ253TDU3NnF6Z1JZUVlybVhrU0o4VjZFazh1b19PRHJTVmlHaUNtVzJwZExJckxiZklSNDd0TjVEclZWdThMSEt1b2E1TjRMRzZEclBVSGF5Y09OcVE?oc=5",
       "pubDate": "Sat, 05 Dec 2026 14:33:10 GMT",
       "category": "match"
-    },
-    {
-      "title": "Samuel Martinez's Colombia knocked out of U17 World Cup",
-      "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQdFRXdzRrcW5wb3BON3ZTZTJrU1BISVYxQkRHbWpJUHIyZ1E0dFdZd1pzbko5Sm42MVFTNmhDY2tkdjk0R0dCZjhuczJmQ1QwMHBoQVNqU3pSWUNTSGV2cXE3c3VUei1aUldSSVN5TEFKODlBMUc4ZExCNkNFZFNZVmx5N3FpOXpCeUE5QmF1UQ?oc=5",
-      "pubDate": "Sun, 06 Dec 2026 12:49:34 GMT",
-      "category": "general"
     }
   ],
   "reddit": []
