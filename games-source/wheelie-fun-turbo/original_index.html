@@ -6254,8 +6254,10 @@ quit=function(){try{if(['race','countdown','paused'].includes(G.state))trkLeft('
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act="restart"]');if(!b)return;try{
   if(G.state==='results'&&G.trkRace)trk('rt',{trk:G.trkRace.trk,q:G.trkRace.q||'na'});else if(['race','countdown','paused'].includes(G.state))trkLeft('restart');}catch(err){}},true);
 const _showCupTrk=showCup;
-showCup=function(){const r=_showCupTrk.apply(this,arguments);try{if(G.cup&&G.cup.ci!=null&&G.humans_k&&G.humans_k[0]){const P=G.cup.pts||{},mine=CHARS.indexOf(G.humans_k[0].ch);
-  const pl=1+Object.keys(P).filter(k=>+k!==mine&&(P[k]||0)>(P[mine]||0)).length;trk('cc',{cup:CUPS[G.cup.ci]?CUPS[G.cup.ci].id:'x',place:pl<=3?String(pl):'4+'});}}catch(e){}return r;};
+// read the player before showCup runs: it clears G.humans_k as it tidies the race away
+showCup=function(){let ev=null;try{if(G.cup&&G.cup.ci!=null&&G.humans_k&&G.humans_k[0]){const P=G.cup.pts||{},mine=CHARS.indexOf(G.humans_k[0].ch);
+  const pl=1+Object.keys(P).filter(k=>+k!==mine&&(P[k]||0)>(P[mine]||0)).length;ev={cup:CUPS[G.cup.ci]?CUPS[G.cup.ci].id:'x',place:pl<=3?String(pl):'4+'};}}catch(e){}
+  const r=_showCupTrk.apply(this,arguments);if(ev)try{trk('cc',ev);}catch(e){}return r;};
 // leaving the page: tab hidden mid-race, session summary, send everything
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='hidden')return;try{if(['race','countdown','paused'].includes(G.state))trkLeft('hidden');
   if(!WFTRK.seDone){WFTRK.seDone=true;trk('se',{races:trkRacesB(WFTRK.races),mins:trkMins(WFTRK.secs/60)});}}catch(e){}trkFlush(true);});
