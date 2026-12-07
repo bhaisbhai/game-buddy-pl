@@ -13118,6 +13118,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   e.stopPropagation();e.preventDefault();try{cancelAutoNext();}catch(err){}ADS.busy=true;ADS.last=Date.now();
   const go=r=>{ADS.busy=false;try{trk('ad',{k:'mid',r});}catch(err){}if(G.state!=='results'||!b.isConnected)return;b.dataset.adPass='1';b.click();delete b.dataset.adPass;};
   let p;try{p=window.WFAds.midroll();}catch(err){p=Promise.resolve();}Promise.resolve(p).then(()=>go('ok'),()=>go('no'));},true);
+// ---- offline helper for the Android app / home-screen installs (only where the game is served at /games/wheelie-fun-turbo/) ----
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&location.pathname.startsWith('/games/wheelie-fun-turbo/'))
+  addEventListener('load',()=>navigator.serviceWorker.register('/games/wheelie-fun-turbo/sw.js',{scope:'/games/wheelie-fun-turbo/'}).catch(()=>{}));}catch(e){}
 // ---- a brand-new player's first race: gentle and scripted (race 1 of the first cup, one player) ----
 // Three AI instead of seven; the pack starts slow and builds to a touch under normal pace; the
 // player's first item box is always a bee; one "rabbit" car stays ahead so the bee has someone to
