@@ -444,6 +444,7 @@ button.r2Row{cursor:pointer}
 }
 @media (max-width:480px){#cup .btns .btn{white-space:normal;font-size:12px;padding:9px 6px 8px;min-width:0}#cup .btns{grid-template-columns:1fr 1fr}}
 #results .adOffer{display:block;margin:10px auto 2px;background:linear-gradient(#3fd17a,#1fa85a);font-size:16px;padding:10px 18px}#results .adOffer:disabled{background:#3a2a55;color:#fff;opacity:1;box-shadow:none}
+.cheatToast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:70;background:#1f1238;color:#ffd23f;border:3px solid #ffb22e;border-radius:16px;padding:14px 26px;font:400 24px Bungee,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #ruleCard{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(20,10,40,.72);pointer-events:none}
 #ruleCard .rcIn{background:linear-gradient(160deg,#3b2363,#1f1238);border:4px solid #ffb22e;border-radius:28px;padding:28px 44px;text-align:center;color:#fff4df;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:rcFlip .55s cubic-bezier(.2,1.4,.4,1) both;min-width:min(420px,86vw)}
 #ruleCard .rcRound{font:600 18px Fredoka,sans-serif;opacity:.85}#ruleCard .rcRound b{color:#ffd23f}
@@ -12629,7 +12630,9 @@ addEventListener('gamepadconnected',updatePadInfo);addEventListener('gamepaddisc
 function rosterFloor(){let f=store.get('wheeliefun.rosterFloor');if(f==null){f=(store.get('wheeliefun.seenCtrlTut')||unlockedCupCount()>1)?'4':'1';store.set('wheeliefun.rosterFloor',f);}return +f||1;}
 rosterFloor();
 function charLockedAt(i,n){return rosterFloor()>=4?(i>=4&&n<i-2):i>=n;}
-function charLocked(i){return charLockedAt(i,unlockedCupCount());}
+// multiplayer on one screen: every racer is open, so friends always have someone to pick (with only one
+// racer unlocked, player 2 used to have nothing free and the racer screen froze)
+function charLocked(i){if(G.state==='select'&&G.mode>1)return false;return charLockedAt(i,unlockedCupCount());}
 function buildGrid(){G.garFocus=null;if(window.WFV2&&WFV2.renderGarageBar)WFV2.renderGarageBar(); /* garage lock + coins may have changed since the last visit */const g=$('#grid');g.innerHTML='';const tk=new Set(G.sel.slice(0,G.selP));const taken=G.selP>0?G.sel[0]:-1;
   CHARS.forEach((c,i)=>{const locked=charLocked(i);const b=document.createElement('button');b.className='ch'+(tk.has(i)?' taken':'')+(locked?' locked':'');b.innerHTML=`<span class="sw" style="background:${hexCss(c.kart)}"></span>${c.name}`;
     /* touch just previews (there's no hover to preview with first, so tapping a racer by
@@ -12639,7 +12642,7 @@ function buildGrid(){G.garFocus=null;if(window.WFV2&&WFV2.renderGarageBar)WFV2.r
     for no benefit there -- mistakes are a click away from fixing via the Back button anyway. */
     b.addEventListener('click',()=>{if(tk.has(i)||locked)return;if(isTouch){G.focus=i;SFX.menu&&AU.ctx&&SFX.menu();refreshFocus();}else commitPick(i);});
     b.addEventListener('mouseenter',()=>{G.focus=i;refreshFocus();});g.appendChild(b);});
-  const who=G.bind&&G.bind[G.selP]?' <small style="opacity:.7">('+G.bind[G.selP].label+')</small>':'';$('#selTitle').innerHTML=`<em style="color:${G.mode>1?PCOL[G.selP]:''}">P${G.selP+1}</em> Pick your racer${who}`;G.focus=G.sel[G.selP]!=null&&!tk.has(G.sel[G.selP])&&!charLocked(G.sel[G.selP])?G.sel[G.selP]:0;while(tk.has(G.focus)||charLocked(G.focus))G.focus=(G.focus+1)%CHARS.length;refreshFocus();}
+  const who=G.bind&&G.bind[G.selP]?' <small style="opacity:.7">('+G.bind[G.selP].label+')</small>':'';$('#selTitle').innerHTML=`<em style="color:${G.mode>1?PCOL[G.selP]:''}">P${G.selP+1}</em> Pick your racer${who}`;G.focus=G.sel[G.selP]!=null&&!tk.has(G.sel[G.selP])&&!charLocked(G.sel[G.selP])?G.sel[G.selP]:0;for(let n=0;n<CHARS.length&&(tk.has(G.focus)||charLocked(G.focus));n++)G.focus=(G.focus+1)%CHARS.length;refreshFocus();}
 function updateWho(){const c=CHARS[G.focus];if(!c)return;setPreview(G.focus);
   let vals=c.st.slice(),lab=['Speed','Accel','Handling','Weight'];
   if(window.WFV2){const P=WFV2.getPartsForKart(true,0,0),fr=P.frame,tr=P.tire;vals=[c.st[0]*fr.spd*tr.spd,c.st[1]*fr.acc*tr.acc,c.st[2]*fr.hand*tr.hand,c.st[3]*fr.wt,tr.off*6.0,fr.mt*tr.chg*3.8];lab=['Speed','Accel','Handling','Weight','Off-Road','Mini-Turbo'];}
@@ -13232,6 +13235,18 @@ partyJoin=function(b){const n=(G.bind||[]).length;const r=_partyJoinR.apply(this
     if((k.hitsLanded||0)>s.hits)rumble(p(),120,.4,.4);
     if(k.finished&&!s.fin)rumble(p(),450,.5,.8);
     s.spin=k.spinT;s.item=k.item;s.hits=k.hitsLanded||0;s.fin=!!k.finished;}}catch(e){}})();
+// ---- owner's cheat: on the multiplayer screen, hold Shift and type Q N W to unlock everything on this device ----
+// Opens every cup (and so every track and racer) and every My Kart item. Trophies it adds are bronze, so the
+// default difficulty (Easy until 4 cups are won) doesn't change.
+const CHEAT={seq:['KeyQ','KeyN','KeyW'],i:0,t:0};
+function cheatUnlockAll(){store.set('wheeliefun.unlockedCups',String(Math.max(CUPS.length,CHARS.length)));store.set('wheeliefun.rosterFloor','4');
+  for(const c of CUPS)if(!trophyOf(c.id))store.set('wheeliefun.trophy.'+c.id,'3');
+  const own=cosmOwned();for(const cat in COSM)for(const it of COSM[cat].items)if(it.p)own.add(cat+':'+it.id);store.set('wheeliefun.owned',JSON.stringify([...own]));
+  try{updateShelf();}catch(e){}try{walletChip();}catch(e){}
+  const t=document.createElement('div');t.className='cheatToast';t.textContent='🔓 Everything unlocked!';document.body.appendChild(t);setTimeout(()=>t.remove(),2600);try{SFX.box&&SFX.box();}catch(e){}}
+addEventListener('keydown',e=>{if(G.state!=='party'||!e.shiftKey){if(!e.shiftKey)CHEAT.i=0;return;}
+  const now=performance.now();if(now-CHEAT.t>2500)CHEAT.i=0;CHEAT.t=now;
+  if(e.code===CHEAT.seq[CHEAT.i]){CHEAT.i++;if(CHEAT.i===CHEAT.seq.length){CHEAT.i=0;cheatUnlockAll();}}else if(!/^Shift/.test(e.code))CHEAT.i=e.code===CHEAT.seq[0]?1:0;},true);
 // ---- a brand-new player's first race: gentle and scripted (race 1 of the first cup, one player) ----
 // Three AI instead of seven; the pack starts slow and builds to a touch under normal pace; the
 // player's first item box is always a bee; one "rabbit" car stays ahead so the bee has someone to
