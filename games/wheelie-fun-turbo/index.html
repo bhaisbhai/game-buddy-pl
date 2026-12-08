@@ -560,6 +560,7 @@ entirely (a click already commits), so this would just be unnecessary friction t
 .tSpec svg{width:66%;height:66%;pointer-events:none}.tSpec b{font-size:40px;color:#fff}
 .tSpec.pop{animation:tsPop .45s cubic-bezier(.2,1.6,.4,1)}.tSpec.on{transform:scale(.9)}
 @keyframes tsPop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.tBtn::after{content:'';position:absolute;inset:-14px;border-radius:30%}.tSpec::after{content:'';position:absolute;inset:-8px;border-radius:50%}
 .touch.teach .tBtn{animation:tbTeach 1s ease-in-out infinite}.touch.teach .tBtn.r{animation-delay:.5s}
 @keyframes tbTeach{0%,100%{background:rgba(255,255,255,.28)}50%{background:rgba(255,255,255,.6);box-shadow:0 0 24px rgba(255,255,255,.7)}}
 @media (orientation:landscape){.touch{--tb:min(30vh,132px);--ts:min(24vh,104px)}
@@ -7898,7 +7899,8 @@ for(const[id,k]of[['tL','l'],['tR','r'],['tD','drift'],['tI','item'],['tB','brak
 // visible phone controls: hold ◀ / ▶ to steer (a short hold gives a gentle turn that builds to full lock),
 // and a round button that fires the special you're holding (only shown while you have one). Dragging
 // anywhere else still steers, and a tap elsewhere still fires, exactly as before.
-{const BTN_MIN=.45,BTN_RAMP=.28;const held={l:null,r:null},since={l:0,r:0};
+// a tap is a small nudge (22% lock) that builds to full lock over 0.7 s of holding; the old 45% / 0.28 s overshot corners
+{const BTN_MIN=.22,BTN_RAMP=.7;const held={l:null,r:null},since={l:0,r:0};
   const tick=()=>{if(!held.l&&!held.r){touch.bsteer=0;return;}const now=performance.now();
     const v=d=>held[d]?Math.min(1,BTN_MIN+(1-BTN_MIN)*(now-since[d])/1000/BTN_RAMP):0;
     touch.bsteer=v('r')-v('l');requestAnimationFrame(tick);};

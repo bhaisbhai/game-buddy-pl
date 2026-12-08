@@ -128,7 +128,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
   let conn=null,peer=null,bits=0,joined=false,mode='menu',slot=0,raceSince=0,racesSeen=+LS.get('wf.pad2.races','0');
 
   // ---- steering: buttons build up gently (a light tap is a small turn), tilt is smoothed with a dead zone ----
-  const RAMP={start:.3,full:.55}; // steer starts at 30% and reaches full lock after 0.55 s of holding
+  const RAMP={start:.2,full:.8}; // steer starts at 20% and reaches full lock after 0.8 s of holding
   let holdL=0,holdR=0,steer=0;
   const TILT={range:55,dead:5};let tiltZero=null,tiltRaw=0,tiltOK=false,tiltSm=0;
   function steerNow(){const now=performance.now();
