@@ -724,7 +724,7 @@ function phoneConnect(){if(PL.ws||PL.peer)return;
   // with distance from the centreline instead of switching on at a hard edge -- an undamped, switching
   // version made the kart weave left-right. With no finger steering (and not drifting) it keeps a small
   // floor so straights hold their line; while the player steers, it only grows near the edge.
-  else if(touch.on&&k.human&&!G.battle&&k.onGround&&k.speed>5){const li=wrapI(k.idx+22),want=Math.atan2(TP[li].x-k.x,TP[li].z-k.z),d=adiff(k.heading,want);
+  else if((touch.on||k.phoneAssist)&&k.human&&!G.battle&&k.onGround&&k.speed>5){const li=wrapI(k.idx+22),want=Math.atan2(TP[li].x-k.x,TP[li].z-k.z),d=adiff(k.heading,want);
     const dd=k.asD==null?0:adiff(k.asD,d)/Math.max(dt,1e-3);k.asD=d;
     const A=WF_ASSIST,fix=clamp(-d*A.kp-dd*A.kd,-1,1);k.asFix=(k.asFix||0)+(fix-(k.asFix||0))*Math.min(1,dt*A.smooth);
     let w=clamp((Math.abs(k.lat||0)-A.from)*A.ramp,0,A.max);const hands=Math.abs(steer)<.05&&!k.driftDir;if(hands)w=Math.max(w,A.floor);

@@ -10995,7 +10995,7 @@ function updateKart(k,inp,dt){
   // with distance from the centreline instead of switching on at a hard edge -- an undamped, switching
   // version made the kart weave left-right. With no finger steering (and not drifting) it keeps a small
   // floor so straights hold their line; while the player steers, it only grows near the edge.
-  else if(touch.on&&k.human&&!G.battle&&k.onGround&&k.speed>5){const li=wrapI(k.idx+22),want=Math.atan2(TP[li].x-k.x,TP[li].z-k.z),d=adiff(k.heading,want);
+  else if((touch.on||k.phoneAssist)&&k.human&&!G.battle&&k.onGround&&k.speed>5){const li=wrapI(k.idx+22),want=Math.atan2(TP[li].x-k.x,TP[li].z-k.z),d=adiff(k.heading,want);
     const dd=k.asD==null?0:adiff(k.asD,d)/Math.max(dt,1e-3);k.asD=d;
     const A=WF_ASSIST,fix=clamp(-d*A.kp-dd*A.kd,-1,1);k.asFix=(k.asFix||0)+(fix-(k.asFix||0))*Math.min(1,dt*A.smooth);
     let w=clamp((Math.abs(k.lat||0)-A.from)*A.ramp,0,A.max);const hands=Math.abs(steer)<.05&&!k.driftDir;if(hands)w=Math.max(w,A.floor);
@@ -13059,8 +13059,14 @@ const PARTY_RULES=[
   {id:'turbo',ic:'⚡',name:'Turbo karts',sub:'Everyone is 20% faster'}];
 function partyOn(){return !!(G.party&&G.bind);}
 function partyName(pi){const c=CHARS[G.humans[pi]];return 'P'+(pi+1)+' · '+(c?c.name:'');}
-function partyTracks(){const ids=[];for(const c of CUPS)for(const id of c.ids)if(id!=='random')ids.push(id);
-  const li=ids.map(id=>LEVELS.findIndex(L=>L.id===id)).filter(i=>i>=0);for(let i=li.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[li[i],li[j]]=[li[j],li[i]];}return li.slice(0,PARTY.rounds);}
+// race 1 is an easy, flat track so everyone finds their feet; the big, loopy, twisty tracks are kept for the final
+const PARTY_EASY=['beach','streatham','kitchen','supermarket','jungle','starship'];
+const PARTY_WILD_CUPS=['feast','neon','summit'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball'];
+function partyTracks(){const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const li=id=>LEVELS.findIndex(L=>L.id===id);const wild=new Set(PARTY_WILD);for(const c of CUPS)if(PARTY_WILD_CUPS.includes(c.id))for(const id of c.ids)wild.add(id);
+  const open=shuf(PARTY_EASY)[0],fin=shuf([...wild])[0];
+  const mid=shuf(CUPS.filter(c=>!PARTY_WILD_CUPS.includes(c.id)).flatMap(c=>c.ids).filter(id=>id!=='random'&&id!==open&&!wild.has(id)));
+  return [open,...mid.slice(0,PARTY.rounds-2),fin].map(li).filter(i=>i>=0);}
 function partyRules(){const r=PARTY_RULES.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return [null,...r.slice(0,PARTY.rounds-1)];}
 let partyUndo=null;
 function partyUndoRule(){if(partyUndo){try{partyUndo();}catch(e){}partyUndo=null;}}
@@ -13081,7 +13087,7 @@ function partyApplyRule(){const P=G.party;if(!P)return;partyUndoRule();const rul
   else if(id==='moon'){const lv=LV,g=lv.grav;lv.grav=(g||1)*.5;partyUndo=()=>{if(g===undefined)delete lv.grav;else lv.grav=g;};}
   else if(id==='turbo'){for(const k of G.karts)k.maxS*=1.2;}}
 const _setupRaceParty=setupRace;
-setupRace=function(){const r=_setupRaceParty.apply(this,arguments);try{G.karts.forEach((k,i)=>{k.startPos=i;k.hitsTaken=0;});if(partyOn())partyApplyRule();}catch(e){console.warn('party rule',e);}return r;};
+setupRace=function(){const r=_setupRaceParty.apply(this,arguments);try{G.karts.forEach((k,i)=>{k.startPos=i;k.hitsTaken=0;const B=k.human&&G.bind&&G.bind[k.pi];k.phoneAssist=!!(B&&/^ph/.test(B.id));});if(partyOn())partyApplyRule();}catch(e){console.warn('party rule',e);}return r;};
 const _hitParty=hit;
 hit=function(k,by){const r=_hitParty.apply(this,arguments);if(r&&k&&k.human)k.hitsTaken=(k.hitsTaken||0)+1;return r;};
 // keep going straight to the races (no track grid) when the lobby started a party
@@ -13135,15 +13141,16 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function padFor(pi){try{const all=navigator.getGamepads?navigator.getGamepads():[];const B=G.bind&&G.bind[pi];
   if(B){if(B.kind!=='pad'||!/^gp\d+$/.test(B.id))return[];const p=all[+B.id.slice(2)];return p?[p]:[];}
   return pi===0?[...all].filter(p=>p&&p.connected):[];}catch(e){return[];}}
+function phoneBuzz(pi,ms){try{const B=G.bind&&G.bind[pi];if(B&&/^ph/.test(B.id))phoneTo(B.id,{t:'buzz',ms});}catch(e){}}
 function rumble(pads,ms,strong,weak){for(const p of pads)try{const a=p.vibrationActuator;if(a&&a.playEffect)a.playEffect('dual-rumble',{startDelay:0,duration:ms,strongMagnitude:strong,weakMagnitude:weak}).catch(()=>{});}catch(e){}}
 const _partyJoinR=partyJoin;
 partyJoin=function(b){const n=(G.bind||[]).length;const r=_partyJoinR.apply(this,arguments);try{if((G.bind||[]).length>n&&b&&/^gp\d+$/.test(b.id)){const p=(navigator.getGamepads()||[])[+b.id.slice(2)];if(p)rumble([p],250,.6,.8);}}catch(e){}return r;};
 (function rumbleTick(){requestAnimationFrame(rumbleTick);try{if(typeof G==='undefined'||!G.humans_k||!['race','countdown'].includes(G.state))return;
   for(const k of G.humans_k){const s=k._rb||(k._rb={spin:0,item:null,hits:0,fin:false});const p=()=>padFor(k.pi);
-    if(k.spinT>0&&!(s.spin>0))rumble(p(),300,1,.6);
+    if(k.spinT>0&&!(s.spin>0)){rumble(p(),300,1,.6);phoneBuzz(k.pi,200);}
     if(k.item&&k.item!==s.item&&!s.item)rumble(p(),70,0,.5);
     if((k.hitsLanded||0)>s.hits)rumble(p(),120,.4,.4);
-    if(k.finished&&!s.fin)rumble(p(),450,.5,.8);
+    if(k.finished&&!s.fin){rumble(p(),450,.5,.8);phoneBuzz(k.pi,300);}
     s.spin=k.spinT;s.item=k.item;s.hits=k.hitsLanded||0;s.fin=!!k.finished;}}catch(e){}})();
 // ---- owner's cheat: on the multiplayer screen, hold Shift and type Q N W to unlock everything on this device ----
 // Opens every cup (and so every track and racer) and every My Kart item. Trophies it adds are bronze, so the
@@ -13157,6 +13164,10 @@ function cheatUnlockAll(){store.set('wheeliefun.unlockedCups',String(Math.max(CU
 addEventListener('keydown',e=>{if(G.state!=='party'||!e.shiftKey){if(!e.shiftKey)CHEAT.i=0;return;}
   const now=performance.now();if(now-CHEAT.t>2500)CHEAT.i=0;CHEAT.t=now;
   if(e.code===CHEAT.seq[CHEAT.i]){CHEAT.i++;if(CHEAT.i===CHEAT.seq.length){CHEAT.i=0;cheatUnlockAll();}}else if(!/^Shift/.test(e.code))CHEAT.i=e.code===CHEAT.seq[0]?1:0;},true);
+// ---- no pinch / double-tap zoom on phones and tablets (iOS Safari ignores user-scalable=no in the viewport tag) ----
+if(isTouch){const noZoom=e=>e.preventDefault();['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,noZoom,{passive:false}));
+  document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
+  document.documentElement.style.touchAction='manipulation'; /* stops double-tap zoom without swallowing quick taps */}
 // ---- a brand-new player's first race: gentle and scripted (race 1 of the first cup, one player) ----
 // Three AI instead of seven; the pack starts slow and builds to a touch under normal pace; the
 // player's first item box is always a bee; one "rabbit" car stays ahead so the bee has someone to

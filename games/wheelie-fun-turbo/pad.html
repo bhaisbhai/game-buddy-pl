@@ -3,377 +3,203 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Wheelie Fun · Phone Pad</title>
+<title>Wheelie Fun · Phone Controller</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%9B%9E</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --night:#1a0f2b;--night2:#2c1846;--lava:#ff5b1f;--ember:#ffb22e;--lagoon:#26d3d0;--cream:#fff4df;--muted:#c9b6e4;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:root{--night:#1a0f2b;--night2:#2c1846;--lava:#ff5b1f;--ember:#ffb22e;--lagoon:#26d3d0;--cream:#fff4df;--muted:#c9b6e4;--pink:#ff4fd8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 20%,var(--night2),var(--night));color:var(--cream);font-family:'Fredoka',system-ui,sans-serif;touch-action:none}
-.wrap{display:flex;flex-direction:column;height:100%;padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));gap:8px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(26,15,43,.85);border:2px solid rgba(255,255,255,.15);border-radius:14px;padding:6px 10px;flex-wrap:wrap}
-.badge{font-family:'Bungee',sans-serif;font-size:15px;padding:4px 9px;border-radius:9px;background:var(--ember);color:var(--night);flex-shrink:0}
-.stat{font-size:13px;color:var(--muted);font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.stat b{font-family:'Bungee',sans-serif;color:var(--cream);font-weight:400}
-.cfg{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.cfg input{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:8px;color:var(--cream);padding:6px 8px;font-family:inherit;font-weight:600;width:84px;font-size:13px}
-.tog{background:rgba(38,211,208,.18);border:2px solid var(--lagoon);color:var(--cream);border-radius:8px;padding:6px 9px;font-size:12px;font-weight:700;cursor:pointer;min-height:34px}
-.tog.off{opacity:.5;border-color:rgba(255,255,255,.2);background:transparent}
-
-.pad{flex:1;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;min-height:0}
-.pad.mode-touch{grid-template-columns:1.5fr auto 1fr}
-.pad.mode-touch .side.left{align-items:center;justify-content:center}
-.side{display:flex;flex-direction:column;gap:8px;min-height:0}
-.side.grid2x2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-.b{font-family:'Bungee',sans-serif;border:0;border-radius:18px;color:var(--night);background:var(--ember);box-shadow:0 5px 0 #9a3c0a;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:none}
-.b small{font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;opacity:.82}
-.b.big{flex:1;font-size:clamp(17px,4.4vw,24px);border-radius:22px}
-.b.big small{font-size:clamp(10px,2.4vw,13px)}
-.b.drift{background:var(--lagoon);box-shadow:0 5px 0 #0c6c70}
-.b.item{background:#ff4fd8;color:#fff;box-shadow:0 5px 0 #7a1868}
-.b.hype{background:#ffe14a;box-shadow:0 5px 0 #9e7f08}
-.b.brake{background:#ff5b1f;color:#fff;box-shadow:0 5px 0 #7c1d0b}
-.b.mini{background:rgba(255,255,255,.14);color:var(--cream);box-shadow:0 3px 0 rgba(0,0,0,.4);font-size:12px;border-radius:10px;padding:0}
-.b.down{transform:translateY(4px);filter:brightness(1.15)}
-
-.center{width:clamp(96px,26vw,150px);display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0}
-.steerGauge{width:100%;height:30px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.18);border-radius:999px;position:relative;flex-shrink:0}
-.steerGauge .mid{position:absolute;left:50%;top:2px;bottom:2px;width:2px;background:rgba(255,255,255,.25);transform:translateX(-50%)}
-.steerGauge .fill{position:absolute;top:3px;bottom:3px;left:50%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--lagoon),var(--ember));transition:width .03s linear,left .03s linear}
-.modeBtn{width:100%;font-family:'Bungee',sans-serif;font-size:12px;letter-spacing:.03em;border:2px solid var(--lagoon);background:rgba(38,211,208,.16);color:var(--cream);border-radius:10px;padding:8px 4px;cursor:pointer;flex-shrink:0}
-.modeBtn.needsTap{border-color:var(--ember);background:rgba(255,178,46,.2);animation:pulseBtn 1s infinite alternate}
-@keyframes pulseBtn{to{opacity:.6}}
-.tiltRow{display:flex;gap:4px;width:100%;flex-shrink:0}
-.recenterBtn{flex:1;font-family:'Bungee',sans-serif;font-size:10px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:var(--cream);border-radius:10px;padding:7px 2px;cursor:pointer}
-.recenterBtn:active{background:var(--ember);color:var(--night)}
-.recenterBtn.on{border-color:var(--lagoon);background:rgba(38,211,208,.18)}
-.diag{width:100%;font-size:9.5px;color:var(--muted);opacity:.75;text-align:center;line-height:1.35;flex-shrink:0;min-height:2.6em}
-.midSpacer{flex:1;min-height:4px}
-.dpad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,30px);gap:4px;width:100%}
-.okback{display:flex;gap:4px;width:100%}
-.okback .b.mini{flex:1;height:30px}
-
-.joystick{position:relative;width:min(80%,210px);aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.09),rgba(255,255,255,.03));border:3px solid rgba(255,255,255,.2);box-shadow:inset 0 0 24px rgba(0,0,0,.35);touch-action:none}
-.joystick .ring{position:absolute;inset:16%;border-radius:50%;border:2px dashed rgba(255,255,255,.14);pointer-events:none}
-.joystick .stick{position:absolute;top:50%;left:50%;width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--ember),var(--lava));box-shadow:0 5px 0 #7c1d0b,0 0 20px rgba(255,91,31,.5);pointer-events:none;transform:translate(-50%,-50%)}
-
-.noRoom{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:15px;color:var(--muted)}
-
-.portraitHint{position:fixed;left:0;right:0;top:calc(4px + env(safe-area-inset-top,0px));display:none;justify-content:center;pointer-events:none;z-index:9}
-.portraitHint span{background:rgba(255,91,31,.92);color:#fff;font-weight:700;font-size:12.5px;padding:6px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:radial-gradient(circle at 50% 20%,var(--night2),var(--night));color:var(--cream);font-family:'Fredoka',system-ui,sans-serif}
+.wrap{display:flex;flex-direction:column;height:100%;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:center;gap:8px}
+.badge{font-family:'Bungee',sans-serif;font-size:18px;padding:4px 12px;border-radius:10px;background:#5a4677;color:#fff;flex-shrink:0}
+.stat{flex:1;font-size:14px;font-weight:600;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center;min-width:0}
+.stat b{font-family:'Bungee',sans-serif;font-weight:400;color:var(--cream)}
+.small{font-family:'Bungee',sans-serif;font-size:12px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--cream);border-radius:10px;padding:8px 10px;flex-shrink:0}
+.coach{background:rgba(255,178,46,.14);border:2px solid var(--ember);border-radius:14px;padding:6px 12px;text-align:center;font-weight:700;font-size:clamp(13px,min(3.6vw,4.2vh),18px);flex-shrink:0;line-height:1.3;transition:opacity .4s}
+.coach.quiet{opacity:.55;border-color:rgba(255,255,255,.15);background:transparent;font-size:13px;font-weight:600}
+.coach b{color:var(--ember)}
+.b{font-family:'Bungee',sans-serif;border:0;border-radius:22px;color:var(--night);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
+.b small{font-family:'Fredoka',sans-serif;font-size:12px;font-weight:700;opacity:.85}
+.b.down{transform:translateY(4px);filter:brightness(1.2)}
+/* race layout: hold left / right on the two sides, the special in the middle */
+.race{flex:1;display:grid;grid-template-columns:1fr minmax(110px,30%) 1fr;grid-template-rows:minmax(0,1fr);gap:10px;min-height:0}
+.steer{background:var(--lagoon);box-shadow:0 6px 0 #0c6c70;font-size:clamp(40px,12vw,72px);color:var(--night)}
+.steer small{font-size:13px}
+.mid{display:flex;flex-direction:column;gap:8px;min-height:0;align-items:center}
+.item{flex:1 1 0;min-height:0;aspect-ratio:1;max-width:100%;background:var(--pink);color:#fff;box-shadow:0 6px 0 #7a1868;border-radius:50%;font-size:clamp(14px,3.4vh,22px)}
+.item .ic{font-size:clamp(24px,7vh,46px);line-height:1}
+.row2{display:flex;gap:8px;flex:0 0 auto;height:clamp(40px,14vh,64px);width:100%}
+.row2 .b{flex:1;font-size:13px;border-radius:14px}
+.brake{background:#ff5b1f;color:#fff;box-shadow:0 4px 0 #7c1d0b}
+.hype{background:#ffe14a;box-shadow:0 4px 0 #9e7f08}
+.drift{background:#8f7bd0;color:#fff;box-shadow:0 4px 0 #4b3a85}
+/* menu layout: big arrows plus OK / BACK */
+.menu{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:14px;min-height:0}
+.dpad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:6px;aspect-ratio:1;height:100%;max-width:100%;margin:0 auto;min-height:0}
+.dpad .b{background:rgba(255,255,255,.16);color:var(--cream);box-shadow:0 4px 0 rgba(0,0,0,.4);font-size:26px;border-radius:16px}
+.okback{display:flex;flex-direction:column;gap:10px;min-height:0}
+.okback .b{flex:1;font-size:clamp(20px,5vw,30px)}
+.ok{background:var(--ember);box-shadow:0 6px 0 #9a3c0a}
+.back{background:rgba(255,255,255,.16);color:var(--cream);box-shadow:0 5px 0 rgba(0,0,0,.4)}
+.sheet{position:fixed;inset:0;background:rgba(10,5,20,.86);display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}
+.sheetIn{background:var(--night2);border:2px solid rgba(255,255,255,.2);border-radius:20px;padding:18px;max-width:420px;width:100%;display:flex;flex-direction:column;gap:12px}
+.sheetIn h3{margin:0;font-family:'Bungee',sans-serif;font-weight:400;color:var(--ember)}
+.sheetIn label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.sheetIn input{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:10px;color:var(--cream);padding:10px;font:600 16px Fredoka,sans-serif;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+.opts{display:flex;gap:8px}.opts button{flex:1;font:700 14px Fredoka,sans-serif;padding:10px 6px;border-radius:10px;border:2px solid rgba(255,255,255,.25);background:transparent;color:var(--cream)}
+.opts button.on{border-color:var(--lagoon);background:rgba(38,211,208,.2)}
+.note{font-size:12.5px;color:var(--muted)}
+.done{font-family:'Bungee',sans-serif;font-size:16px;border:0;border-radius:12px;padding:12px;background:var(--ember);color:var(--night)}
+.noRoom{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:16px;color:var(--muted)}
+.portraitHint{position:fixed;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom,0px));display:none;justify-content:center;pointer-events:none;z-index:9}
+.portraitHint span{background:rgba(255,91,31,.92);color:#fff;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px}
 @media (orientation:portrait) and (pointer:coarse){.portraitHint{display:flex}}
 </style>
 </head>
 <body>
-<div class="portraitHint" id="portraitHint"><span>📱 Turn your phone sideways for the best controls</span></div>
-<div class="wrap">
+<div class="portraitHint"><span>📱 Turn your phone sideways</span></div>
+<div class="wrap" id="wrap">
   <div class="top">
-    <div style="display:flex;align-items:center;gap:8px">
-      <span class="badge" id="slotBadge">PAD</span>
-      <div class="stat" id="statTxt"><span>Connecting…</span></div>
+    <span class="badge" id="slotBadge">…</span>
+    <div class="stat" id="statTxt"><span>Connecting…</span></div>
+    <button class="small" id="pauseBtn" data-bit="9">PAUSE</button>
+    <button class="small" id="setBtn">⚙️</button>
+  </div>
+  <div class="coach" id="coach">Connecting to the game…</div>
+  <div class="menu" id="menu">
+    <div class="dpad">
+      <div></div><button class="b" data-bit="12">▲</button><div></div>
+      <button class="b" data-bit="14">◀</button><div></div><button class="b" data-bit="15">▶</button>
+      <div></div><button class="b" data-bit="13">▼</button><div></div>
     </div>
-    <div class="cfg">
-      <input id="nameIn" maxlength="14" placeholder="Your name" value="Racer">
-      <button class="tog" id="autoBtn">AUTO-GAS: ON</button>
-      <button class="b mini" data-bit="9" style="padding:6px 10px;min-height:34px">PAUSE</button>
+    <div class="okback">
+      <button class="b ok" data-bit="0">OK</button>
+      <button class="b back" data-bit="1">BACK</button>
     </div>
   </div>
-  <div class="pad" id="padArea">
-    <div class="side left" id="leftSide">
-      <button class="b drift big" id="driftBtn" data-bit="5">DRIFT<small>HOP / R1</small></button>
-      <button class="b item big" id="itemBtn" data-bit="4">ITEM<small>FIRE / L1</small></button>
-    </div>
-    <div class="center" id="centerCol">
-      <div class="steerGauge" id="steerGauge"><div class="mid"></div><div class="fill" id="steerFill"></div></div>
-      <button class="modeBtn" id="modeBtn">STEER: TILT</button>
-      <div class="tiltRow" id="tiltRow">
-        <button class="recenterBtn" id="recenterBtn">↻ CENTER</button>
-        <button class="recenterBtn" id="flipBtn">⇄ FLIP</button>
+  <div class="race" id="race" hidden>
+    <button class="b steer" id="leftBtn">◀<small>HOLD</small></button>
+    <div class="mid">
+      <button class="b item" data-bit="4"><span class="ic" id="itemIc">🎁</span>FIRE</button>
+      <div class="row2">
+        <button class="b brake" data-bit="2" id="brakeBtn">BRAKE</button>
+        <button class="b hype" data-bit="3">HYPE</button>
       </div>
-      <div class="diag" id="diagTxt"></div>
-      <div class="midSpacer"></div>
-      <div class="dpad">
-        <div></div><button class="b mini" data-bit="12">▲</button><div></div>
-        <button class="b mini" data-bit="14">◀</button><button class="b mini" data-bit="13">▼</button><button class="b mini" data-bit="15">▶</button>
-      </div>
-      <div class="okback">
-        <button class="b mini" data-bit="0">✕ OK</button>
-        <button class="b mini" data-bit="1">○ BACK</button>
-      </div>
+      <div class="row2" id="driftRow" hidden><button class="b drift" data-bit="5">DRIFT</button></div>
     </div>
-    <div class="side right" id="rightSide">
-      <button class="b hype big" id="hypeBtn" data-bit="3">HYPE<small>TURBO / △</small></button>
-      <button class="b brake big" data-bit="2" id="gasBrakeBtn">BRAKE<small>REVERSE</small></button>
-    </div>
+    <button class="b steer" id="rightBtn">▶<small>HOLD</small></button>
   </div>
-  <div class="joystick" id="joystick" hidden>
-    <div class="ring"></div>
-    <div class="stick" id="stick"></div>
+</div>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheetIn">
+    <h3>Settings</h3>
+    <label>Your name<input id="nameIn" maxlength="14" placeholder="Your name" value="Racer"></label>
+    <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">Steering</div>
+      <div class="opts" id="steerOpts"><button data-m="buttons">◀ ▶ Buttons</button><button data-m="tilt">📱 Tilt</button></div>
+      <div class="note" id="steerNote">Buttons are easiest. Hold them gently: the turn builds up the longer you hold.</div></div>
+    <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">Accelerate</div>
+      <div class="opts" id="gasOpts"><button data-g="1">Automatic</button><button data-g="0">I'll do it</button></div></div>
+    <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">Drift button</div>
+      <div class="opts" id="driftOpts"><button data-d="0">Hidden</button><button data-d="1">Show</button></div></div>
+    <button class="done" id="sheetDone">Done</button>
   </div>
 </div>
 <script>
 (function(){
+  // ---- no zooming, scrolling or text selection: this page is a controller, not a web page ----
+  const stop=e=>{e.preventDefault();};
+  ['gesturestart','gesturechange','gestureend','dblclick','contextmenu'].forEach(t=>document.addEventListener(t,stop,{passive:false}));
+  document.addEventListener('touchmove',e=>{if(e.target.closest&&e.target.closest('input'))return;e.preventDefault();},{passive:false});
+  let lastTouchEnd=0;document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTouchEnd<350&&!(e.target.closest&&e.target.closest('input')))e.preventDefault();lastTouchEnd=now;},{passive:false});
+
+  const $=id=>document.getElementById(id);
   const room=(new URLSearchParams(location.search)).get('room');
-  const slotBadge=document.getElementById('slotBadge'),statTxt=document.getElementById('statTxt');
-  const nameIn=document.getElementById('nameIn'),autoBtn=document.getElementById('autoBtn');
-  const gasBrakeBtn=document.getElementById('gasBrakeBtn');
-  const padArea=document.getElementById('padArea');
-  const joystick=document.getElementById('joystick'),stick=document.getElementById('stick');
-  const steerFill=document.getElementById('steerFill');
-  const modeBtn=document.getElementById('modeBtn'),recenterBtn=document.getElementById('recenterBtn'),flipBtn=document.getElementById('flipBtn');
-  const diagTxt=document.getElementById('diagTxt');
-  const leftSide=document.getElementById('leftSide'),rightSide=document.getElementById('rightSide');
-  const driftBtn=document.getElementById('driftBtn'),itemBtn=document.getElementById('itemBtn'),hypeBtn=document.getElementById('hypeBtn');
+  const slotBadge=$('slotBadge'),statTxt=$('statTxt'),coach=$('coach'),menu=$('menu'),race=$('race');
+  if(!room||!/^[A-Z0-9]{4,8}$/i.test(room)){$('wrap').innerHTML='<div class="noRoom">No room code in the link.<br>Scan the QR code on the "Who\'s playing?" screen of the game.</div>';return;}
 
-  if(!room||!/^[A-Z0-9]{4,8}$/i.test(room)){
-    document.getElementById('padArea').outerHTML='<div class="noRoom">No room code in the link.<br>Scan the QR code from the Local Party screen on the host device.</div>';
-    return;
-  }
+  const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+  let steerMode=LS.get('wf.pad2.steer','buttons'),autoGas=LS.get('wf.pad2.gas','1')==='1',showDrift=LS.get('wf.pad2.drift','0')==='1';
+  $('nameIn').value=LS.get('wf.padName','')||'Racer';
 
-  try{const saved=localStorage.getItem('wf.padName');if(saved)nameIn.value=saved;}catch(e){}
+  let conn=null,peer=null,bits=0,joined=false,mode='menu',slot=0,raceSince=0,racesSeen=+LS.get('wf.pad2.races','0');
 
-  const CAN_GATE_TILT=typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function';
-  let steerMode='tilt';
-  try{const savedMode=localStorage.getItem('wf.padSteerMode');if(savedMode==='touch'||savedMode==='tilt')steerMode=savedMode;}catch(e){}
-  let tiltGranted=!CAN_GATE_TILT;
+  // ---- steering: buttons build up gently (a light tap is a small turn), tilt is smoothed with a dead zone ----
+  const RAMP={start:.3,full:.55}; // steer starts at 30% and reaches full lock after 0.55 s of holding
+  let holdL=0,holdR=0,steer=0;
+  const TILT={range:55,dead:5};let tiltZero=null,tiltRaw=0,tiltOK=false,tiltSm=0;
+  function steerNow(){const now=performance.now();
+    if(steerMode==='tilt'){if(!tiltOK)return 0;let d=tiltRaw-(tiltZero??tiltRaw);const s=Math.sign(d);d=Math.max(0,Math.abs(d)-TILT.dead);const t=Math.min(1,d/(TILT.range-TILT.dead))*s;tiltSm+=(t-tiltSm)*.35;return Math.abs(tiltSm)<.03?0:tiltSm;}
+    const f=t=>t?Math.min(1,RAMP.start+(1-RAMP.start)*Math.min(1,(now-t)/1000/RAMP.full)):0;
+    if(holdL&&holdR)return 0;return holdL?-f(holdL):holdR?f(holdR):0;}
+  function send(){if(conn&&conn.open){steer=mode==='race'?steerNow():0;conn.send({t:'in',b:bits,x:+steer.toFixed(3),auto:autoGas?1:0});}}
+  setInterval(()=>{if(holdL||holdR||steerMode==='tilt')send();},33);setInterval(send,150);
 
-  let conn=null,peer=null,bits=0,touchSteer=0,tiltSteer=0,autoGas=1,joined=false;
-  let rawTilt=0,tiltZero=0,tiltInited=false,tiltEventCount=0,lastBeta=0,lastGamma=0;
-  const TILT_RANGE_DEG=40; // degrees of tilt to reach full left/right lock -- higher = less sensitive
-  let tiltFlip=1;
-  try{if(localStorage.getItem('wf.padTiltFlip')==='-1')tiltFlip=-1;}catch(e){}
-  flipBtn.classList.toggle('on',tiltFlip===-1);
-  flipBtn.addEventListener('click',()=>{
-    tiltFlip=-tiltFlip;
-    try{localStorage.setItem('wf.padTiltFlip',String(tiltFlip));}catch(e){}
-    flipBtn.classList.toggle('on',tiltFlip===-1);
-  });
+  function holdBtn(el,on,off){el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId);}catch(x){}el.classList.add('down');on();send();buzz(12);});
+    const up=e=>{el.classList.remove('down');off();send();};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up);}
+  holdBtn($('leftBtn'),()=>{holdL=performance.now();},()=>{holdL=0;});
+  holdBtn($('rightBtn'),()=>{holdR=performance.now();},()=>{holdR=0;});
+  document.querySelectorAll('[data-bit]').forEach(btn=>holdBtn(btn,()=>{bits|=1<<+btn.dataset.bit;},()=>{bits&=~(1<<+btn.dataset.bit);}));
+  function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}}
 
-  function updateGauge(x){
-    const pct=Math.round(Math.abs(x)*50);
-    steerFill.style.width=pct+'%';
-    steerFill.style.left=x<0?(50-pct)+'%':'50%';
-  }
+  // tilt: read the phone's lean; needs permission on iPhone
+  function tiltAxis(beta,gamma){const w=Math.max(0,Math.min(1,(Math.abs(gamma)-30)/30));return gamma*(1-w)+(gamma>=0?beta:-beta)*w;}
+  addEventListener('deviceorientation',e=>{tiltOK=true;tiltRaw=tiltAxis(e.beta||0,e.gamma||0);if(tiltZero==null)tiltZero=tiltRaw;});
+  async function askTilt(){try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();return r==='granted';}}catch(e){return false;}return true;}
 
-  function applyMode(){
-    const tiltWaiting=steerMode==='tilt'&&!tiltGranted;
-    padArea.classList.toggle('mode-touch',steerMode==='touch');
-    padArea.classList.toggle('mode-tilt',steerMode==='tilt');
-    if(steerMode==='touch'){
-      leftSide.appendChild(joystick);
-      joystick.hidden=false;
-      rightSide.classList.add('grid2x2');
-      rightSide.insertBefore(driftBtn,hypeBtn);
-      rightSide.insertBefore(itemBtn,hypeBtn);
-    }else{
-      document.getElementById('centerCol').appendChild(joystick);
-      joystick.hidden=true;
-      rightSide.classList.remove('grid2x2');
-      leftSide.appendChild(driftBtn);
-      leftSide.appendChild(itemBtn);
-    }
-    document.getElementById('steerGauge').hidden=steerMode!=='tilt';
-    document.getElementById('tiltRow').hidden=steerMode!=='tilt';
-    modeBtn.textContent=tiltWaiting?'TAP TO ENABLE TILT':('STEER: '+(steerMode==='tilt'?'TILT':'TOUCH'));
-    modeBtn.classList.toggle('needsTap',tiltWaiting);
-    touchSteer=0;tiltSteer=0;joyReset();updateGauge(0);
-    updateDiag();
-    send();
-  }
+  // ---- what to show, and what to tell the player ----
+  function layout(){menu.hidden=mode==='race';race.hidden=mode!=='race';$('driftRow').hidden=!showDrift;$('brakeBtn').textContent=autoGas?'BRAKE':'GAS';$('brakeBtn').dataset.bit=autoGas?'2':'0';
+    $('leftBtn').hidden=$('rightBtn').hidden=false;if(steerMode==='tilt'){$('leftBtn').innerHTML='📱<small>TILT LEFT</small>';$('rightBtn').innerHTML='📱<small>TILT RIGHT</small>';}else{$('leftBtn').innerHTML='◀<small>HOLD</small>';$('rightBtn').innerHTML='▶<small>HOLD</small>';}}
+  function say(html,quiet){coach.innerHTML=html;coach.classList.toggle('quiet',!!quiet);}
+  function coachTick(){
+    if(!joined)return;
+    if(mode==='menu'){say(slot?`You're <b>P${slot}</b>! Use the arrows and <b>OK</b> to pick, watching the big screen.`:'Connected! Waiting for the game to add you…');return;}
+    const t=(performance.now()-raceSince)/1000,first=racesSeen<2;
+    if(t<6)say(autoGas?'The kart drives itself forward. <b>Hold ◀ or ▶ to steer</b>: small taps for small turns.':'<b>Hold GAS</b> to go. <b>Hold ◀ or ▶ to steer</b>.');
+    else if(t<12||first&&t<20)say('Grab a <b>🎁 box</b>, then tap <b>FIRE</b> to use it on the karts ahead.');
+    else say(steerMode==='tilt'?'Tilt gently. Tap ⚙️ to switch to buttons.':'Hold ◀ ▶ to steer · FIRE to use your special',true);}
+  setInterval(coachTick,500);
 
-  async function requestTiltPermission(){
-    if(!CAN_GATE_TILT){tiltGranted=true;return true;}
-    try{
-      const r=await DeviceOrientationEvent.requestPermission();
-      tiltGranted=r==='granted';
-    }catch(e){tiltGranted=false;}
-    return tiltGranted;
-  }
+  // ---- settings sheet ----
+  function paintOpts(){document.querySelectorAll('#steerOpts button').forEach(b=>b.classList.toggle('on',b.dataset.m===steerMode));
+    document.querySelectorAll('#gasOpts button').forEach(b=>b.classList.toggle('on',(b.dataset.g==='1')===autoGas));
+    document.querySelectorAll('#driftOpts button').forEach(b=>b.classList.toggle('on',(b.dataset.d==='1')===showDrift));
+    $('steerNote').textContent=steerMode==='tilt'?'Hold the phone sideways like a steering wheel. Tap ⚙️ any time to switch back.':'Buttons are easiest. Hold them gently: the turn builds up the longer you hold.';}
+  $('setBtn').addEventListener('click',()=>{paintOpts();$('sheet').hidden=false;});
+  $('sheetDone').addEventListener('click',()=>{$('sheet').hidden=true;const n=$('nameIn').value.trim()||'Racer';LS.set('wf.padName',n);if(conn&&conn.open)conn.send({t:'name',name:n});tiltZero=null;layout();});
+  $('steerOpts').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m==='tilt'&&!(await askTilt())){$('steerNote').textContent='Tilt is blocked on this phone. Buttons it is!';return;}steerMode=b.dataset.m;LS.set('wf.pad2.steer',steerMode);tiltZero=null;paintOpts();});
+  $('gasOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;autoGas=b.dataset.g==='1';LS.set('wf.pad2.gas',autoGas?'1':'0');paintOpts();send();});
+  $('driftOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showDrift=b.dataset.d==='1';LS.set('wf.pad2.drift',showDrift?'1':'0');paintOpts();});
+  layout();
 
-  modeBtn.addEventListener('click',async()=>{
-    if(steerMode==='tilt'&&!tiltGranted){
-      const ok=await requestTiltPermission();
-      if(!ok){steerMode='touch';try{localStorage.setItem('wf.padSteerMode','touch');}catch(e){}}
-      applyMode();
-      return;
-    }
-    steerMode=steerMode==='tilt'?'touch':'tilt';
-    try{localStorage.setItem('wf.padSteerMode',steerMode);}catch(e){}
-    tiltInited=false;
-    if(steerMode==='tilt'&&!tiltGranted)await requestTiltPermission();
-    applyMode();
-  });
-  recenterBtn.addEventListener('click',()=>{tiltZero=rawTilt;updateGauge(0);});
-
-  applyMode();
-  if(steerMode==='tilt'&&!CAN_GATE_TILT)tiltGranted=true;
-
-  function send(){
-    if(conn&&conn.open){
-      const x=steerMode==='tilt'?tiltSteer:touchSteer;
-      conn.send({t:'in',b:bits,x:+x.toFixed(3),auto:autoGas});
-    }
-  }
-
-  function loadPeerJs(){
-    if(window.Peer)return Promise.resolve(window.Peer);
-    return new Promise((resolve,reject)=>{
-      const s=document.createElement('script');
-      s.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
-      s.onload=()=>resolve(window.Peer);
-      s.onerror=()=>{
-        const s2=document.createElement('script');
-        s2.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
-        s2.onload=()=>resolve(window.Peer);
-        s2.onerror=()=>reject(new Error('Could not load PeerJS from CDN.'));
-        document.head.appendChild(s2);
-      };
-      document.head.appendChild(s);
-    });
-  }
-
-  // PeerJS defaults to STUN only, which can't traverse the carrier-grade NAT that's near-universal
-  // on mobile data -- exactly the network this phone is on. Open Relay Project's free, signup-free
-  // TURN relay gives WebRTC a fallback path when a direct connection can't be punched through.
-  const PEER_ICE_CONFIG={config:{iceServers:[
-    {urls:'stun:stun.l.google.com:19302'},
-    {urls:'stun:openrelay.metered.ca:80'},
+  // ---- connection to the game (peer to peer, via the room code in the link) ----
+  function loadPeerJs(){if(window.Peer)return Promise.resolve(window.Peer);return new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';s.onload=()=>res(window.Peer);
+    s.onerror=()=>{const s2=document.createElement('script');s2.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s2.onload=()=>res(window.Peer);s2.onerror=()=>rej(new Error('peerjs'));document.head.appendChild(s2);};document.head.appendChild(s);});}
+  // STUN alone can't get through mobile-data NAT, so a free public TURN relay is the fallback
+  const ICE={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:openrelay.metered.ca:80'},
     {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
     {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
-    {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
-  ]}};
-
-  async function connect(){
-    statTxt.innerHTML='<span>Connecting…</span>';
-    let PeerCtor;
-    try{PeerCtor=await loadPeerJs();}
-    catch(e){statTxt.innerHTML='<span>Could not load P2P library — retrying…</span>';setTimeout(connect,4000);return;}
-    peer=new PeerCtor(undefined,PEER_ICE_CONFIG);
-    peer.on('open',()=>{
-      conn=peer.connect('wfpad-'+room.toUpperCase(),{reliable:true});
-      conn.on('open',()=>{
-        joined=true;
-        conn.send({t:'join',name:nameIn.value.trim()||'Phone'});
-        statTxt.innerHTML='<span>Connected! Press <b>✕ OK</b> in Party Lobby</span>';
-        send();
-      });
-      conn.on('data',m=>{
-        if(!m||typeof m!=='object')return;
-        if(m.t==='you'||m.t==='stat'){
-          if(m.slot){slotBadge.textContent='P'+m.slot;slotBadge.style.background=m.col||'#ffb22e';}
-          const parts=[];
-          if(m.racer)parts.push('<b>'+m.racer+'</b>');
-          if(m.pos)parts.push('Pos <b>'+m.pos+'</b>');
-          if(m.lap)parts.push('Lap <b>'+m.lap+'</b>');
-          if(m.item)parts.push('Item: <b>'+m.item+'</b>');
-          statTxt.innerHTML=parts.length?parts.map(p=>'<span>'+p+'</span>').join(' · '):'<span>'+(m.mode==='race'?'RACING!':'MENU MODE')+'</span>';
-        }else if(m.t==='buzz'&&navigator.vibrate){
-          navigator.vibrate(m.ms||120);
-        }
-      });
-      conn.on('close',()=>{joined=false;statTxt.innerHTML='<span>Disconnected — retrying…</span>';setTimeout(connect,2000);});
-      conn.on('error',()=>{joined=false;statTxt.innerHTML='<span>Connection error — retrying…</span>';setTimeout(connect,2000);});
-    });
-    peer.on('error',(err)=>{
-      const msg=err&&err.type==='peer-unavailable'?'Host not found — ask them to reopen Local Party.':'Connection error — retrying…';
-      statTxt.innerHTML='<span>'+msg+'</span>';
-      setTimeout(connect,3000);
-    });
-    peer.on('disconnected',()=>{if(!joined)setTimeout(connect,3000);});
-  }
-
-  nameIn.addEventListener('change',()=>{
-    try{localStorage.setItem('wf.padName',nameIn.value.trim());}catch(e){}
-    if(conn&&conn.open)conn.send({t:'name',name:nameIn.value.trim()||'Phone'});
-  });
-  autoBtn.addEventListener('click',()=>{
-    autoGas=autoGas?0:1;
-    autoBtn.textContent='AUTO-GAS: '+(autoGas?'ON':'OFF');
-    autoBtn.classList.toggle('off',!autoGas);
-    gasBrakeBtn.dataset.bit=autoGas?'2':'0';
-    gasBrakeBtn.innerHTML=autoGas?'BRAKE<small>REVERSE</small>':'GAS<small>ACCELERATE</small>';
-    send();
-  });
-
-  function computeTiltAxis(beta,gamma){
-    // gamma (left-right lean in the phone's own portrait-reference frame) is
-    // the right signal held upright; rotated into landscape, gamma pins near
-    // +/-90 and beta becomes the live left-right signal instead -- blended
-    // smoothly so there's no snap at the boundary. This reads the raw sensor
-    // values directly rather than screen.orientation/window.orientation,
-    // which can stay stuck reporting "portrait" when the OS has rotation
-    // lock on even though the phone is physically held sideways.
-    const landscapeWeight=Math.max(0,Math.min(1,(Math.abs(gamma)-30)/30));
-    const landscapeSigned=gamma>=0?beta:-beta;
-    return gamma*(1-landscapeWeight)+landscapeSigned*landscapeWeight;
-  }
-
-  function updateDiag(){
-    if(steerMode!=='tilt'){diagTxt.textContent='';return;}
-    if(!tiltGranted){diagTxt.textContent='Tap the button above to enable tilt';return;}
-    if(tiltEventCount===0){diagTxt.textContent='No motion data from this phone/browser yet…';return;}
-    diagTxt.textContent='β'+lastBeta.toFixed(0)+'° γ'+lastGamma.toFixed(0)+'° · steer '+tiltSteer.toFixed(2);
-  }
-  setInterval(updateDiag,200);
-
-  window.addEventListener('deviceorientation',e=>{
-    tiltEventCount++;
-    const beta=e.beta||0,gamma=e.gamma||0;
-    lastBeta=beta;lastGamma=gamma;
-    rawTilt=computeTiltAxis(beta,gamma);
-    if(steerMode!=='tilt')return;
-    if(!tiltGranted){tiltGranted=true;applyMode();}
-    if(!tiltInited){tiltZero=rawTilt;tiltInited=true;}
-    tiltSteer=Math.max(-1,Math.min(1,tiltFlip*(rawTilt-tiltZero)/TILT_RANGE_DEG));
-    updateGauge(tiltSteer);
-    send();
-  });
-
-  // Standard mobile analog-stick behaviour: fixed circular base, knob clamped
-  // to the base's radius, a small deadzone near center so a resting thumb
-  // doesn't add drift, and a spring-back-to-center animation on release.
-  const JOY_DEADZONE=0.14;
-  let joyTouchId=null;
-  function joyUpdate(clientX,clientY){
-    const r=joystick.getBoundingClientRect();
-    const cx=r.left+r.width/2,cy=r.top+r.height/2;
-    const maxDist=r.width/2-stick.offsetWidth/2;
-    let dx=clientX-cx,dy=clientY-cy;
-    const dist=Math.hypot(dx,dy);
-    if(dist>maxDist&&dist>0){const k=maxDist/dist;dx*=k;dy*=k;}
-    stick.style.left='calc(50% + '+dx+'px)';
-    stick.style.top='calc(50% + '+dy+'px)';
-    const norm=maxDist>0?dx/maxDist:0;
-    touchSteer=Math.abs(norm)<JOY_DEADZONE?0:Math.max(-1,Math.min(1,norm));
-    send();
-  }
-  function joyReset(){
-    stick.style.transition='left .15s ease-out, top .15s ease-out';
-    stick.style.left='50%';
-    stick.style.top='50%';
-    touchSteer=0;
-  }
-  joystick.addEventListener('pointerdown',e=>{
-    e.preventDefault();joystick.setPointerCapture(e.pointerId);joyTouchId=e.pointerId;
-    stick.style.transition='none';
-    joyUpdate(e.clientX,e.clientY);
-  });
-  joystick.addEventListener('pointermove',e=>{if(e.pointerId===joyTouchId)joyUpdate(e.clientX,e.clientY);});
-  const endJoy=e=>{if(e.pointerId===joyTouchId){joyTouchId=null;joyReset();send();}};
-  joystick.addEventListener('pointerup',endJoy);joystick.addEventListener('pointercancel',endJoy);
-
-  document.querySelectorAll('[data-bit]').forEach(btn=>{
-    const down=e=>{e.preventDefault();const b=+btn.dataset.bit;bits|=(1<<b);btn.classList.add('down');send();};
-    const up=e=>{e.preventDefault();const b=+btn.dataset.bit;bits&=~(1<<b);btn.classList.remove('down');send();};
-    btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);
-    btn.addEventListener('pointercancel',up);btn.addEventListener('pointerleave',up);
-  });
-  setInterval(send,120);
+    {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}]}};
+  function setMode(m){if(m===mode)return;mode=m;if(m==='race'){raceSince=performance.now();racesSeen++;LS.set('wf.pad2.races',String(racesSeen));buzz(60);}holdL=holdR=0;bits=0;document.querySelectorAll('.down').forEach(e=>e.classList.remove('down'));layout();coachTick();send();}
+  async function connect(){statTxt.innerHTML='<span>Connecting…</span>';say('Connecting to the game…');let P;
+    try{P=await loadPeerJs();}catch(e){statTxt.innerHTML='<span>No connection. Retrying…</span>';setTimeout(connect,4000);return;}
+    peer=new P(undefined,ICE);
+    peer.on('open',()=>{conn=peer.connect('wfpad-'+room.toUpperCase(),{reliable:true});
+      conn.on('open',()=>{joined=true;conn.send({t:'join',name:$('nameIn').value.trim()||'Racer'});statTxt.innerHTML='<span>Connected</span>';coachTick();send();});
+      conn.on('data',m=>{if(!m||typeof m!=='object')return;
+        if(m.t==='you'||m.t==='stat'){if(m.slot){slot=m.slot;slotBadge.textContent='P'+m.slot;slotBadge.style.background=m.col||'#5a4677';}
+          setMode(m.mode==='race'?'race':'menu');
+          const parts=[];if(m.racer)parts.push('<b>'+m.racer+'</b>');if(m.pos)parts.push('<b>'+m.pos+'</b>');if(m.lap)parts.push('Lap <b>'+m.lap+'</b>');
+          statTxt.innerHTML=parts.length?parts.map(p=>'<span>'+p+'</span>').join(''):'<span>Connected</span>';
+          $('itemIc').textContent=m.item?'✨':'🎁';$('itemIc').title=m.item||'';}
+        else if(m.t==='buzz')buzz(m.ms||120);});
+      conn.on('close',()=>{joined=false;say('Lost the game. Reconnecting…');setTimeout(connect,2000);});
+      conn.on('error',()=>{joined=false;setTimeout(connect,2000);});});
+    peer.on('error',err=>{say(err&&err.type==='peer-unavailable'?'Can\'t find the game. Is the "Who\'s playing?" screen open?':'Connection problem. Retrying…');setTimeout(connect,3000);});
+    peer.on('disconnected',()=>{if(!joined)setTimeout(connect,3000);});}
   connect();
 })();
 </script>
