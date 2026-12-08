@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Steering Slider Mocks</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1a0f2b;--night2:#2c1846;--ember:#ffb22e;--lagoon:#26d3d0;--cream:#fff4df;--muted:#c9b6e4;--pink:#ff4fd8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;background:var(--night);color:var(--cream);font-family:Fredoka,system-ui,sans-serif}
+body{padding:20px 16px 60px}
+h1{font:400 26px Bungee,sans-serif;color:var(--ember);margin:0 0 6px;text-align:center}
+.intro{max-width:760px;margin:0 auto 18px;text-align:center;color:var(--muted);font-size:15px;line-height:1.45}
+.grid{display:flex;flex-wrap:wrap;gap:22px;justify-content:center}
+.opt{width:min(100%,440px)}
+.opt h2{font:400 18px Bungee,sans-serif;margin:0 0 4px;color:var(--cream)}
+.opt p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.4}
+/* a landscape phone screen */
+.phone{position:relative;width:100%;aspect-ratio:19.5/9;border-radius:26px;overflow:hidden;border:6px solid #000;background:#7ec8ee;touch-action:none}
+.sky{position:absolute;inset:0 0 55% 0;background:linear-gradient(#5fb4e8,#a8dcf5)}
+.sand{position:absolute;inset:45% 0 0 0;background:#f1d48a}
+.road{position:absolute;left:50%;bottom:0;width:150%;height:55%;transform:translateX(-50%);background:linear-gradient(90deg,#e33 0 2%,#fff 2% 4%,#b69a74 4% 96%,#fff 96% 98%,#e33 98%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);transition:transform .05s linear}
+.kart{position:absolute;left:50%;bottom:20%;width:13%;aspect-ratio:1;transform:translateX(-50%);transition:transform .05s linear}
+.kart svg{width:100%;height:100%}
+.hud{position:absolute;top:8px;left:12px;font:400 13px Bungee,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.val{position:absolute;top:8px;right:12px;font:600 12px Fredoka,sans-serif;background:rgba(26,15,43,.75);padding:3px 8px;border-radius:999px}
+/* the elastic slider */
+.bar{position:absolute;height:22%;border-radius:999px;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.55);backdrop-filter:blur(2px);touch-action:none}
+.bar .arr{position:absolute;top:50%;transform:translateY(-50%);font:700 20px Fredoka,sans-serif;color:rgba(255,255,255,.9);pointer-events:none}
+.bar .arr.l{left:6%}.bar .arr.r{right:6%}
+.bar .fill{position:absolute;top:18%;bottom:18%;border-radius:999px;background:linear-gradient(90deg,var(--lagoon),var(--ember));opacity:.8;pointer-events:none}
+.knob{position:absolute;top:50%;width:auto;height:118%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd27a 40%,var(--ember));border:3px solid #fff;box-shadow:0 4px 0 #9a3c0a,0 6px 16px rgba(0,0,0,.35);transform:translate(-50%,-50%);pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,3.4vw,20px)}
+.knob.spring{transition:left .32s cubic-bezier(.2,1.8,.4,1)}
+.fire{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9cf0,var(--pink));border:3px solid #fff;box-shadow:0 4px 0 #7a1868;display:flex;align-items:center;justify-content:center;font:400 12px Bungee,sans-serif;color:#fff;touch-action:none}
+.fire.on{transform:translateY(3px);filter:brightness(1.2)}
+.toast{position:absolute;left:50%;top:30%;transform:translateX(-50%);font:400 16px Bungee,sans-serif;color:#fff;background:var(--pink);padding:4px 12px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.notes{max-width:760px;margin:26px auto 0;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 18px;font-size:15px;line-height:1.5}
+.notes h3{font:400 16px Bungee,sans-serif;color:var(--ember);margin:0 0 6px}
+.notes ul{margin:0;padding-left:20px}
+</style>
+</head>
+<body>
+<h1>Elastic steering slider</h1>
+<p class="intro">Drag the orange ball left or right: the further you stretch it, the harder the kart turns. Let go and it springs back to the centre. Works best opened on your phone held sideways.</p>
+<div class="grid" id="grid"></div>
+<div class="notes">
+<h3>How each one feels</h3>
+<ul>
+<li><b>A · Full bar:</b> your sketch. One long bar, the ball is the steering. Simple, but your steering thumb has to travel across the whole screen, and fire needs a separate button.</li>
+<li><b>B · Ball is the fire button:</b> drag the ball to steer, tap it to fire. Fewest buttons, but a quick nudge can be read as a tap and fire your special by accident.</li>
+<li><b>C · Left-thumb slider + fire button (my pick):</b> a shorter bar under the left thumb, so a small thumb movement does a full turn, and a big fire button for the right thumb. Two thumbs, no accidental fires.</li>
+<li><b>All three:</b> a small dead zone in the middle so a resting thumb doesn't steer, and a gentle curve so small stretches give small turns while the ends give full lock. The ball starts wherever you first touch the bar, so you never have to hunt for the centre.</li>
+</ul>
+</div>
+<script>
+const KART='<svg viewBox="0 0 100 100"><rect x="22" y="30" width="56" height="52" rx="14" fill="#ff8a1f" stroke="#7c3b06" stroke-width="4"/><rect x="10" y="34" width="14" height="22" rx="5" fill="#222"/><rect x="76" y="34" width="14" height="22" rx="5" fill="#222"/><rect x="10" y="62" width="14" height="22" rx="5" fill="#222"/><rect x="76" y="62" width="14" height="22" rx="5" fill="#222"/><circle cx="50" cy="44" r="14" fill="#2f7de1" stroke="#fff" stroke-width="3"/><rect x="26" y="18" width="48" height="10" rx="4" fill="#ffd23f"/></svg>';
+const OPTS=[
+ {id:'A',title:'A · Full bar',desc:'Your sketch: one wide bar across the bottom, fire button above it on the right.',bar:{l:6,r:6,b:5},fire:{r:4,b:33,s:17}},
+ {id:'B',title:'B · Ball fires too',desc:'Same bar, but tap the ball to fire your special. Drag it to steer.',bar:{l:6,r:6,b:5},ballFires:true},
+ {id:'C',title:'C · Left slider + fire',desc:'Shorter bar under your left thumb, big fire button for your right thumb.',bar:{l:4,r:42,b:6},fire:{r:5,b:8,s:24}}];
+const grid=document.getElementById('grid');
+for(const o of OPTS){
+ const el=document.createElement('div');el.className='opt';
+ el.innerHTML=`<h2>${o.title}</h2><p>${o.desc}</p><div class="phone"><div class="sky"></div><div class="sand"></div><div class="road"></div><div class="kart">${KART}</div><div class="hud">LAP 1/3 · 3RD</div><div class="val">Steer 0%</div>
+  <div class="bar" style="left:${o.bar.l}%;right:${o.bar.r}%;bottom:${o.bar.b}%"><span class="arr l">◀</span><span class="arr r">▶</span><div class="fill"></div><div class="knob spring" style="left:50%">${o.ballFires?'🎁':''}</div></div>
+  ${o.fire?`<div class="fire" style="right:${o.fire.r}%;bottom:${o.fire.b}%;width:${o.fire.s}%;aspect-ratio:1">FIRE</div>`:''}<div class="toast">FIRED! 🐝</div></div>`;
+ grid.appendChild(el);
+ const bar=el.querySelector('.bar'),knob=el.querySelector('.knob'),fill=el.querySelector('.fill'),val=el.querySelector('.val'),kart=el.querySelector('.kart'),road=el.querySelector('.road'),toast=el.querySelector('.toast');
+ let id=null,startX=0,steer=0,moved=0,t0=0,lat=0;
+ const DEAD=.08,CURVE=1.35;
+ const shape=v=>{const a=Math.abs(v);return a<DEAD?0:Math.sign(v)*Math.pow((a-DEAD)/(1-DEAD),CURVE);};
+ function show(raw){const w=bar.clientWidth,half=w/2-knob.clientWidth/2;const px=raw*half;knob.style.left=`calc(50% + ${px}px)`;
+   fill.style.left=raw<0?`calc(50% + ${px}px)`:'50%';fill.style.width=Math.abs(px)+'px';steer=shape(raw);val.textContent='Steer '+Math.round(steer*100)+'%';}
+ function fire(){toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),600);try{navigator.vibrate&&navigator.vibrate(20);}catch(e){}}
+ bar.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;bar.setPointerCapture(id);knob.classList.remove('spring');
+   // floating centre: wherever you first touch is "straight ahead"
+   startX=e.clientX;moved=0;t0=performance.now();show(0);});
+ bar.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const half=bar.clientWidth/2-knob.clientWidth/2;const d=e.clientX-startX;moved=Math.max(moved,Math.abs(d));show(Math.max(-1,Math.min(1,d/half)));});
+ const up=e=>{if(e.pointerId!==id)return;id=null;knob.classList.add('spring');show(0);if(o.ballFires&&moved<10&&performance.now()-t0<250)fire();};
+ bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up);
+ const f=el.querySelector('.fire');if(f){f.addEventListener('pointerdown',e=>{e.preventDefault();f.classList.add('on');fire();});f.addEventListener('pointerup',()=>f.classList.remove('on'));f.addEventListener('pointerleave',()=>f.classList.remove('on'));}
+ (function loop(){requestAnimationFrame(loop);lat+=(steer*1.6-lat*0.04)*0.6;lat=Math.max(-26,Math.min(26,lat));kart.style.transform=`translateX(calc(-50% + ${lat*1.2}px)) rotate(${steer*28}deg)`;road.style.transform=`translateX(calc(-50% - ${lat*2}px))`;})();
+}
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+</script>
+</body>
+</html>
