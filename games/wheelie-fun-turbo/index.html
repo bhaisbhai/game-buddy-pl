@@ -13151,12 +13151,14 @@ function partyOn(){return !!(G.party&&G.bind);}
 function partyName(pi){const c=CHARS[G.humans[pi]];return 'P'+(pi+1)+' · '+(c?c.name:'');}
 // races 1 and 2 are plain, flat tracks with nothing new to learn, so everyone finds their feet; the tracks with
 // cannons, doors and gimmicks come in races 3 and 4; the big, loopy, twisty tracks are kept for the final
-const PARTY_EASY=['beach','streatham','supermarket','jungle'];
+const PARTY_EASY=['beach','sky','streatham','jungle'];
+// tracks that aren't fun enough for a party night
+const PARTY_SKIP=['connecticut','supermarket'];
 const PARTY_WILD_CUPS=['feast','neon','summit'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball'];
 function partyTracks(){const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   const li=id=>LEVELS.findIndex(L=>L.id===id);const wild=new Set(PARTY_WILD);for(const c of CUPS)if(PARTY_WILD_CUPS.includes(c.id))for(const id of c.ids)wild.add(id);
   const easy=shuf(PARTY_EASY).slice(0,2),fin=shuf([...wild])[0];
-  const mid=shuf(CUPS.filter(c=>!PARTY_WILD_CUPS.includes(c.id)).flatMap(c=>c.ids).filter(id=>id!=='random'&&!PARTY_EASY.includes(id)&&!wild.has(id)));
+  const mid=shuf(CUPS.filter(c=>!PARTY_WILD_CUPS.includes(c.id)).flatMap(c=>c.ids).filter(id=>id!=='random'&&!PARTY_EASY.includes(id)&&!PARTY_SKIP.includes(id)&&!wild.has(id)));
   return [...easy,...mid.slice(0,PARTY.rounds-3),fin].map(li).filter(i=>i>=0);}
 function partyRules(){const r=PARTY_RULES.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return [null,...r.slice(0,PARTY.rounds-1)];}
 let partyUndo=null;
