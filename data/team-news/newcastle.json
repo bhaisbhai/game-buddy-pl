@@ -1,54 +1,96 @@
 {
   "slug": "newcastle",
-  "updated": "2026-12-07T17:56:33.815Z",
+  "updated": "2026-12-08T05:55:59.183Z",
   "articles": [
     {
-      "title": "Newcastle United 0-1 Sunderland: Black Cats win at St James' Park",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA1bU1tTU9hbmpQNnZJdFp4SElEcC1JNGJsZTF4WXZGV3FtLWxkNGhFM1c3a2s0TWNFNnFlTjZnaTFrNkJwSC1UNlFiazctcmdxb2hpdXEwcWZNcWFvNTE2Ri1OQQ?oc=5",
-      "pubDate": "Sun, 06 Dec 2026 20:19:48 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Amar Dedic loses his man, his head and place on the pitch in barmy 20 minutes",
-      "source": "The Guardian",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNanVzLTh5MjZmcDZLT1BNdFMyVFRQZWVfTVp1ZGtLQ3Jad1FKRDBJdE1jenk0OWRzNmM2YVVaWXVzVGVkdVliZ3BJUzRBMFlYVlgwOEp3TlMtc0VJRHhxanMtZDhTSzlaZktEVnRiejlMc2syakFoTXIzNGJJd1FWcG8zMHQ4dUd3SUdIb3NXekNfZWxWMWs2cVV3?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 17:08:00 GMT",
+      "title": "Diabolical Dedic enters Tyne-Wear infamy",
+      "source": "The Telegraph",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZ0tmbFhfaUFFSTJJUll1NFQzQnNMN3djdTZCeVB2UFFuLWJPUjUzYXFnV0hvTl9oR1hQQ1ZBUzg5d181UEVjTnJjMzB6NWlRWmw2bk82YmNkZzRERWRpdmo3TTlBaGpSaHdRb2owd25JTHZ6REREcFFPLXd3YXZWZVNuOUpfQ1cxRXJpa0wxMXlJTFZETEhmQmp1RWg0SVIzYWpnTkVRWm8?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 15:27:45 GMT",
       "category": "general"
     },
     {
-      "title": "Latest. How to watch Newcastle United vs Sunderland: TV channel, kick-off time & team news",
-      "source": "Newcastle United",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUmlscGJfVlhZSUFLejJLamxycGlCWWRyVDROUUhoWlJFV0VBSTNlTjRDQ3l1R0hPRU9pNy1LRzBlRXJkanJKZVBOZWxYQ3M2WGVTM1Ztb05mSkxOd1FIdlZSNm9ERkFPYmI1VHVDeTRabU9kTXlXMGo3UnpPOGJvLUd1MEx4YVQzVFJSRjdIVVdvenJuZWVySEZuc3VFcGI1Z09yb0NwbTBWbU5ieS1Ec1Q0YjctVEFleU8tN0tMRQ?oc=5",
-      "pubDate": "Sun, 06 Dec 2026 15:40:24 GMT",
+      "title": "FA Cup third round draw in FULL as Newcastle United face tricky trip to Championship side",
+      "source": "Chronicle Live",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOblNDN2hUVlFMQ2RGTU8zcm1tbmNyYmtLd2U0T2VRNmtaU2hmQjVQb0F3YkJUYnJIbm9rQ2tDWlhhQXpSc1ZYd3lad1Nhendqdm50YWx1TzZ5c3RUd1F0U0x6dG8yU1FtbFNiQUpleGJvZWVDWk94ZHFJbnNocXZpa18wZ3p2NU9TUUVwOXNDa2I2c05QbHVTdS1mcHo?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 19:44:00 GMT",
       "category": "match"
+    },
+    {
+      "title": "Latest. Magpies drawn away to Blackburn Rovers in Emirates FA Cup third round",
+      "source": "Newcastle United",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZEVLb201dFhlNWlSdFNkNkJmQjkxNS1zajZmeVhxcEJiVnZ4NTNWVjJadXgwWlZubGlmdXBWY25Ka0ozVmdSS2hJSF83bXpwT3h1RXhqZXc0VlRvYUpBeFV0NVVoeVpGdzZkTThoRGRqc0loNnFBMGdSUWxsZmdpSHBjbXhMSTVmaWYxNGdMWVJfcW5pMkE1cHYyQW5sblV1QzhaaDFWc1FSMHhoWXc?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 22:52:03 GMT",
+      "category": "general"
+    },
+    {
+      "title": "FA Cup third round draw: Newcastle United & Sunderland ball numbers, fixture date and potential opponents",
+      "source": "Shields Gazette",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPd0VySU5KQmQ0ZVBNLWhqdkxtc2JsMTFqWGhHazgxRFdrcnlCSUdWQUtTVWc2WXpKQTFxYWt5UHN5dTNKRmZCLVNhblRIQUtTYk96U3NnV0F4c2U5WEYyajhsdlJfcXc0R0oybS1NMGMyNGY3YXlsbERxNGdwRWRrd3BNUmxtNFVUREY5MHlDVmhnamcwT1QzbFBRaG85NVl4MDA2aXF6emdvODJIWU96emRNS2k0Q3RCWVFOVFJPZzlNUUVOeG1kR05SQlphS3BzSG9UTHdXQkpEeFk?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 12:35:00 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Newcastle 2-2 Arsenal: Noni Madueke earns point for Premier League champions",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBGRWR2LVRCd2xEYW4wMU9iMDV2UzRCS2c2LUJPWVhVUGZUelR4elZUUjRrOGZVeEFhVWtkM3F0eTNSTFV0blB2VjE0bVdaeHowWHZaVXFyemo3T3FPeHBhV2dISVYyQQ?oc=5",
+      "pubDate": "Sat, 21 Nov 2026 08:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Latest. Loan Watch: Woltemade scores in Juventus win",
+      "source": "Newcastle United",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNcFRQZVFXd3Q1MmFlek9sNDY4SFVLalN1T0plbXN5Y1U4NDRFZGZYcDcxLWt4MW1vV3hhN2UxRUlSd2xieElkeG9zWmJneHJJS1VVZV9PYTdUVGZjczFWZ0lLeTBTSVY3Z2pjSEM2cUVGVllONzBaZF96SER0SHIzSnRCNXc2cTMxU0h3?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 17:52:14 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Newcastle United 2-1 Manchester United: Premier League – as it happened",
+      "source": "The Guardian",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVzRHYzEySWk3eTNjNzMwSEdWcmYwSC1ZeXI4ejN5NjVCeDNVQzJ5LTdCLUpPRThpWUV4TTlqSVZtd2Q0dE1lUkl6TFlKUU9Ycy1iM3NGMVdTQjAwWm9kU1V1ZVB2WUpQYVFjdGc2cVd1bWlEbXlLOERaZFJGMk9zQjBFUlUyYUVaSkFWdnZ0bDFTeUh0X3Zoc0M2a3NfQUtqQm5MZGZzSXRKTnRpZHRF?oc=5",
+      "pubDate": "Wed, 02 Dec 2026 18:45:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Forget Tonali: Jaissle’s Biggest Newcastle Transfer Mistake is Coming Back to Bite Him",
+      "source": "GiveMeSport",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOdFkwSzF5Vm1SaWtUdmNJZ1J0ZUZzbVkzWHEtWkpiN01ZZU9JUUFtU0pORmExYW40SjkzS3VmNk1CeWZIWDRDU0lBWGRta1ozM2hpUk9FUW1VWENhODkwd0x5dHRRQ2s4cGdZZHNCbDRMUXBPZEM2YTBSV2xXZzFJT1lBNWJja1hLdEtNLWJVR3d2QUxFaUV2Z2RBVzE3dXdlc25jR1drdkJ6dEVRNXZYQjU1TE5TcGd5TDdrWnJaOUo?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 18:15:14 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Granit Xhaka shares Sunderland injury update and message to fans after Newcastle United win",
+      "source": "Sunderland Echo",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbWR1VzZ4dzJaaC1YdmRIRjE2a1RLLTZsWjFkMFNrN2lQRHo0c3VpRTlwNmVKd1A5NmJ5c3Z6al93WTZoX0dqZUxMYUdnb19PY1E0cXRnUkcxVFdIT0RZNWREazE0b19hOTZqVkkta2RhMTg2eVQzNzc0NzVNcGo0b0dZWjJQSlJ2MGFLMkEyek5HaURFMmRaM0tsWHVvTGRTZVowaWZlS2gwYml1cXpQU0dXRlhrLVk?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 08:00:00 GMT",
+      "category": "fitness"
+    },
+    {
+      "title": "Newcastle v Man United LIVE: Latest score and updates from Premier League clash",
+      "source": "The Independent",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQWGpQUE9VVF9HcTloNzZMTG8ya0ZKdEdZOS1kYU9zXzN6TzZ6Y1B5WEJtUWNKYVBoTzRMcUlPc212VGFLZmJRak5mRHp2d2dyT21QS0N1T1hwQjFNM3lhcnNBRnMxd2xMX3RJWm5DbHI2M1c1MjlHMXhhdjhSUmpiTVNwMmxGbjJWZU9UWktOQ3FINkM2RTNjMHp4MHNiQ0RqaTZRRXFSUGFtVldmX0tqcHdn?oc=5",
+      "pubDate": "Thu, 03 Dec 2026 07:53:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Newcastle handed major boost in pursuit of €60m attacker as club freeze contract negotiations",
+      "source": "CaughtOffside",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPeWVCdWx1VGJPdGw2X3V5TzZicmZRclp6QmxoekpVODlINEVwVjNwZ1pmMlhjN1JEdUtLZTByM1h3QlBhazJuM0tBMmYxMVhGbld1VUlHYnNsMDVCenJNTy1FQTVYVkUxTUFYVzN6MDAxd2c0OVB2dzVpanltcWt1dDNLNEk3ZVdkeldtOUVXbTZ3RlIwMEFYYlFvZXhrZ0VJTTAxRGJLZmxGZGpIOWFHc20yNXHSAboBQVVfeXFMT2NMY00xTG5aLWM4dVBDZ1Nab3R0SG1SWTU1M0htQjVVdnpDOVJVTGNYd2ZYTzdlZ3BobTc0TnFmQkdNUk50eGJON1pzZWtxQkdDaUtOVGhpX0hPTFFVam9JWnJOYU1VUWE4dXFuNG9BbVpzZTlPaldvRVVNQ3F6MTdJc3F3bkZCal9JZi1TeHBVZExzRHVzNTl4V3BuVVZ0REU4bUloUmxFM2lOd2VJRFRPYzIwUmpESEdn?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 17:39:03 GMT",
+      "category": "general"
+    },
+    {
+      "title": "'Amar Dedic mistimed a tackle. I know how much this game means to him' Newcastle United captain Dan Burn on his team-mate's red card",
+      "source": "FourFourTwo",
+      "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNbllnblFDNl8xcFFvczNDbEVDdTRtZTl0dm9Db2NOSGJNcTQxVU13SlZqTHY1M1pfc2t6djRGc2w3aHlmVmE4bkpyQWFTRjVMWTBLRExPUVJvdFdNRFlSR2tBNGwxR3RES3BPMlo5WHkycVJVTnpjaHJlTmU1TlhWZ3JablJORWM3dHNHWXhOU1pkSVVDX3VfTXhXcjU5WExjSkxNSFBYMmdRcHBEdHhFdDAzVkxZVTN1amZWam5WeFlGdVRfSExINGxBY3lxMW4tQXIwNDlKeEplSktIbzBhZHhRbVRoc0k1YjU5aC1kaHBCSG9LLXNueUkxRktQaHM?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 09:36:58 GMT",
+      "category": "general"
     },
     {
       "title": "Ref Watch: Did the ball go out of play in build up to Sunderland penalty against Newcastle?",
       "source": "Sky Sports",
       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZHlQR19qTDdNQU4wbGQ4VGw0ZHFXem9ocmkxTXRNNlQzbW1udVUtMEViUTVCV2d5SDVDeTFpRHNMYmlOb1lBTGF5TDI1U09iS2JDNUo2eDBhNEs2ajVzdUYxWkQ1M3U1RWpZTTBTTnllczk5MmxnNVJDLXA0dXp4Zmx1MVI4NUg4Y2VlWWVBMEpqQks0ZERUekhyWFozZG0wLWVwekhYTlNNWUREUENwYnJNZXowQnFocVNGZERmYnZ5ZVMwOUU3MkJn?oc=5",
       "pubDate": "Mon, 07 Dec 2026 12:01:34 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Match of the Day: Danny Murphy take on the Penalty indecent in the Sunderland v Newcastle United",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1PRVpjQjFYVHY5S2RtcmhaQjcxLW1TcU9vSXJvU3RJbFJNTGVtRGNTWTF3WlAzdW1NenFDQnNQSHBkNUlCTVlxMzZWeFJ1S2dhMjRYdkg2STRZZjVUSDJOa2wwYXpYS3cz?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 00:03:34 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Newcastle United 0-1 Sunderland Stats: Dedic Red and Hume Penalty Decide Tyne-Wear Derby",
-      "source": "Opta Analyst",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNamhxcl84emZfNjU5S1ZpR1lKNzJaMXk2bm5GZ0lBYms5dHNMZHpMQnIyYW9RUE5CdmdwbTlIX2c2WjdrU2dGOEp2cXM1TFh1QUhPcy1SbmRKd1AyU003bTBDM2JrblFpZTQ1RnhQdGJFWEU4X2ctTmhQd1hWSXE1WUFmbFViczNGWEhxLQ?oc=5",
-      "pubDate": "Sun, 06 Dec 2026 13:15:13 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Premier League highlights: Newcastle United 0-1 Sunderland",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBPNndrWVY2QlZkMFBwcjZJbWVnbmhNUXdIMFNGc21tbjNIZlFWdmZUWmtWczctLTRhNEZUelNPVmdWYWVLcS1kQmtiWF8tQTh6RVVTbHZhM2syT3JSd0dLcC1OSDB0NDlu?oc=5",
-      "pubDate": "Sun, 06 Dec 2026 20:00:18 GMT",
       "category": "general"
     },
     {
@@ -59,52 +101,10 @@
       "category": "general"
     },
     {
-      "title": "Match Report. Newcastle United 0 Sunderland 1",
-      "source": "Newcastle United",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9VYndIMmNRVm14SXdWcnI1ZjM3Qk5LdVBoR0RDTlUteEg3dkhqaDRGdHhtTFhBdnlVM0NIczNhR1JUeHpSTTh1azlNWjVKME1kN0E5YkJkX1I1bUpnbGlKeng0YWhFaFlpdGhFcElKY1NZQQ?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 06:13:37 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Latest. United to learn Emirates FA Cup third round opponents on Monday",
-      "source": "Newcastle United",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQd05ZbUQ2QjNCdEpyeFN5WE1aUnRpT1psZi1laHkyWUUtdjJNMmM5R08xNkJNdnV5RWNDc1BMWllKcVpZZUl3bi16U0V1ejFuRGQ2NDVjWnhLYThUQlpsM1BvQzAwaWxqNEU4LVIxeUhXM1h5emNHRlU1Q0tiTy1mMEVudjlxTl84MHFkVWhPbW9DSWdtZFo4RU9lTHlTUWpIWTAzWU1n?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 06:06:22 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Latest. Dan Burn extends Newcastle United stay",
-      "source": "Newcastle United",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNUG81WGdOVEhtRUtMUGJKWFNXZjFfcnU0Z2liUWJuOW82V1drLWlSMWlWZ0R2bm9JZ1RkNGpLOFR6SHZyU0J2NHY1aTZYMVh3dElnNTRhNEtrbDFydFdxWmEtU2tHdXg1cUJqZU5ZTlp0UlNWT19QZU1nejcxN2dOdERuUHU?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 11:04:49 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Match Report. Manchester City Under-18s 3 Newcastle United Under-18s 2",
-      "source": "Newcastle United",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOb2xBZkxTYmZEMDlmNnhuenNCQkQ1czFfcm1rT0phQUxQNTJaOUNVRXd4R1hjNjRhYTVMYTRMM2NWX0tRWEpTLUlyMUZBY0M0bHpCcXJXSlFmXzF6dGpWNksxTHZ5SG9RUGRxcVpmM0F4ZmpaNDlPRWRJQTRLZW43NkQ3X25PcklBdVVVX2NXbkhONENYNlphNFZrN0g?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 18:02:29 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Academy. Fraser Harper joins Weston-super-Mare on loan",
-      "source": "Newcastle United",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQ0NkdDNLZDFrNEw3ZFlLLUV3cU92dlgxaGoyT0NIZExVcnRpRnJSM2xIZDVjeFhpa0dOMUk5eW93Vkx2ak43Q1N3aFhqcGlCSDFCZEtXU2NFb3BMWHpDUWNhVjhXcmk0WFd2XzJmT0N1aHFfZjIwRW5qMzI1OTJ5ZHhQNEFpZWRldWpMYVBn?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 12:04:49 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Latest. Loan Watch: Woltemade scores in Juventus win",
-      "source": "Newcastle United",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNcFRQZVFXd3Q1MmFlek9sNDY4SFVLalN1T0plbXN5Y1U4NDRFZGZYcDcxLWt4MW1vV3hhN2UxRUlSd2xieElkeG9zWmJneHJJS1VVZV9PYTdUVGZjczFWZ0lLeTBTSVY3Z2pjSEM2cUVGVllONzBaZF96SER0SHIzSnRCNXc2cTMxU0h3?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 03:48:45 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Newcastle United v Arsenal | Premier League | 21 Nov 2026",
-      "source": "Newcastle United",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPM3JoWk9ocG4zYUJaX1ZmZHA2czYxSDhmRDJYMzhDczZubXlrRklTV3IyS0diNGtuOGMza2Y2eXRHOWhBMmRfTG03Rm5FTEhVS3QtaHZwU0xYRHhISU1UaXY3cEU3R1A5endLWUFTTVdnZWpaTl9PQ3VPdlZidHFtWGR2RkEwbkR2OExQeGllLVZHNVlxWFQxZE5kUUx5TXc3czVOcExxSkxEeHFQTFZnag?oc=5",
-      "pubDate": "Sat, 21 Nov 2026 08:00:00 GMT",
+      "title": "Newcastle 2-1 Man Utd: Mauricio Pochettino loses third league game as Harvey Barnes strikes twice",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNU1QyNHNuWTNUMmp2eG9GRnZVUG9mV1hUajNTNXI4ZWhRbGtqSERYR3NKdThRZ1pwLThuMlZLMllkVHVscjNrTXBJYmNrVElwMXhCQ2lGZEVjcmJqWEhmeENNSm1ZSkRxWUNISDBtbDV6a1pPLWxrNm9NM2RUN0RTV0JwNmtmXzBGU0ozMVlNVWxuWXJ5SmxkSEFHZ0k0WEwteTRxN1lLRC1zRGpOc0dqTDBYWGt3MUY3ZFdIRFJEUTN4bXQ0cGdrVnFEZDlTVWhscms0bTUzQmRYT3RyUFE?oc=5",
+      "pubDate": "Wed, 02 Dec 2026 08:00:00 GMT",
       "category": "general"
     }
   ],
