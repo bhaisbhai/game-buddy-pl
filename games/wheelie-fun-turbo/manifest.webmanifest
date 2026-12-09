@@ -6,7 +6,7 @@
   "start_url": "/games/wheelie-fun-turbo/?src=app",
   "scope": "/games/wheelie-fun-turbo/",
   "display": "standalone",
-  "orientation": "any",
+  "orientation": "landscape",
   "background_color": "#1a0f2b",
   "theme_color": "#1a0f2b",
   "icons": [

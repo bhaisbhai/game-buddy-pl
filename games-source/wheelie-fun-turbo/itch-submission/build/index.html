@@ -333,6 +333,17 @@ button.r2Row{cursor:pointer}
 @media (max-width:480px){#cup .btns .btn{white-space:normal;font-size:12px;padding:9px 6px 8px;min-width:0}#cup .btns{grid-template-columns:1fr 1fr}}
 #results .adOffer{display:block;margin:10px auto 2px;background:linear-gradient(#3fd17a,#1fa85a);font-size:16px;padding:10px 18px}#results .adOffer:disabled{background:#3a2a55;color:#fff;opacity:1;box-shadow:none}
 .cheatToast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:70;background:#1f1238;color:#ffd23f;border:3px solid #ffb22e;border-radius:16px;padding:14px 26px;font:400 24px Bungee,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.rotCard{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(26,15,43,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-align:center;padding:24px}
+.rotCard[hidden]{display:none}
+.rotCard .rcBox{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:320px}
+.rotCard .rcPill{font:400 13px Bungee,sans-serif;background:#ff4fd8;color:#fff;border-radius:999px;padding:5px 14px}
+.rotCard .rcPhone{width:58px;height:98px;border:5px solid #fff4df;border-radius:13px;position:relative;animation:rcTurn 2.4s ease-in-out infinite}
+.rotCard .rcPhone::after{content:'';position:absolute;left:50%;bottom:6px;width:13px;height:4px;border-radius:2px;background:#fff4df;transform:translateX(-50%)}
+@keyframes rcTurn{0%,20%{transform:rotate(0)}45%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.rotCard .rcBig{font:400 28px Bungee,sans-serif;color:#ffb22e;line-height:1.15}
+.rotCard .rcSub{font:600 17px Fredoka,sans-serif;color:#fff4df}
+.rotCard .rcQuit{margin-top:22px;background:none;border:0;color:#c9b6e4;font:600 14px Fredoka,sans-serif;text-decoration:underline;padding:8px}
+.sideHint{font:600 13px Fredoka,sans-serif;color:#c9b6e4;text-align:center;margin-top:6px}
 #ruleCard{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(20,10,40,.72);pointer-events:none}
 #ruleCard .rcIn{background:linear-gradient(160deg,#3b2363,#1f1238);border:4px solid #ffb22e;border-radius:28px;padding:28px 44px;text-align:center;color:#fff4df;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:rcFlip .55s cubic-bezier(.2,1.4,.4,1) both;min-width:min(420px,86vw)}
 #ruleCard .rcRound{font:600 18px Fredoka,sans-serif;opacity:.85}#ruleCard .rcRound b{color:#ffd23f}
@@ -13156,6 +13167,35 @@ addEventListener('keydown',e=>{if(G.state!=='party'||!e.shiftKey){if(!e.shiftKey
 if(isTouch){const noZoom=e=>e.preventDefault();['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,noZoom,{passive:false}));
   document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
   document.documentElement.style.touchAction='manipulation'; /* stops double-tap zoom without swallowing quick taps */}
+// ---- phones race sideways only: held upright, a race waits (or pauses) behind a "turn your phone" card ----
+// Phones only (small touch screens); tablets, laptops and TVs race either way. Menus work upright too.
+// Online races can't pause, so they're left alone. Mid-race, turning back sideways gives a 3-2-1 first.
+const ROT={on:false,mid:false,cd:0,iv:0};
+function rotPhone(){try{return isTouch&&Math.min(screen.width,screen.height)<600;}catch(e){return false;}}
+function rotUpright(){return innerHeight>innerWidth*1.05;}
+function rotCard(mid){let c=$('#rotCard');if(!c){document.body.insertAdjacentHTML('beforeend','<div id="rotCard" class="rotCard" hidden><div class="rcBox"><div class="rcPill">⏸ PAUSED</div><div class="rcPhone"></div><div class="rcBig"></div><div class="rcSub"></div><button class="rcQuit" type="button">Back to menu</button></div></div>');c=$('#rotCard');}
+  c.querySelector('.rcPill').hidden=!mid;c.querySelector('.rcBig').textContent=mid?'Turn back sideways':'Turn your phone sideways';c.querySelector('.rcSub').textContent=mid?'to carry on racing':'to start the race';
+  c.querySelector('.rcPhone').hidden=false;c.hidden=false;return c;}
+function rotHide(){const c=$('#rotCard');if(c)c.hidden=true;clearInterval(ROT.iv);ROT.iv=0;}
+function rotCheck(){if(!rotPhone()||G.onlineGrid)return;
+  const racing=G.state==='race'||G.state==='countdown';
+  if(rotUpright()){
+    if(racing){ROT.mid=G.raceT>0;ROT.on=true;clearInterval(ROT.iv);ROT.iv=0;G.state='paused';engineStop();for(const s of screens){const el=$('#'+s);if(el)el.hidden=true;}rotCard(ROT.mid);try{trk('rot',{k:ROT.mid?'mid':'pre'});}catch(e){}}
+    else if(ROT.on&&G.state==='paused'&&!ROT.iv)rotCard(ROT.mid);}
+  else if(ROT.on&&G.state==='paused'){
+    // turned back sideways: straight in before the start; a quick 3-2-1 mid-race
+    if(!ROT.mid){ROT.on=false;rotHide();try{trk('rot',{k:'ok'});}catch(e){}resume();return;}
+    if(ROT.iv)return;const c=rotCard(true);c.querySelector('.rcPill').hidden=true;c.querySelector('.rcPhone').hidden=true;c.querySelector('.rcSub').textContent='Back in! Get ready…';
+    let n=3;c.querySelector('.rcBig').textContent=String(n);try{trk('rot',{k:'ok'});}catch(e){}
+    ROT.iv=setInterval(()=>{if(rotUpright()){clearInterval(ROT.iv);ROT.iv=0;rotCard(true);return;}n--;if(n>0){c.querySelector('.rcBig').textContent=String(n);return;}
+      clearInterval(ROT.iv);ROT.iv=0;ROT.on=false;rotHide();if(G.state==='paused')resume();},800);}}
+addEventListener('resize',()=>setTimeout(rotCheck,60));addEventListener('orientationchange',()=>setTimeout(rotCheck,250));
+setInterval(rotCheck,400);
+// the pause menu or quitting takes over from the card
+const _quitRot=quit;quit=function(){ROT.on=false;rotHide();return _quitRot.apply(this,arguments);};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.rcQuit')){e.stopPropagation();ROT.on=false;rotHide();quit();}},true);
+// title hint, phones only
+if(rotPhone()){const row=$('#title .pickRow');if(row)row.insertAdjacentHTML('afterend','<div class="sideHint">📱 Races are played sideways</div>');}
 // ---- a brand-new player's first race: gentle and scripted (race 1 of the first cup, one player) ----
 // Three AI instead of seven; the pack starts slow and builds to a touch under normal pace; the
 // player's first item box is always a bee; one "rabbit" car stays ahead so the bee has someone to

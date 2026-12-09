@@ -70,6 +70,7 @@ td small{display:block;color:var(--mut);font-size:11px}.two{display:grid;grid-te
 <div><h2>Days since first play (sessions)</h2><div class=wrap><table><tbody>${kv(list('s|day='))}</tbody></table></div></div>
 <div><h2>Cups completed</h2><div class=wrap><table><tbody>${kv(list('cc|cup='))}</tbody></table></div></div>
 <div><h2>My Kart</h2><div class=wrap><table><tbody><tr><th>Opened</th><td>${g('mk')}</td></tr>${kv(list('buy|cat=').map(([c, v]) => ['Bought ' + c, v]))}</tbody></table></div></div>
+<div><h2>Turn sideways card (phones)</h2><div class=wrap><table><tbody><tr><th>Shown before a race</th><td>${g('rot|k=pre')}</td></tr><tr><th>Shown mid-race</th><td>${g('rot|k=mid')}</td></tr><tr><th>Turned the phone</th><td>${g('rot|k=ok')}</td></tr></tbody></table></div></div>
 <div><h2>Ads (portal builds)</h2><div class=wrap><table><tbody><tr><th>Coin offer shown</th><td>${g('ad|k=rwo')}</td></tr><tr><th>Rewarded watched</th><td>${g('ad|k=rw|r=ok')}</td></tr><tr><th>Rewarded not watched</th><td>${g('ad|k=rw|r=no')}</td></tr><tr><th>Between races</th><td>${g('ad|k=mid')}</td></tr></tbody></table></div></div>
 <div><h2>Daily bonus claimed (by streak)</h2><div class=wrap><table><tbody>${kv(list('dly|st='))}</tbody></table></div></div></div>
 <h2>Day by day</h2><div class=wrap><table><thead><tr><th>Day</th><th>Sessions</th><th>Returning</th><th>Races</th><th>Races / session</th><th>Reached 10 min</th><th>My Kart opens</th></tr></thead><tbody>${daily}</tbody></table></div>

@@ -35,7 +35,7 @@ Google requires **personal** developer accounts created after 13 November 2023 t
    | Host | `game-buddy-pl.vercel.app` |
    | Start URL | `/games/wheelie-fun-turbo/?src=app` |
    | Display mode | `Fullscreen` |
-   | Orientation | `Default` (the game supports portrait and landscape) |
+   | Orientation | `Landscape` (races are played sideways) |
    | Status bar / nav bar colour | `#1A0F2B` |
    | Splash background | `#1A0F2B` |
    | Signing key | **Create new** |

@@ -19,6 +19,7 @@ const EVENTS = {
   buy: ['cat'],                     // item bought
   dly: ['st'],                      // daily bonus claimed (streak bucket)
   se: ['races', 'mins'],            // session ended (tab hidden / closed)
+  rot: ['k'],                       // phones: 'turn sideways' card shown before (pre) / during (mid) a race, ok = turned
   ad: ['k', 'r'],                   // portal ads: k = rwo (offer shown) / rw (rewarded) / mid (between races), r = ok / no
 };
 // combinations worth splitting by device (the funnel and quit points)
