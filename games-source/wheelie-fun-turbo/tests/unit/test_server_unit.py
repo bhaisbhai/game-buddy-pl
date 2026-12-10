@@ -15,14 +15,16 @@ from fakes import FakeWS, HubDriver, wf
 # Static data and small helpers
 # ----------------------------------------------------------------------------
 class TestConstants(unittest.TestCase):
-    def test_44_unique_tracks(self):
-        self.assertEqual(len(wf.TRACK_IDS), 44)
-        self.assertEqual(len(set(wf.TRACK_IDS)), 44)
+    def test_unique_tracks(self):
+        self.assertGreaterEqual(len(wf.TRACK_IDS), 44)
+        self.assertEqual(len(set(wf.TRACK_IDS)), len(wf.TRACK_IDS))
 
-    def test_11_cups_of_4_cover_every_track_exactly_once(self):
-        self.assertEqual(len(wf.CUPS), 11)
+    def test_cups_cover_every_track_exactly_once(self):
+        self.assertGreaterEqual(len(wf.CUPS), 11)
         seen = [tid for cup in wf.CUPS for tid in cup["ids"]]
-        self.assertTrue(all(len(c["ids"]) == 4 for c in wf.CUPS))
+        # the original 11 cups have 4 tracks; the newest cup can be part-built (1-4 tracks)
+        self.assertTrue(all(len(c["ids"]) == 4 for c in wf.CUPS[:11]))
+        self.assertTrue(all(1 <= len(c["ids"]) <= 4 for c in wf.CUPS[11:]))
         self.assertEqual(sorted(seen), sorted(wf.TRACK_IDS))
 
     def test_cup_track_indices_point_at_their_ids(self):
@@ -102,7 +104,7 @@ class TestOnlineRoom(unittest.TestCase):
 
     def test_single_mode_keeps_and_clamps_track(self):
         self.assertEqual(wf.OnlineRoom("A", "p1", mode="single", track_idx=7).track_idx, 7)
-        self.assertEqual(wf.OnlineRoom("A", "p1", mode="single", track_idx=999).track_idx, 43)
+        self.assertEqual(wf.OnlineRoom("A", "p1", mode="single", track_idx=999).track_idx, len(wf.TRACK_IDS) - 1)
 
     def test_unknown_mode_means_cup_and_cup_index_clamped(self):
         r = wf.OnlineRoom("A", "p1", cup_idx=50, mode="weird")

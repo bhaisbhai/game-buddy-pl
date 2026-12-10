@@ -2157,14 +2157,18 @@ window.registerWheelieNewTracks = function (api) {
     origami:     { cat: 'tropical', diff: 2, tags: ['Glider', 'Shortcut', 'Half-Pipe'],        isNew: true },
     crystal:     { cat: 'tropical', diff: 3, tags: ['Unfenced', 'Cannon', 'Shortcut'],         isNew: true },
     coaster:     { cat: 'urban',    diff: 2, tags: ['Unfenced', 'Cannon', 'Shortcut', 'Half-Pipe'], isNew: true },
-    pizza:       { cat: 'fantasy',  diff: 2, tags: ['Shortcut', 'Half-Pipe', 'Toy-Scale'],     isNew: true }
+    pizza:       { cat: 'fantasy',  diff: 2, tags: ['Shortcut', 'Half-Pipe', 'Toy-Scale'],     isNew: true },
+
+    // Transform Cup: tracks where your kart turns into something else (defined in original_index.html)
+    jetski:      { cat: 'epic',     diff: 2, tags: ['Boat'],                                   isNew: true }
   };
 
   // 11 Clean 4-Race Cups (8 Classic Cups + 3 Brand-New Cups = 44 Tracks Total!)
   const extraCups = [
     { id: 'feast',  name: 'Turbo Feast Cup',      ids: ['splash', 'ramen', 'coaster', 'pizza'],       col: '#4a1814' },
     { id: 'neon',   name: 'Neon Groove Cup',      ids: ['vinyl', 'origami', 'clockwork', 'tokyo'],    col: '#1e1042' },
-    { id: 'summit', name: 'Starlight Summit Cup', ids: ['dogfight', 'crystal', 'mtmayhem', 'rainbow'], col: '#0c2444' }
+    { id: 'summit', name: 'Starlight Summit Cup', ids: ['dogfight', 'crystal', 'mtmayhem', 'rainbow'], col: '#0c2444' },
+    { id: 'transform', name: 'Transform Cup', ids: ['jetski'], col: '#0c3a5a' }
   ];
   for (const c of extraCups) {
     if (!CUPS.some(x => x.id === c.id)) CUPS.push(c);

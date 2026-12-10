@@ -21,7 +21,7 @@ ANCHOR = '<meta charset="utf-8">'
 # removed.
 CUP_IDS = [
     "wheeldeal", "home", "wild", "holiday", "adventure", "spooky", "everyday", "bonkers",
-    "feast", "neon", "summit",
+    "feast", "neon", "summit", "transform",
 ]
 TRACK_IDS = [
     "lava", "mumbai", "himalaya", "sky", "manteca", "streatham", "dino", "jungle", "space",

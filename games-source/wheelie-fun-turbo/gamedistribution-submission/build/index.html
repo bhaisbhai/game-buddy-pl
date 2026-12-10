@@ -3672,14 +3672,18 @@ window.registerWheelieNewTracks = function (api) {
     origami:     { cat: 'tropical', diff: 2, tags: ['Glider', 'Shortcut', 'Half-Pipe'],        isNew: true },
     crystal:     { cat: 'tropical', diff: 3, tags: ['Unfenced', 'Cannon', 'Shortcut'],         isNew: true },
     coaster:     { cat: 'urban',    diff: 2, tags: ['Unfenced', 'Cannon', 'Shortcut', 'Half-Pipe'], isNew: true },
-    pizza:       { cat: 'fantasy',  diff: 2, tags: ['Shortcut', 'Half-Pipe', 'Toy-Scale'],     isNew: true }
+    pizza:       { cat: 'fantasy',  diff: 2, tags: ['Shortcut', 'Half-Pipe', 'Toy-Scale'],     isNew: true },
+
+    // Transform Cup: tracks where your kart turns into something else (defined in original_index.html)
+    jetski:      { cat: 'epic',     diff: 2, tags: ['Boat'],                                   isNew: true }
   };
 
   // 11 Clean 4-Race Cups (8 Classic Cups + 3 Brand-New Cups = 44 Tracks Total!)
   const extraCups = [
     { id: 'feast',  name: 'Turbo Feast Cup',      ids: ['splash', 'ramen', 'coaster', 'pizza'],       col: '#4a1814' },
     { id: 'neon',   name: 'Neon Groove Cup',      ids: ['vinyl', 'origami', 'clockwork', 'tokyo'],    col: '#1e1042' },
-    { id: 'summit', name: 'Starlight Summit Cup', ids: ['dogfight', 'crystal', 'mtmayhem', 'rainbow'], col: '#0c2444' }
+    { id: 'summit', name: 'Starlight Summit Cup', ids: ['dogfight', 'crystal', 'mtmayhem', 'rainbow'], col: '#0c2444' },
+    { id: 'transform', name: 'Transform Cup', ids: ['jetski'], col: '#0c3a5a' }
   ];
   for (const c of extraCups) {
     if (!CUPS.some(x => x.id === c.id)) CUPS.push(c);
@@ -4698,6 +4702,7 @@ window.registerWheelieNewTracks = function (api) {
     'gut', 'collider', 'doomtemple', 'splash', 'dogfight',
     'rainbow', 'clockwork', 'ramen', 'tokyo', 'mtmayhem',
     'vinyl', 'origami', 'crystal', 'coaster', 'pizza',
+    'jetski',
   ];
 
   const FALLBACK_CUPS = [
@@ -4712,6 +4717,7 @@ window.registerWheelieNewTracks = function (api) {
     { id: 'feast', name: 'Turbo Feast Cup', ids: ['splash', 'ramen', 'coaster', 'pizza'], col: '#4a1814' },
     { id: 'neon', name: 'Neon Groove Cup', ids: ['vinyl', 'origami', 'clockwork', 'tokyo'], col: '#1e1042' },
     { id: 'summit', name: 'Starlight Summit Cup', ids: ['dogfight', 'crystal', 'mtmayhem', 'rainbow'], col: '#0c2444' },
+    { id: 'transform', name: 'Transform Cup', ids: ['jetski'], col: '#0c3a5a' },
   ];
 
   const hexCss = (h) => (typeof h === 'string' ? h : '#' + (h >>> 0).toString(16).padStart(6, '0'));
@@ -13164,7 +13170,7 @@ function partyName(pi){const c=CHARS[G.humans[pi]];return 'P'+(pi+1)+' · '+(c?c
 const PARTY_EASY=['beach','sky','streatham','jungle'];
 // tracks that aren't fun enough for a party night
 const PARTY_SKIP=['connecticut','supermarket'];
-const PARTY_WILD_CUPS=['feast','neon','summit'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball','jetski'];
+const PARTY_WILD_CUPS=['feast','neon','summit','transform'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball','jetski'];
 function partyTracks(){const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   const li=id=>LEVELS.findIndex(L=>L.id===id);const wild=new Set(PARTY_WILD);for(const c of CUPS)if(PARTY_WILD_CUPS.includes(c.id))for(const id of c.ids)wild.add(id);
   const easy=shuf(PARTY_EASY).slice(0,2),fin=shuf([...wild])[0];
@@ -13799,7 +13805,6 @@ if(typeof window.registerWheelieNewTracks==='function'){
   if(reg.cups&&reg.cups.length&&reg.cups!==CUPS){const cp=reg.cups.slice();CUPS.length=0;cp.forEach(c=>CUPS.push(c));}
 }
 for(const t of(typeof WF_LATE_TRACKS!=='undefined'?WF_LATE_TRACKS:[]))if(!LEVELS.some(x=>x.id===t.id))LEVELS.push(t);
-Object.assign(TRACK_META,{jetski:{cat:'epic',diff:2,tags:['Jet Ski','Boat'],isNew:true}});
 if(typeof window.registerWheelieV2==='function'){
   window.WFV2=window.registerWheelieV2(WF_API_BRIDGE);
 }

@@ -1491,7 +1491,6 @@ if(typeof window.registerWheelieNewTracks==='function'){
   if(reg.cups&&reg.cups.length&&reg.cups!==CUPS){const cp=reg.cups.slice();CUPS.length=0;cp.forEach(c=>CUPS.push(c));}
 }
 for(const t of(typeof WF_LATE_TRACKS!=='undefined'?WF_LATE_TRACKS:[]))if(!LEVELS.some(x=>x.id===t.id))LEVELS.push(t);
-Object.assign(TRACK_META,{jetski:{cat:'epic',diff:2,tags:['Jet Ski','Boat'],isNew:true}});
 if(typeof window.registerWheelieV2==='function'){
   window.WFV2=window.registerWheelieV2(WF_API_BRIDGE);
 }

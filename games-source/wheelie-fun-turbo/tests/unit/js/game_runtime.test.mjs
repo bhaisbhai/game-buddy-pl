@@ -113,5 +113,5 @@ live('every track has a name and a valid lap count (missing = default 3)', async
 
 live('online client sees the game data, not its fallbacks', async () => {
   const n = await evaluate('__tiki.ev("LEVELS.length")');
-  assert.equal(n, 44);
+  assert.equal(n, serverData().tracks.length);
 });

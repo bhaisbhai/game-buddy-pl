@@ -62,12 +62,13 @@ describe('helpers', () => {
     T.setApi(null);
     assert.equal(T.getTrackIdxForCup(0, 0), T.FALLBACK_TRACK_IDS.indexOf('beach'));
     assert.equal(T.getTrackIdxForCup(10, 3), T.FALLBACK_TRACK_IDS.indexOf('rainbow'));
-    assert.equal(T.getTrackIdxForCup(99, 99), T.FALLBACK_TRACK_IDS.indexOf('rainbow'), 'out-of-range is clamped');
+    const lastCup = T.FALLBACK_CUPS[T.FALLBACK_CUPS.length - 1];
+    assert.equal(T.getTrackIdxForCup(99, 99), T.FALLBACK_TRACK_IDS.indexOf(lastCup.ids[lastCup.ids.length - 1]), 'out-of-range is clamped');
   });
 
-  test('fallback cups cover all 44 fallback tracks exactly once', () => {
+  test('fallback cups cover every fallback track exactly once', () => {
     const ids = T.FALLBACK_CUPS.flatMap((c) => c.ids);
-    assert.equal(T.FALLBACK_TRACK_IDS.length, 44);
+    assert.ok(T.FALLBACK_TRACK_IDS.length >= 44);
     assert.deepEqual([...ids].sort(), [...T.FALLBACK_TRACK_IDS].sort());
   });
 });
