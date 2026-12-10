@@ -29,7 +29,7 @@ TRACK_IDS = [
     "glider", "random", "cookie", "seasons", "circus", "cats", "scary", "supermarket",
     "pumpkins", "connecticut", "farm", "gut", "collider", "doomtemple", "splash", "dogfight",
     "rainbow", "clockwork", "ramen", "tokyo", "mtmayhem", "vinyl", "origami", "crystal",
-    "coaster", "pizza",
+    "coaster", "pizza", "jetski",
 ]
 FIXED_KEYS = [
     "wheeliefun.unlockedCups", "wheeliefun.diff", "wheeliefun.cc", "wheeliefun.items",

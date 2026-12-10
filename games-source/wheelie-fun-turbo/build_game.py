@@ -844,8 +844,9 @@ function phoneConnect(){if(PL.ws||PL.peer)return;
   if(!k.onGround&&!k.hopping)yaw*=k.glide?.8*(k.airTurnMult||1):.38;
   const surf=k.sunT>0||k.ch.fly?0:k.onGround?(k.rainT>0&&SURF[k.idx]===0?1:SURF[k.idx]===3?1:SURF[k.idx]):0;if(surf===2)yaw*=.82;
   if(k.spinT>0)yaw=0;
+  yaw*=(k.yawMul||1);
   k.heading+=yaw*dt;
-  const grip=(k.driftDir?(surf===2?1.6:surf===1?2.0:3.2)*(k.insideDrift?1.45:1)*(k.antiGrav?1.25:1):(k.onGround?(surf===2?2.1:surf===1?5.5:9.5)*(k.antiGrav?1.2:1):(k.glide?3.5:1.2)));
+  const grip=(k.driftDir?(surf===2?1.6:surf===1?2.0:3.2)*(k.insideDrift?1.45:1)*(k.antiGrav?1.25:1):(k.onGround?(surf===2?2.1:surf===1?5.5:9.5)*(k.antiGrav?1.2:1):(k.glide?3.5:1.2)))*(k.gripMul||1); // gripMul / yawMul: per-track handling (jet skis slide, sleds carve)
   k.moveAng+=adiff(k.moveAng,k.heading)*Math.min(1,grip*dt);
   if(k.speed<0)k.moveAng=k.heading;
   k.x+=Math.sin(k.moveAng)*k.speed*dt;k.z+=Math.cos(k.moveAng)*k.speed*dt;
@@ -1489,6 +1490,8 @@ if(typeof window.registerWheelieNewTracks==='function'){
   if(reg.categories)TRACK_CATS=reg.categories;
   if(reg.cups&&reg.cups.length&&reg.cups!==CUPS){const cp=reg.cups.slice();CUPS.length=0;cp.forEach(c=>CUPS.push(c));}
 }
+for(const t of(typeof WF_LATE_TRACKS!=='undefined'?WF_LATE_TRACKS:[]))if(!LEVELS.some(x=>x.id===t.id))LEVELS.push(t);
+Object.assign(TRACK_META,{jetski:{cat:'epic',diff:2,tags:['Jet Ski','Boat'],isNew:true}});
 if(typeof window.registerWheelieV2==='function'){
   window.WFV2=window.registerWheelieV2(WF_API_BRIDGE);
 }

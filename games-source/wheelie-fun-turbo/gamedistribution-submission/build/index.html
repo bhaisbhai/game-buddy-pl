@@ -10909,6 +10909,84 @@ LEVELS.push(
     shoulder:i=>Math.floor(i/7)%2?C(0xb8704a):C(0xa8643e),skirt:{bottom:()=>-42,color:i=>Math.floor(i/5)%2?C(0xa85a3a):C(0x944e32)},fence:{h:1.3,color:i=>Math.floor(i/4)%2?C(0xff8a1a):C(0x2a6fdb)},gapFace:0x7a3e26,
     arch:{bg:'#2a6fdb',fg:'#ffffff',edge:'#ff8a1a',text:'DOGFIGHT CANYON',post:0xa85a3a,stripe:0xffd21f,cap:0xff8a1a}}});
 Object.assign(FEAT,{splash:{pipe:[[.09,.16,0,12],[.21,.29,'out',9]],kick:[[.7,2.6]]},dogfight:{narrow:[[.86,.92,.6]]}});
+// ================= Jet Ski Rapids: the whole race is on a river, and every kart is a jet ski =================
+// Handling: looser grip (you slide through turns), sharper steering, wave kickers for jumps.
+// Wakes: sit 8-26 units behind someone, in line with them, and their wake pulls you along (WAKE BOOST);
+// tuck in closer than that and their spray soaks you, so you wobble and lose a little speed.
+const jetHullG=build([[rbox(3.4,1.3,8.6,.55),0xffffff,M(0,.35,.2)],[SPH(1.75,12,8),0xffffff,M(0,.35,4.4,0,0,0,1,.5,1.3)],
+  [new THREE.BoxGeometry(3.6,.32,8.8),0xff4f6a,M(0,1.02,.2)],[new THREE.BoxGeometry(2.2,.5,3.6),0x1a0f2b,M(0,1.3,-1.4)],
+  [new THREE.CylinderGeometry(.16,.16,3.6,8),0x2a2a2a,M(0,2.5,2.4,0,0,Math.PI/2)],[new THREE.BoxGeometry(.5,1.4,.5),0x2a2a2a,M(0,1.8,2.4)],
+  [new THREE.BoxGeometry(1.2,.6,.6),0xffd21f,M(0,.6,-4.3)]],0,true);
+function jetVisual(dt,t){for(const k of G.karts){const v=k.v;if(!v)continue;k.boatS=toward(k.boatS||0,k.boat?1:0,dt*5);const s=k.boatS;
+  if(s>.01||v.jetHull){const h=attach(k,'jetHull',jetHullG,vcPhong,[0,-.2,0]);h.visible=s>.01;h.scale.setScalar(Math.max(.01,s));
+    h.position.y=-.2+Math.sin(t*3.1+k.seed*3)*.18*s;h.rotation.z=Math.sin(t*2.3+k.seed)*.05*s;}
+  for(const w of v.wheels)w.w.visible=s<.5;
+  // rooster-tail spray and side spray
+  if(k.boat&&Math.abs(k.speed)>12&&R()<.9){const sx=Math.sin(k.heading),cx=Math.cos(k.heading);
+    FX.emit(k.x-sx*5,k.y+.6,k.z-cx*5,-sx*6+rr(-1,1),rr(5,9),-cx*6+rr(-1,1),.5,rr(.7,1.2),.85,.95,1,.9,12);
+    for(const sd of[-1,1])if(R()<.5)FX.emit(k.x+cx*1.8*sd,k.y+.3,k.z-sx*1.8*sd,cx*5*sd+rr(-1,1),rr(2,4),-sx*5*sd+rr(-1,1),.4,rr(.5,.9),.8,.93,1,.8,9);}}}
+function jetKartTick(k,dt,gas,brake){boatTick(k,dt,gas,brake);
+  if(!k.boat){k.gripMul=1;k.yawMul=1;return;}
+  k.gripMul=.42;k.yawMul=1.18;
+  if(k.spinT>0||k.respawnT>0||!k.onGround)return;
+  const fx=Math.sin(k.heading),fz=Math.cos(k.heading);let wake=false,spray=false;
+  for(const q of G.karts){if(q===k||!q.boat||q.respawnT>0)continue;
+    const dx=q.x-k.x,dz=q.z-k.z,ahead=dx*fx+dz*fz,side=Math.abs(dx*fz-dz*fx);
+    if(ahead>8&&ahead<26&&side<4.2)wake=true;else if(ahead>1.5&&ahead<=8&&side<3.2)spray=true;}
+  if(spray){k.wakeT=0;k.heading+=Math.sin(G.time*19+k.seed*5)*.9*dt;k.speed*=1-.25*dt;
+    if(k.human&&!(k.sprayMsgT>0)){say(k.pi,'SOAKED!',.6);k.sprayMsgT=3;}}
+  else if(wake){k.wakeT=(k.wakeT||0)+dt;k.speed=Math.min(k.maxS*1.16,k.speed+(9+Math.min(8,k.wakeT*6))*dt);
+    if(R()<.5)FX.emit(k.x+rr(-1.5,1.5),k.y+.4,k.z+rr(-1.5,1.5),rr(-1,1),rr(1,3),rr(-1,1),.35,.5,.7,.95,1,.8,6);
+    if(k.human&&k.wakeT>.5&&!(k.wakeMsgT>0)){say(k.pi,'WAKE BOOST!',.7);k.wakeMsgT=4;}}
+  else k.wakeT=0;
+  if(k.sprayMsgT>0)k.sprayMsgT-=dt;if(k.wakeMsgT>0)k.wakeMsgT-=dt;}
+function buildJetski(L){
+  const ctr=trackCentre();LR.center=ctr;LR.orbitR=480;LR.titleH=130;LR.look=new THREE.Vector3(ctr.x,10,ctr.y);LR.sunAt=new THREE.Vector3(ctr.x,0,ctr.y);LR.dust=()=>[.8,.93,1];
+  const grass=ltex(256,256,(x,w,h)=>{x.fillStyle='#4f9a3e';x.fillRect(0,0,w,h);const r2=rng(31);for(let k=0;k<2500;k++){x.fillStyle=['rgba(80,170,60,.5)','rgba(50,120,40,.5)'][k%2];x.fillRect(r2()*w,r2()*h,2,3);}},true);grass.repeat.set(70,70);
+  {const g=addL(new THREE.Mesh(new THREE.PlaneGeometry(6000,6000).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:grass})));g.position.set(ctr.x,-1.6,ctr.y);g.receiveShadow=true;}
+  // the river: moving water over the racing line and out to the banks either side
+  const riv=ltex(128,256,(x,w,h)=>{x.fillStyle='#1c86c4';x.fillRect(0,0,w,h);x.strokeStyle='rgba(200,240,255,.5)';x.lineWidth=2;
+    const r2=rng(7);for(let k=0;k<26;k++){const y=r2()*h,x0=r2()*w;x.beginPath();x.moveTo(x0,y);x.bezierCurveTo(x0+12,y+6,x0+26,y-6,x0+40,y+2);x.stroke();}},true);riv.repeat.set(1,1);
+  const water=new THREE.MeshStandardMaterial({map:riv,roughness:.06,metalness:.3,envMap,envMapIntensity:1.3,transparent:true,opacity:.92});
+  addL(new THREE.Mesh(ribbon(-(ROAD+CURB+3),ROAD+CURB+3,.14,()=>C(0xffffff),10,i=>!GAP[i]),water));
+  for(const sd of[-1,1])addL(new THREE.Mesh(ribbon(sd<0?-(WALL+46):WALL+.5,sd<0?-(WALL+.5):WALL+46,-.3,()=>C(0xffffff),16),water));
+  // sandy banks, then rocky canyon walls
+  const sandM=new THREE.MeshLambertMaterial({color:0xe6cf96});
+  for(const sd of[-1,1])addL(new THREE.Mesh(ribbon(sd<0?-(WALL+70):WALL+44,sd<0?-(WALL+44):WALL+70,-.1,()=>C(0xffffff),18),sandM));
+  {const rockG=new THREE.DodecahedronGeometry(1,0);const im=addL(new THREE.InstancedMesh(rockG,new THREE.MeshLambertMaterial({color:0x9a8a78}),260));let n=0;
+    for(let i=0;i<N&&n<260;i+=Math.max(4,Math.round(14/SP)))for(const sd of[-1,1]){if(R()<.35)continue;const l=sd*(WALL+rr(72,110)),p=edge(i,l,0),s=rr(8,22);
+      im.setMatrixAt(n++,M(p[0],-1.5+s*.35,p[2],R()*3,R()*6,R()*3,s,s*rr(.7,1.6),s));if(n>=260)break;}im.count=n;im.castShadow=true;}
+  // pine trees up on the canyon rim
+  {const parts=[[new THREE.CylinderGeometry(.5,.7,4,6),0x6a4a2a,M(0,2,0)],[new THREE.ConeGeometry(4,8,8),0x2f6b3a,M(0,7,0)],[new THREE.ConeGeometry(3,6,8),0x3a7d45,M(0,10.5,0)]];
+    const im=addL(new THREE.InstancedMesh(build(parts,.04,true),new THREE.MeshLambertMaterial({vertexColors:true}),160));let n=0;
+    for(let t=0;t<6000&&n<160;t++){const a=R()*6.28,r=Math.sqrt(R())*900;const x=ctr.x+Math.cos(a)*r,z=ctr.y+Math.sin(a)*r;if(!placeOK(x,z,120))continue;im.setMatrixAt(n++,M(x,-1.6,z,0,R()*6,0,rr(1,1.7)));}im.count=n;}
+  // rocks poking out of the water beside the racing line (scenery, outside the walls)
+  {const im=addL(new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1,0),new THREE.MeshStandardMaterial({color:0x6f6a64,roughness:.9}),70));let n=0;
+    for(let i=0;i<N&&n<70;i+=Math.round(40/SP)){const sd=R()<.5?-1:1;const p=edge(i,sd*(WALL+rr(6,30)),0);const s=rr(2,5);im.setMatrixAt(n++,M(p[0],-.4,p[2],R()*3,R()*6,0,s,s*.7,s));}im.count=n;}
+  // big waterfall pouring into the river near the start
+  const fall=ltex(64,256,(x,w,h)=>{x.fillStyle='#bfe8ff';x.fillRect(0,0,w,h);x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=3;for(let k=0;k<14;k++){x.beginPath();const xx=k*w/14+2;x.moveTo(xx,0);x.lineTo(xx+3,h);x.stroke();}},true);
+  const fi=wrapI(Math.floor(.03*N)),fp=edge(fi,-(WALL+64),0);
+  {const cliff=addL(new THREE.Mesh(new THREE.BoxGeometry(80,70,30),new THREE.MeshLambertMaterial({color:0x8a7a68})));cliff.position.set(fp[0],34,fp[2]);cliff.rotation.y=TA[fi];
+   const fw=addL(new THREE.Mesh(new THREE.PlaneGeometry(34,68),new THREE.MeshBasicMaterial({map:fall,transparent:true,opacity:.9})));fw.position.set(fp[0]+Math.cos(TA[fi])*16,33,fp[2]-Math.sin(TA[fi])*16);fw.rotation.y=TA[fi]+Math.PI/2;LR.fallP=fw.position;}
+  // white-water foam at every wave kicker
+  const foamM=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.55,depthWrite:false});
+  for(const[f]of(FEAT.jetski.kick||[])){const i0=Math.floor(f*N);addL(new THREE.Mesh(ribbon(-ROAD,ROAD,.2,()=>C(0xffffff),4,i=>{const d=wrapI(i-i0);return d<14||d>N-6;}),foamM));}
+  LR.kartTick=jetKartTick;
+  LR.update=(dt,t)=>{riv.offset.y-=dt*.35;fall.offset.y+=dt*1.6;jetVisual(dt,t);
+    if(LR.fallP&&R()<.7)SMOKE.emit(LR.fallP.x+rr(-14,14),2,LR.fallP.z+rr(-6,6),rr(-2,2),rr(3,7),rr(-2,2),2,rr(5,10),.9,1,1,.35,-.2,.2,1.4);};
+  LR.fin={msg:'WHITE WATER! FINAL LAP',atmo:{sky:[0x2a5ab8,0x7ac0ff,0xdff4ff],bg:0x9fd4ff,hemi:.85,light:.9}};}
+// tracks added after the original 44 are queued here and appended once the newer tracks have registered, so
+// every existing track keeps its place in LEVELS (saved cup runs and ghosts store track positions)
+const WF_LATE_TRACKS=[
+ {id:'jetski',name:'Jet Ski Rapids',tag:'A wild river race where every kart is a jet ski. Slide through the bends, launch off the wave kickers, ride a rival\'s wake for a boost, and swerve to soak whoever is tailgating you.',mech:'Jet skis all race + wake boost + spray',champ:'River Royalty!',fallMsg:'WIPEOUT!',fall:'cloud',S:1.6,
+  RAW:[[0,0,8],[100,-15,8],[190,10,8],[250,80,7],[240,170,6],[170,220,6],[90,200,6],[40,250,6],[-40,270,6],[-120,240,6],[-170,170,7],[-150,100,7],[-210,40,8],[-190,-40,8],[-110,-60,8],[-50,-30,8]],
+  surf:[[0,1,3]],gaps(){return[fgap(.62,26,{rampH:3.4})];},boxF:[.08,.3,.52,.76,.92],pads:[[.16,0],[.4,-5],[.44,5],[.84,0]],
+  coinF:[[.05,-5,5],[.25,0,0],[.47,-6,6],[.7,4,-4],[.9,-4,4]],build:buildJetski,music:'country',ui:['#1c86c4','#ffd21f','#ff4f6a'],
+  atmo:{bg:0x9fd4ff,fog:[0xbfe4ff,500,2300],sky:[0x2a7ad8,0x8ad0ff,0xeaf8ff],sunCol:[1,.96,.88],sun:[.4,.8,.35],stars:0,hemi:[0xeaf8ff,0x4a8a4a,.85],light:[0xfff4e0,1],fill:[0x9fd8ff,.3],env:{top:'#2a7ad8',mid:'#8ad0ff',hor:'#eaf8ff',ground:'#4f9a3e'}},
+  theme:{roadBase:'#1c86c4',speck:spk(170,215,[-10,0,10]),edgeLine:'#ffffff',centre:'#bfefff',roadAlt:0xe8f8ff,curb:[0xffffff,0xff7a1a],
+    shoulder:()=>C(0x1c86c4),skirt:{bottom:()=>-1.6,color:i=>Math.floor(i/5)%2?C(0x2a6f9a):C(0x235f86)},fence:{h:1.1,color:i=>Math.floor(i/3)%2?C(0xff7a1a):C(0xffffff)},gapFace:0x6f6a64,
+    arch:{bg:'#1c86c4',fg:'#ffffff',edge:'#ffd21f',text:'JET SKI RAPIDS',post:0xff7a1a,stripe:0xffffff,cap:0xffd21f}}}];
+Object.assign(FEAT,{jetski:{kick:[[.2,2.6],[.47,2.8],[.73,2.6]]}});
 // ================= race setup =================
 function setupRace(){
   for(const k of G.karts)scene.remove(k.v.root);G.karts=[];
@@ -11073,8 +11151,9 @@ function updateKart(k,inp,dt){
   if(!k.onGround&&!k.hopping)yaw*=k.glide?.8*(k.airTurnMult||1):.38;
   const surf=k.sunT>0||k.ch.fly?0:k.onGround?(k.rainT>0&&SURF[k.idx]===0?1:SURF[k.idx]===3?1:SURF[k.idx]):0;if(surf===2)yaw*=.82;
   if(k.spinT>0)yaw=0;
+  yaw*=(k.yawMul||1);
   k.heading+=yaw*dt;
-  const grip=(k.driftDir?(surf===2?1.6:surf===1?2.0:3.2)*(k.insideDrift?1.45:1)*(k.antiGrav?1.25:1):(k.onGround?(surf===2?2.1:surf===1?5.5:9.5)*(k.antiGrav?1.2:1):(k.glide?3.5:1.2)));
+  const grip=(k.driftDir?(surf===2?1.6:surf===1?2.0:3.2)*(k.insideDrift?1.45:1)*(k.antiGrav?1.25:1):(k.onGround?(surf===2?2.1:surf===1?5.5:9.5)*(k.antiGrav?1.2:1):(k.glide?3.5:1.2)))*(k.gripMul||1); // gripMul / yawMul: per-track handling (jet skis slide, sleds carve)
   k.moveAng+=adiff(k.moveAng,k.heading)*Math.min(1,grip*dt);
   if(k.speed<0)k.moveAng=k.heading;
   k.x+=Math.sin(k.moveAng)*k.speed*dt;k.z+=Math.cos(k.moveAng)*k.speed*dt;
@@ -13085,7 +13164,7 @@ function partyName(pi){const c=CHARS[G.humans[pi]];return 'P'+(pi+1)+' · '+(c?c
 const PARTY_EASY=['beach','sky','streatham','jungle'];
 // tracks that aren't fun enough for a party night
 const PARTY_SKIP=['connecticut','supermarket'];
-const PARTY_WILD_CUPS=['feast','neon','summit'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball'];
+const PARTY_WILD_CUPS=['feast','neon','summit'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball','jetski'];
 function partyTracks(){const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   const li=id=>LEVELS.findIndex(L=>L.id===id);const wild=new Set(PARTY_WILD);for(const c of CUPS)if(PARTY_WILD_CUPS.includes(c.id))for(const id of c.ids)wild.add(id);
   const easy=shuf(PARTY_EASY).slice(0,2),fin=shuf([...wild])[0];
@@ -13719,6 +13798,8 @@ if(typeof window.registerWheelieNewTracks==='function'){
   if(reg.categories)TRACK_CATS=reg.categories;
   if(reg.cups&&reg.cups.length&&reg.cups!==CUPS){const cp=reg.cups.slice();CUPS.length=0;cp.forEach(c=>CUPS.push(c));}
 }
+for(const t of(typeof WF_LATE_TRACKS!=='undefined'?WF_LATE_TRACKS:[]))if(!LEVELS.some(x=>x.id===t.id))LEVELS.push(t);
+Object.assign(TRACK_META,{jetski:{cat:'epic',diff:2,tags:['Jet Ski','Boat'],isNew:true}});
 if(typeof window.registerWheelieV2==='function'){
   window.WFV2=window.registerWheelieV2(WF_API_BRIDGE);
 }
