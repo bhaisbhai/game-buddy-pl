@@ -1627,7 +1627,7 @@ function computeTrack(L){
   for(let i=0;i<N;i++)CURV[i]=adiff(TA[i],TA[(i+30)%N]);
   DIST[0]=0;for(let i=1;i<N;i++)DIST[i]=DIST[i-1]+TP[i].distanceTo(TP[i-1]);
   GAPS=[];
-  for(const r of L.gaps()){const g={s:wrapI(r.s),e:wrapI(r.e),glide:!!r.glide,rampN:Math.round((r.rampLen||28)/SP),rampH:r.rampH==null?4.2:r.rampH};
+  for(const r of L.gaps()){const g={s:wrapI(r.s),e:wrapI(r.e),glide:!!r.glide,drop:!!r.drop,rampN:Math.round((r.rampLen||28)/SP),rampH:r.rampH==null?4.2:r.rampH};
     for(let i=r.s;i<=r.e;i++)GAP[wrapI(i)]=1;
     g.lip=wrapI(g.s-1);g.pad=wrapI(g.s-Math.round((r.padD||85)/SP));
     for(let j=1;j<=g.rampN;j++){const i=wrapI(g.s-j);H[i]+=g.rampH*Math.pow(1-j/g.rampN,1.5);}
@@ -4741,6 +4741,83 @@ WF_LATE_TRACKS.push(
     fence:{h:1.2,color:i=>Math.floor(i/3)%2?C(0xff7a1a):C(0xffffff)},gapFace:0x6f6a64,
     arch:{bg:'#ff7a1a',fg:'#ffffff',edge:'#1c86c4',text:'TRANSFORMER TRACK',post:0x4a4a58,stripe:0xffd21f,cap:0x1c86c4}}});
 Object.assign(FEAT,{transformer:{kick:[[.42,2.6],[.78,2.8],[.88,3]]}});
+// ================= The Drop: one run down three levels of a city =================
+// Start on the skyscraper roofs (hop between towers), take the big drop onto the multi-storey car park, wind
+// down its ramps, burst out the side and drop to the street, then race to the finish. One-way like Avalanche
+// Run: the climb back up is an undriven gap and everyone starts on the roof already on their one lap.
+const DROP_SEC={roof:[.09,.392],park:[.392,.655]};
+function dropGaps(L){
+  let s1=0,hy=-1e9;for(let i=0;i<Math.floor(N/3);i++)if(TP[i].y>hy+.01){hy=TP[i].y;s1=i;}
+  L.startIdx=wrapI(s1+Math.round(6/SP));
+  return[{s:Math.floor(.035*N),e:wrapI(s1-Math.round(2/SP)),rampH:0,lift:true},
+    fgap(.205,24,{rampH:2.6}),fgap(.298,24,{rampH:2.6}),fgap(.372,34,{rampH:3.4,drop:true}),fgap(.636,30,{rampH:3.2,drop:true})];}
+// the two big drops: anyone in the air over one keeps launch speed, so a bump at the edge doesn't drop you in the gap
+function dropKartTick(k){if(!k.onGround&&GAP[k.idx]&&k.respawnT<=0){const g=GAPS.find(g=>g.drop&&wrapI(k.idx-g.s)<=wrapI(g.e-g.s));if(g)k.speed=Math.max(k.speed,k.maxS*.95);}}
+function buildDrop(L){
+  const ctr=trackCentre();LR.center=ctr;LR.orbitR=560;LR.titleH=200;LR.look=new THREE.Vector3(ctr.x,50,ctr.y);LR.sunAt=new THREE.Vector3(ctr.x,0,ctr.y);LR.dust=()=>[.7,.7,.72];
+  const inSec=(s,i)=>{const f=i/N;return f>=s[0]&&f<s[1];};
+  const pave=ltex(128,128,(x,w,h)=>{x.fillStyle='#6a6e74';x.fillRect(0,0,w,h);x.strokeStyle='rgba(40,40,50,.4)';x.lineWidth=2;for(let k=0;k<=w;k+=32){x.beginPath();x.moveTo(k,0);x.lineTo(k,h);x.stroke();x.beginPath();x.moveTo(0,k);x.lineTo(w,k);x.stroke();}},true);pave.repeat.set(120,120);
+  {const g=addL(new THREE.Mesh(new THREE.PlaneGeometry(7000,7000).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:pave})));g.position.set(ctr.x,-1.6,ctr.y);g.receiveShadow=true;}
+  // window texture for towers and buildings
+  const winT=(base,lit,seed)=>ltex(64,128,(x,w,h)=>{x.fillStyle=base;x.fillRect(0,0,w,h);const r2=rng(seed);for(let yy=6;yy<h;yy+=14)for(let xx=5;xx<w;xx+=14){x.fillStyle=r2()<.35?lit:'rgba(20,30,50,.75)';x.fillRect(xx,yy,9,9);}},true);
+  // a solid block under a stretch of road (towers under the roofs, the car park under its decks)
+  const under=(s,mat,pad,top)=>{const pts=[];for(let i=Math.floor(s[0]*N);i<Math.floor(s[1]*N);i+=Math.max(1,Math.round(10/SP)))if(!GAP[wrapI(i)])pts.push(wrapI(i));
+    const im=addL(new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat,pts.length));let n=0;
+    for(const i of pts){const h=H[i]+top+1.6;im.setMatrixAt(n++,M(TP[i].x,-1.6+h/2,TP[i].z,0,TA[i],0,(WALL+pad)*2,h,12));}im.count=n;im.castShadow=true;im.receiveShadow=true;return im;};
+  const towerT=winT('#3a5a8a','#ffe8a0',5);towerT.repeat.set(3,10);
+  under(DROP_SEC.roof,new THREE.MeshLambertMaterial({map:towerT}),14,-.6);
+  const parkT=ltex(64,64,(x,w,h)=>{x.fillStyle='#b8b4ac';x.fillRect(0,0,w,h);x.fillStyle='#3a3a40';x.fillRect(0,18,w,30);x.fillStyle='#ffd21f';x.fillRect(0,46,w,4);for(let k=4;k<w;k+=20){x.fillStyle='#a8a49c';x.fillRect(k,18,5,30);}},true);parkT.repeat.set(4,4);
+  under(DROP_SEC.park,new THREE.MeshLambertMaterial({map:parkT}),20,-.6);
+  // roof tops: a helipad at the start, air-con units, water tanks and blinking masts beside the road
+  const sI=L.startIdx||Math.floor(.1*N);
+  {const hp=ltex(128,128,(x,w,h)=>{x.fillStyle='#2a2a30';x.fillRect(0,0,w,h);x.strokeStyle='#ffd21f';x.lineWidth=8;x.beginPath();x.arc(64,64,52,0,6.28);x.stroke();x.fillStyle='#ffffff';x.font='bold 70px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('H',64,68);});
+    const p=edge(wrapI(sI+Math.round(30/SP)),-(WALL+8),.15);const m=addL(new THREE.Mesh(new THREE.CircleGeometry(7,28).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:hp})));m.position.set(p[0],p[1],p[2]);m.rotation.y=TA[wrapI(sI)];}
+  {const acG=build([[new THREE.BoxGeometry(4,2.4,3),0xc8ccd4,M(0,1.2,0)],[new THREE.CylinderGeometry(1.1,1.1,.3,12),0x555a66,M(0,2.5,0)]],0,true);
+   const tankG=build([[new THREE.CylinderGeometry(2.6,2.6,5,12),0x8a5a36,M(0,6,0)],[new THREE.ConeGeometry(3,2,12),0x6a4426,M(0,9.5,0)],[new THREE.BoxGeometry(.4,4,.4),0x444444,M(-1.8,2,-1.8)],[new THREE.BoxGeometry(.4,4,.4),0x444444,M(1.8,2,1.8)],[new THREE.BoxGeometry(.4,4,.4),0x444444,M(-1.8,2,1.8)],[new THREE.BoxGeometry(.4,4,.4),0x444444,M(1.8,2,-1.8)]],0,true);
+   LR.masts=[];let n=0;for(let i=Math.floor(DROP_SEC.roof[0]*N);i<Math.floor(DROP_SEC.roof[1]*N);i+=Math.round(16/SP)){const ii=wrapI(i);if(GAP[ii])continue;const sd=n%2?1:-1;n++;
+     const p=edge(ii,sd*(WALL+rr(4,10)),0);const m=addL(new THREE.Mesh(n%3?acG:tankG,vcPhong));m.position.set(p[0],p[1]-.3,p[2]);m.rotation.y=TA[ii];
+     if(n%4===0){const q=edge(ii,-sd*(WALL+9),0);const mast=addL(new THREE.Mesh(new THREE.CylinderGeometry(.25,.4,16,6),new THREE.MeshLambertMaterial({color:0x888888})));mast.position.set(q[0],q[1]+8,q[2]);
+       const bl=addL(new THREE.Mesh(SPH(.7,8,6),new THREE.MeshBasicMaterial({color:0xff2020})));bl.position.set(q[0],q[1]+16.4,q[2]);LR.masts.push(bl);}}}
+  // the car park: concrete deck over the road, pillars and parked cars in the bays beside it
+  {const deckT=ltex(64,128,(x,w,h)=>{x.fillStyle='#6e6a66';x.fillRect(0,0,w,h);const r2=rng(29);for(let k=0;k<300;k++){x.fillStyle='rgba(40,40,44,.25)';x.fillRect(r2()*w,r2()*h,2,2);}x.fillStyle='#ffffff';x.fillRect(w/2-2,10,4,44);x.fillRect(w/2-2,74,4,44);},true);
+   addL(new THREE.Mesh(ribbon(-ROAD+1,ROAD-1,.1,()=>C(0xffffff),12,i=>inSec(DROP_SEC.park,i)&&!GAP[i]),new THREE.MeshLambertMaterial({map:deckT})));}
+  {const carG=build([[rbox(4.2,1.6,8,.4),0xffffff,M(0,1.2,0)],[rbox(3.6,1.4,4.4,.4),0xffffff,M(0,2.6,-.4)],[new THREE.BoxGeometry(3.4,1,4),0x223344,M(0,2.7,-.4)]],0,true);
+   const cols=[0xe8343a,0x2a6fdb,0xffd21f,0x26c07a,0xffffff,0x9a5ae8,0xff7a1a];const pillarM=new THREE.MeshLambertMaterial({color:0x8a8680});let n=0;
+   for(let i=Math.floor(DROP_SEC.park[0]*N)+Math.round(8/SP);i<Math.floor(DROP_SEC.park[1]*N);i+=Math.round(9/SP)){const ii=wrapI(i);if(GAP[ii])continue;n++;
+     for(const sd of[-1,1]){if(R()<.3)continue;const p=edge(ii,sd*(WALL+8),0);const c=addL(new THREE.Mesh(carG,glossy(cols[(n*3+(sd>0?1:0))%cols.length])));c.position.set(p[0],p[1]-.2,p[2]);c.rotation.y=TA[ii]+Math.PI/2*sd;}
+     if(n%3===0)for(const sd of[-1,1]){const p=edge(ii,sd*(WALL+2.5),0);const pl=addL(new THREE.Mesh(new THREE.BoxGeometry(1.6,9,1.6),pillarM));pl.position.set(p[0],p[1]+4.5,p[2]);}}
+   // a big "P" sign on the car park roof
+   const pT=ltex(128,128,(x,w,h)=>{x.fillStyle='#2a6fdb';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 100px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('P',64,70);});
+   const pi=wrapI(Math.floor(lerp(DROP_SEC.park[0],DROP_SEC.park[1],.35)*N)),pp=edge(pi,WALL+16,0);const sg=addL(new THREE.Mesh(new THREE.BoxGeometry(12,12,1),new THREE.MeshLambertMaterial({map:pT})));sg.position.set(pp[0],pp[1]+14,pp[2]);sg.rotation.y=TA[pi]+Math.PI/2;}
+  // the street: buildings both sides, lamp posts, a zebra crossing at the finish
+  {const bT=[winT('#c86a4a','#ffe8a0',11),winT('#e8dcc4','#bfe8ff',13),winT('#5a6a7a','#ffe8a0',17),winT('#8ab0c8','#ffffff',19)];const bM=bT.map(t=>{t.repeat.set(2,4);return new THREE.MeshLambertMaterial({map:t});});
+   for(let i=Math.floor(DROP_SEC.park[1]*N)+Math.round(30/SP);i<N-Math.round(10/SP);i+=Math.round(24/SP)){const ii=wrapI(i);for(const sd of[-1,1]){if(R()<.15)continue;const h=rr(30,90),w=rr(18,30);const p=edge(ii,sd*(WALL+14+w/2),0);
+     const b=addL(new THREE.Mesh(new THREE.BoxGeometry(w,h,22),bM[Math.floor(R()*4)]));b.position.set(p[0],-1.6+h/2,p[2]);b.rotation.y=TA[ii];b.castShadow=true;}}
+   const lampG=build([[new THREE.CylinderGeometry(.2,.25,9,6),0x333a44,M(0,4.5,0)],[new THREE.BoxGeometry(2.4,.4,.8),0x333a44,M(0,9,0)],[new THREE.BoxGeometry(1.4,.3,.6),0xfff0b0,M(0,8.75,0)]],0,true);
+   for(let i=Math.floor(DROP_SEC.park[1]*N)+Math.round(20/SP);i<N;i+=Math.round(20/SP)){const ii=wrapI(i);for(const sd of[-1,1]){const p=edge(ii,sd*(WALL+2),0);const m=addL(new THREE.Mesh(lampG,vcPhong));m.position.set(p[0],p[1],p[2]);m.rotation.y=TA[ii];}}
+   const zi=wrapI(N-Math.round(26/SP));for(let k=-4;k<=4;k++){const p=edge(zi,k*2.6,.13);const z=addL(new THREE.Mesh(new THREE.PlaneGeometry(1.4,7).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffffff})));z.position.set(p[0],p[1],p[2]);z.rotation.y=TA[zi];}}
+  // a far-off skyline all round
+  {const sk=new THREE.MeshLambertMaterial({color:0x8a9ab8});for(let n=0;n<60;n++){const a=n/60*6.28+R()*.08,r=rr(900,1400),h=rr(60,260),w=rr(40,90);
+    const m=addL(new THREE.Mesh(new THREE.BoxGeometry(w,h,w),sk));m.position.set(ctr.x+Math.cos(a)*r,h/2-2,ctr.y+Math.sin(a)*r);m.rotation.y=R()*3;}}
+  // DROP! arrows on the edge before each big drop
+  {const aT=ltex(128,64,(x,w,h)=>{x.fillStyle='#ffd21f';x.fillRect(0,0,w,h);x.fillStyle='#1a1a1a';x.font='bold 40px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('DROP!',64,34);});
+    for(const f of[.372,.636]){const ii=wrapI(Math.floor(f*N)-Math.round(30/SP));for(const sd of[-1,1]){const p=edge(ii,sd*(WALL+1),0);const s=addL(new THREE.Mesh(new THREE.BoxGeometry(8,4,.4),new THREE.MeshLambertMaterial({map:aT})));s.position.set(p[0],p[1]+5,p[2]);s.rotation.y=TA[ii];}}}
+  LR.kartTick=dropKartTick;
+  LR.update=(dt,t)=>{if(LR.masts){const on=Math.sin(t*4)>0;for(const m of LR.masts)m.visible=on;}};
+  LR.fin={msg:'THE DROP! ROOF, CAR PARK, STREET',atmo:{sky:[0x2a5ab8,0x7ab0e8,0xffe0c0],bg:0xb8c8e0,hemi:.85,light:.95}};}
+WF_LATE_TRACKS.push(
+ {id:'drop',name:'The Drop',laps:1,tag:'One run down a city in three levels. Hop between skyscraper roofs, take the huge drop onto the car park, wind down its ramps, then burst out the side and drop to the street for the finish.',mech:'Rooftop hops + two big drops + three levels',champ:'King of the City!',fallMsg:'SPLAT!',fall:'cloud',S:2.9,HS:1.5,
+  RAW:[[0,0,4],[30,-50,40],[50,-110,80],[110,-160,80],[190,-175,80],[260,-140,80],[290,-70,80],[295,-25,80],[300,20,42],[290,50,40],[240,100,40],[170,115,33],[100,95,24],[70,130,24],[50,165,6],[0,195,4],[-80,175,4],[-130,115,4],[-125,45,4],[-65,15,4]],
+  gaps(){return dropGaps(this);},boxF:[.15,.26,.46,.56,.74,.86],pads:[[.13,0],[.33,0],[.6,0],[.8,-5]],
+  coinF:[[.12,-5,5],[.24,0,0],[.44,-6,6],[.52,4,-4],[.7,0,0],[.84,-4,4]],build:buildDrop,music:'streatham',ui:['#ffd21f','#2a6fdb','#e8343a'],
+  atmo:{bg:0xb8d0f0,fog:[0xc8d8f0,700,2800],sky:[0x2a6ad8,0x8ab8e8,0xf0e8d8],sunCol:[1,.95,.85],sun:[.5,.8,.3],stars:0,hemi:[0xeaf0ff,0x6a6a70,.85],light:[0xfff4e0,1],fill:[0xbfd0ff,.3],env:{top:'#2a6ad8',mid:'#8ab8e8',hor:'#f0e8d8',ground:'#8a8a90'}},
+  theme:{roadBase:'#3a3a44',speck:spk(60,90,[0,0,10]),edgeLine:'#ffffff',centre:'#ffd21f',roadAlt:0xe8e8f0,curb:[0xffd21f,0x1a1a1a],
+    shoulder:i=>inDropSec('roof',i)?C(0x4a4a52):inDropSec('park',i)?C(0x9a968e):C(0x8a8a90),
+    skirt:{bottom:()=>-1.6,color:i=>inDropSec('roof',i)?C(0x3a5a8a):inDropSec('park',i)?C(0xb8b4ac):C(0x6a6a70)},
+    fence:{h:1.3,color:i=>inDropSec('park',i)?C(0xb8b4ac):(Math.floor(i/3)%2?C(0xffd21f):C(0x1a1a1a))},gapFace:0x3a5a8a,
+    arch:{bg:'#1a1a1a',fg:'#ffd21f',edge:'#ffd21f',text:'THE DROP',post:0x3a3a44,stripe:0xffd21f,cap:0xe8343a}}});
+function inDropSec(k,i){const f=i/N,s=DROP_SEC[k];return f>=s[0]&&f<s[1];}
+Object.assign(FEAT,{drop:{}});
 // ================= race setup =================
 function setupRace(){
   for(const k of G.karts)scene.remove(k.v.root);G.karts=[];
@@ -6918,7 +6995,7 @@ function partyName(pi){const c=CHARS[G.humans[pi]];return 'P'+(pi+1)+' · '+(c?c
 const PARTY_EASY=['beach','sky','streatham','jungle'];
 // tracks that aren't fun enough for a party night
 const PARTY_SKIP=['connecticut','supermarket'];
-const PARTY_WILD_CUPS=['feast','neon','summit','transform'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball','jetski','avalanche','transformer'];
+const PARTY_WILD_CUPS=['feast','neon','summit','transform'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball','jetski','avalanche','transformer','drop'];
 function partyTracks(){const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   const li=id=>LEVELS.findIndex(L=>L.id===id);const wild=new Set(PARTY_WILD);for(const c of CUPS)if(PARTY_WILD_CUPS.includes(c.id))for(const id of c.ids)wild.add(id);
   const easy=shuf(PARTY_EASY).slice(0,2),fin=shuf([...wild])[0];
