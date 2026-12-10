@@ -1073,7 +1073,7 @@ function phoneConnect(){if(PL.ws||PL.peer)return;
         "overlay_threat_radar",
     )
 
-    old_hud_end = """    v.hb.style.width=(k.hype*100)+'%';const ready=k.hype>=1;v.bl.classList.toggle('ready',ready);v.hk.textContent=k.hyperT>0?'HYPER!':ready?(pads().length?'press △':'press Q'):Math.round(k.hype*100)+'%';
+    old_hud_end = """    v.hb.style.width=(k.hype*100)+'%';const ready=k.hype>=1;v.bl.classList.toggle('ready',ready);v.hk.textContent=k.hyperT>0?'HYPER!':ready?(pads().length?'top button':'press Q'):Math.round(k.hype*100)+'%';
     if(G.humans.length===1){let html='';for(const o of order)html+=`<div class="${o.human?'me':''}"><b>${o.rank+1}</b><i style="background:${hexCss(o.ch.kart)}"></i>${o.ch.name}${G.battle||G.death?' <em class="bb">'+(o.out?'✖':'●'.repeat(o.balloons))+'</em>':''}</div>`;if(v.boardHTML!==html){v.board.innerHTML=html;v.boardHTML=html;}}
     if(v.msgT>0){v.msgT-=dt;if(v.msgT<=0)v.msg.classList.remove('show');}}
 }"""

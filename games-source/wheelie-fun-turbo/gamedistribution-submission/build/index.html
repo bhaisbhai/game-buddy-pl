@@ -7834,8 +7834,14 @@ for(const[id,k]of[['tL','l'],['tR','r'],['tD','drift'],['tI','item'],['tB','brak
   if(sp){sp.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audioInit();try{localBuzz(20);}catch(err){}touch.item=1;setTimeout(()=>touch.item=0,150);sp.classList.add('on');setTimeout(()=>sp.classList.remove('on'),140);});
     let shown='';
     requestAnimationFrame(function specTick(){requestAnimationFrame(specTick);if(typeof G==='undefined')return;const me=G.humans_k&&G.humans_k[0];
-      const it=touch.on&&me&&(G.state==='race'||G.state==='countdown')&&me.item&&!(me.rollT>0)?me.item:'';
-      if(it===shown)return;shown=it;sp.hidden=!it;if(it){sp.innerHTML=(typeof ICON!=='undefined'&&ICON[it])||'<b>★</b>';sp.classList.remove('pop');void sp.offsetWidth;sp.classList.add('pop');}});}
+      // specials that keep going after the first tap (Fireballs, Golden Chili) empty the item slot but run on a
+      // timer, and every tap fires again, so the button stays while they last; the Party Bag shows what's left
+      const live=touch.on&&me&&(G.state==='race'||G.state==='countdown');
+      const it=!live?'':me.goldT>0?'gold':me.fireT>0?'fire':me.item&&!(me.rollT>0)?me.item:'';
+      const key=it+(it==='bag'?':'+me.itemN:'');
+      if(key===shown)return;const fresh=!shown.startsWith(it+':')&&shown!==it;shown=key;sp.hidden=!it;if(!it)return;
+      let html=(typeof ICON!=='undefined'&&ICON[it])||'<b>★</b>';if(it==='bag')html=html.replace(/>8</,'>'+(me.itemN||1)+'<');
+      sp.innerHTML=html;if(fresh){sp.classList.remove('pop');void sp.offsetWidth;sp.classList.add('pop');}});}
   // the first race's driving tip lives on the buttons themselves on a phone: they pulse while it would show
   const tip=document.getElementById('ctrlTip');
   requestAnimationFrame(function teachTick(){requestAnimationFrame(teachTick);const on=!!(touch.on&&tip&&!tip.hidden&&!tip.classList.contains('out'));document.getElementById('touch').classList.toggle('teach',on);});
@@ -11424,7 +11430,7 @@ function drawOverlay(){fctx.setTransform(DPR,0,0,DPR,0,0);fctx.clearRect(0,0,FW,
     fctx.stroke();fctx.restore();}
   // minimap
   if(n===3)spareQuarter();
-  const size=n===3?Math.min(FW*.3,FH*.4):n===4?Math.min(104,FH*.14):n>1?Math.min(150,FH*.2):Math.min(210,FW*.2,FH*.32);const pad=16;const ox=n===3?FW*.5+FW*.25-size/2+FW*.08:n===4?FW/2-size/2:FW-size-pad,oy=n===3?FH*.75-size/2:n===4?FH/4-size/2:n>1?FH/2-size/2:pad+60;
+  const size=n===3?Math.min(FW*.3,FH*.4):n===4?Math.min(104,FH*.14):n>1?Math.min(150,FH*.2):Math.min(210,FW*.2,FH*.32);const pad=16;const ox=n===3?FW*.5+FW*.25-size/2+FW*.08:n===4?FW/2-size/2:FW-size-pad-(n===1?mmShift():0),oy=n===3?FH*.75-size/2:n===4?FH/4-size/2:n>1?FH/2-size/2:pad+60;
   const sx=(mm.maxx-mm.minx),sz=(mm.maxz-mm.minz),sc=size/Math.max(sx,sz);const mx=x=>ox+(x-mm.minx)*sc+(size-sx*sc)/2,mz=z=>oy+(z-mm.minz)*sc+(size-sz*sc)/2;
   fctx.lineJoin='round';fctx.lineCap='round';
   // The track outline never changes during a race, so draw it once into a cached canvas and blit it
@@ -13219,6 +13225,8 @@ const _quitRot=quit;quit=function(){ROT.on=false;rotHide();return _quitRot.apply
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.rcQuit')){e.stopPropagation();ROT.on=false;rotHide();quit();}},true);
 // title hint, phones only
 if(rotPhone()){const row=$('#title .pickRow');if(row)row.insertAdjacentHTML('afterend','<div class="sideHint">📱 Races are played sideways</div>');}
+// how far left to move the single-player track map, so it clears the phone buttons in the right-hand column
+function mmShift(){return +(window.__wfMmShift||0);}
 // ---- a brand-new player's first race: gentle and scripted (race 1 of the first cup, one player) ----
 // Three AI instead of seven; the pack starts slow and builds to a touch under normal pace; the
 // player's first item box is always a bee; one "rabbit" car stays ahead so the bee has someone to
