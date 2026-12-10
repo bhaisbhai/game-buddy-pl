@@ -11218,7 +11218,7 @@ function buildDrop(L){
   {const sk=new THREE.MeshLambertMaterial({color:0x8a9ab8});for(let n=0;n<60;n++){const a=n/60*6.28+R()*.08,r=rr(900,1400),h=rr(60,260),w=rr(40,90);
     const m=addL(new THREE.Mesh(new THREE.BoxGeometry(w,h,w),sk));m.position.set(ctr.x+Math.cos(a)*r,h/2-2,ctr.y+Math.sin(a)*r);m.rotation.y=R()*3;}}
   // DROP! arrows on the edge before each big drop
-  {const aT=ltex(128,64,(x,w,h)=>{x.fillStyle='#ffd21f';x.fillRect(0,0,w,h);x.fillStyle='#1a1a1a';x.font='bold 40px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('DROP!',64,34);});
+  {const aT=ltex(128,64,(x,w,h)=>{x.fillStyle='#ffd21f';x.fillRect(0,0,w,h);x.fillStyle='#1a1a1a';for(const cx of[32,96]){x.beginPath();x.moveTo(cx-8,8);x.lineTo(cx+8,8);x.lineTo(cx+8,30);x.lineTo(cx+20,30);x.lineTo(cx,56);x.lineTo(cx-20,30);x.lineTo(cx-8,30);x.fill();}});
     for(const f of[.372,.636]){const ii=wrapI(Math.floor(f*N)-Math.round(30/SP));for(const sd of[-1,1]){const p=edge(ii,sd*(WALL+1),0);const s=addL(new THREE.Mesh(new THREE.BoxGeometry(8,4,.4),new THREE.MeshLambertMaterial({map:aT})));s.position.set(p[0],p[1]+5,p[2]);s.rotation.y=TA[ii];}}}
   LR.kartTick=dropKartTick;
   LR.update=(dt,t)=>{if(LR.masts){const on=Math.sin(t*4)>0;for(const m of LR.masts)m.visible=on;}};
@@ -11296,8 +11296,11 @@ function buildShrink(L){
   const tileT=ltex(128,128,(x,w,h)=>{for(let a=0;a<2;a++)for(let b=0;b<2;b++){x.fillStyle=(a+b)%2?'#e8e4f4':'#c8c0e0';x.fillRect(a*64,b*64,64,64);}},true);tileT.repeat.set(140,140);
   {const g=addL(new THREE.Mesh(new THREE.PlaneGeometry(7000,7000).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:tileT})));g.position.set(ctr.x,-1.6,ctr.y);g.receiveShadow=true;}
   // the gates: a pink SHRINK half and a green GROW half, with a sign over each
-  const sign=(txt,bg)=>ltex(256,96,(x,w,h)=>{x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 56px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,w/2,h/2+4);});
-  const tS=sign('SHRINK','#ff4fd8'),tG=sign('GIANT','#2ac85a');
+  const sign=(out,bg)=>ltex(256,96,(x,w,h)=>{x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle='#fff';const cy=h/2;
+    const arrow=(cx,dir)=>{x.beginPath();x.moveTo(cx+dir*26,cy);x.lineTo(cx-dir*6,cy-26);x.lineTo(cx-dir*6,cy-10);x.lineTo(cx-dir*30,cy-10);x.lineTo(cx-dir*30,cy+10);x.lineTo(cx-dir*6,cy+10);x.lineTo(cx-dir*6,cy+26);x.fill();};
+    if(out){arrow(w/2-46,-1);arrow(w/2+46,1);}else{arrow(w/2-60,1);arrow(w/2+60,-1);}
+    x.beginPath();x.arc(w/2,cy,out?22:11,0,6.28);x.fill();});
+  const tS=sign(false,'#ff4fd8'),tG=sign(true,'#2ac85a');
   const fieldM=c=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false});
   LR.fields=[];
   for(const f of SHRINK_GATES){const i=wrapI(Math.floor(f*N));const yaw=TA[i]+Math.PI/2;
@@ -11341,7 +11344,7 @@ function wrongwayKartTick(k,dt){const U=LV.uturn;const p=k._wPrev==null?k.idx:k.
     k.idx=dest;k._wPrev=dest;k.x=TP[dest].x+TR[dest].x*off;k.z=TP[dest].z+TR[dest].z*off;k.y=H[dest]+.3;k.vy=0;k.onGround=true;k.rampAir=false;
     k.heading=TA[dest];k.moveAng=k.heading;k.speed=Math.max(k.speed*.6,k.maxS*.45);k.uturns=(k.uturns||0)+1;
     if(k.human){say(k.pi,'WRONG WAY!',.9);SFX.horn();cams[k.pi].shake=.35;}
-    if(!G.fin)try{startFinale();}catch(e){}}}
+    if(!G.fin)try{startFinale();}catch(e){}else if(k.human){finalLapBanner(k.pi,'FINAL LAP');SFX.final();}}}
 function buildWrongway(L){
   const ctr=trackCentre();LR.center=ctr;LR.orbitR=520;LR.titleH=130;LR.look=new THREE.Vector3(ctr.x,10,ctr.y);LR.sunAt=new THREE.Vector3(ctr.x,0,ctr.y);LR.dust=()=>[.75,.7,.6];
   const grass=ltex(256,256,(x,w,h)=>{x.fillStyle='#5aa84a';x.fillRect(0,0,w,h);const r2=rng(51);for(let k=0;k<2500;k++){x.fillStyle=['rgba(90,180,70,.5)','rgba(60,130,50,.5)'][k%2];x.fillRect(r2()*w,r2()*h,2,3);}},true);grass.repeat.set(70,70);
@@ -11351,9 +11354,11 @@ function buildWrongway(L){
   {const a=TP[U.a],b=TP[U.b],cx=(a.x+b.x)/2,cz=(a.z+b.z)/2,y=H[U.a];
    const tt=ltex(256,256,(x,w,h)=>{x.fillStyle='#2a2a34';x.beginPath();x.arc(128,128,126,0,6.28);x.fill();x.strokeStyle='#ffd21f';x.lineWidth=14;x.beginPath();x.arc(128,128,96,.3,5.6);x.stroke();
      x.fillStyle='#ffd21f';x.beginPath();x.moveTo(128+96*Math.cos(5.6)+22,128+96*Math.sin(5.6)+4);x.lineTo(128+96*Math.cos(5.6)-14,128+96*Math.sin(5.6)-24);x.lineTo(128+96*Math.cos(5.6)-10,128+96*Math.sin(5.6)+26);x.fill();
-     x.fillStyle='#fff';x.font='bold 44px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('U-TURN',128,128);});
+});
    const disc=addL(new THREE.Mesh(new THREE.CircleGeometry(WALL+4,40).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:tt})));disc.position.set(cx,y+.2,cz);LR.disc=disc;
-   const sT=ltex(256,96,(x,w,h)=>{x.fillStyle='#e8343a';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 44px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('LAP 3: GO BACK!',w/2,h/2+3);});
+   const sT=ltex(256,96,(x,w,h)=>{x.fillStyle='#e8343a';x.fillRect(0,0,w,h);x.strokeStyle='#fff';x.lineWidth=12;x.lineCap='round';
+     x.beginPath();x.moveTo(170,74);x.lineTo(170,40);x.arc(128,40,42,0,Math.PI,true);x.lineTo(86,60);x.stroke();
+     x.fillStyle='#fff';x.beginPath();x.moveTo(66,56);x.lineTo(106,56);x.lineTo(86,86);x.fill();});
    for(const sd of[-1,1]){const p=edge(U.a,sd*(WALL+4),0);const bd=addL(new THREE.Mesh(new THREE.BoxGeometry(16,6,.6),new THREE.MeshBasicMaterial({map:sT})));bd.position.set(p[0],p[1]+9,p[2]);bd.rotation.y=TA[U.a];
      const post=addL(new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,9,8),new THREE.MeshLambertMaterial({color:0x444444})));post.position.set(p[0],p[1]+4.5,p[2]);}}
   // red-and-white chevron boards on the outside of the bends, readable both ways
@@ -11969,7 +11974,7 @@ function finalLapBanner(p,title,sub){const v=VIEWS[p];if(!v)return;const old=v.e
   el.querySelector('b').textContent=title;if(sub)el.querySelector('small').textContent=sub.toUpperCase();v.el.appendChild(el);setTimeout(()=>el.remove(),3400);
   const lapEl=v.el.querySelector('.lap');if(lapEl)lapEl.classList.add('final');}
 function startFinale(){if(G.fin||G.battle||!LR.fin)return;G.fin=true;FIN.on=true;FIN.u=0;const F=LR.fin;
-  if(FT.sections)for(const h of G.humans_k)if(!h.finished)finalLapBanner(h.pi,LV.secMarks?'WRONG WAY LAP':'FINAL SECTION');
+  if(FT.sections)for(const h of G.humans_k)if(!h.finished&&(!LV.secMarks||featSection(h)===3))finalLapBanner(h.pi,LV.secMarks?'FINAL LAP':'FINAL SECTION');
   SFX.rumble();if(F.start)F.start();}
 function finReset(){const was=FIN.on||FIN.flash>0;G.fin=false;FIN.on=false;FIN.u=0;FIN.flash=0;clearStrikes();clearProjs();if(LR.fin&&LR.fin.reset)LR.fin.reset();if(was&&LV&&!G.battle)atmoMix(0);}
 function finTick(dt){if(FIN.flash>0)FIN.flash=Math.max(0,FIN.flash-dt*3.2);
