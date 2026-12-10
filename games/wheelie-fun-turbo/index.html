@@ -13661,6 +13661,12 @@ audioInit=function(){const r=_audioInitSnd.apply(this,arguments);sndApply();retu
   const pr=document.querySelector('#pause [data-act="restart"]');if(pr)pr.after(mk());
   const gx=document.querySelector('#settings [data-act="gfx"]');if(gx)gx.after(mk());sndApply();}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act="sound"]');if(!b)return;e.stopPropagation();audioInit();sndSet(AU.muted);},true);
+// owner's cheat (phones and tablets too): in Settings, tap Sound on/off 10 times in a row (no more than 2.5 s
+// between taps) to unlock every cup, track, racer and My Kart item on this device
+const SND_CHEAT={n:0,t:0};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#settings [data-act="sound"]');if(!b)return;
+  const now=performance.now();SND_CHEAT.n=now-SND_CHEAT.t<2500?SND_CHEAT.n+1:1;SND_CHEAT.t=now;
+  if(SND_CHEAT.n>=10){SND_CHEAT.n=0;cheatUnlockAll();}},true);
 addEventListener('keydown',e=>{if(e.code==='KeyM'&&!(e.target&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)))setTimeout(()=>sndSet(!AU.muted),0);});
 // ---- portal ads (only when a portal build provides window.WFAds; our own site, the app, itch and CrazyGames have none) ----
 // WFAds = {portal, rewarded():Promise<bool watched>, midroll():Promise}. The portal glue calls __wfAdPause(true/false)
