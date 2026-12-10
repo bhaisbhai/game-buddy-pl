@@ -1612,7 +1612,7 @@ const WF_ASSIST={kp:2.0,kd:.6,smooth:8,from:6,ramp:.1,max:.5,floor:.22};
 const wrapI=i=>((i%N)+N)%N;
 let LV=null,LR={},S=1.7,RAW=null,curve=null,TP=[],SP=1,TT=[],TR=[];
 const TA=new Float32Array(N),H=new Float32Array(N),GAP=new Uint8Array(N),CURV=new Float32Array(N),SURF=new Uint8Array(N),WIND=new Int8Array(N),LIPG=new Int8Array(N),DIST=new Float32Array(N),BANK=new Float32Array(N),UNFENCED=new Uint8Array(N);
-let GAPS=[],GS=0,GE=0,LIP=0,PAD_I=0,RAMPN=0;
+let GAPS=[],GS=0,GE=0,LIP=0,PAD_I=0,RAMPN=0,RHIDE=null;
 let boxes=[],coins=[],boostPads=[];
 const levelRoot=new THREE.Group();scene.add(levelRoot);let LVD=[];
 const addL=o=>{levelRoot.add(o);return o;};
@@ -1626,7 +1626,7 @@ function computeTrack(L){
   for(let i=0;i<N;i++){const a=TP[(i-1+N)%N],b=TP[(i+1)%N];let x=b.x-a.x,z=b.z-a.z;const l=Math.hypot(x,z);x/=l;z/=l;TT.push({x,z});TR.push({x:-z,z:x});TA[i]=Math.atan2(x,z);H[i]=TP[i].y;}
   for(let i=0;i<N;i++)CURV[i]=adiff(TA[i],TA[(i+30)%N]);
   DIST[0]=0;for(let i=1;i<N;i++)DIST[i]=DIST[i-1]+TP[i].distanceTo(TP[i-1]);
-  GAPS=[];
+  GAPS=[];RHIDE=null;
   for(const r of L.gaps()){const g={s:wrapI(r.s),e:wrapI(r.e),glide:!!r.glide,drop:!!r.drop,rampN:Math.round((r.rampLen||28)/SP),rampH:r.rampH==null?4.2:r.rampH};
     for(let i=r.s;i<=r.e;i++)GAP[wrapI(i)]=1;
     g.lip=wrapI(g.s-1);g.pad=wrapI(g.s-Math.round((r.padD||85)/SP));
@@ -1659,7 +1659,7 @@ function edge(i,l,y){return[TP[i].x+TR[i].x*l,H[i]-l*Math.sin(BANK[i])+y,TP[i].z
 // flat ribbon between lateral offsets l0..l1, coloured per segment; only(i) filters samples
 function ribbon(l0,l1,y,colorFn,uvScale,only){
   const pos=[],col=[],uv=[];
-  for(let i=0;i<N;i++){const j=(i+1)%N;if(GAP[i]||GAP[j])continue;if(only&&!only(i))continue;
+  for(let i=0;i<N;i++){const j=(i+1)%N;if(GAP[i]||GAP[j]||(RHIDE&&(RHIDE[i]||RHIDE[j])))continue;if(only&&!only(i))continue;
     const a0=edge(i,l0*LW[i],y),a1=edge(i,l1*LW[i],y),b0=edge(j,l0*LW[j],y),b1=edge(j,l1*LW[j],y);
     const c=colorFn(i);const v0=DIST[i]/uvScale,v1=(DIST[i]+SP)/uvScale;
     const ux=b0[0]-a0[0],uz=b0[2]-a0[2],wx=a1[0]-a0[0],wz=a1[2]-a0[2];const ny=uz*wx-ux*wz;
@@ -1671,7 +1671,7 @@ function ribbon(l0,l1,y,colorFn,uvScale,only){
 // vertical wall along the track at lateral offset l; uvW/uvH give world-scaled UVs for facade textures
 function wallRibbon(l,y0Fn,y1Fn,colorFn,skip,uvW,uvH){
   const pos=[],col=[],uv=[];
-  for(let i=0;i<N;i++){const j=(i+1)%N;if(GAP[i]||GAP[j])continue;if(skip&&skip(i))continue;
+  for(let i=0;i<N;i++){const j=(i+1)%N;if(GAP[i]||GAP[j]||(RHIDE&&(RHIDE[i]||RHIDE[j])))continue;if(skip&&skip(i))continue;
     const li=l*LW[i],lj=l*LW[j],ax=TP[i].x+TR[i].x*li,az=TP[i].z+TR[i].z*li,bx=TP[j].x+TR[j].x*lj,bz=TP[j].z+TR[j].z*lj;
     const a0=[ax,y0Fn(i),az],a1=[ax,y1Fn(i),az],b0=[bx,y0Fn(j),bz],b1=[bx,y1Fn(j),bz];const c=colorFn(i);
     const u0=DIST[i]/(uvW||1),u1=(DIST[i]+SP)/(uvW||1);
@@ -4620,7 +4620,7 @@ const _setupRaceAval=setupRace;
 setupRace=function(){const r=_setupRaceAval.apply(this,arguments);
   if(LV&&LV.startIdx!=null&&!G.battle){G.karts.forEach((k,s)=>{const i=wrapI(LV.startIdx+Math.round((70-(10+s*7.5))/SP));k.reset(i,s%2?-5.5:5.5);k.lap=1;k.cp=false;k.progress=N+i;k.lapStart=0;});
     for(const k of G.humans_k){const cam=cams[k.pi];cam.yaw=k.heading;cam.c.position.set(k.x-Math.sin(k.heading)*-40,k.y+40,k.z-Math.cos(k.heading)*-40);}
-    if(!G.fin)try{startFinale();}catch(e){}}
+    if(!G.fin&&!LV.lateFin)try{startFinale();}catch(e){}}
   return r;};
 function buildAvalanche(L){
   const ctr=trackCentre();LR.center=ctr;LR.orbitR=560;LR.titleH=170;LR.look=new THREE.Vector3(ctr.x,30,ctr.y);LR.sunAt=new THREE.Vector3(ctr.x,0,ctr.y);LR.dust=()=>[.95,.97,1];
@@ -4818,6 +4818,165 @@ WF_LATE_TRACKS.push(
     arch:{bg:'#1a1a1a',fg:'#ffd21f',edge:'#ffd21f',text:'THE DROP',post:0x3a3a44,stripe:0xffd21f,cap:0xe8343a}}});
 function inDropSec(k,i){const f=i/N,s=DROP_SEC[k];return f>=s[0]&&f<s[1];}
 Object.assign(FEAT,{drop:{}});
+// ================= Chaos Cup =================
+// ---------- Tube Twister: glass tubes with steep curved walls. Ride high on the wall for a speed boost, but
+// slow down up there and you slide back to the floor. Bash wall-riders to knock them off.
+function tubeKartTick(k,dt){
+  if(!k.onGround||k.spinT>0||k.respawnT>0){k.wallT=0;return;}
+  const h=featHPH(k.idx,k.lat||0);
+  if(h>4){k.wallT=(k.wallT||0)+dt;
+    if(k.speed>k.maxS*.55){k.speed=Math.min(k.maxS*1.2,k.speed+Math.min(14,6+k.wallT*6)*dt);
+      if(R()<.6){const s=Math.sign(k.lat||1);FX.emit(k.x+TR[k.idx].x*s*1.5,k.y+.3,k.z+TR[k.idx].z*s*1.5,rr(-2,2),rr(1,3),rr(-2,2),.35,.6,.4,.9,1,.5,10);}
+      if(k.human&&k.wallT>.6&&!(k.wallMsgT>0)){say(k.pi,'WALL RIDE!',.6);k.wallMsgT=4;k.wallRides=(k.wallRides||0)+1;}}
+    else{const s=Math.sign(k.lat||1),d=Math.min(9,h)*dt*1.6;k.x-=TR[k.idx].x*s*d;k.z-=TR[k.idx].z*s*d;k.speed*=1-.3*dt;}}
+  else k.wallT=0;
+  if(k.wallMsgT>0)k.wallMsgT-=dt;}
+function buildTube(L){
+  const ctr=trackCentre();LR.center=ctr;LR.orbitR=480;LR.titleH=140;LR.look=new THREE.Vector3(ctr.x,10,ctr.y);LR.sunAt=new THREE.Vector3(ctr.x,0,ctr.y);LR.dust=()=>[.5,.9,1];
+  const gridT=ltex(128,128,(x,w,h)=>{x.fillStyle='#0a0a1e';x.fillRect(0,0,w,h);x.strokeStyle='rgba(80,200,255,.55)';x.lineWidth=2;x.strokeRect(1,1,w-2,h-2);},true);gridT.repeat.set(160,160);
+  {const g=addL(new THREE.Mesh(new THREE.PlaneGeometry(7000,7000).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:gridT})));g.position.set(ctr.x,-6,ctr.y);}
+  // glass roof over every pipe: neon hoops and a see-through canopy so the pipes read as tubes
+  const hoopM=new THREE.MeshBasicMaterial({color:0x26d3ff}),hoop2=new THREE.MeshBasicMaterial({color:0xff4fd8});
+  const glass=new THREE.MeshStandardMaterial({color:0x9fe8ff,transparent:true,opacity:.16,roughness:.05,metalness:.2,envMap,side:THREE.DoubleSide,depthWrite:false});
+  LR.hoops=[];
+  for(const hp of FT.pipes){const rise=Math.max(HPL[wrapI((hp.a+hp.b)>>1)],HPR[wrapI((hp.a+hp.b)>>1)]);let n=0;
+    for(let i=hp.a;i<=hp.b;i+=Math.round(16/SP)){const ii=wrapI(i);if(GAP[ii])continue;const p=edge(ii,0,rise);
+      const m=addL(new THREE.Mesh(new THREE.TorusGeometry(WALL+.5,.45,6,28,Math.PI),n%2?hoop2:hoopM));m.position.set(p[0],p[1],p[2]);m.rotation.y=TA[ii]+Math.PI/2;LR.hoops.push(m);n++;}
+    // canopy: a strip of quads following the arc
+    const pos=[];const segs=10;for(let i=hp.a;i<hp.b;i++){const a=wrapI(i),b=wrapI(i+1);if(GAP[a]||GAP[b])continue;
+      for(let s=0;s<segs;s++){const t0=s/segs*Math.PI,t1=(s+1)/segs*Math.PI;const P=(j,t)=>{const l=Math.cos(t)*(WALL+.5),y=Math.sin(t)*(WALL+.5)+rise;return[TP[j].x+TR[j].x*l,H[j]+y,TP[j].z+TR[j].z*l];};
+        const q=[P(a,t0),P(b,t0),P(a,t1),P(b,t1)];pos.push(...q[0],...q[1],...q[2],...q[2],...q[1],...q[3]);}}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();addL(new THREE.Mesh(g,glass));}
+  // neon pylons and floating rings off-track
+  {const ringG=new THREE.TorusGeometry(14,1.2,8,40);for(let n=0;n<26;n++){const a=R()*6.28,r=rr(300,900);const x=ctr.x+Math.cos(a)*r,z=ctr.y+Math.sin(a)*r;if(!placeOK(x,z,80))continue;
+    const m=addL(new THREE.Mesh(ringG,new THREE.MeshBasicMaterial({color:[0x26d3ff,0xff4fd8,0xffd23f][n%3]})));m.position.set(x,rr(30,120),z);m.rotation.set(R()*3,R()*3,0);}}
+  LR.kartTick=tubeKartTick;
+  LR.update=(dt,t)=>{for(let n=0;n<LR.hoops.length;n++){const on=Math.floor(t*6-n*.5)%6===0;LR.hoops[n].material=on?hoop2:hoopM;}};
+  LR.fin={msg:'FINAL LAP! RIDE THE WALLS',atmo:{sky:[0x02020a,0x1a0a3a,0x6a2a8a],bg:0x0a0a1e,hemi:.8,light:.8}};}
+// ---------- Shrink Ray Raceway: gates split down the middle. Left half shrinks you (tiny, quick and twitchy),
+// right half makes you a giant (slower, but you flatten anyone you drive into). Lasts until it wears off.
+const SHRINK_GATES=[.12,.58];
+function shrinkKartTick(k,dt){
+  if(k.respawnT>0){k.gateT=0;k.gate=0;}
+  // crossing a gate
+  for(const f of SHRINK_GATES){const g=Math.floor(f*N);const p=k._gIdx==null?k.idx:k._gIdx;if(wrapI(p-g)>N-40&&wrapI(k.idx-g)<40&&k.idx!==p){
+    const big=(k.lat||0)>0;k.gate=big?2:1;k.gateT=9;burst(FX,k.x,k.y+2,k.z,40,18,.5,1.1,big?.4:1,big?1:.4,big?.5:.9,10,6);
+    if(k.human){say(k.pi,big?'GIANT!':'TINY!',.8);(big?SFX.boom:SFX.pop)();cams[k.pi].shake=big?.4:.15;}
+    if(big)k.giants=(k.giants||0)+1;else k.tinies=(k.tinies||0)+1;}}
+  k._gIdx=k.idx;
+  if(k.gateT>0){k.gateT-=dt;if(k.gateT<=0){k.gate=0;burst(SMOKE,k.x,k.y+1,k.z,12,8,.6,2,1,1,1,4,3);if(k.human)SFX.pop();}}
+  k.gripMul=1;k.yawMul=1;
+  if(k.gate===1){k.yawMul=1.3;if(k.spinT<=0&&k.onGround&&k.speed>k.maxS*.8)k.speed=Math.min(k.maxS*1.12,k.speed+10*dt);}
+  else if(k.gate===2){k.yawMul=.8;k.gripMul=1.2;if(k.speed>k.maxS*.9)k.speed=Math.max(k.maxS*.9,k.speed-20*dt);
+    if(k.respawnT<=0)for(const q of G.karts){if(q===k||q.gate===2||q.out||q.respawnT>0||q.flatT>0||q.jumboT>0||q.ghostT>0)continue;
+      if(Math.hypot(q.x-k.x,q.z-k.z)<(q.gate===1?7:5.6)&&Math.abs(q.y-k.y)<6&&flatten(q,k)){q.flatT=q.gate===1?1.8:1.1;k.squashes=(k.squashes||0)+1;if(k.human)cams[k.pi].shake=.3;}}}}
+const _jumboTickShrink=jumboTick;
+jumboTick=function(dt){const s0=G.karts.map(k=>k.jumboS||1);_jumboTickShrink(dt);
+  if(LV&&LV.id==='shrink')G.karts.forEach((k,n)=>{const want=k.jumboT>0?2.6:k.gate===2?1.75:k.gate===1?.5:1;k.jumboS=lerp(s0[n],want,Math.min(1,dt*5));});};
+function buildShrink(L){
+  const ctr=trackCentre();LR.center=ctr;LR.orbitR=480;LR.titleH=130;LR.look=new THREE.Vector3(ctr.x,10,ctr.y);LR.sunAt=new THREE.Vector3(ctr.x,0,ctr.y);LR.dust=()=>[.8,.9,.8];
+  const tileT=ltex(128,128,(x,w,h)=>{for(let a=0;a<2;a++)for(let b=0;b<2;b++){x.fillStyle=(a+b)%2?'#e8e4f4':'#c8c0e0';x.fillRect(a*64,b*64,64,64);}},true);tileT.repeat.set(140,140);
+  {const g=addL(new THREE.Mesh(new THREE.PlaneGeometry(7000,7000).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:tileT})));g.position.set(ctr.x,-1.6,ctr.y);g.receiveShadow=true;}
+  // the gates: a pink SHRINK half and a green GROW half, with a sign over each
+  const sign=(txt,bg)=>ltex(256,96,(x,w,h)=>{x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 56px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,w/2,h/2+4);});
+  const tS=sign('SHRINK','#ff4fd8'),tG=sign('GIANT','#2ac85a');
+  const fieldM=c=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false});
+  LR.fields=[];
+  for(const f of SHRINK_GATES){const i=wrapI(Math.floor(f*N));const yaw=TA[i]+Math.PI/2;
+    for(const sd of[-1,1]){const big=sd>0;const c=big?0x2ac85a:0xff4fd8;const mid=edge(i,sd*WALL/2,0);
+      const fld=addL(new THREE.Mesh(new THREE.PlaneGeometry(WALL,12),fieldM(c)));fld.position.set(mid[0],mid[1]+6,mid[2]);fld.rotation.y=yaw;LR.fields.push(fld);
+      const bd=addL(new THREE.Mesh(new THREE.BoxGeometry(WALL-2,5,.6),new THREE.MeshBasicMaterial({map:big?tG:tS})));bd.position.set(mid[0],mid[1]+14.5,mid[2]);bd.rotation.y=yaw;
+      const fr=addL(new THREE.Mesh(new THREE.BoxGeometry(WALL+1,1.2,1.2),glossy(c)));fr.position.set(mid[0],mid[1]+12,mid[2]);fr.rotation.y=yaw;}
+    for(const l of[-WALL,0,WALL]){const p=edge(i,l,0);const post=addL(new THREE.Mesh(new THREE.CylinderGeometry(.8,.8,13,10),glossy(l===0?0xffffff:l<0?0xff4fd8:0x2ac85a)));post.position.set(p[0],p[1]+6.5,p[2]);
+      const ball=addL(new THREE.Mesh(SPH(1.8,14,10),new THREE.MeshBasicMaterial({color:0xfff4a0})));ball.position.set(p[0],p[1]+14,p[2]);}}
+  // giant lab kit: test tubes, beakers and tesla coils
+  {const cols=[0xff4fd8,0x2ac85a,0x26d3ff,0xffd23f];for(let n=0;n<40;n++){const a=R()*6.28,r=Math.sqrt(R())*800;const x=ctr.x+Math.cos(a)*r,z=ctr.y+Math.sin(a)*r;if(!placeOK(x,z,60))continue;
+    const h=rr(30,80),rad=rr(5,10);const g=addL(new THREE.Group());g.position.set(x,-1.6,z);
+    g.add(new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,h,16,1,true),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.25,roughness:.05,envMap,side:THREE.DoubleSide,depthWrite:false})));g.children[0].position.y=h/2;
+    const liq=new THREE.Mesh(new THREE.CylinderGeometry(rad*.92,rad*.92,h*rr(.3,.7),16),new THREE.MeshBasicMaterial({color:cols[n%4],transparent:true,opacity:.7}));liq.position.y=liq.geometry.parameters.height/2;g.add(liq);}
+   const coilG=build([[new THREE.CylinderGeometry(3,4,4,12),0x3a3a44,M(0,2,0)],[new THREE.CylinderGeometry(1.4,1.4,22,10),0xc87a3a,M(0,15,0)],[new THREE.TorusGeometry(5,1.6,10,24),0xd8dce8,M(0,27,0,Math.PI/2,0,0)]],0,true);
+   LR.coils=[];for(let n=0;n<10;n++){const i=wrapI(Math.floor(N*(n+.5)/10));const sd=n%2?1:-1;const p=edge(i,sd*(WALL+20),0);const m=addL(new THREE.Mesh(coilG,vcPhong));m.position.set(p[0],p[1]-.5,p[2]);LR.coils.push(new THREE.Vector3(p[0],p[1]+27,p[2]));}}
+  LR.kartTick=shrinkKartTick;
+  LR.update=(dt,t)=>{for(const f of LR.fields)f.material.opacity=.2+.12*Math.sin(t*6);
+    if(R()<.3){const c=LR.coils[Math.floor(R()*LR.coils.length)];for(let n=0;n<6;n++)FX.emit(c.x,c.y,c.z,rr(-8,8),rr(-2,6),rr(-8,8),.25,.4,.8,.9,1,0,8);}};
+  LR.fin={msg:'FINAL LAP! TINY OR GIANT?',atmo:{sky:[0x5a3ad8,0xb08af0,0xf4e8ff],bg:0xd8c8f4,hemi:.85,light:.95}};}
+// ---------- Wrong Way Rally: two laps one way, then the turntable spins you round and the last lap is
+// raced backwards, head-on through everyone still on lap two. Built as one long run that drives the same road
+// three times; the repeat passes are hidden so only one copy of the road is drawn.
+function wrongwayGaps(L){
+  RHIDE=new Uint8Array(N);
+  // key points on the run: find each RAW waypoint's index by walking the spline in order
+  const S=L.S,R0=L.RAW;const key=[];let j=0;for(let r=0;r<R0.length;r++){const px=R0[r][0]*S,pz=R0[r][1]*S;let best=1e9,bi=j;
+    for(let d=0;d<Math.round(N/R0.length*3)&&j+d<N;d++){const i=j+d,q=(TP[i].x-px)**2+(TP[i].z-pz)**2;if(q<best){best=q;bi=i;}}key.push(bi);j=bi;}
+  const K=L.KEYS;const iS0=key[K.s0],iLap2=key[K.lap2],iU1=key[K.u1],iU2=key[K.u2];
+  L.startIdx=wrapI(iS0+Math.round(4/SP));
+  const us=wrapI(iU1-Math.round(14/SP)),ue=wrapI(iU2+Math.round(14/SP));
+  L.uturn={a:wrapI(us-Math.round(3/SP)),b:wrapI(ue+Math.round(4/SP))};L.secMarks=[iLap2,L.uturn.a];
+  for(let i=iLap2;i<N;i++)RHIDE[i]=1;
+  return[{s:Math.round(10/SP),e:wrapI(iS0-Math.round(6/SP)),rampH:0,lift:true},{s:us,e:ue,rampH:0}];}
+const _featSectionWW=featSection;
+featSection=function(k){if(LV&&LV.secMarks&&FT.sections===3){const i=k.idx;return i>=LV.secMarks[1]||i<Math.round(10/SP)?3:i>=LV.secMarks[0]?2:1;}return _featSectionWW(k);};
+function wrongwayKartTick(k,dt){const U=LV.uturn;const p=k._wPrev==null?k.idx:k._wPrev;k._wPrev=k.idx;
+  if(k.respawnT>0||!U)return;
+  if(wrapI(p-U.a)>N-60&&wrapI(k.idx-U.a)<60&&p!==k.idx){
+    const dest=U.b,off=clamp(-(k.lat||0),-ROAD,ROAD);burst(FX,k.x,k.y+2,k.z,40,18,.6,1.2,1,.85,.3,10,6);
+    k.idx=dest;k._wPrev=dest;k.x=TP[dest].x+TR[dest].x*off;k.z=TP[dest].z+TR[dest].z*off;k.y=H[dest]+.3;k.vy=0;k.onGround=true;k.rampAir=false;
+    k.heading=TA[dest];k.moveAng=k.heading;k.speed=Math.max(k.speed*.6,k.maxS*.45);k.uturns=(k.uturns||0)+1;
+    if(k.human){say(k.pi,'WRONG WAY!',.9);SFX.horn();cams[k.pi].shake=.35;}
+    if(!G.fin)try{startFinale();}catch(e){}}}
+function buildWrongway(L){
+  const ctr=trackCentre();LR.center=ctr;LR.orbitR=520;LR.titleH=130;LR.look=new THREE.Vector3(ctr.x,10,ctr.y);LR.sunAt=new THREE.Vector3(ctr.x,0,ctr.y);LR.dust=()=>[.75,.7,.6];
+  const grass=ltex(256,256,(x,w,h)=>{x.fillStyle='#5aa84a';x.fillRect(0,0,w,h);const r2=rng(51);for(let k=0;k<2500;k++){x.fillStyle=['rgba(90,180,70,.5)','rgba(60,130,50,.5)'][k%2];x.fillRect(r2()*w,r2()*h,2,3);}},true);grass.repeat.set(70,70);
+  {const g=addL(new THREE.Mesh(new THREE.PlaneGeometry(7000,7000).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:grass})));g.position.set(ctr.x,-1.6,ctr.y);g.receiveShadow=true;}
+  const U=L.uturn;
+  // the turntable where the U-turn happens
+  {const a=TP[U.a],b=TP[U.b],cx=(a.x+b.x)/2,cz=(a.z+b.z)/2,y=H[U.a];
+   const tt=ltex(256,256,(x,w,h)=>{x.fillStyle='#2a2a34';x.beginPath();x.arc(128,128,126,0,6.28);x.fill();x.strokeStyle='#ffd21f';x.lineWidth=14;x.beginPath();x.arc(128,128,96,.3,5.6);x.stroke();
+     x.fillStyle='#ffd21f';x.beginPath();x.moveTo(128+96*Math.cos(5.6)+22,128+96*Math.sin(5.6)+4);x.lineTo(128+96*Math.cos(5.6)-14,128+96*Math.sin(5.6)-24);x.lineTo(128+96*Math.cos(5.6)-10,128+96*Math.sin(5.6)+26);x.fill();
+     x.fillStyle='#fff';x.font='bold 44px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('U-TURN',128,128);});
+   const disc=addL(new THREE.Mesh(new THREE.CircleGeometry(WALL+4,40).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:tt})));disc.position.set(cx,y+.2,cz);LR.disc=disc;
+   const sT=ltex(256,96,(x,w,h)=>{x.fillStyle='#e8343a';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 44px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('LAP 3: GO BACK!',w/2,h/2+3);});
+   for(const sd of[-1,1]){const p=edge(U.a,sd*(WALL+4),0);const bd=addL(new THREE.Mesh(new THREE.BoxGeometry(16,6,.6),new THREE.MeshBasicMaterial({map:sT})));bd.position.set(p[0],p[1]+9,p[2]);bd.rotation.y=TA[U.a];
+     const post=addL(new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,9,8),new THREE.MeshLambertMaterial({color:0x444444})));post.position.set(p[0],p[1]+4.5,p[2]);}}
+  // red-and-white chevron boards on the outside of the bends, readable both ways
+  {const cT=ltex(128,64,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#e8343a';for(let k=0;k<4;k++){const o=k*32;x.beginPath();x.moveTo(o+4,8);x.lineTo(o+20,32);x.lineTo(o+4,56);x.lineTo(o+14,56);x.lineTo(o+30,32);x.lineTo(o+14,8);x.fill();}});
+   const iL2=L.secMarks[0];for(let i=L.startIdx;i<iL2;i+=Math.round(30/SP)){const c=CURV[i];if(Math.abs(c)<.25)continue;const sd=c>0?-1:1;const p=edge(i,sd*(WALL+2),0);
+     const bd=addL(new THREE.Mesh(new THREE.BoxGeometry(8,3,.4),new THREE.MeshLambertMaterial({map:cT})));bd.position.set(p[0],p[1]+3,p[2]);bd.rotation.y=TA[i];}}
+  // grandstands and trees
+  {const standG=build([[new THREE.BoxGeometry(40,3,10),0xd8dce8,M(0,1.5,0)],[new THREE.BoxGeometry(40,3,10),0xc8ccd8,M(0,4.5,-6)],[new THREE.BoxGeometry(40,3,10),0xb8bcc8,M(0,7.5,-12)],[new THREE.BoxGeometry(42,1,18),0xe8343a,M(0,14,-6)]],0,true);
+   for(let n=0;n<6;n++){const i=wrapI(L.startIdx+Math.floor((L.secMarks[0]-L.startIdx)*(n+.3)/6));const p=edge(i,WALL+16,0);const m=addL(new THREE.Mesh(standG,vcPhong));m.position.set(p[0],p[1]-.5,p[2]);m.rotation.y=TA[i]+Math.PI;}
+   const parts=[[new THREE.CylinderGeometry(.6,.8,5,6),0x6a4a2a,M(0,2.5,0)],[SPH(5,10,8),0x3a8a3a,M(0,8,0)]];const im=addL(new THREE.InstancedMesh(build(parts,.04,true),new THREE.MeshLambertMaterial({vertexColors:true}),200));let n=0;
+   for(let t=0;t<8000&&n<200;t++){const a=R()*6.28,r=Math.sqrt(R())*900;const x=ctr.x+Math.cos(a)*r,z=ctr.y+Math.sin(a)*r;if(!placeOK(x,z,70))continue;im.setMatrixAt(n++,M(x,-1.6,z,0,R()*6,0,rr(1,1.6)));}im.count=n;}
+  LR.kartTick=wrongwayKartTick;
+  LR.update=dt=>{if(LR.disc)LR.disc.rotation.y+=dt*.8;};
+  LR.fin={msg:'WRONG WAY! LAST LAP BACKWARDS',atmo:{sky:[0x8a2a3a,0xe87a5a,0xffe0c0],bg:0xf0b8a0,hemi:.85,light:.95}};}
+{const C0=[[0,0],[160,0],[260,-60],[280,-170],[180,-240],[40,-220],[-80,-260],[-200,-200],[-230,-90],[-140,0]];const h=p=>[p[0],p[1],6];
+ const lap=C0.map(h),back=[C0[0],...C0.slice(1).reverse()].map(h);
+ const RAWW=[[-40,0,6],[-90,70,6],[-170,60,6],[-130,0,6],...lap,...lap,[0,0,6],[100,0,6],[150,70,6],[210,40,6],[150,0,6],...back,[0,0,6]];
+ // index of each key waypoint in RAWW
+ const KEYS={s0:3,lap2:4+lap.length,u1:4+2*lap.length+1,u2:4+2*lap.length+4};
+WF_LATE_TRACKS.push(
+ {id:'tube',name:'Tube Twister',tag:'Race through giant glass tubes with steep curved walls. Ride high up the wall for a speed boost, but slow down up there and you slide back down. Bash the wall-riders off!',mech:'Glass tubes + wall riding + bump-offs',champ:'Tube Legend!',fallMsg:'OUT OF THE TUBE!',fall:'cloud',S:1.45,
+  RAW:[[0,0,6],[110,-30,8],[210,-10,10],[270,70,12],[250,170,10],[160,220,8],[60,200,6],[-30,250,6],[-130,230,8],[-200,150,10],[-190,60,8],[-110,20,6]],
+  gaps(){return[fgap(.335,26,{rampH:3.4})];},boxF:[.08,.36,.4,.66,.68,.97],pads:[[.33,0],[.65,0]],coinF:[[.1,-8,8],[.2,0,0],[.45,8,-8],[.75,-8,8],[.88,0,0]],build:buildTube,music:'space',ui:['#26d3ff','#ff4fd8','#ffd23f'],
+  atmo:{bg:0x0a0a1e,fog:[0x141428,400,2000],sky:[0x02020a,0x141432,0x3a2a5a],sunCol:[.7,.75,1],sun:[.3,.75,.4],stars:1,hemi:[0x9aa0d0,0x2a2a40,.8],light:[0xc0c8ff,.7],fill:[0xff4fd8,.35],env:{top:'#05050f',mid:'#1a1a3a',hor:'#ff6ad8',ground:'#1a2030',spots:['#ff4fd8','#26d3d0','#ffd23f']}},
+  theme:{roadBase:'#1a1a2e',speck:spk(30,60,[0,10,30]),edgeLine:'#26d3ff',centre:'#ff4fd8',roadAlt:0xd8e0ff,curb:[0x26d3ff,0x1a1a2e],pipe:[0x3a4a8a,0x2a3a6a],
+    shoulder:()=>C(0x2a2a4a),skirt:{bottom:()=>-6,color:i=>Math.floor(i/5)%2?C(0x26d3ff):C(0x1a1a2e)},fence:{h:1.2,color:i=>Math.floor(i/3)%2?C(0x26d3ff):C(0xff4fd8)},
+    arch:{bg:'#1a1a2e',fg:'#26d3ff',edge:'#ff4fd8',text:'TUBE TWISTER',post:0x1a1a2e,stripe:0x26d3ff,cap:0xff4fd8}}},
+ {id:'shrink',name:'Shrink Ray Raceway',tag:'Every gate is split down the middle. Go left to shrink: tiny, fast and twitchy. Go right to turn giant: slower, but you flatten anyone you drive into. Tiny karts get squashed!',mech:'Shrink or giant gates + squashing',champ:'Size Doesn\'t Matter!',fallMsg:'SPILLED!',fall:'cloud',S:1.6,
+  RAW:[[0,0,4],[110,-20,4],[200,20,6],[240,100,8],[200,180,8],[110,200,6],[40,250,4],[-60,240,4],[-140,180,6],[-160,90,6],[-110,30,4],[-60,-10,4]],
+  gaps(){return[fgap(.4,26,{rampH:3.4})];},boxF:[.06,.22,.34,.5,.7,.84],pads:[[.3,0],[.8,0]],coinF:[[.04,-6,6],[.26,0,0],[.44,6,-6],[.66,-6,6],[.9,0,0]],build:buildShrink,music:'cookie',ui:['#ff4fd8','#2ac85a','#ffd23f'],
+  atmo:{bg:0xd8c8f4,fog:[0xe4d8fa,500,2300],sky:[0x6a4ae8,0xb89af4,0xf4ecff],sunCol:[1,.96,.95],sun:[.4,.8,.35],stars:0,hemi:[0xf4ecff,0x8a7aa8,.85],light:[0xffffff,1],fill:[0xff9fe8,.3],env:{top:'#6a4ae8',mid:'#b89af4',hor:'#f4ecff',ground:'#c8c0e0'}},
+  theme:{roadBase:'#4a3a6a',speck:spk(80,110,[10,0,20]),edgeLine:'#ffffff',centre:'#ffd23f',roadAlt:0xece4ff,curb:[0xff4fd8,0x2ac85a],
+    shoulder:()=>C(0xb8b0d8),skirt:{bottom:()=>-1.6,color:i=>Math.floor(i/5)%2?C(0xff4fd8):C(0x2ac85a)},fence:{h:1.2,color:i=>Math.floor(i/3)%2?C(0xff4fd8):C(0xffffff)},
+    arch:{bg:'#4a3a6a',fg:'#ffffff',edge:'#ff4fd8',text:'SHRINK RAY RACEWAY',post:0x2ac85a,stripe:0xff4fd8,cap:0xffd23f}}},
+ {id:'wrongway',name:'Wrong Way Rally',laps:1,KEYS,tag:'Two laps the normal way, then the turntable spins you round and the last lap is raced BACKWARDS, head-on through everyone still on lap two. Dodge or ram!',mech:'Reversed final lap + head-on traffic',champ:'Wrong Way Winner!',fallMsg:'OFF THE TRACK!',fall:'cloud',S:1.0,lateFin:true,
+  RAW:RAWW,gaps(){return wrongwayGaps(this);},boxF:[.1,.2,.3,.7,.8,.9],pads:[],coinF:[[.12,-5,5],[.25,0,0],[.75,5,-5],[.88,0,0]],build:buildWrongway,music:'streatham',ui:['#e8343a','#ffffff','#ffd21f'],
+  atmo:{bg:0x9fd4ff,fog:[0xbfe4ff,600,2600],sky:[0x2a7ad8,0x8ad0ff,0xeaf8ff],sunCol:[1,.96,.88],sun:[.4,.8,.35],stars:0,hemi:[0xeaf8ff,0x4a8a4a,.85],light:[0xfff4e0,1],fill:[0x9fd8ff,.3],env:{top:'#2a7ad8',mid:'#8ad0ff',hor:'#eaf8ff',ground:'#5aa84a'}},
+  theme:{roadBase:'#3a3a44',speck:spk(60,90,[0,0,10]),edgeLine:'#ffffff',centre:'#ffffff',roadAlt:0xe8e8f0,curb:[0xe8343a,0xffffff],
+    shoulder:()=>C(0x5aa84a),skirt:{bottom:()=>-1.6,color:i=>Math.floor(i/5)%2?C(0xe8343a):C(0xffffff)},fence:{h:1.3,color:i=>Math.floor(i/3)%2?C(0xe8343a):C(0xffffff)},
+    arch:{bg:'#e8343a',fg:'#ffffff',edge:'#ffd21f',text:'WRONG WAY RALLY',post:0x3a3a44,stripe:0xffffff,cap:0xffd21f}}});}
+Object.assign(FEAT,{tube:{pipe:[[.03,.3,0,20],[.38,.62,0,22],[.7,.95,0,20]]},shrink:{kick:[[.9,2.6]]},wrongway:{sections:3}});
 // ================= race setup =================
 function setupRace(){
   for(const k of G.karts)scene.remove(k.v.root);G.karts=[];
@@ -4837,7 +4996,7 @@ function setupRace(){
   G.humans_k=G.karts.filter(k=>k.human).sort((a,b)=>a.pi-b.pi);firstRaceSetup();coinsReset();try{cosmApplyRace();}catch(e){}
   for(const b of boxes){b.t=G.timeTrial?1e9:0;b.m.visible=!G.timeTrial;}for(const c of coins){c.t=0;c.m.visible=true;}if(G.timeTrial&&G.humans_k[0]&&!G.battle){G.humans_k[0].item='triple';G.humans_k[0].itemN=3;if(window.WFV2)WFV2.setupTimeTrialGhosts(LV);}
   G.laps=(!G.battle&&LV&&LV.laps)||3;G.raceT=0;G.cd=4.2;G.finishedAt=0;G.ducksOut=false;extraReset();G.swapOut=false;G.slowOut=false;G.slowOK=R()<.35;G.slowT=0;G.slowBy=null;G.state='countdown';G.lastCd=5;G.finalSaid=false;AU.tempo=132;
-  makeHUD(G.humans.length);if(FT.sections&&!G.battle)VIEWS.forEach((v,p)=>{v.el.querySelector('.lap small').textContent=(G.humans.length>1?'P'+(p+1)+' · ':'')+'SECTION';});
+  makeHUD(G.humans.length);if(FT.sections&&!G.battle)VIEWS.forEach((v,p)=>{v.el.querySelector('.lap small').textContent=(G.humans.length>1?'P'+(p+1)+' · ':'')+(LV.secMarks?'LAP':'SECTION');});
   if(G.battle)VIEWS.forEach((v,p)=>{v.el.querySelector('.lap small').textContent=(G.humans.length>1?'P'+(p+1)+' · ':'')+'BALLOONS';v.el.querySelector('.coins').style.display='none';v.el.classList.add('battle');});
   for(const k of G.humans_k){const cam=cams[k.pi];cam.yaw=k.heading;cam.c.position.set(k.x-Math.sin(k.heading)*-40,k.y+40,k.z-Math.cos(k.heading)*-40);}
   engineStart(G.humans.length);AU.playing=true;if(AU.ctx){AU.next=AU.ctx.currentTime+.1;AU.step=0;}
@@ -5392,7 +5551,7 @@ function finalLapBanner(p,title,sub){const v=VIEWS[p];if(!v)return;const old=v.e
   el.querySelector('b').textContent=title;if(sub)el.querySelector('small').textContent=sub.toUpperCase();v.el.appendChild(el);setTimeout(()=>el.remove(),3400);
   const lapEl=v.el.querySelector('.lap');if(lapEl)lapEl.classList.add('final');}
 function startFinale(){if(G.fin||G.battle||!LR.fin)return;G.fin=true;FIN.on=true;FIN.u=0;const F=LR.fin;
-  if(FT.sections)for(const h of G.humans_k)if(!h.finished)finalLapBanner(h.pi,'FINAL SECTION');
+  if(FT.sections)for(const h of G.humans_k)if(!h.finished)finalLapBanner(h.pi,LV.secMarks?'WRONG WAY LAP':'FINAL SECTION');
   SFX.rumble();if(F.start)F.start();}
 function finReset(){const was=FIN.on||FIN.flash>0;G.fin=false;FIN.on=false;FIN.u=0;FIN.flash=0;clearStrikes();clearProjs();if(LR.fin&&LR.fin.reset)LR.fin.reset();if(was&&LV&&!G.battle)atmoMix(0);}
 function finTick(dt){if(FIN.flash>0)FIN.flash=Math.max(0,FIN.flash-dt*3.2);
@@ -6995,7 +7154,7 @@ function partyName(pi){const c=CHARS[G.humans[pi]];return 'P'+(pi+1)+' · '+(c?c
 const PARTY_EASY=['beach','sky','streatham','jungle'];
 // tracks that aren't fun enough for a party night
 const PARTY_SKIP=['connecticut','supermarket'];
-const PARTY_WILD_CUPS=['feast','neon','summit','transform'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball','jetski','avalanche','transformer','drop'];
+const PARTY_WILD_CUPS=['feast','neon','summit','transform','chaos'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball','jetski','avalanche','transformer','drop','tube','shrink','wrongway'];
 function partyTracks(){const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   const li=id=>LEVELS.findIndex(L=>L.id===id);const wild=new Set(PARTY_WILD);for(const c of CUPS)if(PARTY_WILD_CUPS.includes(c.id))for(const id of c.ids)wild.add(id);
   const easy=shuf(PARTY_EASY).slice(0,2),fin=shuf([...wild])[0];

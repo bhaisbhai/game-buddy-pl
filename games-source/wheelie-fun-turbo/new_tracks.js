@@ -2163,7 +2163,10 @@ window.registerWheelieNewTracks = function (api) {
     jetski:      { cat: 'epic',     diff: 2, tags: ['Boat'],                                   isNew: true },
     avalanche:   { cat: 'epic',     diff: 2, tags: ['Point-to-Point'],                         isNew: true },
     transformer: { cat: 'epic',     diff: 2, tags: ['Boat'],                                   isNew: true },
-    drop:        { cat: 'epic',     diff: 2, tags: ['Point-to-Point'],                         isNew: true }
+    drop:        { cat: 'epic',     diff: 2, tags: ['Point-to-Point'],                         isNew: true },
+    tube:        { cat: 'epic',     diff: 2, tags: ['Half-Pipe'],                              isNew: true },
+    shrink:      { cat: 'epic',     diff: 2, tags: ['Multi-Lap'],                              isNew: true },
+    wrongway:    { cat: 'epic',     diff: 2, tags: ['Point-to-Point'],                         isNew: true }
   };
 
   // 11 Clean 4-Race Cups (8 Classic Cups + 3 Brand-New Cups = 44 Tracks Total!)
@@ -2171,7 +2174,8 @@ window.registerWheelieNewTracks = function (api) {
     { id: 'feast',  name: 'Turbo Feast Cup',      ids: ['splash', 'ramen', 'coaster', 'pizza'],       col: '#4a1814' },
     { id: 'neon',   name: 'Neon Groove Cup',      ids: ['vinyl', 'origami', 'clockwork', 'tokyo'],    col: '#1e1042' },
     { id: 'summit', name: 'Starlight Summit Cup', ids: ['dogfight', 'crystal', 'mtmayhem', 'rainbow'], col: '#0c2444' },
-    { id: 'transform', name: 'Transform Cup', ids: ['jetski', 'avalanche', 'transformer', 'drop'], col: '#0c3a5a' }
+    { id: 'transform', name: 'Transform Cup', ids: ['jetski', 'avalanche', 'transformer', 'drop'], col: '#0c3a5a' },
+    { id: 'chaos', name: 'Chaos Cup', ids: ['tube', 'shrink', 'wrongway'], col: '#5a1a4a' }
   ];
   for (const c of extraCups) {
     if (!CUPS.some(x => x.id === c.id)) CUPS.push(c);

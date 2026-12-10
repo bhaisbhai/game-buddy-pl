@@ -21,7 +21,7 @@ ANCHOR = '<meta charset="utf-8">'
 # removed.
 CUP_IDS = [
     "wheeldeal", "home", "wild", "holiday", "adventure", "spooky", "everyday", "bonkers",
-    "feast", "neon", "summit", "transform",
+    "feast", "neon", "summit", "transform", "chaos",
 ]
 TRACK_IDS = [
     "lava", "mumbai", "himalaya", "sky", "manteca", "streatham", "dino", "jungle", "space",
@@ -29,7 +29,7 @@ TRACK_IDS = [
     "glider", "random", "cookie", "seasons", "circus", "cats", "scary", "supermarket",
     "pumpkins", "connecticut", "farm", "gut", "collider", "doomtemple", "splash", "dogfight",
     "rainbow", "clockwork", "ramen", "tokyo", "mtmayhem", "vinyl", "origami", "crystal",
-    "coaster", "pizza", "jetski", "avalanche", "transformer", "drop",
+    "coaster", "pizza", "jetski", "avalanche", "transformer", "drop", "tube", "shrink", "wrongway",
 ]
 FIXED_KEYS = [
     "wheeliefun.unlockedCups", "wheeliefun.diff", "wheeliefun.cc", "wheeliefun.items",
