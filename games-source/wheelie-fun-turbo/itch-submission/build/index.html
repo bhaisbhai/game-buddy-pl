@@ -11389,7 +11389,9 @@ Object.assign(FEAT,{tube:{pipe:[[.03,.3,0,20],[.38,.62,0,22],[.7,.95,0,20]]},shr
 // Climbs drag you back (keep the gas on), drops pull you faster and faster and keep you glued to the face, the
 // road narrows with almost no fence on the drops, and a row of humps throws you into the air on the way home.
 function vertKartTick(k,dt,gas,brake){k.stick=.9;
-  if(k.respawnT>0)return;const a=Math.max(2,Math.round(6/SP)),i=k.idx;
+  if(k.respawnT>0)return;
+  // the glider off tower two comes down over the start straight, before tower one
+  if(k.glide&&!k.onGround&&GAPS[0]&&wrapI(k.idx-GAPS[0].e)<N*.4&&k.y>H[k.idx]+3)k.vy=Math.min(k.vy,-62);const a=Math.max(2,Math.round(6/SP)),i=k.idx;
   const slope=(H[wrapI(i+a)]-H[wrapI(i-a)])/(2*a*SP);k.vSlope=slope;
   const drop=slope<-.45,big=Math.max(H[i],H[wrapI(i+a)])>45;
   if(drop&&big)k.stick=10;
@@ -11424,10 +11426,10 @@ function buildVertigo(L){
   LR.update=(dt,t)=>{for(const c of LR.clouds)c.position.x+=Math.sin(t*.1+c.position.z)*dt*2;};
   LR.fin={msg:'FINAL LAP! DON\'T LOOK DOWN',atmo:{sky:[0x2a5ad8,0xf0a060,0xffe0b0],bg:0xf0c090,hemi:.85,light:1}};}
 WF_LATE_TRACKS.push(
- {id:'vertigo',name:'Vertigo',tag:'Two giant towers. Drive almost straight up the wall, keep the gas on or you crawl, then plunge straight back down with your stomach in your mouth. Then a row of humps flings you into the air.',mech:'Near-vertical climbs and drops + airtime humps',champ:'No Fear!',fallMsg:'DON\'T LOOK DOWN!',fall:'cloud',S:1.3,
+ {id:'vertigo',name:'Vertigo',tag:'Two giant towers. Drive almost straight up the wall, keep the gas on or you crawl, then plunge straight back down with your stomach in your mouth. Off the top of the second tower you launch a glider. In between, a row of humps flings you into the air.',mech:'Near-vertical climbs and drops + glider launch + airtime humps',champ:'No Fear!',fallMsg:'DON\'T LOOK DOWN!',fall:'cloud',S:1.3,
   RAW:[[0,0,5],[90,-10,5],[160,0,5],[200,0,60],[222,0,140],[250,30,150],[260,80,150],[262,104,80],[260,128,6],[250,190,5],[190,240,5],[110,250,5],
        [50,260,5],[20,262,40],[-10,262,5],[-45,262,46],[-80,262,5],[-140,230,5],[-190,170,5],[-215,110,5],[-218,80,70],[-215,58,150],[-180,20,160],[-140,0,160],[-110,-6,80],[-86,-8,5],[-40,-6,5]],
-  gaps(){return[fgap(.94,26,{rampH:3.2})];},boxF:[.06,.42,.5,.62,.88,.97],pads:[[.1,0],[.45,0],[.7,0]],coinF:[[.04,-5,5],[.2,0,0],[.44,-6,6],[.55,0,0],[.82,4,-4]],build:buildVertigo,music:'manteca',ui:['#ff7a1a','#2a6fdb','#ffd21f'],
+  gaps(){return[fgap(.856,220,{glide:true,rampH:5,padD:95})];},boxF:[.06,.42,.5,.62,.8,.97],pads:[[.1,0],[.45,0],[.7,0]],coinF:[[.04,-5,5],[.2,0,0],[.44,-6,6],[.55,0,0],[.82,4,-4]],build:buildVertigo,music:'manteca',ui:['#ff7a1a','#2a6fdb','#ffd21f'],
   atmo:{bg:0xf0c090,fog:[0xf4d0a0,700,2800],sky:[0x2a6ad8,0x8ab8e8,0xffe0b0],sunCol:[1,.92,.78],sun:[.5,.7,.3],stars:0,hemi:[0xfff0e0,0x8a5a3a,.85],light:[0xfff0d8,1],fill:[0xffb07a,.3],env:{top:'#2a6ad8',mid:'#8ab8e8',hor:'#ffe0b0',ground:'#d8a86a'}},
   theme:{roadBase:'#3a3a44',speck:spk(60,90,[0,0,10]),edgeLine:'#ffffff',centre:'#ffd21f',roadAlt:0xe8e8f0,curb:[0xff7a1a,0xffffff],
     shoulder:()=>C(0xc8885a),skirt:{bottom:()=>-1.6,color:i=>Math.floor(i/4)%2?C(0xff7a1a):C(0xe8e8f0)},fence:{h:.5,color:i=>Math.floor(i/3)%2?C(0xff7a1a):C(0xffffff)},gapFace:0x8a3a2a,
