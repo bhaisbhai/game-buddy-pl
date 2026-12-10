@@ -75,7 +75,7 @@
     'gut', 'collider', 'doomtemple', 'splash', 'dogfight',
     'rainbow', 'clockwork', 'ramen', 'tokyo', 'mtmayhem',
     'vinyl', 'origami', 'crystal', 'coaster', 'pizza',
-    'jetski', 'avalanche',
+    'jetski', 'avalanche', 'transformer',
   ];
 
   const FALLBACK_CUPS = [
@@ -90,7 +90,7 @@
     { id: 'feast', name: 'Turbo Feast Cup', ids: ['splash', 'ramen', 'coaster', 'pizza'], col: '#4a1814' },
     { id: 'neon', name: 'Neon Groove Cup', ids: ['vinyl', 'origami', 'clockwork', 'tokyo'], col: '#1e1042' },
     { id: 'summit', name: 'Starlight Summit Cup', ids: ['dogfight', 'crystal', 'mtmayhem', 'rainbow'], col: '#0c2444' },
-    { id: 'transform', name: 'Transform Cup', ids: ['jetski', 'avalanche'], col: '#0c3a5a' },
+    { id: 'transform', name: 'Transform Cup', ids: ['jetski', 'avalanche', 'transformer'], col: '#0c3a5a' },
   ];
 
   const hexCss = (h) => (typeof h === 'string' ? h : '#' + (h >>> 0).toString(16).padStart(6, '0'));

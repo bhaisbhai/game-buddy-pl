@@ -3654,7 +3654,8 @@ window.registerWheelieNewTracks = function (api) {
 
     // Transform Cup: tracks where your kart turns into something else (defined in original_index.html)
     jetski:      { cat: 'epic',     diff: 2, tags: ['Boat'],                                   isNew: true },
-    avalanche:   { cat: 'epic',     diff: 2, tags: ['Point-to-Point'],                         isNew: true }
+    avalanche:   { cat: 'epic',     diff: 2, tags: ['Point-to-Point'],                         isNew: true },
+    transformer: { cat: 'epic',     diff: 2, tags: ['Boat'],                                   isNew: true }
   };
 
   // 11 Clean 4-Race Cups (8 Classic Cups + 3 Brand-New Cups = 44 Tracks Total!)
@@ -3662,7 +3663,7 @@ window.registerWheelieNewTracks = function (api) {
     { id: 'feast',  name: 'Turbo Feast Cup',      ids: ['splash', 'ramen', 'coaster', 'pizza'],       col: '#4a1814' },
     { id: 'neon',   name: 'Neon Groove Cup',      ids: ['vinyl', 'origami', 'clockwork', 'tokyo'],    col: '#1e1042' },
     { id: 'summit', name: 'Starlight Summit Cup', ids: ['dogfight', 'crystal', 'mtmayhem', 'rainbow'], col: '#0c2444' },
-    { id: 'transform', name: 'Transform Cup', ids: ['jetski', 'avalanche'], col: '#0c3a5a' }
+    { id: 'transform', name: 'Transform Cup', ids: ['jetski', 'avalanche', 'transformer'], col: '#0c3a5a' }
   ];
   for (const c of extraCups) {
     if (!CUPS.some(x => x.id === c.id)) CUPS.push(c);
@@ -4681,7 +4682,7 @@ window.registerWheelieNewTracks = function (api) {
     'gut', 'collider', 'doomtemple', 'splash', 'dogfight',
     'rainbow', 'clockwork', 'ramen', 'tokyo', 'mtmayhem',
     'vinyl', 'origami', 'crystal', 'coaster', 'pizza',
-    'jetski', 'avalanche',
+    'jetski', 'avalanche', 'transformer',
   ];
 
   const FALLBACK_CUPS = [
@@ -4696,7 +4697,7 @@ window.registerWheelieNewTracks = function (api) {
     { id: 'feast', name: 'Turbo Feast Cup', ids: ['splash', 'ramen', 'coaster', 'pizza'], col: '#4a1814' },
     { id: 'neon', name: 'Neon Groove Cup', ids: ['vinyl', 'origami', 'clockwork', 'tokyo'], col: '#1e1042' },
     { id: 'summit', name: 'Starlight Summit Cup', ids: ['dogfight', 'crystal', 'mtmayhem', 'rainbow'], col: '#0c2444' },
-    { id: 'transform', name: 'Transform Cup', ids: ['jetski', 'avalanche'], col: '#0c3a5a' },
+    { id: 'transform', name: 'Transform Cup', ids: ['jetski', 'avalanche', 'transformer'], col: '#0c3a5a' },
   ];
 
   const hexCss = (h) => (typeof h === 'string' ? h : '#' + (h >>> 0).toString(16).padStart(6, '0'));
@@ -11049,6 +11050,86 @@ WF_LATE_TRACKS.push(
     shoulder:()=>C(0xf4f8fc),skirt:{bottom:()=>-1.2,color:i=>Math.floor(i/5)%2?C(0xd8e2ee):C(0xc8d4e2)},fence:{h:1.2,color:i=>Math.floor(i/3)%2?C(0xff7a1a):C(0xffffff)},gapFace:0xc8d4e2,
     arch:{bg:'#2a6fdb',fg:'#ffffff',edge:'#e8343a',text:'AVALANCHE RUN',post:0x8a5a36,stripe:0xffffff,cap:0xe8343a}}});
 Object.assign(FEAT,{avalanche:{kick:[[.3,2.8],[.45,3],[.72,2.8],[.86,3]]}});
+// ================= Transformer Track: every lap your kart changes four times =================
+// Kart on the road -> big ramp into the river where it becomes a jet ski -> hooked onto the ski lift up the
+// mountain -> a sled for the carve back down to the finish. Each change has a gate, a puff and a new handling.
+const TRANS_SEC={lift:[.572,.664],snow:[.664,.948]};
+const liftHookG=build([[new THREE.CylinderGeometry(.18,.18,9,6),0x3a3a44,M(0,4.5,0)],[new THREE.BoxGeometry(5.2,.3,.3),0x3a3a44,M(0,9,0)],
+  [new THREE.TorusGeometry(.7,.16,6,12),0xffd21f,M(0,9.6,0,Math.PI/2,0,0)]],0,true);
+function transModeAt(k){const i=k.idx;if(SURF[i]===3)return'jet';const f=i/N;
+  if(f>=TRANS_SEC.lift[0]&&f<TRANS_SEC.lift[1])return'lift';if(f>=TRANS_SEC.snow[0]&&f<TRANS_SEC.snow[1])return'sled';return'kart';}
+const TRANS_NAME={kart:'KART!',jet:'JET SKI!',lift:'SKI LIFT!',sled:'SLED!'};
+function transKartTick(k,dt,gas,brake){
+  const m=k.onGround||k.tmode==null?transModeAt(k):k.tmode;
+  if(m!==k.tmode){if(k.tmode!=null&&k.respawnT<=0){burst(FX,k.x,k.y+1.5,k.z,36,16,.5,1,1,.85,.4,14,5);burst(SMOKE,k.x,k.y+1,k.z,14,8,.8,2.6,1,1,1,4,3);
+      if(k.human){say(k.pi,TRANS_NAME[m],.8);(m==='jet'?SFX.splash:SFX.pop)();k.transforms=(k.transforms||0)+1;}}
+    k.tmode=m;k._ph=null;k.carveT=0;}
+  k.sled=false;k.lift=false;
+  if(m==='jet'){jetKartTick(k,dt,gas,brake);return;}
+  boatTick(k,dt,gas,brake);k.gripMul=1;k.yawMul=1;
+  if(m==='sled'){sledKartTick(k,dt,gas,brake);return;}
+  if(m==='lift'){k.lift=true;k.gripMul=1.5;k.yawMul=.6;
+    if(k.spinT<=0&&k.respawnT<=0)k.speed=toward(k.speed,k.maxS*.8,45*dt);}}
+function transVisual(dt,t){jetVisual(dt,t);sledVisual(dt);
+  for(const k of G.karts){const v=k.v;if(!v)continue;const on=!!k.lift;
+    if(on||v.liftHook){const h=attach(k,'liftHook',liftHookG,vcPhong,[0,1,0]);h.visible=on;}
+    for(const w of v.wheels)w.w.visible=!k.sled&&(k.boatS||0)<.5;}}
+function buildTransformer(L){
+  const ctr=trackCentre();LR.center=ctr;LR.orbitR=560;LR.titleH=170;LR.look=new THREE.Vector3(ctr.x,30,ctr.y);LR.sunAt=new THREE.Vector3(ctr.x,0,ctr.y);
+  LR.dust=i=>{const f=i/N;return SURF[i]===3?[.8,.93,1]:(f>=TRANS_SEC.snow[0]&&f<TRANS_SEC.snow[1])?[.95,.97,1]:[.75,.7,.6];};
+  const inSec=(s,i)=>{const f=i/N;return f>=s[0]&&f<s[1];};
+  const grass=ltex(256,256,(x,w,h)=>{x.fillStyle='#4f9a3e';x.fillRect(0,0,w,h);const r2=rng(41);for(let k=0;k<2500;k++){x.fillStyle=['rgba(80,170,60,.5)','rgba(50,120,40,.5)'][k%2];x.fillRect(r2()*w,r2()*h,2,3);}},true);grass.repeat.set(70,70);
+  {const g=addL(new THREE.Mesh(new THREE.PlaneGeometry(7000,7000).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:grass})));g.position.set(ctr.x,-1.6,ctr.y);g.receiveShadow=true;}
+  // river: moving water over the racing line in the water section, and out to the banks
+  const riv=ltex(128,256,(x,w,h)=>{x.fillStyle='#1c86c4';x.fillRect(0,0,w,h);x.strokeStyle='rgba(200,240,255,.5)';x.lineWidth=2;
+    const r2=rng(9);for(let k=0;k<26;k++){const y=r2()*h,x0=r2()*w;x.beginPath();x.moveTo(x0,y);x.bezierCurveTo(x0+12,y+6,x0+26,y-6,x0+40,y+2);x.stroke();}},true);
+  const water=new THREE.MeshStandardMaterial({map:riv,roughness:.06,metalness:.3,envMap,envMapIntensity:1.3,transparent:true,opacity:.92});
+  addL(new THREE.Mesh(ribbon(-(ROAD+CURB+3),ROAD+CURB+3,.14,()=>C(0xffffff),10,i=>SURF[i]===3&&!GAP[i]),water));
+  for(const sd of[-1,1])addL(new THREE.Mesh(ribbon(sd<0?-(WALL+40):WALL+.5,sd<0?-(WALL+.5):WALL+40,-.3,()=>C(0xffffff),16,i=>SURF[i]===3),water));
+  // snow: a white run over the road for the sled section, with banks either side
+  const snowM=new THREE.MeshLambertMaterial({color:0xf4f8fc});
+  const runT=ltex(128,128,(x,w,h)=>{x.fillStyle='#cfdcec';x.fillRect(0,0,w,h);const r2=rng(23);x.strokeStyle='rgba(150,172,200,.55)';x.lineWidth=2;for(let k=0;k<16;k++){const xx=r2()*w;x.beginPath();x.moveTo(xx,0);x.lineTo(xx+rr(-6,6),h);x.stroke();}},true);
+  addL(new THREE.Mesh(ribbon(-ROAD+1,ROAD-1,.12,()=>C(0xffffff),10,i=>inSec(TRANS_SEC.snow,i)&&!GAP[i]),new THREE.MeshLambertMaterial({map:runT})));
+  for(const sd of[-1,1])addL(new THREE.Mesh(ribbon(sd<0?-(WALL+16):WALL+.5,sd<0?-(WALL+.5):WALL+16,.6,()=>C(0xffffff),14,i=>inSec(TRANS_SEC.snow,i)&&!GAP[i]),snowM));
+  // the ski lift: a moving belt up the mountain, an overhead cable and pylons
+  const belt=ltex(64,128,(x,w,h)=>{x.fillStyle='#2a2a34';x.fillRect(0,0,w,h);x.fillStyle='#ffd21f';for(let y=0;y<h;y+=32){x.beginPath();x.moveTo(8,y+20);x.lineTo(w/2,y+6);x.lineTo(w-8,y+20);x.lineTo(w-8,y+28);x.lineTo(w/2,y+14);x.lineTo(8,y+28);x.fill();}},true);
+  addL(new THREE.Mesh(ribbon(-ROAD,ROAD,.12,()=>C(0xffffff),8,i=>inSec(TRANS_SEC.lift,i)),new THREE.MeshLambertMaterial({map:belt})));
+  {const i0=Math.floor(TRANS_SEC.lift[0]*N)-Math.round(10/SP),i1=Math.floor(TRANS_SEC.lift[1]*N)+Math.round(10/SP);const cabM=new THREE.MeshLambertMaterial({color:0x333333}),pyM=new THREE.MeshLambertMaterial({color:0x8a8f9a});
+    let prev=null;for(let i=i0;i<=i1;i+=Math.round(14/SP)){const p=edge(wrapI(i),0,11);const v=new THREE.Vector3(p[0],p[1],p[2]);
+      if(prev){const c=addL(new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,prev.distanceTo(v),5),cabM));c.position.copy(prev).add(v).multiplyScalar(.5);c.lookAt(v);c.rotateX(Math.PI/2);}prev=v;}
+    for(let i=i0;i<=i1;i+=Math.round(40/SP)){const ii=wrapI(i);for(const sd of[-1,1]){const p=edge(ii,sd*(WALL+3),0);const py=addL(new THREE.Mesh(new THREE.BoxGeometry(1.2,24,1.2),pyM));py.position.set(p[0],p[1]+11,p[2]);}
+      const q=edge(ii,0,22.5);const bar=addL(new THREE.Mesh(new THREE.BoxGeometry((WALL+3)*2,1,1),pyM));bar.position.set(q[0],q[1],q[2]);bar.rotation.y=TA[ii]+Math.PI/2;}}
+  // the mountain under the summit and big peaks behind it
+  {const pk=new THREE.MeshLambertMaterial({color:0xdfe8f2,flatShading:true});const si=Math.floor(TRANS_SEC.snow[0]*N),sp=TP[si];
+    for(let n=0;n<9;n++){const a=n/9*6.28,r=rr(160,420),h=rr(140,300);const m=addL(new THREE.Mesh(new THREE.ConeGeometry(rr(120,220),h,7),pk));
+      const x=sp.x+Math.cos(a)*r*1.6,z=sp.z+Math.sin(a)*r*1.6;if(!placeOK(x,z,150))continue;m.position.set(x,h/2-2,z);m.rotation.y=R()*6;}
+    for(let n=0;n<10;n++){const a=n/10*6.28+R()*.3,r=rr(1100,1600),h=rr(260,480);const m=addL(new THREE.Mesh(new THREE.ConeGeometry(rr(180,300),h,7),pk));m.position.set(ctr.x+Math.cos(a)*r,h/2-2,ctr.y+Math.sin(a)*r);}}
+  // pines
+  {const parts=[[new THREE.CylinderGeometry(.5,.7,4,6),0x6a4a2a,M(0,2,0)],[new THREE.ConeGeometry(4,8,8),0x2f6b3a,M(0,7,0)],[new THREE.ConeGeometry(3,6,8),0x3a7d45,M(0,10.5,0)]];
+    const im=addL(new THREE.InstancedMesh(build(parts,.04,true),new THREE.MeshLambertMaterial({vertexColors:true}),200));let n=0;
+    for(let t=0;t<8000&&n<200;t++){const a=R()*6.28,r=Math.sqrt(R())*1000;const x=ctr.x+Math.cos(a)*r,z=ctr.y+Math.sin(a)*r;if(!placeOK(x,z,60))continue;im.setMatrixAt(n++,M(x,-1.6,z,0,R()*6,0,rr(1,1.8)));}im.count=n;}
+  // transform gates: a big glowing ring where each change happens
+  const gates=[];const gateAt=[[Math.floor(TRANS_SEC.lift[0]*N),0xffd21f],[Math.floor(TRANS_SEC.snow[0]*N),0x6fd8ff],[Math.floor(TRANS_SEC.snow[1]*N),0xff4fd8]];
+  {let w0=-1;for(let i=0;i<N;i++)if(SURF[i]===3&&!GAP[i]){w0=i;break;}if(w0>=0)gateAt.unshift([w0,0x26c0ff]);}
+  for(const[i,c]of gateAt){const ii=wrapI(i),p=edge(ii,0,0);const g=addL(new THREE.Mesh(new THREE.TorusGeometry(WALL+2,1.1,10,40,Math.PI),new THREE.MeshBasicMaterial({color:c})));
+    g.position.set(p[0],p[1],p[2]);g.rotation.y=TA[ii]+Math.PI/2;gates.push(g);}
+  const foamM=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.55,depthWrite:false});
+  for(const[f]of(FEAT.transformer.kick||[])){const i0=Math.floor(f*N);if(SURF[wrapI(i0)]!==3)continue;addL(new THREE.Mesh(ribbon(-ROAD,ROAD,.2,()=>C(0xffffff),4,i=>{const d=wrapI(i-i0);return d<14||d>N-6;}),foamM));}
+  LR.kartTick=transKartTick;
+  LR.update=(dt,t)=>{riv.offset.y-=dt*.35;belt.offset.y-=dt*1.4;transVisual(dt,t);for(const g of gates)g.material.color.offsetHSL(dt*.15,0,0);};
+  LR.fin={msg:'FINAL LAP! KART, JET SKI, LIFT, SLED',atmo:{sky:[0x2a5ab8,0x7ac0ff,0xdff4ff],bg:0x9fd4ff,hemi:.85,light:.9}};}
+WF_LATE_TRACKS.push(
+ {id:'transformer',name:'Transformer Track',laps:2,tag:'Every lap your kart changes four times. Race the road, fly off the big ramp into the river as a jet ski, get hooked onto the ski lift up the mountain, then sled back down to the finish.',mech:'Kart, jet ski, ski lift and sled every lap',champ:'Master of Disguise!',fallMsg:'WIPEOUT!',fall:'cloud',S:2.6,HS:1.5,
+  RAW:[[0,0,12],[90,-30,12],[180,-10,12],[230,60,12],[235,140,12],[190,210,3],[110,240,3],[30,220,3],[-40,260,3],[-120,250,3],[-170,200,5],[-200,140,40],[-210,80,72],[-260,20,64],[-250,-60,54],[-180,-110,44],[-110,-130,36],[-50,-80,24],[-35,-25,14]],
+  surf:[[.282,.572,3]],gaps(){return[fgap(.25,26,{rampH:4})];},boxF:[.1,.2,.36,.5,.74,.86],pads:[[.06,0],[.16,-5],[.8,5]],
+  coinF:[[.04,-5,5],[.34,0,0],[.46,-6,6],[.72,4,-4],[.88,-4,4]],build:buildTransformer,music:'sky',ui:['#ff7a1a','#1c86c4','#ffd21f'],
+  atmo:{bg:0x9fd4ff,fog:[0xbfe4ff,600,2600],sky:[0x2a7ad8,0x8ad0ff,0xeaf8ff],sunCol:[1,.96,.88],sun:[.4,.8,.35],stars:0,hemi:[0xeaf8ff,0x4a8a4a,.85],light:[0xfff4e0,1],fill:[0x9fd8ff,.3],env:{top:'#2a7ad8',mid:'#8ad0ff',hor:'#eaf8ff',ground:'#4f9a3e'}},
+  theme:{roadBase:'#4a4a58',speck:spk(70,100,[0,0,10]),edgeLine:'#ffffff',centre:'#ffd21f',roadAlt:0xe8e8f0,curb:[0xff7a1a,0xffffff],
+    shoulder:i=>SURF[i]===3?C(0x1c86c4):(i/N>=TRANS_SEC.lift[0]&&i/N<TRANS_SEC.snow[1])?C(0xf4f8fc):C(0x5aa84a),
+    skirt:{bottom:()=>-1.6,color:i=>{const f=i/N;return f>=TRANS_SEC.lift[0]&&f<TRANS_SEC.snow[1]?(Math.floor(i/5)%2?C(0xe4ecf4):C(0xd2dce8)):(Math.floor(i/5)%2?C(0x8a7a68):C(0x7a6a5a));}},
+    fence:{h:1.2,color:i=>Math.floor(i/3)%2?C(0xff7a1a):C(0xffffff)},gapFace:0x6f6a64,
+    arch:{bg:'#ff7a1a',fg:'#ffffff',edge:'#1c86c4',text:'TRANSFORMER TRACK',post:0x4a4a58,stripe:0xffd21f,cap:0x1c86c4}}});
+Object.assign(FEAT,{transformer:{kick:[[.42,2.6],[.78,2.8],[.88,3]]}});
 // ================= race setup =================
 function setupRace(){
   for(const k of G.karts)scene.remove(k.v.root);G.karts=[];
@@ -13226,7 +13307,7 @@ function partyName(pi){const c=CHARS[G.humans[pi]];return 'P'+(pi+1)+' · '+(c?c
 const PARTY_EASY=['beach','sky','streatham','jungle'];
 // tracks that aren't fun enough for a party night
 const PARTY_SKIP=['connecticut','supermarket'];
-const PARTY_WILD_CUPS=['feast','neon','summit','transform'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball','jetski','avalanche'];
+const PARTY_WILD_CUPS=['feast','neon','summit','transform'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball','jetski','avalanche','transformer'];
 function partyTracks(){const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   const li=id=>LEVELS.findIndex(L=>L.id===id);const wild=new Set(PARTY_WILD);for(const c of CUPS)if(PARTY_WILD_CUPS.includes(c.id))for(const id of c.ids)wild.add(id);
   const easy=shuf(PARTY_EASY).slice(0,2),fin=shuf([...wild])[0];
