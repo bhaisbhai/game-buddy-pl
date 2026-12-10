@@ -1,26 +1,47 @@
 {
   "slug": "aston-villa",
-  "updated": "2026-12-10T07:16:01.882Z",
+  "updated": "2026-12-10T21:39:35.120Z",
   "articles": [
     {
-      "title": "Unai Emery: We played a fantastic game",
+      "title": "Unai Emery signs new long-term contract",
       "source": "Aston Villa",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNSGh0S2Rsb1VaQlFLZlp3b3AyOXJXMlJHSUpuV2F0Vkp5cUNHS0prVG9GTzE1Z0R6ZHp5X0hWSmZoWUstcW9aRzVMd2hKcDdGVzRmUkF4Y09xOFlyTGpYY3p4ZXBpNlNQcXdzRlNrbUFkMzVCdXBUbjJGVWN0UEUzLWZRSUpVTy1OVll6clo5OA?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 12:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZElXdi1EQy1ETzlUb1FFaW1mWWtUTU52ZWZpT3c2anB2OTdCNDQ1WUtKTF9Ya29aTFZPOTlqdTU4ZWdVNjVSSk15RGFqeTB0ZlpSYWNPZEFOT0VlVzR6WUxicnA2SEtJRGpNMjdMdG1rTjdpZjhaWGhlSkF3NGJuUEs3bnF3UDFtRkUtNnNhSnhENmFw?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 10:36:56 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Aston Villa Football Club - The Official Club Website",
+      "source": "Aston Villa",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBhejVIU0lDbEhlU1lIOUxqUDdiZFdnTGdaWF95Ni1IZktFMDlYcUJ4Y0ZxeGVjOEo4MG55dktQakZ3S0dybHpVeDBjel9kbE5Ga2xVc00yMzM2bUZtQUdrSk4wd0haVlQ5S2ZXNS1YdUlScHNr?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 20:37:36 GMT",
       "category": "general"
     },
     {
-      "title": "Tottenham and Aston Villa target €40m Frenchman ahead of potential January move",
-      "source": "CaughtOffside",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOZ0FrU1FRSmJuMXcxYWV2dXlhME1BWGx5TV82ejdobjNxaEdjS2s0UFhtZjM3YmxSbGVlZU1Zc1psRkxqTTJSdVpsaklIVXktMXRKSWpId0ZyX0k2RFZSbkd6VTdWalBsU2hhdzJlV0hjaWMxMFY0U2xjTUVsR2xXbmRCSDZCbWNiZEh2eG9mSVVYWEJJVzVwaThvSTZJTTVjM1lXWGt1cjRuc2xGN0ZFdFozOTRuajFvckdsM1dB0gHDAUFVX3lxTE94RmNMdGRDdlZMN0UybFp6Z0x5VzNIWWhJOERES185MG1IcGZlQTgwRVYwZFFXQkFfWXdjdVQ1S1RCMGRjSFBxaEVtdGtjOTh4UWstd2ZXNldUeWJfQ1dNS1dZSzRBSHVERW9EaGtLYzNCeGRCZnV4RWh0UEVrYy1xSkdXUkE1dzg1eEtlR0VVV1FLVWstZ2xxel9xTUxuaGptdXA4eVQ2OS1kdVZoakNKamVxZkRKRHVRV3BKc2ZXcUJJRQ?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 20:30:25 GMT",
-      "category": "rumour"
+      "title": "Champions League last 16 qualification and play-offs: What Arsenal, Liverpool, Villa, Man City and Man Utd need...",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNLTZtM0VNOEJYSW02UVB2c1NKTjZrbE5CRVMtcUpZMjJ6WU1hMnZFU2ZFQ1dOZmk5blNQOEQtMVNyUWN2T2lqNGE4U3FMc09sc1ExaGF6RmYtNE15V0pTdFZIU1lieXUyUnpVRXFTSUxZeGVmOC1MQ0hfd0pzZTB0YjhHVnJTMWpXNTVrTF9PNGdaNzc3Z3hxRFNsRGhVb01CcGh1VUc1OHRjUVlPRjlMejJzRklDYTBhVE81SmZJQVZHcEtwMng5cEZfbUpGRkJRek5zc1ExLUo2ME5GX2VaTUlxRWpiYVloMzdHVA?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 08:14:23 GMT",
+      "category": "general"
     },
     {
       "title": "Champions League: Man Utd & Aston Villa both draw as Man City lose at Barca - reaction",
       "source": "BBC",
       "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1UUDliS3d4T3g4YjNYNU94TnB0c19rR1VHeXR6RU9PUDdEelk0NGwxU3U3QmRHU2dhb29iTGI2emE0Ni13LXRCc0lERl85OHBSdlFQY1ZJc1RfTDFuYnVpbndyZw?oc=5",
       "pubDate": "Tue, 08 Dec 2026 18:46:11 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Unai Emery can be Premier League’s most powerful manager after new five-year deal",
+      "source": "The Telegraph",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNUEI2QlVrQmhSWjNXZXRkUElpZmwtR09LNW9JNW0xMTBTNTF2Qm40NHRJNEdQYVVKNTEtZTJ2X3VHV205c0podmhzYnF4Zkp1WUpmV1J1ZmFUczhyV181NmdQTktoNlZWOXBnWGVpR1ZSNUtQQk0yOHZ4RjR2SjRmRDF6cXhreTFoLUxpSDdwdU95bllXODdwMFB0UHkwZjZjZ3FERQ?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 10:30:00 GMT",
+      "category": "manager"
+    },
+    {
+      "title": "Aston Villa push PSG hard in Villa Park draw",
+      "source": "LiveScore",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPcllUb1JzeVBvcE9JVHg3aG5udFdhTExkdGV1WDFsZmhrVVhSM2ZjVmpMallodHFpcW9LaGRNeDdmbFZnWWk0OGp1ZWxneUJsV242bFdVMGVMQWFSU3lpZTlaMU1BT21qUUsyVk15NS1RU3Z4Sm55TUt0MTJsLWdpcmRCTmQ4dnlOb2l1ZUQ1Z2NMRERmUldzT0FjRElGNURxOEYwOFVKTXdscUE?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 07:08:02 GMT",
       "category": "match"
     },
     {
@@ -38,73 +59,52 @@
       "category": "general"
     },
     {
-      "title": "Exclusive 25% off preferential rate for members in Westview for Chelsea vs Aston Villa | News | Official Site",
-      "source": "Chelsea official site",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQcTV3WmUtbEVvLUFQUmxlSUptSGQ2OHRWRURZd1o4THMtQUo1eVF0MENodHJ5SGV6M3Iyay0yQjhadUtXSUZMaTcxMEVzMTBKdHZqX3E0b2ZweEJuRVpPVU5FWE11NlhyNURmTDBHQnJhWW9Sa3V4Tmluem5HV3JJXzJYU3RJZTYzNGNkV2phcWRiV01URXItX1UycGJKRmNzRXc?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 17:00:00 GMT",
+      "title": "Prince William spotted alone after breaking royal protocol and 'leaving Palace concerned'",
+      "source": "Daily Express",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQcExKUS1WTjhnYU4yd2NlMG5Pa21kZU45LVFFRTcwcW1WeUlZY0lXb1p5eHBvMlkwaDNLcmk4OWJPRUdTcWJVRXU4elh2eFV2VHZrbE9iSmlwcGVIb0FzVzlhdnN6bHFKRDlaRUZzdEFZYkkxeXdKYWw4YmtGSHpCeWJ6YVlDRUgwVUHSAY8BQVVfeXFMUG5EWmlsTlNRNkxxekI1LUl6LWxvSF9kY2E0dHI1NERKNjJFVEdqQlJwSk15Z2pwaEFFLVZoUFBTb2drMkNWYy1zTGM3Qk9SMlJKb05GQ0JFR0lZUFJPUTQ2V2ZyM0xiU3gtLUNfVzNhTTFtVVhEMm9TUUFrUnNmNzRxLVVWOWxLdmxpZDltTnM?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 09:55:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Five talking points from Paris Saint-Germain draw",
+      "source": "Aston Villa",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9NaERuUTV0NjMtZWVkTVBFYlJIbXdGdXJMNms4YzUyVGdjcTExczZSQ0hNZTBReDJLZE51aWNNdGdVeWZQZlh1QVFid195ZktzSk4wS1JvbmVub05sbldMU2dmanNQamhZVVpDZFh6eS04WVIzb0pIY3lQWXJTMTQ?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 10:12:31 GMT",
       "category": "match"
     },
     {
-      "title": "Champions League: Man City lose in Barcelona as United and Villa draw — as it happened",
-      "source": "The Times",
-      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPU0NvQmZxbTlkbmZUZWFMa2lEcFFsUV9TQ21jUGl6dEM4cjNDUW5vaU5zMEFxUHJaVlc0dnNZZk16NndpZkZrVkRWOXVvS3JRZ3VzLU1DeGU2M05IZUl0MXJ2SVEtS19iQWU4MUFDQVZvdDdVaHAtQUZ6VDdZeXJNeGp4bkNmb0R3c25MZkMycFNVYlZJVElzOUp4ekJkWmlxb1dEQ0l5bWhtaFY5VWVRZXJ5dnNySjc3bENMRldEZjM2U25CQ1VsZE5VS3dROFdNMXJyX2hHSmxVY0NSRGpyUkprdzQyTUJJWHpsY1NB?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 22:57:58 GMT",
+      "title": "Aston Villa Football Club - The Official Club Website",
+      "source": "Aston Villa",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE95TXY1X0VwTk1rSVhwMXR0MFdqYVRuN2ZnS0xwRWhhenhta09Vblp5eTlqbnc5RU1hOXRodkNrMjNlN0JVOE9TZ2d5YzNGZ1NnX0pzWkFHU2RuNW4tNkh5WXNVTVNkRktxR0pyR09SU2IxV2N6?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 14:07:08 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Win a signed 'Unai Emery 2031' shirt!",
+      "source": "Aston Villa",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNalk0SkF5bTk0eE5DaVE5Q1JMU0dhZzAwakpzZTlORGlkSGY0R1FRMGJiSEJWRU1jVXRyS29XbVZCZnBuX0pSYjJQZ25URTJoOW1aMDdrUWVsSy1sZTY0bmdKN1YtMi1PQ09UbV9odjZqdGxQczlFNmFjWkdaLUlLX0ltYWNlMDBHeWIzYVN1UkNKMGlFQzBsSE1SekxIVHhCeC0tbnFSVQ?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 16:38:23 GMT",
       "category": "match"
     },
     {
-      "title": "City travel to Villa in FA Cup Third Round",
-      "source": "Bristol City FC",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPTjJ5bFRBeTdHaGdSYkRsb1Z3TFBGeElKbUJqOGNHMDd3TkViNUwyc3dwbnFnRnQ5WjBPbmE2TmwzU1hpSTFzSHdQODJhX3dQVkkzWVBnMERFbUttR0ZKb2tQMXhBSVo4dEFZejhnR2tRZnpTRXFfckVVNTBxaDc1c0RCVHlZOW1XdVVR?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 19:20:59 GMT",
-      "category": "general"
-    },
-    {
-      "title": "The Wonderkid Power Rankings: Chelsea & Aston Villa stars break into Top 10",
-      "source": "3 Added Minutes",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQNXVNNS1QYVdtVnAyaTFZRjMxN3pLNUFfekNpQUVHd0ZQTkEyU0RicnNJTlYweGtWVXVaYS1FMW13SGZwc2xZNi1obGY5LXNFZFhKWlBNampfNFdMZmpTSmhlTjVVbXF1Rl9QRjk1SS1vZVRRTm51QVE5QURvZ3NMRkxtNEZNZkZZU3BzMjY4NXNJcXdYM2hONUtaTXZzSkhkNXptQjdCX054QlZ2eGY4a1V5YXNyTElfSVdFczh3ZjJyZzVxMHlST1E0Um5Fdzd5czY3OVYzVGQ?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 17:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Aston Villa ready to sell Tammy Abraham amid Everton transfer development",
-      "source": "Goodison News",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSkNZbFVjSFlaQmRYdDBOU1Y5YXhEMGZSTFIxYUxEcUdTY05McklaNGpXYzdIQ2VYRFk1R2g4OTJXQ1MzQ1FTblNGMFBrV0Q2U2ptbkM0NnRMMHRMS0MyS1RrVU5OSExIQUloU3d6RzRQRDBQQUxWWlUtTVItRDFNZmxFdjQycVg2NGlWY09fVFMwck1mNHNyb3oyUkxGbHJ0c2dNVlNhZkx6SmNlcExrZEN3?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 12:00:00 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Aston Villa 1-1 Paris Saint-Germain",
+      "title": "‘Here’s to you, Unai Emery…’",
       "source": "Aston Villa",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQMXRqcHFHalh6YmFVNHFpZzRVUWFUekp1bkNSZ1dYU1NUREFtQTkzdk91UnNrc080eldyTlZXX3lIaVBYSTN5NVNyOEV0cElrS21LQjlXTExPSHhFcTdTNk8wYXJEcVEtLTVDcmdTcUpzRDR4LUtiWGZqNVFZdlRiNXBrT3RtNnRGMVRiRg?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 13:04:04 GMT",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNVmlUbl9uVm9RamVQZG51VUt5ZzU5ZldzdGZ1d0NCdmRWaEZyQ3dQRkxlaUdsOUVPMktoNWtnN0ZTSXQ5dzBqQlB3RFVGcHR5ekVlVGhvSE5PWGptVHZCcmJ2c0Z4MWxJYlhYRkNHNWdXZ3k3RXh4WGpJNUlkbzZWODF5UU1DVkFMcGJfUGdYRXhrdmFJemxtUmFCek0?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 11:21:57 GMT",
       "category": "general"
     },
     {
-      "title": "Emirates FA Cup Third Round opponents confirmed",
+      "title": "31 stats from Unai Emery's reign",
       "source": "Aston Villa",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOaWtVN09ueDlfMko3cTNNX0ZZYlZpYzhZR2RuRUllU3pYV0lXM2tDU1NlSjFaSFIwNGRGOFh1cVZNdkNLQUxFVHRpN3pVWkhKblZZMEh4RmxxeW9NbGN2R2Fjb0g4RnBPazZ2MlV6QzRRRE9sYURZaWtuNWFYaVFmV0FqMmlIS2p2dm03S2lyTGVsZVk?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:34:23 GMT",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQMUJvRG9lbDZiNHV6S3I3NnVCTHZFbnh0M3pyckVvNlgxMTFnTmdhWW00ZnpKb1ZXTHAxUGU2VEgxUnAzOWRjMDNnd0g5ZWtUb2V5cHZIZXJyMlN6b3JzeWN2MmZCdmY4VUtQaExmRFAycm4wdk90aTlxajdBeUExQ2JmX004SmlxeUJmMllPNGhBSTJjNmVMSUhTYw?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 13:34:39 GMT",
       "category": "general"
     },
     {
-      "title": "Starting XI to face Paris Saint-Germain",
+      "title": "Festive matchday hospitality at Aston Villa v London City Lionesses",
       "source": "Aston Villa",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPRy14OERUNGUxOUdLcDlsTXRobm5aYXRaN241eXdnRnJ3SkxBRlJZZUladXBkb3BFUEF0QnV6eU02c2JHd2NacWNHRzNEdGpza1pNb1RuN21Ebm0xTDdlWGE2RUo4Vk9VbkpqNlN4T3d4bXpLbEtpRnk3Q3FBVXJxelBDWXc4YXNoM3VvbW44YVVxMk45?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 18:56:34 GMT",
-      "category": "general"
-    },
-    {
-      "title": "A point apiece against PSG",
-      "source": "Aston Villa",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPYzRZSWNvcGVvNWpXMGVKRUwzYlBjSlNWa2d5RkxsQk9mN25RTFlaU0J2N3BIWkVpQjNHeTdZRkg2M01KZi1XWWZkNUlFcU5SMlRiRlFLQlBEN19vTnlLUnpfdnZ0cW9GekFzb1NHQk1kZG1SaGZaT0d1MmoxdlQ4MUtseUJlSTg?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 15:34:35 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Matchday Guide: Aston Villa v Paris Saint-Germain",
-      "source": "Aston Villa",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNSDNNRUIzUEtjanFsemdUWEF1SldWZ05HTFY1d2VMOXh6ZnVMVUJEeXozeXR5ZXd0RTZwQ194b2JDRkFURkRNVE45T2J6UkJHXy1xUTU0ZU5ZRW5CcVY2UjVQT0hqNFVZV3VDMDFGLW9jQVNhcm1HdEFoa3ZwWTNLeFFfZDVSTTdYajEyT2ROX1BFazA3UnpWM3NR?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 12:46:12 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQdmUxcXg4YjM1UjVWSF8xMlZwZGw5bzFraDl1ajZfektULW0xb04yMllqaWRtbGlWY1VYdGdPVURiTFJGcEpXd3dzdk14YXV3cWxXYmxlX0NWTXVsY0F3aExwUlFUdTNmMm8yeGQtZ2wyZTE2WkFDZy1EQmIwa1lQaXgzY3huMFVQYTdPNy1FcUlhWWw0UzA0YkM3VEJlN0pKbW11MjFNb0pJdG5RRHl2NnM3MmpBVzNmWEVtWDFxeEU?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 10:22:16 GMT",
       "category": "general"
     }
   ],

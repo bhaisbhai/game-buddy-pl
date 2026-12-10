@@ -1,14 +1,7 @@
 {
   "slug": "west-ham",
-  "updated": "2026-12-10T07:16:01.882Z",
+  "updated": "2026-12-10T21:39:35.120Z",
   "articles": [
-    {
-      "title": "Match Report | Boro punish Hammers at London Stadium",
-      "source": "West Ham United",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNZFpUd2YxejRBOVp0R2p0TFBPNDRSdzg5c0c2cTBpcWhCaGF4UjNPNnNmc3JkM2lPejNfd19odkpkMjNqLTN2T1RYUWk2WGQ4OXIxUjJCREFBVXVVdHhkdXM2UmtYaXpxakU0QnFpVFc3RzlUaDVDNzZ1UFh1X3F2Y3pBMW5wWmI2czhF?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 21:56:07 GMT",
-      "category": "match"
-    },
     {
       "title": "Scott Parker is killing West Ham’s last bit of hope",
       "source": "The i Paper",
@@ -17,18 +10,53 @@
       "category": "general"
     },
     {
-      "title": "Watch Live | West Ham United U21 v Jong Genk",
-      "source": "West Ham United",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNREJxVFJOUHZpR3EtT3ZGTnJ3dmpLTERPaURrTHQ1TFJNNjYtNmhBNzNlUGVyMjZ0LUVtOU5vdjlRLWRLWWJhVnBBUm15c3kwOHhRWGFfazRqZHQ0eEpHOExrWWtjeHVEV3B1VHpWcTNkYVlWUG54RGFnR01WbkJHdA?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 18:46:55 GMT",
+      "title": "Exclusive | West Ham’s January Transfer Restrictions Revealed",
+      "source": "Claret & Hugh",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMW80b3gxenBxWS12ZEJlVDEyU1Zraml0ZjRUcXpYbUVUZGVMWWZ6X2xZMTBlTVVMQ214bzk1MktYYnpSTGpFb1p2WUdvTFc1R0pEaXVkX19TT2lRWHZXSERNc1psTWZpSURkWk5PNnJZdHo3d2pCaUxDUjlJMVpGOHlpaUhESVEteGU3UVMzVW42bS05?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 20:44:44 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Lankshear and Joseph strike to reward slick Middlesbrough and deepen West Ham’s woes",
+      "source": "The Guardian",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQeXo1MjhfSHVOQnJ5bUgtRzVZRm1FTVo5UzB6ZVdJNl9nMEtCeWV6NElvYlB5RnV2dFo5YUZ0SDItWnZhbURXVzNmTXp5alhhQWtPa29TMTB1Tl9oVVE4ck1EUWJ0em9SVzJYZ2l6S3R4ZVNiajROZlFzMjEwbmh2d0UtOHNFUFkzSi1NZ2VxRnB4LXFuZUdEc1FnNXI0Zw?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 22:00:00 GMT",
       "category": "general"
     },
     {
-      "title": "Ex-Celtic star Arne Engels hits a new low as West Ham fans have ‘turned on him’",
+      "title": "Ironworks Gazette | City's Milk Cup dreams soured",
+      "source": "West Ham United",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNUGpBQmtobFhZRk9zc2dGdXZaaHJ1ZHB2MDNYSWN5dzM1Q0VIUHh5VHp4bUR6VkFPYUFuYWZEU2poNEF5U3Y1dE9lNzZVdi1IVVZEdjZLUmM4Ykc1MmtfQ2FJVDZsejdxdXA1Q0R2RFdtUUtxdjVCRVQzbUZLTkhxNHhINDczQQ?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 18:03:06 GMT",
+      "category": "general"
+    },
+    {
+      "title": "“Kretinsky Stall” West Ham Ownership Bombshell As Sullivan Retains Control",
+      "source": "Claret & Hugh",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcmh6REl2bjduZ3p2cWxfTjBGY2NFdDZJVmdrekhxTnkzVDg3RzhtMWYzWk53dFpHVE43QXV5Q0ozMnh0ZWVabnhNb0ZFV3FWdGs2aEdJaGxwNDVCYVBjb3I3Um9kMDhkbVRFVlNoNVpjQVFIcTVPUzMxbW9feU1yYlk4THhubXg4VFVTTzRjN1VKcWpraXZtbzk0NkVKS0pUYnVnOVhycw?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 20:04:08 GMT",
+      "category": "general"
+    },
+    {
+      "title": "The bizarre Reading FC 'sockgate' row that stunned West Ham United",
+      "source": "Reading Chronicle",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNR0xvelRTXzlqcFY2bW5TOW5kVENkSjJwVEhqOTlHc295dGd0QU9pVkZ1V0VLVGZIb0dzOVRFMDdjSndzVFBKeG9zZ0xZOXplQndaY0dpd3IzT1drVzVBVk9IQWd6RnVNZ2tVRGdyWHF0bTdsLUxIbnF6SXNySDAxUjNDV2NxT0dib0hXNE5aU25ZYnhqRk9RVQ?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 12:04:09 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Ex-Celtic star Arne Engels hits a new low as West Ham fans have 'turned on him'",
       "source": "67 Hail Hail",
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOcUJCbW0ya1dBdEc3aHg5d2lXZElvZDZ3QTRPQTRZWVlDNVdoSmUzZ25mamk0QXBMZENkYzFWNk1VVHZPZGZIc1Y1WjVfU1dTVEpmNDZLbG9vUk02N0Z6MW1oelQteW80RDFySW1lY1hIR09sd2RvMnFNaFE0VVFjRjNiSkF6Nl9SM3dVUTQ3cVVRcUhmUHFOYkFuelQzNnBhVHZiX3gtWVpYUVV4Q0ZZ?oc=5",
-      "pubDate": "Thu, 10 Dec 2026 04:52:04 GMT",
+      "pubDate": "Thu, 10 Dec 2026 20:02:24 GMT",
       "category": "general"
+    },
+    {
+      "title": "Preview: West Ham United vs Bristol City - prediction, team news, lineups",
+      "source": "Sports Mole",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxONkRzOVc1RmdtTXprbkJ3R2dDX1NWMEt5VUExTktISnVTUmtSa3hqV0k3SXlLZkNBdlVQM3ZrcUluak1fc0ZBUWFvdEszZ2dWSmFVSHZhT1MzTlZhV0syX05TMG1vdGdhcU1TTHhfNHEtRllVR2JlU3haMmlLdjFlQlFEdGFlUVdCSHdpVUo5WkI4VXhGamlxV1BWclJRQVp6MkFYY0lkZ3hCS1pVTHFtUHVfN0poWkRtdXRwOC14VS1zTmJYdWc?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 12:04:00 GMT",
+      "category": "match"
     },
     {
       "title": "West Ham 0-2 Middlesbrough | Championship highlights",
@@ -38,38 +66,31 @@
       "category": "general"
     },
     {
-      "title": "Inside West Ham mess with half-empty stadium, huge pressure on Scott Parker and fans blaming BALL BOYS",
+      "title": "West Ham a mess with half-empty stadium, Parker rant and fans blaming ball boys",
       "source": "The Sun",
       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcEdBZ0JYWURDSTdpSEhjd1k2TlhnaW1paFhicE16SlFaVmJpcHZERGd4dDNYMm0yUFAzZW50NDRyWThCTGs5TGFfM0diQlZhRlBOQzZPbTd3dTl3WG16dGJEZENWdURQMkpib1d2TWQ5ajJkelFBbXBtWGxKSHNzMVd5cEl0VVR3UHRpT205a0pyMEo5Y01abkduUVlocFVUYWcyM3RuYk8?oc=5",
       "pubDate": "Wed, 09 Dec 2026 11:37:00 GMT",
       "category": "general"
     },
     {
-      "title": "Will Lankshear showed West Ham exactly what they missed. Why didn’t they go for him? - The Athletic",
-      "source": "The New York Times",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONDFWU3NQVEdzeWxRUzl6ZWFwSUxUbWVTblFSQnVkbkdoUk8tR0VhMmpfRks0WWlnQTIwNVQzTmxNM21Vd0hmR1hkNUxMMkUtV1dtTXB5Mk8yWnMtdHQ5ZF9Ydm5OUHpEZTRGTld1ZFBMSUlQaU54RkZFWHd6eUJKYjktS0pQWUlrLW1fb3J3NnF1cGt2cHNnUFozcjRhNDg?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 08:49:42 GMT",
+      "title": "Team News | Parker shares update on injured quintet",
+      "source": "West Ham United",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPWldYV3E4UkQwTUg3WGdUNWxrcnVCQllwcVo3b0FNaEc1Vmg1dk9NY2pGMXRFLWFYMWkyQU9IbEdCYUFKRVFDdUptdVMzZG9rTWRXOWp0Z1BHWVBzaktUdjk2MTBaRlhSbUNMUlg5QXRiZS1BdmEyZ1ZfMGMxZ2swdTZ0bXljOWpmNlE?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 14:32:52 GMT",
+      "category": "fitness"
+    },
+    {
+      "title": "West Ham United v Bristol City | All You Need To Know",
+      "source": "West Ham United",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQd0Fuc3h5MC1sZExpSkhZUG9WTkxJcHN3WWd0MklHVkN3Q0Z6a0haN056SmdielpNSGxnenl6Wi1WYkNUcTV1SGI5VXZjRGd0SVJUMHNiUlJhZzNfb2szMjMySzJWRGRISTZ0WmVVNzMxSTFqQTZZTXlReHdGaURycGdIcUdCcVMxa3hDNg?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 15:22:55 GMT",
       "category": "general"
     },
     {
-      "title": "Ex-Celtic star Engels reaches new low at West Ham as fans make feelings clear",
-      "source": "The Herald",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbVdEX25fSjNxNXBiandNSWc2eVVBVldwalZZNmRuaHNPLUpLSFF4aUdXeXFDS3VqSnU5dDVxVEtnRkdHQzl1SjFZMXJkTUJUUF8zUTZzeUljamNta2NJb0RuNHVzTlZOVFBNWGtfOVZvMHdDZXlkMGVKbTBScHIzWEdFaWRfQ19RZS1iU0JqWGg1am5xelBqMEFUblY3SUpJX0dGb2pQX1oxWnlX?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 07:23:37 GMT",
-      "category": "general"
-    },
-    {
-      "title": "West Ham at home in FA Cup Third Round",
-      "source": "Watford FC",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPaU1QRDRfOU1wdlNwZVZsX29kMlFvdWNxRXhIZTlfLThROThhaWdRcXNhOElmdkpUNmY3LUlTUmtHcFVEUjdpQnV4dlRzeXZUOWttYWtlb0FNbFZrVC1Wd0dKQ0x0M291TWJxeGRpSmRNeTh3eDlQWGEwMGRWX3FKLUZKZTNRdnhyYkd3?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 23:31:42 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Křetínský Witnesses The Decline Of His West Ham Investment",
-      "source": "Claret & Hugh",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOYVQwYjJMMk9wdDU4LXRYVEJLcDNWWUJuQ2U0Ulk1eEduMDN2Mk0xVmRCc1lfUi1iUWFhdkVpSDBQUHFjRTVSWk5HMTl6bDdRbUJ3dEtlajExUFFfNE5xalFaOWx0eFBCV2dzNmpiRHdkRUVNVnlUMWh6RzNFMW9pWDBGLWZBQVNWVnBmRjBXcXFGNzBl?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 19:18:57 GMT",
+      "title": "Three for Two on West Ham Stocking Fillers!",
+      "source": "West Ham United",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9jR09tcjJhRm9oVXU3S3VyeHBxRGlVaWYzU1ZmMnNUTkxodW1TT3pHeFFBVVFVbzA0YjY2Q2dPeEszb0dLSkxSTnI1dkVhVjNZMWUxSzE3ai1xSzRKeEZEZXdnLVR3Mk1wYlUwREQxcUhVc2V4WWF4VzMwR0o?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 17:33:59 GMT",
       "category": "general"
     },
     {
@@ -80,31 +101,10 @@
       "category": "general"
     },
     {
-      "title": "Match Officials confirmed for Bristol City visit",
+      "title": "Anton Ferdinand surprises West Ham United Foundation walking football team with New Balance kit donation",
       "source": "West Ham United",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNNXNYVWtlYXgya1AwNXl4d29UTU1qa1JPT204TTRIeFQxR2ptUWJWQnNnUEp3MmtzdWVnOEFUWTR6ZDNiclpqb25yMUw3MXE4YTNhYUE3UlBwRXRRZkstdlVfSTVEdGduR1dNaEZUcTRWNjJJaTJCeGI4V1p4TVF4Rlo2WkI?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 14:01:53 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Goals | West Ham United 0-2 Middlesbrough",
-      "source": "West Ham United",
-      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBIN1RSU2hhMk5IVHJaQUxteUhkejJxamhCTV9rSDlUanRaT3U4V09WR3JIbjZPQXFjSGM2Mks2RWJ6MUhyMFVmOXgyd3hwTlRTeXRPRU5FbW0tbk1BQ2wybVAta2N5U2NiRWVKNEh3TTVfZ2hEOE5ObmdCZ0E?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 00:06:22 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Extended Highlights | West Ham United 0-2 Middlesbrough",
-      "source": "West Ham United",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNcEtSY2FacEpVNldUb1AydENyMGZSMFRVX20zSE1ERzZza0NtdG01RjJkamJzSGlhdFh2S0pTTFhBTWdpMUxHSmFnWHA3b29QdFlpTUZJUmwwU0p4bzdHbWx4TGVpWlN4eF9lcGV5NzRlV21fSmtyZG16dUdvYVBXbzNlVTJ1UXNEUUM2UEJtcw?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 02:02:05 GMT",
-      "category": "general"
-    },
-    {
-      "title": "West Ham United / Middlesbrough - EFL Championship - London Stadium, London",
-      "source": "West Ham United",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVGEtTnhlT3VMc09HaU5BX1dNZlJlRlcyU2phdzFCTVRaRkZxS0RwLXF6MDdCaTV2eVlKZ2xFSkNwbUdrZXN1RGpxRnVuc3RqSDNwcHlBaFZhZFBUcGxuQUJDR2hueU9BTXFqbnBFLUZzSWZMLUhRUzlfcDJIVFpETF9ZQXBuQjMtbjZ4MU5aUWtpczliVnkyd3ZXRVltUFd2dHZtSg?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 22:26:31 GMT",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeWZhTERMMWViX1FIUU1qZVFGM1R5YU1JSkVVeHpUTEZEUlFuMVpsU3FRMG9SSUtyNXFDNTVqSmljU01VbTJKVmVQZF9NQWFaYkVlVTQtQWREZXduRDlocURhd243VWw2Y3ZRYjRwZzBGa0VHOVpkNVhOUHRXZE1OcmpvYS1aVDRSZHJYdzl4amplVm5wc0oxLWlubEk4M2dXRUpySnoxMVJldndZZHRSUnpTRzNVOVFfQVNKbzdkR2VQanF1RWVLeEhRZFdyUnc?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 15:52:55 GMT",
       "category": "general"
     }
   ],

@@ -1,6 +1,112 @@
 {
   "slug": "bournemouth",
-  "updated": "2026-12-10T07:16:01.882Z",
-  "articles": [],
+  "updated": "2026-12-10T21:39:35.120Z",
+  "articles": [
+    {
+      "title": "LIVE build up - Development squad player starts as Cherries host Viktoria Plzeň",
+      "source": "Bournemouth Echo",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZjRfeGNWSG5aY080YVhPRkJCSDlPdW0wck5yUk81Z0hKZFNUN09FOU9fMFZrWi1qVXFvNV9KbXI3Y0w2aVhuSGhYWUYwTjlCM2lnWDlybUJPRXNDV1I1cWFtdjhFQUNhTHp5eXdpT1FWYnN4ZkxMSDl3anJ0Yks0X1BjckdMLUFqeEI2RTY0WWU0X0pITE0xWW9ESElVMndsaWJuNkppSTA?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 17:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Czechia fans set for march to stadium before game",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9LT1I4cGJzaks5MjZmVGIxNmYyU0x0OUZBc1U2d1FGNl9sSDVwMVRZTXo0Y3g2TENXRWpHa1ZQVEZFT3ZQOUxVTHg2R1RaYXF1ejM1V0ZNa3lQOXc?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 10:15:46 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Bournemouth vs Viktoria Plzen: UEFA Europa League stats & head-to-head",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1mM0hWbXNfaERrSjJSTGRKNFRuSmFYeU10emVFU1hHc2tnRTNQOUpnUFJXakx2UUU5NE1SbTJvQVFBUFlrU1RuY0VWZEQtODJIOHdia2dZTlNCdU9kV08tX0Z3OEtCdw?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 10:27:10 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Bournemouth vs Victoria Plzen – Match preview and team news",
+      "source": "Yahoo Sports",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNMXRNelZaTUp2UjlZTmg1TVNORWZTeDZHTkJoeFdhX251THlLX1VyVmlCYUUyUmxVdkwzbDNQMm9jWkxOVjNxVEladWJIUV9qSURrQ0t3VHlHSU9GLXNlUVNuWDhOR2l2dFNkSkxVX3l5UEc1aEYwa3ZPaFBIeUcwLUVyamhHRFoyVUlnZ0JueFFjdHlEQWc?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 18:17:00 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Bournemouth vs Viktoria Plzen predictions: 4-1 Bet Builder tip, team news and odds",
+      "source": "Racing Post",
+      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPMzFLY2pRbmFWeWFjNXYtTWVnQXdJYzhiZ2E1d1NfY1E3UHJPeUhwM0Q0ZS1iU3ZjanhIWXFwSkNEeHh4emd4R09rbl9QSkQ0WlJfMEplNE9nVk5VM1ZNT2RobThqMlgtUTViVzdRU2UxdTVkMmVuYkVtUXJjWGV6QlNhSmhIcm1sY3VpMGtJbFYwM1ctT2JSdlQyWDNHVEVXcVBlOEg4UTZCeHJ3MloxNGxaNDZuQzlySjhjaDZONU82M1pXc282U2d0SHFNZFNGSXdYY3RCeFNqeXo1Qk9sU1RxSG5ac05aOW80dw?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 16:00:00 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Bournemouth want Chelsea player included in potential Alex Scott deal",
+      "source": "The Pride of London",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZUJWWEVNaC1hSktOUmZ6M2VYWlZObjZrenhRYkpyN09tWURpOURmZ1VLYlBldW8yTmVRX1ZlT3FKRzFaOTYxUTFhTHBHSmU0OEM2WFJfWGpVWjR6VXU1Mzc3ckJ5LUdwTXNIWFdyODhKUkRTMG5ocjE4aVlnbnR0SG9kQmVfSnJfT3pnSEJta1AydWpxUnVmWTRISDRIa3c?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 14:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "AFC Bournemouth v Viktoria Plzen (10/12/2026)",
+      "source": "Flashscore UK",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOckFxQzl6YjgxTXlmdWg1OVUxQmVtZlctZTVVYUhIZXZHanRaYzZESl90c1EtelhXMHlpNXNSRzdDT2ZSR0JhNUd3cTVIVW5wVU9rakt6NW9URDV4b3lnS05EUjh2MXpRRHRmcjl5WUVCazY4YnI1c3BEVzl6TEVPNnFMZzhUYTdNUmt1UHNrU2VZbkJjd0l0TkpJZ2NEZw?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 05:04:31 GMT",
+      "category": "general"
+    },
+    {
+      "title": "AFC Bournemouth Daily News Roundup",
+      "source": "LiveScore",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQRlR4MTQzVnBGcUZmNjRjbEhEVDVDUDY2djVLRWpxRURoMWFjUHc2TEEwODhqdW9TZ2dYU3hKME9KZEd6c3hxQkU5VVd4dnYyRllEUTNlSVU3ODZsQWVLUUdaRWc4WDB5bVBXU0RQQm1KVVNxSTRjZVBZWno1S2doZFBPVEFNcmpyYm92YTNnY3lyZHFNV1ZqTGlRcHNVc19JRXdUb2Vad1paeF85RW5qVnpfUmdGZw?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 08:30:21 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Bournemouth v Hull City highlights as Gourna-Douath and Belloumi goals win game",
+      "source": "Hull Live",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSmdTNlpZT21ZbTBFZnRPdTdyWndhd29VRlVTSzl0c2VTZEhRelZ3amdSM05CU1p5WW1rd05LN2RNTVNQcGZycGxPSTU0cmtOaHZQZnBsOWdLRUU1bFhEX01jYzY5ckR6alVSOEhLenVwTDZoX2lHRDRhdEN1RnEwUnEzekdEbnI4bjlWYi1qRzd4R1Y2Z1ozaHR0M1BlenBY?oc=5",
+      "pubDate": "Sat, 05 Dec 2026 16:12:55 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Europa League matchday 6 odds: Milan vs Sunderland, Bournemouth vs Viktoria Plzen and more",
+      "source": "The Independent",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQNndKMDEzQmhJUG5yUjRwNUNzN0ZFaThnTjR2Y3VaU3RnS3VJVnJXd29FajY4SDltcnNfRGFfUVl2R2Y0ai1reFZlUDgyVDlxV01MdnA3cHRTUFpvZEtmMWtnX0cteTdIOHVMMTJ5V01SLUQ1XzYwNnVMcWttZjUtOXh3MTZIOXN3eHZWWlZSazc0TWh6RUNadEJQQllJWDFrd2FoNGwzUGdWVXlfT19Bb1VDYXJVQUNkNVdiQjEwVjRoeVk5TnNrZ2FvZw?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 10:24:00 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Watch",
+      "source": "AFC Bournemouth",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE91aWZ3RFkxVzdsdm0zRVBSc1N6aTRJNHQwSzJhMWpEQWhtbXZERkxtcU8waDVyajIxZ0kzRm5VN3NLUnlnM0R3akJUdVU4SmNXRkZISFJMcGE4M0FrSDQ2U2lpa2RKc0U3bl9sTWZkcm82eWRE?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 12:38:20 GMT",
+      "category": "general"
+    },
+    {
+      "title": "What TNT Sports channel is Bournemouth vs Viktoria Plzen on tonight?",
+      "source": "Goal.com",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPYUtkUUR2Y2dFT1ByM1o5dmhfOUlFS2dEa3RYeldadkF6VEt3R3B2eXIwX3FHT2Y3eWN4Q1FzUkdiWlJFejNiTFlmbzhDUTAyMEVGeEI2THkydjdWc0oybmdVTmVHS0NXcmFOSXZCQkRFZnliTVE5cVNLT1pRMFRwSXl6TGFXSXFUS1cybzB4TWxtSmlJb0FGeFA3MEFPTUxyV0k4MFdBbnJ1bzlKU3c?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 12:10:49 GMT",
+      "category": "match"
+    },
+    {
+      "title": "AFC Bournemouth vs Plzen - Prediction, where to watch, kick-off time and line-ups 10-12-2026",
+      "source": "OneFootball",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNRk9nVUlrVXpycEplMVBfa3haZEtPa0tBTzgweFNueTNaWFJvVWxvTEprOFo2RWNpRUFMdERtc0ozRXhnT2ZqbndyRVhpem0zdFkxT1pUdHBUSjFIcmtZXzMxbldVU25LLUtOaUNGVkRlWFY0MmkzQTNFVG9Cblk4bEJ1N0UxZ3FzTXc?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 13:09:50 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Bournemouth vs. Viktoria Plzen (10 Dec, 2026) Live Score",
+      "source": "ESPN",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9uUU5FTmhQNzN2alpRUUg5akFiYTlrUXlWTW5wbGREczlEc21ERm5aYXBFQ0xfeFBqQWV6S2xGbnhYWGxlVTF3eWxxWlRCQnMtYVlfNWQ5aVlrSDJjM3c0aUJQNGYyUkk?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 20:02:52 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Rose motivated by prospect of making European history",
+      "source": "AFC Bournemouth",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOWkMyS1V3MDJMQ1ktZjRfY3Vpd0RUZTY5WVJpUUhuWXQ1d3dnMkRLbXBCdjE1U0hzbEZGdG00YXRIczdsNEZGek5uUk1hNUF3N1JTUzVxMGNkQ1gxUmdMOURIRWtfcXl0RHlFZVYtcUVGZlEyMXBTM3dUTHI5bXFyQnhBVEJXY0ZaaDJnaGZCQ3owdUUxWGhJ?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 01:27:46 GMT",
+      "category": "general"
+    }
+  ],
   "reddit": []
 }
