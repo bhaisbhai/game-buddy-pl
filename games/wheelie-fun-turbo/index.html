@@ -577,8 +577,8 @@ entirely (a click already commits), so this would just be unnecessary friction t
 @media (orientation:landscape){.touch{--tb:min(30vh,132px);--ts:min(17vh,68px)}
   .tBtn.l,.tBtn.r{bottom:auto;top:50%;margin-top:calc(var(--tb) * -.32)}
   .tBtn.l{left:calc(22px + env(safe-area-inset-left,0px))}.tBtn.r{right:calc(22px + env(safe-area-inset-right,0px))}
-  /* small, in the bottom corner beside the right-steer button, clear of the road */
-  .tSpec{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:calc(22px + var(--tb) + 16px + env(safe-area-inset-right,0px))}}
+  /* small, just above the right-steer button and lined up with it: the right thumb rolls up to fire */
+  .tSpec{bottom:auto;top:50%;margin-top:calc(var(--tb) * -.32 - var(--ts) - 14px);right:calc(22px + (var(--tb) - var(--ts))/2 + env(safe-area-inset-right,0px))}}
 @media (prefers-reduced-motion:reduce){.tSpec.pop,.touch.teach .tBtn{animation:none}}
 /* on a phone the buttons teach themselves: no corner tips */
 .touch.on ~ .ctrlTip,.touch.on ~ .specTip{display:none!important}
@@ -11520,7 +11520,8 @@ function drawOverlay(){fctx.setTransform(DPR,0,0,DPR,0,0);fctx.clearRect(0,0,FW,
     fctx.stroke();fctx.restore();}
   // minimap
   if(n===3)spareQuarter();
-  const size=n===3?Math.min(FW*.3,FH*.4):n===4?Math.min(104,FH*.14):n>1?Math.min(150,FH*.2):Math.min(210,FW*.2,FH*.32);const pad=16;const ox=n===3?FW*.5+FW*.25-size/2+FW*.08:n===4?FW/2-size/2:FW-size-pad-(n===1?mmShift():0),oy=n===3?FH*.75-size/2:n===4?FH/4-size/2:n>1?FH/2-size/2:pad+60;
+  if(n===1&&touch.on)return; // phones: no track map, it only crowded the specials and steering buttons
+  const size=n===3?Math.min(FW*.3,FH*.4):n===4?Math.min(104,FH*.14):n>1?Math.min(150,FH*.2):Math.min(210,FW*.2,FH*.32);const pad=16;const ox=n===3?FW*.5+FW*.25-size/2+FW*.08:n===4?FW/2-size/2:FW-size-pad,oy=n===3?FH*.75-size/2:n===4?FH/4-size/2:n>1?FH/2-size/2:pad+60;
   const sx=(mm.maxx-mm.minx),sz=(mm.maxz-mm.minz),sc=size/Math.max(sx,sz);const mx=x=>ox+(x-mm.minx)*sc+(size-sx*sc)/2,mz=z=>oy+(z-mm.minz)*sc+(size-sz*sc)/2;
   fctx.lineJoin='round';fctx.lineCap='round';
   // The track outline never changes during a race, so draw it once into a cached canvas and blit it
@@ -13315,8 +13316,6 @@ const _quitRot=quit;quit=function(){ROT.on=false;rotHide();return _quitRot.apply
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.rcQuit')){e.stopPropagation();ROT.on=false;rotHide();quit();}},true);
 // title hint, phones only
 if(rotPhone()){const row=$('#title .pickRow');if(row)row.insertAdjacentHTML('afterend','<div class="sideHint">📱 Races are played sideways</div>');}
-// how far left to move the single-player track map, so it clears the phone buttons in the right-hand column
-function mmShift(){return +(window.__wfMmShift||0);}
 // ---- a brand-new player's first race: gentle and scripted (race 1 of the first cup, one player) ----
 // Three AI instead of seven; the pack starts slow and builds to a touch under normal pace; the
 // player's first item box is always a bee; one "rabbit" car stays ahead so the bee has someone to
