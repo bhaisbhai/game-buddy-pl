@@ -1612,7 +1612,7 @@ const WF_ASSIST={kp:2.0,kd:.6,smooth:8,from:6,ramp:.1,max:.5,floor:.22};
 const wrapI=i=>((i%N)+N)%N;
 let LV=null,LR={},S=1.7,RAW=null,curve=null,TP=[],SP=1,TT=[],TR=[];
 const TA=new Float32Array(N),H=new Float32Array(N),GAP=new Uint8Array(N),CURV=new Float32Array(N),SURF=new Uint8Array(N),WIND=new Int8Array(N),LIPG=new Int8Array(N),DIST=new Float32Array(N),BANK=new Float32Array(N),UNFENCED=new Uint8Array(N);
-let GAPS=[],GS=0,GE=0,LIP=0,PAD_I=0,RAMPN=0,RHIDE=null;
+let GAPS=[],GS=0,GE=0,LIP=0,PAD_I=0,RAMPN=0,RHIDE=null,UF_SIDE=0;
 let boxes=[],coins=[],boostPads=[];
 const levelRoot=new THREE.Group();scene.add(levelRoot);let LVD=[];
 const addL=o=>{levelRoot.add(o);return o;};
@@ -1639,6 +1639,7 @@ function computeTrack(L){
   UNFENCED.fill(0);
   const ufList=L.unfenced||(L.id==='sky'?[[.21,.30]]:L.id==='glider'?[[.71,.77]]:L.id==='starship'?[[.45,.52]]:[]);
   for(const[f0,f1]of ufList)for(let i=Math.floor(f0*N);i<Math.floor(f1*N);i++)if(!GAP[wrapI(i)])UNFENCED[wrapI(i)]=1;
+  UF_SIDE=L.ufSide||0;
   featCompute(L);
   BANK.fill(0);
   if(!L.portals&&L.id!=='kitchen'&&L.id!=='bathroom'&&L.id!=='supermarket'){
@@ -1728,9 +1729,9 @@ function buildTrackMeshes(L){
   const sk=th.skirt;
   for(const s of[-1,1]){const m=addL(new THREE.Mesh(wallRibbon(s*WALL,sk.bottom,i=>H[i]+.03,sk.color,sk.skip,sk.uvW,sk.uvH),sk.mat||vcLambertDS));m.receiveShadow=true;}
   const fe=th.fence;
-  for(const s of[-1,1]){const f=addL(new THREE.Mesh(wallRibbon(s*WALL,i=>H[i]-s*WALL*LW[i]*Math.sin(BANK[i]),i=>H[i]-s*WALL*LW[i]*Math.sin(BANK[i])+fe.h,fe.color,i=>UNFENCED[i]===1||(fe.skip&&fe.skip(i))||featSkip(i,s)),fe.mat||vcLambertDS));f.castShadow=true;}
+  for(const s of[-1,1]){const f=addL(new THREE.Mesh(wallRibbon(s*WALL,i=>H[i]-s*WALL*LW[i]*Math.sin(BANK[i]),i=>H[i]-s*WALL*LW[i]*Math.sin(BANK[i])+fe.h,fe.color,i=>(UNFENCED[i]===1&&(!UF_SIDE||s===UF_SIDE))||(fe.skip&&fe.skip(i))||featSkip(i,s)),fe.mat||vcLambertDS));f.castShadow=true;}
   if(UNFENCED.some(v=>v===1)){const ufCol=i=>Math.floor(i/3)%2?C(0xffb22e):C(0x26d3d0);
-    for(const s of[-1,1])addL(new THREE.Mesh(ribbon(s*(WALL-1.4),s*WALL,.14,ufCol,8,i=>UNFENCED[i]===1),new THREE.MeshBasicMaterial({vertexColors:true})));}
+    for(const s of[-1,1])if(!UF_SIDE||s===UF_SIDE)addL(new THREE.Mesh(ribbon(s*(WALL-1.4),s*WALL,.14,ufCol,8,i=>UNFENCED[i]===1),new THREE.MeshBasicMaterial({vertexColors:true})));}
   buildCornerChevrons(L);
   if(window.WFV2)WFV2.buildAntiGravProps(L);
   // gap end faces
@@ -5030,6 +5031,110 @@ WF_LATE_TRACKS.push(
     shoulder:()=>C(0xc8885a),skirt:{bottom:()=>-1.6,color:i=>Math.floor(i/4)%2?C(0xff7a1a):C(0xe8e8f0)},fence:{h:.5,color:i=>Math.floor(i/3)%2?C(0xff7a1a):C(0xffffff)},gapFace:0x8a3a2a,
     arch:{bg:'#ff7a1a',fg:'#ffffff',edge:'#2a6fdb',text:'VERTIGO',post:0x3a3a44,stripe:0xffffff,cap:0x2a6fdb}}});
 Object.assign(FEAT,{vertigo:{}});
+// ================= Thrill Cup =================
+// ---------- Ski Jump: a lift belt hauls you up the tower, the near-vertical in-run fires you off the lip, you
+// float over the valley (everyone in the air at once, so mid-air bumps), and landing past the red line boosts you.
+function skiKartTick(k,dt,gas,brake){k.stick=.9;k.lift=false;
+  if(k.respawnT>0){k.skiAir=false;return;}
+  const a=Math.max(2,Math.round(6/SP)),i=k.idx,slope=(H[wrapI(i+a)]-H[wrapI(i-a)])/(2*a*SP);const J=LV.jump;
+  const inJump=J&&wrapI(i-J.s)<=wrapI(J.k2-J.s);
+  // the lift belt up the tower
+  if(slope>.35&&k.onGround&&!inJump){k.lift=true;if(k.spinT<=0)k.speed=toward(k.speed,k.maxS*.85,45*dt);return;}
+  // the in-run: glued to the slope and gathering speed
+  if(slope<-.35&&!inJump&&H[i]>40){k.stick=10;if(k.onGround&&k.spinT<=0&&!brake)k.speed=toward(k.speed,k.maxS*1.4,45*dt);
+    if(k.human)cams[k.pi].shake=Math.max(cams[k.pi].shake||0,.1);return;}
+  // flight: float over the valley, and keep enough speed to clear the gap
+  if(!k.onGround&&inJump){k.skiAir=true;k.vy+=GRAV*.45*dt;if(GAP[i])k.speed=Math.max(k.speed,k.maxS*1.1);
+    if(R()<.5)FX.emit(k.x,k.y+1,k.z,rr(-1,1),rr(-1,1),rr(-1,1),.3,.6,1,1,1,0,8);return;}
+  // touchdown: past the red K-line is a boosted landing
+  if(k.onGround&&k.skiAir){k.skiAir=false;k.lastJumpD=wrapI(i-J.e)*SP;const far=wrapI(i-J.k)<wrapI(J.k2-J.k)+Math.round(60/SP);
+    if(far){k.boostT=Math.max(k.boostT||0,1.2);k.goodJumps=(k.goodJumps||0)+1;burst(FX,k.x,k.y+1,k.z,30,14,.5,1,1,.9,.4,8,5);if(k.human)SFX.boost();}
+    else{burst(SMOKE,k.x,k.y+.5,k.z,14,8,.7,2,1,1,1,4,3);}k.jumps=(k.jumps||0)+1;}}
+function buildSkijump(L){
+  const ctr=trackCentre();LR.center=ctr;LR.orbitR=560;LR.titleH=200;LR.look=new THREE.Vector3(ctr.x,40,ctr.y);LR.sunAt=new THREE.Vector3(ctr.x,0,ctr.y);LR.dust=()=>[.95,.97,1];
+  const snowT=ltex(256,256,(x,w,h)=>{x.fillStyle='#f4f8fc';x.fillRect(0,0,w,h);const r2=rng(71);for(let k=0;k<1400;k++){x.fillStyle=['rgba(200,215,235,.5)','rgba(255,255,255,.8)'][k%2];x.fillRect(r2()*w,r2()*h,3,2);}},true);snowT.repeat.set(60,60);
+  {const g=addL(new THREE.Mesh(new THREE.PlaneGeometry(7000,7000).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:snowT})));g.position.set(ctr.x,-1.6,ctr.y);g.receiveShadow=true;}
+  const J=L.jump;
+  // tower: steel legs under everything that's off the ground
+  {const legM=new THREE.MeshLambertMaterial({color:0x5a6a8a});const pts=[];for(let i=0;i<N;i+=Math.round(12/SP))if(H[i]>16&&!GAP[i])pts.push(i);
+   const im=addL(new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),legM,pts.length*2));let n=0;
+   for(const i of pts)for(const sd of[-1,1]){const p=edge(i,sd*(WALL-2),0);const h=H[i]+1.6;im.setMatrixAt(n++,M(p[0],-1.6+h/2,p[2],0,TA[i],0,1.6,h,1.6));}im.count=n;}
+  // lift belt on the climb, ski-jump chevrons on the in-run
+  const belt=ltex(64,128,(x,w,h)=>{x.fillStyle='#2a2a34';x.fillRect(0,0,w,h);x.fillStyle='#26d3ff';for(let y=0;y<h;y+=32){x.beginPath();x.moveTo(8,y+20);x.lineTo(w/2,y+6);x.lineTo(w-8,y+20);x.lineTo(w-8,y+28);x.lineTo(w/2,y+14);x.lineTo(8,y+28);x.fill();}},true);
+  const slopeAt=i=>{const a=Math.round(6/SP);return(H[wrapI(i+a)]-H[wrapI(i-a)])/(2*a*SP);};
+  addL(new THREE.Mesh(ribbon(-ROAD,ROAD,.12,()=>C(0xffffff),8,i=>slopeAt(i)>.35&&!(wrapI(i-J.s)<=wrapI(J.k2-J.s))),new THREE.MeshLambertMaterial({map:belt})));
+  // landing hill: snow over the road with distance lines and the red K-line
+  const hillM=new THREE.MeshLambertMaterial({color:0xb8c8dc});const inHill=i=>wrapI(i-J.e)<=wrapI(J.k2-J.e)+Math.round(40/SP);
+  addL(new THREE.Mesh(ribbon(-ROAD+1,ROAD-1,.1,()=>C(0xffffff),8,i=>inHill(i)&&!GAP[i]),hillM));
+  for(let i=J.e;wrapI(i-J.e)<=wrapI(J.k2-J.e);i=wrapI(i+Math.round(14/SP))){const red=Math.abs(wrapI(i-J.k))<Math.round(5/SP);
+    const p=edge(i,0,.16);const m=addL(new THREE.Mesh(new THREE.PlaneGeometry(ROAD*2,red?1.6:.5).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:red?0xe8343a:0x2a6fdb})));m.position.set(p[0],p[1],p[2]);m.rotation.y=TA[i];}
+  {const p=edge(J.k,0,.17);const m=addL(new THREE.Mesh(new THREE.PlaneGeometry(ROAD*2,2.2).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xe8343a})));m.position.set(p[0],p[1],p[2]);m.rotation.y=TA[J.k];
+   for(const sd of[-1,1]){const q=edge(J.k,sd*(WALL+1),0);const f=addL(new THREE.Mesh(new THREE.BoxGeometry(1,6,1),new THREE.MeshLambertMaterial({color:0xe8343a})));f.position.set(q[0],q[1]+3,q[2]);}}
+  // judges' tower and crowd flags by the landing, pines and peaks
+  {const jp=edge(wrapI(J.k+Math.round(30/SP)),WALL+30,0);const jt=addL(new THREE.Mesh(build([[new THREE.BoxGeometry(10,26,10),0xd8dce8,M(0,13,0)],[new THREE.BoxGeometry(14,8,14),0x2a6fdb,M(0,30,0)],[new THREE.BoxGeometry(14.4,3,14.4),0x9fd8ff,M(0,30,0)]],0,true),vcPhong));jt.position.set(jp[0],-1.6,jp[2]);
+   const cols=[0xe8343a,0x2a6fdb,0xffd21f,0x2ac85a];for(let n=0;n<24;n++){const i=wrapI(J.e+Math.floor(n/24*wrapI(J.k2-J.e+Math.round(60/SP))));const sd=n%2?1:-1;const q=edge(i,sd*(WALL+rr(4,12)),0);
+     const fl=addL(new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.6),new THREE.MeshLambertMaterial({color:cols[n%4],side:THREE.DoubleSide})));fl.position.set(q[0],q[1]+3.5,q[2]);fl.rotation.y=R()*6;}}
+  {const parts=[[new THREE.CylinderGeometry(.5,.7,4,6),0x6a4a2a,M(0,2,0)],[new THREE.ConeGeometry(4,8,8),0x2f5a3a,M(0,7,0)],[new THREE.ConeGeometry(3,6,8),0xf4f8fc,M(0,10.5,0)]];
+    const im=addL(new THREE.InstancedMesh(build(parts,.04,true),new THREE.MeshLambertMaterial({vertexColors:true}),260));let n=0;
+    for(let t=0;t<9000&&n<260;t++){const a=R()*6.28,r=Math.sqrt(R())*1000;const x=ctr.x+Math.cos(a)*r,z=ctr.y+Math.sin(a)*r;if(!placeOK(x,z,50))continue;im.setMatrixAt(n++,M(x,-1.6,z,0,R()*6,0,rr(1,1.9)));}im.count=n;
+   const pk=new THREE.MeshLambertMaterial({color:0xdfe8f2,flatShading:true});for(let n=0;n<12;n++){const a=n/12*6.28+R()*.3,r=rr(1000,1500),h=rr(260,480);const m=addL(new THREE.Mesh(new THREE.ConeGeometry(rr(180,300),h,7),pk));m.position.set(ctr.x+Math.cos(a)*r,h/2-2,ctr.y+Math.sin(a)*r);}}
+  LR.kartTick=skiKartTick;LR.climbLand=true;
+  LR.camDy=k=>{if(k.respawnT>0)return 0;const j=wrapI(k.idx+Math.round(16/SP));const d=(k.onGround?H[j]:H[j]+4)-k.y;k.camDyS=lerp(k.camDyS||0,clamp(d*.5,-24,12),.1);return k.camDyS;};
+  LR.update=dt=>{for(const k of G.karts){const v=k.v;if(!v)continue;const on=!!k.lift;if(on||v.liftHook){const h=attach(k,'liftHook',liftHookG,vcPhong,[0,1,0]);h.visible=on;}}};
+  LR.fin={msg:'FINAL LAP! BIGGEST JUMP WINS',atmo:{sky:[0x3a6ad8,0x9ac4f0,0xf4f8ff],bg:0xd8e8f8,hemi:.9,light:1}};}
+// ---------- Cliff Hanger: a narrow ledge round a mountain. The mountain side is a rock wall, the other side
+// has no fence at all: bash someone over the edge and they drop into the valley.
+function cliffGaps(L){
+  // open side = away from the mountain (track centre)
+  let cx=0,cz=0;for(let i=0;i<N;i++){cx+=TP[i].x;cz+=TP[i].z;}cx/=N;cz/=N;let s=0;
+  for(let i=0;i<N;i+=20)s+=(cx-TP[i].x)*TR[i].x+(cz-TP[i].z)*TR[i].z;L.ufSide=s>0?-1:1;L.mtn={x:cx,z:cz};
+  return[fgap(.5,28,{rampH:3.6})];}
+function buildCliff(L){
+  const ctr=trackCentre();LR.center=ctr;LR.orbitR=620;LR.titleH=160;LR.look=new THREE.Vector3(ctr.x,30,ctr.y);LR.sunAt=new THREE.Vector3(ctr.x,0,ctr.y);LR.dust=()=>[.8,.75,.65];
+  const out=L.ufSide;
+  // valley floor far below, with a river
+  const vT=ltex(256,256,(x,w,h)=>{x.fillStyle='#4f8a3e';x.fillRect(0,0,w,h);const r2=rng(81);for(let k=0;k<2000;k++){x.fillStyle=['rgba(90,160,70,.5)','rgba(50,100,40,.5)'][k%2];x.fillRect(r2()*w,r2()*h,3,3);}},true);vT.repeat.set(60,60);
+  {const g=addL(new THREE.Mesh(new THREE.PlaneGeometry(7000,7000).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:vT})));g.position.set(ctr.x,-140,ctr.y);}
+  {const rv=addL(new THREE.Mesh(new THREE.RingGeometry(520,580,64).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({color:0x2a86c4})));rv.position.set(L.mtn.x,-139,L.mtn.z);}
+  // the mountain: a big rock cone the road is cut into
+  {const rk=new THREE.MeshLambertMaterial({color:0x8a7a6a,flatShading:true});let r=1e9,top=0;for(let i=0;i<N;i+=10){r=Math.min(r,Math.hypot(TP[i].x-L.mtn.x,TP[i].z-L.mtn.z));top=Math.max(top,H[i]);}
+   const rb=r-WALL-3,y0=-140,y1=top+24;const body=addL(new THREE.Mesh(new THREE.CylinderGeometry(rb,rb+20,y1-y0,24,3),rk));body.position.set(L.mtn.x,(y0+y1)/2,L.mtn.z);
+   const pk=addL(new THREE.Mesh(new THREE.ConeGeometry(rb,260,24,3),rk));pk.position.set(L.mtn.x,y1+130,L.mtn.z);
+   const cap=addL(new THREE.Mesh(new THREE.ConeGeometry(rb*.4,104,24),new THREE.MeshLambertMaterial({color:0xf4f8fc,flatShading:true})));cap.position.set(L.mtn.x,y1+260-52+.5,L.mtn.z);}
+  // rock wall on the mountain side, cliff face below the open side
+  const rockT=ltex(128,128,(x,w,h)=>{x.fillStyle='#8a7a6a';x.fillRect(0,0,w,h);const r2=rng(83);for(let k=0;k<60;k++){x.fillStyle=['#7a6a5a','#9a8a7a','#6a5a4a'][k%3];x.fillRect(r2()*w,r2()*h,r2()*30+8,r2()*14+4);}},true);
+  addL(new THREE.Mesh(wallRibbon(-out*(WALL+.2),i=>H[i]-1,i=>H[i]+22,()=>C(0xffffff),i=>GAP[i],12,12),new THREE.MeshLambertMaterial({map:rockT,side:THREE.DoubleSide})));
+  addL(new THREE.Mesh(wallRibbon(out*(WALL+.5),i=>-140,i=>H[i]-.4,()=>C(0xffffff),i=>GAP[i],12,12),new THREE.MeshLambertMaterial({map:rockT,side:THREE.DoubleSide})));
+  // little rope-and-post markers right at the open edge (low, you can drive straight through them)
+  {const pm=new THREE.MeshLambertMaterial({color:0xffb22e});for(let i=0;i<N;i+=Math.round(16/SP)){if(GAP[i]||!UNFENCED[i])continue;const p=edge(i,out*(WALL-.6),0);
+    const m=addL(new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,1.6,6),pm));m.position.set(p[0],p[1]+.8,p[2]);}}
+  // eagles circling below the road
+  LR.birds=[];{const bg=build([[new THREE.BoxGeometry(6,.3,1.4),0x3a2a1a,M(0,0,0)],[new THREE.BoxGeometry(1,.6,2.4),0x3a2a1a,M(0,0,0)]],0,true);
+    for(let n=0;n<6;n++){const m=addL(new THREE.Mesh(bg,vcPhong));LR.birds.push({m,a:R()*6,r:rr(380,600),y:rr(-90,-30),s:rr(.08,.16)});}}
+  {const parts=[[new THREE.CylinderGeometry(.5,.7,4,6),0x6a4a2a,M(0,2,0)],[new THREE.ConeGeometry(4,8,8),0x2f6b3a,M(0,7,0)]];
+   const im=addL(new THREE.InstancedMesh(build(parts,.04,true),new THREE.MeshLambertMaterial({vertexColors:true}),220));let n=0;
+   for(let t=0;t<9000&&n<220;t++){const a=R()*6.28,r=rr(600,1400);const x=L.mtn.x+Math.cos(a)*r,z=L.mtn.z+Math.sin(a)*r;im.setMatrixAt(n++,M(x,-140,z,0,R()*6,0,rr(1.2,2.4)));}im.count=n;}
+  LR.update=(dt,t)=>{for(const b of LR.birds){b.a+=dt*b.s;b.m.position.set(L.mtn.x+Math.cos(b.a)*b.r,b.y+Math.sin(t+b.r)*4,L.mtn.z+Math.sin(b.a)*b.r);b.m.rotation.y=-b.a;b.m.rotation.z=Math.sin(t*3+b.r)*.3;}};
+  LR.fin={msg:'FINAL LAP! MIND THE EDGE',atmo:{sky:[0x3a5ab8,0xe8a070,0xffe0b0],bg:0xe8c8a0,hemi:.85,light:1}};}
+{
+WF_LATE_TRACKS.push(
+ {id:'skijump',name:'Ski Jump',tag:'Get hauled up the tower on the lift belt, drop down the near-vertical in-run, and fly off the lip over the valley. Land past the red line for a boost, and bump people mid-air!',mech:'Lift belt + vertical in-run + huge jump with boosted landings',champ:'Eagle!',fallMsg:'WIPEOUT!',fall:'snow',S:1.5,
+  RAW:[[0,0,10],[100,-20,10],[170,0,10],[200,10,70],[215,20,128],[250,45,132],[280,70,128],[292,92,90],[304,122,64],[320,180,38],[336,240,14],[340,300,10],[280,370,10],[190,380,10],[100,350,10],[30,300,10],[-20,230,10],[-40,150,10],[-30,70,10]],
+  gaps(){const L=this;let s=0,best=-1e9;for(let i=Math.floor(.3*N);i<Math.floor(.55*N);i++){const a=Math.round(6/SP),sl=(H[wrapI(i+a)]-H[wrapI(i-a)])/(2*a*SP);if(H[i]>50&&H[i]<75&&sl>best){best=sl;s=i;}}
+    const len=Math.round(30/SP);L.jump={s,e:wrapI(s+len),k:wrapI(s+len+Math.round(150/SP)),k2:wrapI(s+len+Math.round(280/SP))};return[{s,e:wrapI(s+len),rampH:4.5,rampLen:30}];},
+  boxF:[.06,.12,.66,.74,.84,.94],pads:[[.7,0],[.9,0]],coinF:[[.04,-5,5],[.18,0,0],[.6,-6,6],[.8,4,-4]],build:buildSkijump,music:'winter',ui:['#2a6fdb','#e8343a','#ffffff'],
+  atmo:{bg:0xd8e8f8,fog:[0xe4eef8,600,2800],sky:[0x3a7ad8,0xbcd8f4,0xf4f8ff],sunCol:[1,.97,.92],sun:[.4,.8,.35],stars:0,hemi:[0xf4f8ff,0xa8b8c8,.9],light:[0xffffff,1],fill:[0xbfd8ff,.3],env:{top:'#3a7ad8',mid:'#bcd8f4',hor:'#f4f8ff',ground:'#f4f8fc'}},
+  theme:{roadBase:'#3a3a48',speck:spk(60,90,[0,5,15]),edgeLine:'#ffffff',centre:'#e8343a',roadAlt:0xe8e8f0,curb:[0x2a6fdb,0xffffff],
+    shoulder:()=>C(0xf4f8fc),skirt:{bottom:()=>-1.6,color:i=>Math.floor(i/4)%2?C(0x2a6fdb):C(0xe8f0f8)},fence:{h:1,color:i=>Math.floor(i/3)%2?C(0xe8343a):C(0xffffff)},gapFace:0x5a6a8a,
+    arch:{bg:'#2a6fdb',fg:'#ffffff',edge:'#e8343a',text:'SKI JUMP',post:0x5a6a8a,stripe:0xffffff,cap:0xe8343a}}},
+ {id:'cliff',name:'Cliff Hanger',tag:'A narrow ledge cut into a mountain. Rock wall on one side, a sheer drop on the other with no fence at all. Bash your rivals over the edge, and don\'t go over yourself!',mech:'Unfenced cliff ledge + bash rivals off + ravine jump',champ:'Cliff King!',fallMsg:'OVER THE EDGE!',fall:'cloud',S:1.1,
+  RAW:[[0,-260,20],[110,-235,28],[200,-170,40],[250,-80,52],[262,20,60],[230,120,52],[160,200,40],[60,250,30],[-50,255,24],[-150,215,30],[-225,140,44],[-262,40,56],[-250,-60,50],[-190,-160,36],[-100,-235,24]],
+  unfenced:[[.04,.47],[.54,.96]],gaps(){return cliffGaps(this);},boxF:[.08,.24,.4,.6,.76,.9],pads:[[.48,0],[.2,0],[.7,0]],coinF:[[.06,0,0],[.3,0,0],[.65,0,0],[.85,0,0]],build:buildCliff,music:'manteca',ui:['#ffb22e','#8a7a6a','#2a86c4'],
+  atmo:{bg:0xe8c8a0,fog:[0xf0d8b8,700,3000],sky:[0x2a6ad8,0x8ab8e8,0xffe0b0],sunCol:[1,.94,.82],sun:[.5,.7,.3],stars:0,hemi:[0xfff0e0,0x6a5a4a,.85],light:[0xfff0d8,1],fill:[0xffb07a,.3],env:{top:'#2a6ad8',mid:'#8ab8e8',hor:'#ffe0b0',ground:'#4f8a3e'}},
+  theme:{roadBase:'#5a5048',speck:spk(80,100,[10,0,-10]),edgeLine:'#ffffff',centre:'#ffd21f',roadAlt:0xeee4d8,curb:[0xffb22e,0xffffff],
+    shoulder:()=>C(0x9a8a78),skirt:{bottom:()=>-140,color:i=>Math.floor(i/5)%2?C(0x8a7a6a):C(0x7a6a5a)},fence:{h:1.3,color:i=>Math.floor(i/3)%2?C(0xffb22e):C(0x5a5048)},gapFace:0x7a6a5a,
+    arch:{bg:'#5a5048',fg:'#ffd21f',edge:'#ffb22e',text:'CLIFF HANGER',post:0x5a5048,stripe:0xffd21f,cap:0xffb22e}}});}
+Object.assign(FEAT,{skijump:{},cliff:{}});
 // ================= race setup =================
 function setupRace(){
   for(const k of G.karts)scene.remove(k.v.root);G.karts=[];
@@ -5206,7 +5311,7 @@ function updateKart(k,inp,dt){
   updateIdx(k);
   const i=k.idx,P=TP[i],Rv=TR[i],T=TT[i];
   const dx=k.x-P.x,dz=k.z-P.z,along=dx*T.x+dz*T.z;let lat=dx*Rv.x+dz*Rv.z;
-  k.lat=lat;const lw=LW[i],lim=LIM*lw,unF=UNFENCED[i]===1;k.offroad=Math.abs(lat)>(ROAD+CURB)*lw&&!featHPH(i,lat);
+  k.lat=lat;const lw=LW[i],lim=LIM*lw,unF=UNFENCED[i]===1&&(!UF_SIDE||Math.sign(lat)===UF_SIDE);k.offroad=Math.abs(lat)>(ROAD+CURB)*lw&&!featHPH(i,lat);
   const flying=k.glide&&!k.onGround;
   const gate=FT.cuts.length>0&&Math.abs(lat)>WALL-3.5&&featGate(k,i,lat);
   if(!unF&&Math.abs(lat)>lim&&!flying&&!gate){const s=Math.sign(lat),push=(Math.abs(lat)-lim)*s;k.x-=Rv.x*push;k.z-=Rv.z*push;
@@ -7213,7 +7318,7 @@ function partyName(pi){const c=CHARS[G.humans[pi]];return 'P'+(pi+1)+' · '+(c?c
 const PARTY_EASY=['beach','sky','streatham','jungle'];
 // tracks that aren't fun enough for a party night
 const PARTY_SKIP=['connecticut','supermarket'];
-const PARTY_WILD_CUPS=['feast','neon','summit','transform','chaos'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball','jetski','avalanche','transformer','drop','tube','shrink','wrongway','vertigo'];
+const PARTY_WILD_CUPS=['feast','neon','summit','transform','chaos','thrill'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball','jetski','avalanche','transformer','drop','tube','shrink','wrongway','vertigo','skijump','cliff'];
 function partyTracks(){const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   const li=id=>LEVELS.findIndex(L=>L.id===id);const wild=new Set(PARTY_WILD);for(const c of CUPS)if(PARTY_WILD_CUPS.includes(c.id))for(const id of c.ids)wild.add(id);
   const easy=shuf(PARTY_EASY).slice(0,2),fin=shuf([...wild])[0];

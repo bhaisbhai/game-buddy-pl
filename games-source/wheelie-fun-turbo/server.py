@@ -107,6 +107,7 @@ TRACK_IDS = [
     "vinyl", "origami", "crystal", "coaster", "pizza",
     "jetski", "avalanche", "transformer", "drop",
     "tube", "shrink", "wrongway", "vertigo",
+    "skijump", "cliff",
 ]
 
 CUPS = [
@@ -123,6 +124,7 @@ CUPS = [
     {"id": "summit", "name": "Starlight Summit Cup", "ids": ["dogfight", "crystal", "mtmayhem", "rainbow"]},
     {"id": "transform", "name": "Transform Cup", "ids": ["jetski", "avalanche", "transformer", "drop"]},
     {"id": "chaos", "name": "Chaos Cup", "ids": ["tube", "shrink", "wrongway", "vertigo"]},
+    {"id": "thrill", "name": "Thrill Cup", "ids": ["skijump", "cliff"]},
 ]
 for _cup in CUPS:
     _cup["tracks"] = [TRACK_IDS.index(_tid) for _tid in _cup["ids"]]

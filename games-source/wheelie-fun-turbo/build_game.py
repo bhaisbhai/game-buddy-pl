@@ -511,6 +511,7 @@ function edge(i,l,y){return[TP[i].x+TR[i].x*l,H[i]+y,TP[i].z+TR[i].z*l];}"""
   UNFENCED.fill(0);
   const ufList=L.unfenced||(L.id==='sky'?[[.21,.30]]:L.id==='glider'?[[.71,.77]]:L.id==='starship'?[[.45,.52]]:[]);
   for(const[f0,f1]of ufList)for(let i=Math.floor(f0*N);i<Math.floor(f1*N);i++)if(!GAP[wrapI(i)])UNFENCED[wrapI(i)]=1;
+  UF_SIDE=L.ufSide||0;
   featCompute(L);
   BANK.fill(0);
   if(!L.portals&&L.id!=='kitchen'&&L.id!=='bathroom'&&L.id!=='supermarket'){
@@ -540,9 +541,9 @@ function edge(i,l,y){return[TP[i].x+TR[i].x*l,H[i]-l*Math.sin(BANK[i])+y,TP[i].z
     old_fence_build = """  const fe=th.fence;
   for(const s of[-1,1]){const f=addL(new THREE.Mesh(wallRibbon(s*WALL,i=>H[i],i=>H[i]+fe.h,fe.color,i=>(fe.skip&&fe.skip(i))||featSkip(i,s)),fe.mat||vcLambertDS));f.castShadow=true;}"""
     new_fence_build = """  const fe=th.fence;
-  for(const s of[-1,1]){const f=addL(new THREE.Mesh(wallRibbon(s*WALL,i=>H[i]-s*WALL*LW[i]*Math.sin(BANK[i]),i=>H[i]-s*WALL*LW[i]*Math.sin(BANK[i])+fe.h,fe.color,i=>UNFENCED[i]===1||(fe.skip&&fe.skip(i))||featSkip(i,s)),fe.mat||vcLambertDS));f.castShadow=true;}
+  for(const s of[-1,1]){const f=addL(new THREE.Mesh(wallRibbon(s*WALL,i=>H[i]-s*WALL*LW[i]*Math.sin(BANK[i]),i=>H[i]-s*WALL*LW[i]*Math.sin(BANK[i])+fe.h,fe.color,i=>(UNFENCED[i]===1&&(!UF_SIDE||s===UF_SIDE))||(fe.skip&&fe.skip(i))||featSkip(i,s)),fe.mat||vcLambertDS));f.castShadow=true;}
   if(UNFENCED.some(v=>v===1)){const ufCol=i=>Math.floor(i/3)%2?C(0xffb22e):C(0x26d3d0);
-    for(const s of[-1,1])addL(new THREE.Mesh(ribbon(s*(WALL-1.4),s*WALL,.14,ufCol,8,i=>UNFENCED[i]===1),new THREE.MeshBasicMaterial({vertexColors:true})));}
+    for(const s of[-1,1])if(!UF_SIDE||s===UF_SIDE)addL(new THREE.Mesh(ribbon(s*(WALL-1.4),s*WALL,.14,ufCol,8,i=>UNFENCED[i]===1),new THREE.MeshBasicMaterial({vertexColors:true})));}
   buildCornerChevrons(L);
   if(window.WFV2)WFV2.buildAntiGravProps(L);"""
     html = must_replace(html, old_fence_build, new_fence_build, "fence_unfenced_chevrons")
@@ -856,7 +857,7 @@ function phoneConnect(){if(PL.ws||PL.peer)return;
   updateIdx(k);
   const i=k.idx,P=TP[i],Rv=TR[i],T=TT[i];
   const dx=k.x-P.x,dz=k.z-P.z,along=dx*T.x+dz*T.z;let lat=dx*Rv.x+dz*Rv.z;
-  k.lat=lat;const lw=LW[i],lim=LIM*lw,unF=UNFENCED[i]===1;k.offroad=Math.abs(lat)>(ROAD+CURB)*lw&&!featHPH(i,lat);
+  k.lat=lat;const lw=LW[i],lim=LIM*lw,unF=UNFENCED[i]===1&&(!UF_SIDE||Math.sign(lat)===UF_SIDE);k.offroad=Math.abs(lat)>(ROAD+CURB)*lw&&!featHPH(i,lat);
   const flying=k.glide&&!k.onGround;
   const gate=FT.cuts.length>0&&Math.abs(lat)>WALL-3.5&&featGate(k,i,lat);
   if(!unF&&Math.abs(lat)>lim&&!flying&&!gate){const s=Math.sign(lat),push=(Math.abs(lat)-lim)*s;k.x-=Rv.x*push;k.z-=Rv.z*push;
