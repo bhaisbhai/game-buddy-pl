@@ -26,17 +26,21 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 .b small{font-family:'Fredoka',sans-serif;font-size:12px;font-weight:700;opacity:.85}
 .b.down{transform:translateY(4px);filter:brightness(1.2)}
 /* race layout: hold left / right on the two sides, the special in the middle */
-.race{flex:1;display:grid;grid-template-columns:1fr minmax(110px,30%) 1fr;grid-template-rows:minmax(0,1fr);gap:10px;min-height:0}
-.steer{background:var(--lagoon);box-shadow:0 6px 0 #0c6c70;font-size:clamp(40px,12vw,72px);color:var(--night)}
-.steer small{font-size:13px}
-.mid{display:flex;flex-direction:column;gap:8px;min-height:0;align-items:center}
-.item{flex:1 1 0;min-height:0;aspect-ratio:1;max-width:100%;background:var(--pink);color:#fff;box-shadow:0 6px 0 #7a1868;border-radius:50%;font-size:clamp(14px,3.4vh,22px)}
-.item .ic{font-size:clamp(24px,7vh,46px);line-height:1}
-.row2{display:flex;gap:8px;flex:0 0 auto;height:clamp(40px,14vh,64px);width:100%}
-.row2 .b{flex:1;font-size:13px;border-radius:14px}
-.brake{background:#ff5b1f;color:#fff;box-shadow:0 4px 0 #7c1d0b}
-.hype{background:#ffe14a;box-shadow:0 4px 0 #9e7f08}
-.drift{background:#8f7bd0;color:#fff;box-shadow:0 4px 0 #4b3a85}
+.race{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
+.fire{flex:0 0 30%;min-height:0;background:linear-gradient(180deg,#ff7ae6,var(--pink));color:#fff;box-shadow:0 6px 0 #7a1868;font-size:clamp(20px,7.5vh,38px);flex-direction:row;gap:12px;letter-spacing:.06em}
+.fire .fn{font-family:Fredoka,sans-serif;font-size:.45em;font-weight:700;letter-spacing:0;opacity:.9}
+.fire.empty{background:rgba(255,79,216,.22);box-shadow:0 6px 0 rgba(122,24,104,.5);color:rgba(255,255,255,.75)}
+.row{flex:1;display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr 1.35fr;grid-template-rows:minmax(0,1fr);gap:10px;min-height:0}
+.steer{background:var(--lagoon);box-shadow:0 6px 0 #0c6c70;font-size:clamp(32px,12vh,64px);color:var(--night)}
+.steer small{font-size:12px}
+.brake{background:#ff5b1f;color:#fff;box-shadow:0 6px 0 #7c1d0b;font-size:clamp(12px,4.2vh,20px)}
+.drift{background:#8f7bd0;color:#fff;box-shadow:0 6px 0 #4b3a85;font-size:clamp(12px,4.2vh,20px)}
+.hypeWrap{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;container-type:size}
+.hype{width:min(100cqw,100cqh);height:min(100cqw,100cqh);flex:none;border-radius:50%;--h:0%;background:conic-gradient(#ffe14a 0 var(--h),rgba(255,255,255,.15) var(--h) 100%);padding:6px;box-shadow:0 6px 0 #9e7f08}
+.hype span{width:100%;height:100%;border-radius:50%;background:#5a4a1a;color:#ffe14a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(11px,3.8vh,18px);transition:background .2s,color .2s}
+.hype.ready span{background:#ffe14a;color:var(--night);animation:hypeGlow .8s ease-in-out infinite alternate}
+@keyframes hypeGlow{to{box-shadow:0 0 18px #ffe14a}}
+.hype span small{font-family:Fredoka,sans-serif;font-size:11px;font-weight:700}
 /* menu layout: big arrows plus OK / BACK */
 .menu{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:14px;min-height:0}
 .dpad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:6px;aspect-ratio:1;height:100%;max-width:100%;margin:0 auto;min-height:0}
@@ -82,16 +86,14 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
     </div>
   </div>
   <div class="race" id="race" hidden>
-    <button class="b steer" id="leftBtn">◀<small>HOLD</small></button>
-    <div class="mid">
-      <button class="b item" data-bit="4"><span class="ic" id="itemIc">🎁</span>FIRE</button>
-      <div class="row2">
-        <button class="b brake" data-bit="2" id="brakeBtn">BRAKE</button>
-        <button class="b hype" data-bit="3">HYPE</button>
-      </div>
-      <div class="row2" id="driftRow" hidden><button class="b drift" data-bit="5">DRIFT</button></div>
+    <button class="b fire empty" data-bit="4" id="fireBtn">FIRE <span class="fn" id="fireName">grab a 🎁 box</span></button>
+    <div class="row">
+      <button class="b steer" id="leftBtn">◀<small>HOLD</small></button>
+      <button class="b brake" data-bit="2" id="brakeBtn">BRAKE<small>hold</small></button>
+      <div class="hypeWrap"><button class="b hype" data-bit="3" id="hypeBtn"><span>HYPE<small id="hypePct">0%</small></span></button></div>
+      <button class="b drift" data-bit="5">DRIFT<small>hold</small></button>
+      <button class="b steer" id="rightBtn">▶<small>HOLD</small></button>
     </div>
-    <button class="b steer" id="rightBtn">▶<small>HOLD</small></button>
   </div>
 </div>
 <div class="sheet" id="sheet" hidden>
@@ -103,8 +105,6 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
       <div class="note" id="steerNote">Buttons are easiest. Hold them gently: the turn builds up the longer you hold.</div></div>
     <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">Accelerate</div>
       <div class="opts" id="gasOpts"><button data-g="1">Automatic</button><button data-g="0">I'll do it</button></div></div>
-    <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">Drift button</div>
-      <div class="opts" id="driftOpts"><button data-d="0">Hidden</button><button data-d="1">Show</button></div></div>
     <button class="done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -122,7 +122,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
   if(!room||!/^[A-Z0-9]{4,8}$/i.test(room)){$('wrap').innerHTML='<div class="noRoom">No room code in the link.<br>Scan the QR code on the "Who\'s playing?" screen of the game.</div>';return;}
 
   const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
-  let steerMode=LS.get('wf.pad2.steer','buttons'),autoGas=LS.get('wf.pad2.gas','1')==='1',showDrift=LS.get('wf.pad2.drift','0')==='1';
+  let steerMode=LS.get('wf.pad2.steer','buttons'),autoGas=LS.get('wf.pad2.gas','1')==='1';
   $('nameIn').value=LS.get('wf.padName','')||'Racer';
 
   let conn=null,peer=null,bits=0,joined=false,mode='menu',slot=0,raceSince=0,racesSeen=+LS.get('wf.pad2.races','0');
@@ -151,7 +151,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
   async function askTilt(){try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();return r==='granted';}}catch(e){return false;}return true;}
 
   // ---- what to show, and what to tell the player ----
-  function layout(){menu.hidden=mode==='race';race.hidden=mode!=='race';$('driftRow').hidden=!showDrift;$('brakeBtn').textContent=autoGas?'BRAKE':'GAS';$('brakeBtn').dataset.bit=autoGas?'2':'0';
+  function layout(){menu.hidden=mode==='race';race.hidden=mode!=='race';$('brakeBtn').innerHTML=autoGas?'BRAKE<small>hold</small>':'GAS<small>hold</small>';$('brakeBtn').dataset.bit=autoGas?'2':'0';
     $('leftBtn').hidden=$('rightBtn').hidden=false;if(steerMode==='tilt'){$('leftBtn').innerHTML='📱<small>TILT LEFT</small>';$('rightBtn').innerHTML='📱<small>TILT RIGHT</small>';}else{$('leftBtn').innerHTML='◀<small>HOLD</small>';$('rightBtn').innerHTML='▶<small>HOLD</small>';}}
   function say(html,quiet){coach.innerHTML=html;coach.classList.toggle('quiet',!!quiet);}
   function coachTick(){
@@ -159,20 +159,18 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
     if(mode==='menu'){say(slot?`You're <b>P${slot}</b>! Use the arrows and <b>OK</b> to pick, watching the big screen.`:'Connected! Waiting for the game to add you…');return;}
     const t=(performance.now()-raceSince)/1000,first=racesSeen<2;
     if(t<6)say(autoGas?'The kart drives itself forward. <b>Hold ◀ or ▶ to steer</b>: small taps for small turns.':'<b>Hold GAS</b> to go. <b>Hold ◀ or ▶ to steer</b>.');
-    else if(t<12||first&&t<20)say('Grab a <b>🎁 box</b>, then tap <b>FIRE</b> to use it on the karts ahead.');
-    else say(steerMode==='tilt'?'Tilt gently. Tap ⚙️ to switch to buttons.':'Hold ◀ ▶ to steer · FIRE to use your special',true);}
+    else if(t<12||first&&t<20)say('Grab a <b>🎁 box</b>, then tap <b>FIRE</b> along the top to use it.');
+    else say(steerMode==='tilt'?'Tilt gently. Tap ⚙️ to switch to buttons.':'Hold ◀ ▶ to steer · FIRE when you have a special · HYPE when it\'s full',true);}
   setInterval(coachTick,500);
 
   // ---- settings sheet ----
   function paintOpts(){document.querySelectorAll('#steerOpts button').forEach(b=>b.classList.toggle('on',b.dataset.m===steerMode));
     document.querySelectorAll('#gasOpts button').forEach(b=>b.classList.toggle('on',(b.dataset.g==='1')===autoGas));
-    document.querySelectorAll('#driftOpts button').forEach(b=>b.classList.toggle('on',(b.dataset.d==='1')===showDrift));
     $('steerNote').textContent=steerMode==='tilt'?'Hold the phone sideways like a steering wheel. Tap ⚙️ any time to switch back.':'Buttons are easiest. Hold them gently: the turn builds up the longer you hold.';}
   $('setBtn').addEventListener('click',()=>{paintOpts();$('sheet').hidden=false;});
   $('sheetDone').addEventListener('click',()=>{$('sheet').hidden=true;const n=$('nameIn').value.trim()||'Racer';LS.set('wf.padName',n);if(conn&&conn.open)conn.send({t:'name',name:n});tiltZero=null;layout();});
   $('steerOpts').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m==='tilt'&&!(await askTilt())){$('steerNote').textContent='Tilt is blocked on this phone. Buttons it is!';return;}steerMode=b.dataset.m;LS.set('wf.pad2.steer',steerMode);tiltZero=null;paintOpts();});
   $('gasOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;autoGas=b.dataset.g==='1';LS.set('wf.pad2.gas',autoGas?'1':'0');paintOpts();send();});
-  $('driftOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showDrift=b.dataset.d==='1';LS.set('wf.pad2.drift',showDrift?'1':'0');paintOpts();});
   layout();
 
   // ---- connection to the game (peer to peer, via the room code in the link) ----
@@ -194,7 +192,8 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
           setMode(m.mode==='race'?'race':'menu');
           const parts=[];if(m.racer)parts.push('<b>'+m.racer+'</b>');if(m.pos)parts.push('<b>'+m.pos+'</b>');if(m.lap)parts.push('Lap <b>'+m.lap+'</b>');
           statTxt.innerHTML=parts.length?parts.map(p=>'<span>'+p+'</span>').join(''):'<span>Connected</span>';
-          $('itemIc').textContent=m.item?'✨':'🎁';$('itemIc').title=m.item||'';}
+          $('fireBtn').classList.toggle('empty',!m.item);$('fireName').textContent=m.item?m.item:'grab a 🎁 box';
+          if(m.hype!=null){const h=Math.max(0,Math.min(100,+m.hype||0));$('hypeBtn').style.setProperty('--h',h+'%');$('hypePct').textContent=h>=100?'READY!':h+'%';$('hypeBtn').classList.toggle('ready',h>=100);}}
         else if(m.t==='buzz')buzz(m.ms||120);});
       conn.on('close',()=>{joined=false;say('Lost the game. Reconnecting…');setTimeout(connect,2000);});
       conn.on('error',()=>{joined=false;setTimeout(connect,2000);});});

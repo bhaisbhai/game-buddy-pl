@@ -1597,7 +1597,7 @@ const PCOL=['#ff5b1f','#26b8d0','#ff4fd8','#58c23a'];
 function phoneTick(){if(!PL.up)return;const now=performance.now();if(now-PL.lastStat<400)return;PL.lastStat=now;
   for(const ph of PHONES.values()){if(!ph.on)continue;const pi=G.bind?G.bind.findIndex(b=>b.id===ph.id):-1;const racing=['race','countdown'].includes(G.state);const k=pi>=0&&racing&&G.humans_k?G.humans_k.find(q=>q.pi===pi):null;
     const m={t:'stat',mode:racing?'race':'menu',slot:pi>=0?pi+1:0,col:PCOL[pi]||'#7a5aa0'};
-    if(k){m.racer=k.ch.name;m.pos=ord(k.rank+1);m.lap=G.battle?(k.out?'OUT':'●'.repeat(k.balloons)):Math.min(G.laps,Math.max(1,k.lap))+'/'+G.laps;m.item=k.item?ITEMS[k.item].name:'';m.next=k.item2?ITEMS[k.item2].name:'';}
+    if(k){m.racer=k.ch.name;m.pos=ord(k.rank+1);m.hype=Math.round((k.hype||0)*100);m.lap=G.battle?(k.out?'OUT':'●'.repeat(k.balloons)):Math.min(G.laps,Math.max(1,k.lap))+'/'+G.laps;m.item=k.item?ITEMS[k.item].name+(k.item==='bag'?' ×'+k.itemN:''):k.goldT>0?'Golden Chili':k.fireT>0?'Fireballs':'';m.next=k.item2?ITEMS[k.item2].name:'';}
     phoneTo(ph.id,m);}}
 function localBuzz(ms){if(touch.on&&navigator.vibrate){try{navigator.vibrate(ms);}catch(e){}}}
 function phoneBuzz(k,ms){if(!k||!k.human)return;if(k.pi===0)localBuzz(ms);if(!G.bind)return;const B=G.bind[k.pi];if(B&&B.kind==='pad'&&B.id.startsWith('ph'))phoneTo(B.id,{t:'buzz',ms});}
