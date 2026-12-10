@@ -450,22 +450,23 @@ entirely (a click already commits), so this would just be unnecessary friction t
 .tBtn{position:absolute;width:var(--tb);height:var(--tb);border-radius:26%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.38);box-shadow:inset 0 -6px 0 rgba(0,0,0,.08);color:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;transition:transform .08s,background .08s}
 .tBtn svg{width:62%;height:62%;filter:drop-shadow(0 3px 0 rgba(0,0,0,.14));pointer-events:none}
 .tBtn.on{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.85)}
-.touch{--tb:min(29vw,124px);--ts:min(22vw,92px)}
+.touch{--tb:min(29vw,124px);--ts:min(17vw,68px)}
 .tBtn.l{left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tBtn.r{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tBtn.on{transform:scale(.94)}
 .tSpec{position:absolute;width:var(--ts);height:var(--ts);border-radius:50%;right:calc(14px + (var(--tb) - var(--ts))/2 + env(safe-area-inset-right,0px));bottom:calc(84px + var(--tb) + 22px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;background:radial-gradient(circle at 40% 35%,#ffd166,#ff8a1f 70%);border:4px solid #fff4df;box-shadow:0 6px 0 #a3420c,0 0 0 8px rgba(255,210,63,.35),0 0 30px rgba(255,178,46,.7);-webkit-user-select:none;user-select:none}
 .tSpec[hidden]{display:none}
-.tSpec svg{width:66%;height:66%;pointer-events:none}.tSpec b{font-size:40px;color:#fff}
+.tSpec svg{width:66%;height:66%;pointer-events:none}.tSpec b{font-size:26px;color:#fff}
 .tSpec.pop{animation:tsPop .45s cubic-bezier(.2,1.6,.4,1)}.tSpec.on{transform:scale(.9)}
 @keyframes tsPop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 .tBtn::after{content:'';position:absolute;inset:-14px;border-radius:30%}.tSpec::after{content:'';position:absolute;inset:-8px;border-radius:50%}
 .touch.teach .tBtn{animation:tbTeach 1s ease-in-out infinite}.touch.teach .tBtn.r{animation-delay:.5s}
 @keyframes tbTeach{0%,100%{background:rgba(255,255,255,.28)}50%{background:rgba(255,255,255,.6);box-shadow:0 0 24px rgba(255,255,255,.7)}}
-@media (orientation:landscape){.touch{--tb:min(30vh,132px);--ts:min(24vh,104px)}
+@media (orientation:landscape){.touch{--tb:min(30vh,132px);--ts:min(17vh,68px)}
   .tBtn.l,.tBtn.r{bottom:auto;top:50%;margin-top:calc(var(--tb) * -.32)}
   .tBtn.l{left:calc(22px + env(safe-area-inset-left,0px))}.tBtn.r{right:calc(22px + env(safe-area-inset-right,0px))}
-  .tSpec{bottom:auto;top:50%;margin-top:calc(var(--ts) * -.2);right:calc(22px + var(--tb) + 22px + env(safe-area-inset-right,0px))}}
+  /* small, in the bottom corner beside the right-steer button, clear of the road */
+  .tSpec{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:calc(22px + var(--tb) + 16px + env(safe-area-inset-right,0px))}}
 @media (prefers-reduced-motion:reduce){.tSpec.pop,.touch.teach .tBtn{animation:none}}
 /* on a phone the buttons teach themselves: no corner tips */
 .touch.on ~ .ctrlTip,.touch.on ~ .specTip{display:none!important}
