@@ -3681,7 +3681,8 @@ window.registerWheelieNewTracks = function (api) {
     drop:        { cat: 'epic',     diff: 2, tags: ['Point-to-Point'],                         isNew: true },
     tube:        { cat: 'epic',     diff: 2, tags: ['Half-Pipe'],                              isNew: true },
     shrink:      { cat: 'epic',     diff: 2, tags: ['Multi-Lap'],                              isNew: true },
-    wrongway:    { cat: 'epic',     diff: 2, tags: ['Point-to-Point'],                         isNew: true }
+    wrongway:    { cat: 'epic',     diff: 2, tags: ['Point-to-Point'],                         isNew: true },
+    vertigo:     { cat: 'epic',     diff: 2, tags: ['Multi-Lap'],                              isNew: true }
   };
 
   // 11 Clean 4-Race Cups (8 Classic Cups + 3 Brand-New Cups = 44 Tracks Total!)
@@ -3690,7 +3691,7 @@ window.registerWheelieNewTracks = function (api) {
     { id: 'neon',   name: 'Neon Groove Cup',      ids: ['vinyl', 'origami', 'clockwork', 'tokyo'],    col: '#1e1042' },
     { id: 'summit', name: 'Starlight Summit Cup', ids: ['dogfight', 'crystal', 'mtmayhem', 'rainbow'], col: '#0c2444' },
     { id: 'transform', name: 'Transform Cup', ids: ['jetski', 'avalanche', 'transformer', 'drop'], col: '#0c3a5a' },
-    { id: 'chaos', name: 'Chaos Cup', ids: ['tube', 'shrink', 'wrongway'], col: '#5a1a4a' }
+    { id: 'chaos', name: 'Chaos Cup', ids: ['tube', 'shrink', 'wrongway', 'vertigo'], col: '#5a1a4a' }
   ];
   for (const c of extraCups) {
     if (!CUPS.some(x => x.id === c.id)) CUPS.push(c);
@@ -4710,7 +4711,7 @@ window.registerWheelieNewTracks = function (api) {
     'rainbow', 'clockwork', 'ramen', 'tokyo', 'mtmayhem',
     'vinyl', 'origami', 'crystal', 'coaster', 'pizza',
     'jetski', 'avalanche', 'transformer', 'drop',
-    'tube', 'shrink', 'wrongway',
+    'tube', 'shrink', 'wrongway', 'vertigo',
   ];
 
   const FALLBACK_CUPS = [
@@ -4726,7 +4727,7 @@ window.registerWheelieNewTracks = function (api) {
     { id: 'neon', name: 'Neon Groove Cup', ids: ['vinyl', 'origami', 'clockwork', 'tokyo'], col: '#1e1042' },
     { id: 'summit', name: 'Starlight Summit Cup', ids: ['dogfight', 'crystal', 'mtmayhem', 'rainbow'], col: '#0c2444' },
     { id: 'transform', name: 'Transform Cup', ids: ['jetski', 'avalanche', 'transformer', 'drop'], col: '#0c3a5a' },
-    { id: 'chaos', name: 'Chaos Cup', ids: ['tube', 'shrink', 'wrongway'], col: '#5a1a4a' },
+    { id: 'chaos', name: 'Chaos Cup', ids: ['tube', 'shrink', 'wrongway', 'vertigo'], col: '#5a1a4a' },
   ];
 
   const hexCss = (h) => (typeof h === 'string' ? h : '#' + (h >>> 0).toString(16).padStart(6, '0'));
@@ -11400,6 +11401,54 @@ WF_LATE_TRACKS.push(
     shoulder:()=>C(0x5aa84a),skirt:{bottom:()=>-1.6,color:i=>Math.floor(i/5)%2?C(0xe8343a):C(0xffffff)},fence:{h:1.3,color:i=>Math.floor(i/3)%2?C(0xe8343a):C(0xffffff)},
     arch:{bg:'#e8343a',fg:'#ffffff',edge:'#ffd21f',text:'WRONG WAY RALLY',post:0x3a3a44,stripe:0xffffff,cap:0xffd21f}}});}
 Object.assign(FEAT,{tube:{pipe:[[.03,.3,0,20],[.38,.62,0,22],[.7,.95,0,20]]},shrink:{kick:[[.9,2.6]]},wrongway:{sections:3}});
+// ================= Vertigo: two giant towers you drive nearly straight up and straight down =================
+// Climbs drag you back (keep the gas on), drops pull you faster and faster and keep you glued to the face, the
+// road narrows with almost no fence on the drops, and a row of humps throws you into the air on the way home.
+function vertKartTick(k,dt,gas,brake){k.stick=.9;
+  if(k.respawnT>0)return;const a=Math.max(2,Math.round(6/SP)),i=k.idx;
+  const slope=(H[wrapI(i+a)]-H[wrapI(i-a)])/(2*a*SP);k.vSlope=slope;
+  const drop=slope<-.45,big=Math.max(H[i],H[wrapI(i+a)])>45;
+  if(drop&&big)k.stick=10;
+  if(!k.onGround||k.spinT>0)return;
+  if(slope>.4){const want=k.maxS*Math.max(.5,1-.3*Math.min(slope,1.7));if(k.speed>want)k.speed=toward(k.speed,want,(gas?18:34)*dt);
+    if(gas&&k.speed<k.maxS*.42)k.speed=k.maxS*.42;}
+  else if(drop){const want=k.maxS*(1+.28*Math.min(-slope,1.7));if(k.speed<want&&!brake)k.speed=toward(k.speed,want,(big?40:24)*dt);
+    if(big){k.dropT=(k.dropT||0)+dt;if(k.human){cams[k.pi].shake=Math.max(cams[k.pi].shake||0,.14);}
+      if(R()<.5)FX.emit(k.x+rr(-1.5,1.5),k.y+.4,k.z+rr(-1.5,1.5),rr(-2,2),rr(2,5),rr(-2,2),.4,.6,1,.8,.4,0,10);}}
+  else k.dropT=0;
+  k.speed=Math.min(k.speed,k.maxS*1.45);}
+function buildVertigo(L){
+  const ctr=trackCentre();LR.center=ctr;LR.orbitR=560;LR.titleH=220;LR.look=new THREE.Vector3(ctr.x,60,ctr.y);LR.sunAt=new THREE.Vector3(ctr.x,0,ctr.y);LR.dust=()=>[.9,.85,.75];
+  const sand=ltex(256,256,(x,w,h)=>{x.fillStyle='#d8a86a';x.fillRect(0,0,w,h);const r2=rng(61);for(let k=0;k<2500;k++){x.fillStyle=['rgba(230,190,130,.5)','rgba(180,130,80,.4)'][k%2];x.fillRect(r2()*w,r2()*h,2,2);}},true);sand.repeat.set(80,80);
+  {const g=addL(new THREE.Mesh(new THREE.PlaneGeometry(7000,7000).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:sand})));g.position.set(ctr.x,-1.6,ctr.y);g.receiveShadow=true;}
+  // steel lattice legs under every tall stretch so the towers look built, not floating
+  {const legM=new THREE.MeshLambertMaterial({color:0x8a3a2a});const pts=[];for(let i=0;i<N;i+=Math.round(14/SP))if(H[i]>20&&!GAP[i])pts.push(i);
+   const im=addL(new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),legM,pts.length*2));let n=0;
+   for(const i of pts){for(const sd of[-1,1]){const p=edge(i,sd*(WALL-2),0);const h=H[i]+1.6;im.setMatrixAt(n++,M(p[0],-1.6+h/2,p[2],0,TA[i],0,1.4,h,1.4));}}im.count=n;im.castShadow=true;}
+  // drifting clouds round the tower tops and far mesas
+  {const cm=new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:.85});LR.clouds=[];
+   for(let i=0;i<N;i+=Math.round(40/SP)){if(H[i]<60)continue;for(let n=0;n<2;n++){const p=edge(i,(R()<.5?-1:1)*(WALL+rr(20,60)),0);const c=addL(new THREE.Mesh(SPH(rr(8,16),10,8),cm));c.scale.y=.45;c.position.set(p[0],H[i]*rr(.5,.9),p[2]);LR.clouds.push(c);}}
+   const mm=new THREE.MeshLambertMaterial({color:0xb8683a,flatShading:true});for(let n=0;n<16;n++){const a=n/16*6.28+R()*.2,r=rr(900,1400),h=rr(80,200),w=rr(120,260);
+     const m=addL(new THREE.Mesh(new THREE.CylinderGeometry(w*.8,w,h,7),mm));m.position.set(ctr.x+Math.cos(a)*r,h/2-2,ctr.y+Math.sin(a)*r);}}
+  // chevron strips on the climbs (they point up the wall)
+  {const cT=ltex(64,128,(x,w,h)=>{x.fillStyle='#1a1a1a';x.fillRect(0,0,w,h);x.fillStyle='#ffd21f';for(let y=0;y<h;y+=32){x.beginPath();x.moveTo(6,y+26);x.lineTo(w/2,y+8);x.lineTo(w-6,y+26);x.lineTo(w-6,y+32);x.lineTo(w/2,y+16);x.lineTo(6,y+32);x.fill();}},true);
+   const climb=i=>{const a=Math.round(6/SP);return(H[wrapI(i+a)]-H[wrapI(i-a)])/(2*a*SP)>.5;};
+   addL(new THREE.Mesh(ribbon(-3,3,.12,()=>C(0xffffff),8,climb),new THREE.MeshLambertMaterial({map:cT})));}
+  LR.kartTick=vertKartTick;LR.climbLand=true;
+  // camera tips down the drops and up the climbs
+  LR.camDy=k=>{if(!k.onGround||k.respawnT>0)return 0;const j=wrapI(k.idx+Math.round(16/SP));const d=H[j]-k.y;k.camDyS=lerp(k.camDyS||0,clamp(d*.55,-24,14),.12);return k.camDyS;};
+  LR.update=(dt,t)=>{for(const c of LR.clouds)c.position.x+=Math.sin(t*.1+c.position.z)*dt*2;};
+  LR.fin={msg:'FINAL LAP! DON\'T LOOK DOWN',atmo:{sky:[0x2a5ad8,0xf0a060,0xffe0b0],bg:0xf0c090,hemi:.85,light:1}};}
+WF_LATE_TRACKS.push(
+ {id:'vertigo',name:'Vertigo',tag:'Two giant towers. Drive almost straight up the wall, keep the gas on or you crawl, then plunge straight back down with your stomach in your mouth. Then a row of humps flings you into the air.',mech:'Near-vertical climbs and drops + airtime humps',champ:'No Fear!',fallMsg:'DON\'T LOOK DOWN!',fall:'cloud',S:1.3,
+  RAW:[[0,0,5],[90,-10,5],[160,0,5],[200,0,60],[222,0,140],[250,30,150],[260,80,150],[262,104,80],[260,128,6],[250,190,5],[190,240,5],[110,250,5],
+       [50,260,5],[20,262,40],[-10,262,5],[-45,262,46],[-80,262,5],[-140,230,5],[-190,170,5],[-215,110,5],[-218,80,70],[-215,58,150],[-180,20,160],[-140,0,160],[-110,-6,80],[-86,-8,5],[-40,-6,5]],
+  gaps(){return[fgap(.94,26,{rampH:3.2})];},boxF:[.06,.42,.5,.62,.88,.97],pads:[[.1,0],[.45,0],[.7,0]],coinF:[[.04,-5,5],[.2,0,0],[.44,-6,6],[.55,0,0],[.82,4,-4]],build:buildVertigo,music:'manteca',ui:['#ff7a1a','#2a6fdb','#ffd21f'],
+  atmo:{bg:0xf0c090,fog:[0xf4d0a0,700,2800],sky:[0x2a6ad8,0x8ab8e8,0xffe0b0],sunCol:[1,.92,.78],sun:[.5,.7,.3],stars:0,hemi:[0xfff0e0,0x8a5a3a,.85],light:[0xfff0d8,1],fill:[0xffb07a,.3],env:{top:'#2a6ad8',mid:'#8ab8e8',hor:'#ffe0b0',ground:'#d8a86a'}},
+  theme:{roadBase:'#3a3a44',speck:spk(60,90,[0,0,10]),edgeLine:'#ffffff',centre:'#ffd21f',roadAlt:0xe8e8f0,curb:[0xff7a1a,0xffffff],
+    shoulder:()=>C(0xc8885a),skirt:{bottom:()=>-1.6,color:i=>Math.floor(i/4)%2?C(0xff7a1a):C(0xe8e8f0)},fence:{h:.5,color:i=>Math.floor(i/3)%2?C(0xff7a1a):C(0xffffff)},gapFace:0x8a3a2a,
+    arch:{bg:'#ff7a1a',fg:'#ffffff',edge:'#2a6fdb',text:'VERTIGO',post:0x3a3a44,stripe:0xffffff,cap:0x2a6fdb}}});
+Object.assign(FEAT,{vertigo:{}});
 // ================= race setup =================
 function setupRace(){
   for(const k of G.karts)scene.remove(k.v.root);G.karts=[];
@@ -11590,7 +11639,7 @@ function updateKart(k,inp,dt){
   if(G.state==='race'&&!k.finished&&k.speed>6&&Math.cos(adiff(k.heading,TA[i]))<-.45){k.wrongT=(k.wrongT||0)+dt;}else k.wrongT=Math.max(0,(k.wrongT||0)-dt*3);
   const gH=groundAt(i,along,lat)+featHPH(i,lat);const offC=Math.abs(lat)>(unF?WALL*lw+.8:WALL+1);const inGap=(GAP[i]===1&&!k.ch.fly)||offC;const ground=inGap?-200:gH;
   if(inGap&&k.y<gH-(offC?1.8:2.8))doLava(k);
-  if(!inGap&&k.y<gH-1.4&&!k.onGround&&!featHPH(i,lat))doLava(k);
+  if(!inGap&&k.y<gH-1.4&&!k.onGround&&!featHPH(i,lat)){if(LR.climbLand){k.y=gH;k.vy=0;k.onGround=true;}else doLava(k);}
   if(k.respawnT>0){k.prev=inp;return;}
   if(k.onGround&&LIPG[i]>=0&&k.speed>6){const g=GAPS[LIPG[i]];k.onGround=false;k.rampAir=true;k.trickDone=false;k.hopping=false;if(k.driftDir)releaseDrift(k);
     if(g.glide){k.glide=true;k.vy=k.speed*.2+6;k.v.glider.visible=true;k.v.glider.scale.setScalar(.05);k.aiCut=!k.human&&k.speed>55&&R()<.35*k.skill+(k.boostT>0?.25:0);if(k.human){SFX.glide();say(k.pi,'GLIDER!',.9);}}
@@ -11598,7 +11647,7 @@ function updateKart(k,inp,dt){
   /* Auto-glider: a kart that reaches a glide gap already airborne (crested the edge, hopped or drift-jumped off the lip) still gets its glider instead of dropping into the canyon. */
   if(!k.onGround&&!k.glide&&GAP[i]===1&&k.respawnT<=0&&!k.ch.fly){const g=GAPS.find(q=>q.glide&&wrapI(i-q.s)<=wrapI(q.e-q.s));if(g){k.glide=true;k.rampAir=true;k.vy=Math.max(k.vy,k.speed*.12+3);k.v.glider.visible=true;k.v.glider.scale.setScalar(.05);if(k.human){SFX.glide();say(k.pi,'GLIDER!',.9);}}}
   if(k.onGround&&KICKG[i]>=0&&k.speed>6)featKick(k,i);
-  if(k.onGround){if(gH<k.y-.9){k.onGround=false;k.vy=0;}else{k.y=gH;k.vy=0;}}
+  if(k.onGround){if(gH<k.y-(k.stick||.9)){k.onGround=false;k.vy=0;}else{k.y=gH;k.vy=0;}}
   if(!k.onGround){if(k.glide){k.vy-=GRAV*(LR.gravAt?LR.gravAt(k.idx):(LV.grav||1))*(dive?1:.3*(k.glideSinkMult||1))*dt;const sink=(dive?24:7.5+Math.max(0,64-k.speed)*.32)*(k.glideSinkMult||1);if(k.vy<-sink)k.vy=toward(k.vy,-sink,40*dt);}else k.vy-=GRAV*(LR.gravAt?LR.gravAt(k.idx):(LV.grav||1))*(k.antiGrav?1.12:1)*dt;k.y+=k.vy*dt;k.airT+=dt;
     if(k.y<=ground){const impact=-k.vy;k.y=ground;k.vy=0;k.onGround=true;
       if(impact>4){k.suspV=-Math.min(13,impact*.45);k.squash=clamp(1-impact*.011,.75,1);}
@@ -11818,7 +11867,7 @@ function updateCameras(dt){
     if(k.lookBack)c.position.copy(want);else c.position.lerp(want,Math.min(1,dt*9.5));
     if(G.battle&&AR.ceil){const cl=AR.ceil(c.position.x,c.position.z,k.y);if(c.position.y>cl-1.3)c.position.y=cl-1.3;}c.position.y=Math.max(c.position.y,k.y+2.2);featCam(k,c);
     cam.shake=Math.max(0,cam.shake-dt*1.6);const sh=cam.shake*cam.shake;
-    c.lookAt(k.x+hx*8.2,k.y+(k.lookBack?1.9:isTouch?(innerHeight>innerWidth?1.2:2.2):2.85),k.z+hz*8.2);if(sh>0){c.rotation.z+=rr(-1,1)*sh*.15;c.position.x+=rr(-1,1)*sh*1.2;c.position.y+=rr(-1,1)*sh*1.2;}
+    c.lookAt(k.x+hx*8.2,k.y+(k.lookBack?1.9:isTouch?(innerHeight>innerWidth?1.2:2.2):2.85)+(LR.camDy&&!k.lookBack?LR.camDy(k):0),k.z+hz*8.2);if(sh>0){c.rotation.z+=rr(-1,1)*sh*.15;c.position.x+=rr(-1,1)*sh*1.2;c.position.y+=rr(-1,1)*sh*1.2;}
     const fast=k.boostT>0||k.hyperT>0;cam.fov=lerp(cam.fov,68+clamp(sp/k.maxS,0,1.4)*12+(fast?9:0),Math.min(1,dt*4));c.fov=cam.fov;c.updateProjectionMatrix();}
 }
 const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
@@ -13577,7 +13626,7 @@ function partyName(pi){const c=CHARS[G.humans[pi]];return 'P'+(pi+1)+' · '+(c?c
 const PARTY_EASY=['beach','sky','streatham','jungle'];
 // tracks that aren't fun enough for a party night
 const PARTY_SKIP=['connecticut','supermarket'];
-const PARTY_WILD_CUPS=['feast','neon','summit','transform','chaos'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball','jetski','avalanche','transformer','drop','tube','shrink','wrongway'];
+const PARTY_WILD_CUPS=['feast','neon','summit','transform','chaos'],PARTY_WILD=['glider','space','manteca','himalaya','winter','pinball','jetski','avalanche','transformer','drop','tube','shrink','wrongway','vertigo'];
 function partyTracks(){const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   const li=id=>LEVELS.findIndex(L=>L.id===id);const wild=new Set(PARTY_WILD);for(const c of CUPS)if(PARTY_WILD_CUPS.includes(c.id))for(const id of c.ids)wild.add(id);
   const easy=shuf(PARTY_EASY).slice(0,2),fin=shuf([...wild])[0];

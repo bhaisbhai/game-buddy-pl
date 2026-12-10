@@ -811,13 +811,13 @@ function phoneConnect(){if(PL.ws||PL.peer)return;
   // vertical
   const gH=groundAt(i,along)+featHPH(i,lat);const offC=Math.abs(lat)>WALL+1;const inGap=(GAP[i]===1&&!k.ch.fly)||offC;const ground=inGap?-200:gH;
   if(inGap&&k.y<gH-(offC?6:2.8))doLava(k);
-  if(!inGap&&k.y<gH-1.4&&!k.onGround&&!featHPH(i,lat))doLava(k);
+  if(!inGap&&k.y<gH-1.4&&!k.onGround&&!featHPH(i,lat)){if(LR.climbLand){k.y=gH;k.vy=0;k.onGround=true;}else doLava(k);}
   if(k.respawnT>0){k.prev=inp;return;}
   if(k.onGround&&LIPG[i]>=0&&k.speed>6){const g=GAPS[LIPG[i]];k.onGround=false;k.rampAir=true;k.trickDone=false;k.hopping=false;if(k.driftDir)releaseDrift(k);
     if(g.glide){k.glide=true;k.vy=k.speed*.2+6;k.v.glider.visible=true;k.v.glider.scale.setScalar(.05);k.aiCut=!k.human&&k.speed>55&&R()<.35*k.skill+(k.boostT>0?.25:0);if(k.human){SFX.glide();say(k.pi,'GLIDER!',.9);}}
     else k.vy=k.speed*.36+2.5;}
   if(k.onGround&&KICKG[i]>=0&&k.speed>6)featKick(k,i);
-  if(k.onGround){if(gH<k.y-.9){k.onGround=false;k.vy=0;}else{k.y=gH;k.vy=0;}}
+  if(k.onGround){if(gH<k.y-(k.stick||.9)){k.onGround=false;k.vy=0;}else{k.y=gH;k.vy=0;}}
   if(!k.onGround){if(k.glide){k.vy-=GRAV*(LR.gravAt?LR.gravAt(k.idx):(LV.grav||1))*(dive?1:.3)*dt;const sink=dive?24:7.5+Math.max(0,64-k.speed)*.32;if(k.vy<-sink)k.vy=toward(k.vy,-sink,40*dt);}else k.vy-=GRAV*(LR.gravAt?LR.gravAt(k.idx):(LV.grav||1))*dt;k.y+=k.vy*dt;k.airT+=dt;
     if(k.y<=ground){const impact=-k.vy;k.y=ground;k.vy=0;k.onGround=true;
       if(k.rampAir){k.rampAir=false;if(k.trickDone){k.boostT=Math.max(k.boostT,1.15);k.hype=Math.min(1,k.hype+.2);if(k.human){SFX.boost();say(k.pi,'TRICK BOOST!',.9);}}k.trickDone=false;}
@@ -870,7 +870,7 @@ function phoneConnect(){if(PL.ws||PL.peer)return;
   if(G.state==='race'&&!k.finished&&k.speed>6&&Math.cos(adiff(k.heading,TA[i]))<-.45){k.wrongT=(k.wrongT||0)+dt;}else k.wrongT=Math.max(0,(k.wrongT||0)-dt*3);
   const gH=groundAt(i,along,lat)+featHPH(i,lat);const offC=Math.abs(lat)>(unF?WALL*lw+.8:WALL+1);const inGap=(GAP[i]===1&&!k.ch.fly)||offC;const ground=inGap?-200:gH;
   if(inGap&&k.y<gH-(offC?1.8:2.8))doLava(k);
-  if(!inGap&&k.y<gH-1.4&&!k.onGround&&!featHPH(i,lat))doLava(k);
+  if(!inGap&&k.y<gH-1.4&&!k.onGround&&!featHPH(i,lat)){if(LR.climbLand){k.y=gH;k.vy=0;k.onGround=true;}else doLava(k);}
   if(k.respawnT>0){k.prev=inp;return;}
   if(k.onGround&&LIPG[i]>=0&&k.speed>6){const g=GAPS[LIPG[i]];k.onGround=false;k.rampAir=true;k.trickDone=false;k.hopping=false;if(k.driftDir)releaseDrift(k);
     if(g.glide){k.glide=true;k.vy=k.speed*.2+6;k.v.glider.visible=true;k.v.glider.scale.setScalar(.05);k.aiCut=!k.human&&k.speed>55&&R()<.35*k.skill+(k.boostT>0?.25:0);if(k.human){SFX.glide();say(k.pi,'GLIDER!',.9);}}
@@ -878,7 +878,7 @@ function phoneConnect(){if(PL.ws||PL.peer)return;
   /* Auto-glider: a kart that reaches a glide gap already airborne (crested the edge, hopped or drift-jumped off the lip) still gets its glider instead of dropping into the canyon. */
   if(!k.onGround&&!k.glide&&GAP[i]===1&&k.respawnT<=0&&!k.ch.fly){const g=GAPS.find(q=>q.glide&&wrapI(i-q.s)<=wrapI(q.e-q.s));if(g){k.glide=true;k.rampAir=true;k.vy=Math.max(k.vy,k.speed*.12+3);k.v.glider.visible=true;k.v.glider.scale.setScalar(.05);if(k.human){SFX.glide();say(k.pi,'GLIDER!',.9);}}}
   if(k.onGround&&KICKG[i]>=0&&k.speed>6)featKick(k,i);
-  if(k.onGround){if(gH<k.y-.9){k.onGround=false;k.vy=0;}else{k.y=gH;k.vy=0;}}
+  if(k.onGround){if(gH<k.y-(k.stick||.9)){k.onGround=false;k.vy=0;}else{k.y=gH;k.vy=0;}}
   if(!k.onGround){if(k.glide){k.vy-=GRAV*(LR.gravAt?LR.gravAt(k.idx):(LV.grav||1))*(dive?1:.3*(k.glideSinkMult||1))*dt;const sink=(dive?24:7.5+Math.max(0,64-k.speed)*.32)*(k.glideSinkMult||1);if(k.vy<-sink)k.vy=toward(k.vy,-sink,40*dt);}else k.vy-=GRAV*(LR.gravAt?LR.gravAt(k.idx):(LV.grav||1))*(k.antiGrav?1.12:1)*dt;k.y+=k.vy*dt;k.airT+=dt;
     if(k.y<=ground){const impact=-k.vy;k.y=ground;k.vy=0;k.onGround=true;
       if(impact>4){k.suspV=-Math.min(13,impact*.45);k.squash=clamp(1-impact*.011,.75,1);}
@@ -1051,7 +1051,7 @@ function phoneConnect(){if(PL.ws||PL.peer)return;
     if(k.lookBack)c.position.copy(want);else c.position.lerp(want,Math.min(1,dt*9.5));
     if(G.battle&&AR.ceil){const cl=AR.ceil(c.position.x,c.position.z,k.y);if(c.position.y>cl-1.3)c.position.y=cl-1.3;}c.position.y=Math.max(c.position.y,k.y+2.2);featCam(k,c);
     cam.shake=Math.max(0,cam.shake-dt*1.6);const sh=cam.shake*cam.shake;
-    c.lookAt(k.x+hx*8.2,k.y+(k.lookBack?1.9:isTouch?(innerHeight>innerWidth?1.2:2.2):2.85),k.z+hz*8.2);if(sh>0){c.rotation.z+=rr(-1,1)*sh*.15;c.position.x+=rr(-1,1)*sh*1.2;c.position.y+=rr(-1,1)*sh*1.2;}"""
+    c.lookAt(k.x+hx*8.2,k.y+(k.lookBack?1.9:isTouch?(innerHeight>innerWidth?1.2:2.2):2.85)+(LR.camDy&&!k.lookBack?LR.camDy(k):0),k.z+hz*8.2);if(sh>0){c.rotation.z+=rr(-1,1)*sh*.15;c.position.x+=rr(-1,1)*sh*1.2;c.position.y+=rr(-1,1)*sh*1.2;}"""
     html = must_replace(html, old_cam_follow, new_cam_follow, "camera_lower_third_lookback")
 
     html = must_replace(
