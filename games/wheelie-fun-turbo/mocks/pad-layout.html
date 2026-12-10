@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Phone Controller Mock</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1a0f2b;--night2:#2c1846;--ember:#ffb22e;--lagoon:#26d3d0;--cream:#fff4df;--muted:#c9b6e4;--pink:#ff4fd8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 20%,var(--night2),var(--night));color:var(--cream);font-family:Fredoka,system-ui,sans-serif}
+.wrap{display:flex;flex-direction:column;height:100%;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.badge{font-family:Bungee,sans-serif;font-size:16px;padding:3px 11px;border-radius:10px;background:#26b8d0;color:#fff}
+.stat{flex:1;font-size:13px;font-weight:600;color:var(--muted);display:flex;gap:10px}
+.stat b{font-family:Bungee,sans-serif;font-weight:400;color:var(--cream)}
+.small{font-family:Bungee,sans-serif;font-size:11px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--cream);border-radius:10px;padding:6px 9px}
+.coach{flex-shrink:0;text-align:center;font-weight:700;font-size:clamp(12px,3.6vh,15px);color:var(--muted)}
+.coach b{color:var(--ember)}
+.b{font-family:Bungee,sans-serif;border:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;color:var(--night)}
+.b small{font-family:Fredoka,sans-serif;font-size:11px;font-weight:700;opacity:.85}
+.b.down{transform:translateY(4px);filter:brightness(1.2)}
+/* the sketch: FIRE across the top, then left / brake / hype / drift / right */
+.fire{flex:0 0 30%;background:linear-gradient(180deg,#ff7ae6,var(--pink));color:#fff;box-shadow:0 6px 0 #7a1868;font-size:clamp(22px,8vh,40px);flex-direction:row;gap:14px;letter-spacing:.06em}
+.fire .ic{font-size:1.1em}
+.row{flex:1;display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr 1.35fr;gap:10px;min-height:0}
+.steer{background:var(--lagoon);box-shadow:0 6px 0 #0c6c70;font-size:clamp(34px,13vh,64px)}
+.brake{background:#ff5b1f;color:#fff;box-shadow:0 6px 0 #7c1d0b;font-size:clamp(13px,4.4vh,20px)}
+.drift{background:#8f7bd0;color:#fff;box-shadow:0 6px 0 #4b3a85;font-size:clamp(13px,4.4vh,20px)}
+.hypeWrap{display:flex;align-items:center;justify-content:center;min-height:0}
+.hype{height:100%;max-width:100%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#ffe14a 0 62%,rgba(255,255,255,.15) 62% 100%);padding:6px;box-shadow:0 6px 0 #9e7f08}
+.hype span{width:100%;height:100%;border-radius:50%;background:#ffe14a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(12px,4vh,18px)}
+.hype span small{font-family:Fredoka,sans-serif;font-size:11px;font-weight:700}
+.toast{position:fixed;left:50%;top:40%;transform:translateX(-50%);font:400 18px Bungee,sans-serif;background:rgba(26,15,43,.9);color:#fff;padding:6px 16px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.portraitHint{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:var(--night);z-index:9;font:400 20px Bungee,sans-serif;color:var(--ember);padding:30px}
+@media (orientation:portrait){.portraitHint{display:flex}}
+</style>
+</head>
+<body>
+<div class="portraitHint">📱 Turn your phone sideways to see the controller</div>
+<div class="wrap">
+  <div class="top"><span class="badge">P2</span><div class="stat"><span><b>Spark</b></span><span><b>3rd</b></span><span>Lap <b>1/3</b></span></div><button class="small">PAUSE</button><button class="small">⚙️</button></div>
+  <div class="coach">Hold <b>◀ ▶</b> to steer · <b>FIRE</b> when you have a special · the kart drives itself</div>
+  <button class="b fire" data-n="FIRED! 🐝"><span class="ic">🐝</span>FIRE</button>
+  <div class="row">
+    <button class="b steer" data-n="◀ steering left">◀</button>
+    <button class="b brake" data-n="BRAKING">BRAKE<small>hold</small></button>
+    <div class="hypeWrap"><button class="b hype" data-n="HYPE!"><span>HYPE<small>62%</small></span></button></div>
+    <button class="b drift" data-n="DRIFT!">DRIFT<small>hold</small></button>
+    <button class="b steer" data-n="▶ steering right">▶</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const t=document.getElementById('toast');let tid=0;
+document.querySelectorAll('.b').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('down');t.textContent=b.dataset.n||'';t.classList.add('on');clearTimeout(tid);try{navigator.vibrate&&navigator.vibrate(15);}catch(x){}});
+  const up=()=>{b.classList.remove('down');tid=setTimeout(()=>t.classList.remove('on'),350);};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);});
+['gesturestart','gesturechange'].forEach(x=>document.addEventListener(x,e=>e.preventDefault(),{passive:false}));
+</script>
+</body>
+</html>
