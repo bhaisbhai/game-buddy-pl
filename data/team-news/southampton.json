@@ -1,26 +1,19 @@
 {
   "slug": "southampton",
-  "updated": "2026-12-10T21:39:35.120Z",
+  "updated": "2026-12-11T08:47:24.156Z",
   "articles": [
-    {
-      "title": "Southampton 1–1 Burnley | Championship highlights",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOZVlYSkNqWW5icVR2VVFUWF8zbkFpWlNqR041aVNFWDJFQy1aYzJZS2RqZ1hOMFJSNGVOTVkyQ1pmQ0Y5NnZ4emVmZlpSVFpPd2dDbG5Qem5FeUFPN0dxOUpTdk1zWjJ2R3NydlEyVGZteTU1ZEdpTVdfTGFLWDE2Z1RhNW8tVzVvWU5SMk9aRXNTeGY5ZkRSbmZ6SFlUUQ?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 22:30:55 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Southampton cheated. What they did next was worse",
-      "source": "The i Paper",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8wNGxNRjlLMXpXbXNqOUxVLXA4UXhsMWRSR1JxYzJEYTNCTUNnLXdvUUhfcjM5TkpNaE5lNkJaMTB4REw0d1d6YTlHZEhQcUdKeldpUjE2LWQteW9kYmtfNTVKd05id0stZDQ3TEhNSFZocHAyT0pHLUJ4cGlJdw?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 06:00:00 GMT",
-      "category": "general"
-    },
     {
       "title": "Southampton 1-1 Burnley: Clarets score dramatic late equaliser",
       "source": "BBC",
       "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5Tc1R4Rld5cmFrdXQ5bmVfdUNVWEpGb3VHRTUzVGZyUVNONXBlLXNIeWFfb05rS2RFMjNOY2p2bHNlVTJvODVEMjhyWFQtaW5RRFhiVnZpd0JuVGtDQlRNYXVscXhodw?oc=5",
       "pubDate": "Wed, 09 Dec 2026 22:23:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Southampton 1–1 Burnley | Championship highlights",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOZVlYSkNqWW5icVR2VVFUWF8zbkFpWlNqR041aVNFWDJFQy1aYzJZS2RqZ1hOMFJSNGVOTVkyQ1pmQ0Y5NnZ4emVmZlpSVFpPd2dDbG5Qem5FeUFPN0dxOUpTdk1zWjJ2R3NydlEyVGZteTU1ZEdpTVdfTGFLWDE2Z1RhNW8tVzVvWU5SMk9aRXNTeGY5ZkRSbmZ6SFlUUQ?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 22:30:55 GMT",
       "category": "general"
     },
     {
@@ -38,18 +31,11 @@
       "category": "transfer"
     },
     {
-      "title": "When will Leo Scienza be back available for Southampton? Tonda Eckert shares potential return date",
-      "source": "The72",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOUjhKUWZEY204eWdUNTgxWGwxakxZRFJ6QmlGQjN1aVIzc0N2TUxDc3VfVUZlUGppV2dsWnRWWVVGR2w1aHczbXFCNUlEZDVIZ1FkWHd1VUNDMkxRTlp3WGVYVjBaU0EwT3JvR3AyMmJXcGFIaGRoNWhDakVvbU1jOE9PS1dkUy1HNTdTekpJMA?oc=5",
-      "pubDate": "Thu, 10 Dec 2026 09:29:00 GMT",
-      "category": "fitness"
-    },
-    {
-      "title": "Saints on wrong end of seven-goal International Cup thriller against Valencia B",
-      "source": "Daily Echo",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQWUZfaTJ5QkEtQm1kWUpWMG5VRFF5dU9sb01IMUNGb3daYmxGTDlkcEFFc1BWY3JucEo5ZmNycnR0ZzNKTjcxeVNwanpqRUpVeGYzYll6ZjBWUGxkbHZqZXJWUG9JVE9WTlJGY0REU2pqdmwyM1RjTzUxWFlSVVZUSGNyX0w2V091RFhkOVJzR3pBN2dWX1daV3AwRVhoZw?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 22:22:00 GMT",
-      "category": "match"
+      "title": "Southampton cheated. What they did next was worse",
+      "source": "The i Paper",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8wNGxNRjlLMXpXbXNqOUxVLXA4UXhsMWRSR1JxYzJEYTNCTUNnLXdvUUhfcjM5TkpNaE5lNkJaMTB4REw0d1d6YTlHZEhQcUdKeldpUjE2LWQteW9kYmtfNTVKd05id0stZDQ3TEhNSFZocHAyT0pHLUJ4cGlJdw?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 06:00:00 GMT",
+      "category": "general"
     },
     {
       "title": "Southampton v Burnley team news as Jamie Vardy misses out again",
@@ -59,17 +45,31 @@
       "category": "general"
     },
     {
-      "title": "Saints squad update ahead of Burnley as Manning set to miss out suspended",
-      "source": "Daily Echo",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPRUhBc2Q0TW1IQTN6LUJvUDRuN1lpN09LeHoxc1R4Rm9OUHFDcGtibUlaV0JnSlZBQTYxeWZVYlVtUzlKRFdDeWRZNUtkdkpQVFExZGZjVlIwM3B3WlkwbkRLMnpTanFkWllwVmJPazgyV0l3eUNQcW9OUktQRVJNTWpGVGQwTEwzaXhtcEpGWE9kcERmRHFPODNDNmR1Y0hz?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 10:46:00 GMT",
+      "title": "When will Leo Scienza be back available for Southampton? Tonda Eckert shares potential return date",
+      "source": "The72",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOUjhKUWZEY204eWdUNTgxWGwxakxZRFJ6QmlGQjN1aVIzc0N2TUxDc3VfVUZlUGppV2dsWnRWWVVGR2w1aHczbXFCNUlEZDVIZ1FkWHd1VUNDMkxRTlp3WGVYVjBaU0EwT3JvR3AyMmJXcGFIaGRoNWhDakVvbU1jOE9PS1dkUy1HNTdTekpJMA?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 09:29:00 GMT",
+      "category": "fitness"
+    },
+    {
+      "title": "Zeki Amdouni scores last-gasp equaliser for Burnley against Southampton",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQQTVBb1U2TDlQN2tFbVM5Y09kcmY2M1kyWWgzX2ZIaDEwbi1vS2l3SlF2S0UzanJ0elk0cHdtX2hMQk1kTzJXMi1aaXQ0bVczN3VweThURGVULTBLRTh3YXhqRldORlhBbXFneUs3UTg2SndkTWxfVm0zSVpSbXNyZXpMaVNuTFI4TWh5c1BfT09xRlMwTjRNaW5VQ0Jqb0ZHRjJudmZpOFVwUkhpcllCLTkyVFlydnpjaWVNQU1nR2hvb2dteXBRWkUxM1daMktiZzRpanMyUjRwSElqcjVj?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 22:09:27 GMT",
       "category": "general"
     },
     {
-      "title": "Southampton loanee makes it seven goals in 11 games as impressive European form continues",
-      "source": "The72",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOXzdxbHZFYWpTeDZLRU5NVlh5NFo2UzhCWGVsdkNqSU9CX0I2al9VUU9UVkdNNDh4TDBGbmNtSW9oVUZkS3ZwWmpmeDVmdUM2N1lFcTJoNWxyVmJkQ3prbG53d2xESldJb2hfcXRCbHhka0I2WkxWMnpReXJQLUlrWVg2aDBjbkNNLXZ2WS00SlNBRnFFR204?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 13:30:00 GMT",
+      "title": "Saints on wrong end of seven-goal International Cup thriller against Valencia B",
+      "source": "Daily Echo",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQWUZfaTJ5QkEtQm1kWUpWMG5VRFF5dU9sb01IMUNGb3daYmxGTDlkcEFFc1BWY3JucEo5ZmNycnR0ZzNKTjcxeVNwanpqRUpVeGYzYll6ZjBWUGxkbHZqZXJWUG9JVE9WTlJGY0REU2pqdmwyM1RjTzUxWFlSVVZUSGNyX0w2V091RFhkOVJzR3pBN2dWX1daV3AwRVhoZw?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 22:22:00 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Southampton 2-0 Middlesbrough: Finn Azaz taunts Boro fans after scoring",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8teVVZN18weDlHWEVmcU9fSDROczdjZUt1S1VQV2RZY3ZlQUF3TGhma3FMNlFjY2JoZjR6S0swNEZ2ajVnTDNIVUZHYmQxSWJfYmVjRll5SHpTU2JjS21GNnVxdGlvZw?oc=5",
+      "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT",
       "category": "general"
     },
     {
@@ -80,6 +80,13 @@
       "category": "general"
     },
     {
+      "title": "Report: Burnley strike late to snatch a point",
+      "source": "Southampton FC Official Site",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNU1FuXzZPaU9RNi1CRG5wNGJUaFBOWUNvSTFvSkdBVW9iVW03NVNjeVZoYUVYQXFpXy1zMUhOTEdDRF9iUExIekdkNnlTWTNEckpOY3F1RjVhSWFnbVFfNldjNThKbDBuSWgxZXNkZE9IRUdlV2xLcy1YaUNOTEY1T0ttNjZuTEN1YTctMEtIUm05bko5XzFKa2FRWEYtQTlBVmtNc2N6TFFIVkFRclhZ?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 23:24:34 GMT",
+      "category": "match"
+    },
+    {
       "title": "Rhythm of the 90s returns to St Mary's in March",
       "source": "Southampton FC Official Site",
       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOeGtzYU1OZDRCZmVZOWdqLXNOcC1MZFdrWGNUTndZN0xNZ05XWGNDamlrV3FOT0lCbUVqZ2JyM0Q0bm80U0NzYWh3SE9hZDdZcVBQXzBCS3JiNVhTcVZKM0FRWF9XTkd2ZVNIWDlJOXJCckZ3bXJlZHRuZlNJaGgxOURxYkFPU250bmprZi1DdDR5UVBFaTZn?oc=5",
@@ -87,18 +94,11 @@
       "category": "general"
     },
     {
-      "title": "Rickie Lambert and Kevin Davies confirmed for 25 Seasons at St Mary's event",
+      "title": "Saints to honour Ron Arthur",
       "source": "Southampton FC Official Site",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxONmhGLUdqUU5Zek1HTVB0cXlUaDNWQnJCdnBJY01jNmJpME5YRU1kRVM2aWU0anN0S3pmcERhOXc0cDZoRlFLYUl5SjlsOE9FTU5PMGYyQjVfWEUxY0pjN05jSUpiUGJLanNUbDV5dnRxamZiM3VqbFlkTElBNHh3WjRqcmEtMktjbmtiU3IwMzdBZ3ozX1JaRGFaZzFyX2FMRnF5Rl9rM2VhSVpjajl4YXJhdDNDWmRoUGRlcQ?oc=5",
-      "pubDate": "Thu, 10 Dec 2026 10:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBZRS1WQTROYkktb0ZkN0RGdm9lcFFPVnc0TUo3aE1BY3RDdWcxRXlYNTBwMWhsemxmQXIyMTJYU3Y0Q3ZxeUFQdmMyWFFTTHRhMmowSEVXWWNVbmpZT0hBdmhrT0ZKSElOcVpXQmZpcFBjLUk4MmtiekFIOTNXUQ?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 12:00:00 GMT",
       "category": "general"
-    },
-    {
-      "title": "Report: Burnley strike late to snatch a point",
-      "source": "Southampton FC Official Site",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNU1FuXzZPaU9RNi1CRG5wNGJUaFBOWUNvSTFvSkdBVW9iVW03NVNjeVZoYUVYQXFpXy1zMUhOTEdDRF9iUExIekdkNnlTWTNEckpOY3F1RjVhSWFnbVFfNldjNThKbDBuSWgxZXNkZE9IRUdlV2xLcy1YaUNOTEY1T0ttNjZuTEN1YTctMEtIUm05bko5XzFKa2FRWEYtQTlBVmtNc2N6TFFIVkFRclhZ?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 23:24:34 GMT",
-      "category": "match"
     },
     {
       "title": "Libbi McInnes wins Goal of the Month",
