@@ -5091,13 +5091,13 @@ function cliffGaps(L){
   let cx=0,cz=0;for(let i=0;i<N;i++){cx+=TP[i].x;cz+=TP[i].z;}cx/=N;cz/=N;let s=0;
   for(let i=0;i<N;i+=20)s+=(cx-TP[i].x)*TR[i].x+(cz-TP[i].z)*TR[i].z;L.ufSide=s>0?-1:1;L.mtn={x:cx,z:cz};
   L.theme.shoulderSide=-L.ufSide;L.theme.noUfStripe=true;
-  return[fgap(.5,28,{rampH:3.6})];}
+  return[fgap(.88,24,{rampH:3.6})];}
 // Crumbling ledge: the open-side shoulder is two rows of rock slabs. Every kart going past wears them down
 // (more if you drive on them); worn slabs shake, then fall into the valley, so the ledge narrows lap by lap.
 // Drive onto a gap and you drop. Revenge rocket: whoever drops blasts back up on a jetpack and homes in on the
 // nearest rival ahead; land on them to flatten them and take a boost.
 const CLIFF_ROWS=[[ROAD+CURB,20.1],[20.1,WALL+.6]];
-function cliffEdgeAt(i){const C=LR.crumb;if(!C)return WALL+1;const c=C.at[i];if(c<0)return WALL+1;const s=C.slabs;
+function cliffEdgeAt(i){const C=LR.crumb;if(!C)return WALL+1;if(LV.bridge&&i>=LV.bridge[0]*N&&i<LV.bridge[1]*N)return ROAD+3;const c=C.at[i];if(c<0)return WALL+1;const s=C.slabs;
   return s[c*2+1].state<2?WALL+1:s[c*2].state<2?20.1:ROAD+CURB;}
 function cliffKartTick(k,dt){const C=LR.crumb;
   if(k.respawnT>0)return;
@@ -5142,7 +5142,7 @@ function buildCliff(L){
   {const at=new Int16Array(N).fill(-1),slabs=[];const step=Math.max(3,Math.round(9/SP));let c=0;
    const slabT=ltex(64,64,(x,w,h)=>{x.fillStyle='#9a8a78';x.fillRect(0,0,w,h);const r2=rng(87);for(let k=0;k<40;k++){x.fillStyle=['#8a7a68','#a89a88','#7a6a58'][k%3];x.fillRect(r2()*w,r2()*h,r2()*14+4,r2()*8+3);}x.strokeStyle='rgba(60,50,40,.6)';x.lineWidth=2;x.strokeRect(1,1,w-2,h-2);});
    const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial({map:slabT}),Math.ceil(N/step)*2+4);addL(im);im.receiveShadow=true;
-   for(let i0=0;i0<N;i0+=step){let ok=true;for(let j=0;j<step;j++){const ii=wrapI(i0+j);if(!UNFENCED[ii]||GAP[ii])ok=false;}if(!ok)continue;
+   for(let i0=0;i0<N;i0+=step){let ok=true;for(let j=0;j<step;j++){const ii=wrapI(i0+j);if(!UNFENCED[ii]||GAP[ii]||(L.bridge&&ii>=L.bridge[0]*N&&ii<L.bridge[1]*N))ok=false;}if(!ok)continue;
      const mid=wrapI(i0+(step>>1));for(let j=0;j<step;j++)at[wrapI(i0+j)]=c;
      for(let r=0;r<2;r++){const[l0,l1]=CLIFF_ROWS[r];const p=edge(mid,out*(l0+l1)/2,0);const len=step*SP*1.12,wd=l1-l0;
        slabs.push({mid,x:p[0],y:p[1]-1.5,z:p[2],ry:TA[mid],len,wd,state:0,wear:0,max:rr(6,16)*(r?1:1.5),t:0,vy:0,rx:0});}
@@ -5177,12 +5177,146 @@ WF_LATE_TRACKS.push(
     arch:{bg:'#2a6fdb',fg:'#ffffff',edge:'#e8343a',text:'SKI JUMP',post:0x5a6a8a,stripe:0xffffff,cap:0xe8343a}}},
  {id:'cliff',name:'Cliff Hanger',tag:'A narrow ledge cut into a mountain, with a sheer drop and no fence. The edge crumbles away as you race, so the road gets narrower every lap. Get knocked off and you blast back up on a revenge rocket: land on a rival to flatten them!',mech:'Crumbling cliff ledge + revenge rocket + ravine jump',champ:'Cliff King!',fallMsg:'OVER THE EDGE!',fall:'cloud',S:1.1,
   RAW:[[0,-260,20],[110,-235,28],[200,-170,40],[250,-80,52],[262,20,60],[230,120,52],[160,200,40],[60,250,30],[-50,255,24],[-150,215,30],[-225,140,44],[-262,40,56],[-250,-60,50],[-190,-160,36],[-100,-235,24]],
-  unfenced:[[.04,.47],[.54,.96]],gaps(){return cliffGaps(this);},boxF:[.08,.24,.4,.6,.76,.9],pads:[[.48,0],[.2,0],[.7,0]],coinF:[[.06,0,0],[.3,0,0],[.65,0,0],[.85,0,0]],build:buildCliff,music:'manteca',ui:['#ffb22e','#8a7a6a','#2a86c4'],
+  unfenced:[[.04,.96]],bridge:[.47,.54],gaps(){return cliffGaps(this);},boxF:[.08,.24,.4,.6,.76,.9],pads:[[.48,0],[.2,0],[.7,0]],coinF:[[.06,0,0],[.3,0,0],[.65,0,0],[.85,0,0]],build:buildCliff,music:'manteca',ui:['#ffb22e','#8a7a6a','#2a86c4'],
   atmo:{bg:0xe8c8a0,fog:[0xf0d8b8,700,3000],sky:[0x2a6ad8,0x8ab8e8,0xffe0b0],sunCol:[1,.94,.82],sun:[.5,.7,.3],stars:0,hemi:[0xfff0e0,0x6a5a4a,.85],light:[0xfff0d8,1],fill:[0xffb07a,.3],env:{top:'#2a6ad8',mid:'#8ab8e8',hor:'#ffe0b0',ground:'#4f8a3e'}},
   theme:{roadBase:'#5a5048',speck:spk(80,100,[10,0,-10]),edgeLine:'#ffffff',centre:'#ffd21f',roadAlt:0xeee4d8,curb:[0xffb22e,0xffffff],
     shoulder:()=>C(0x9a8a78),skirt:{bottom:()=>-140,color:i=>Math.floor(i/5)%2?C(0x8a7a6a):C(0x7a6a5a)},fence:{h:1.3,color:i=>Math.floor(i/3)%2?C(0xffb22e):C(0x5a5048)},gapFace:0x7a6a5a,
     arch:{bg:'#5a5048',fg:'#ffd21f',edge:'#ffb22e',text:'CLIFF HANGER',post:0x5a5048,stripe:0xffd21f,cap:0xffb22e}}});}
 Object.assign(FEAT,{skijump:{},cliff:{}});
+// ================= track extras: one crazy add-on per new track =================
+// Each one is layered on the track's own build: it wraps LR.kartTick / LR.update after the track sets them.
+const _featRollX=featRoll;featRoll=function(k){return _featRollX(k)+(k.visRoll||0);};
+const XTRA={};
+const wrapTick=fn=>{const kt=LR.kartTick;LR.kartTick=(k,dt,g,b)=>{if(kt)kt(k,dt,g,b);fn(k,dt,g,b);};};
+const wrapUpd=fn=>{const u=LR.update;LR.update=(dt,t)=>{if(u)u(dt,t);fn(dt,t);};};
+const ahead=(k,q)=>(q.x-k.x)*Math.sin(k.heading)+(q.z-k.z)*Math.cos(k.heading);
+// 1. Jet Ski Rapids: whirlpools. Skim the rim to slingshot round, get bumped into the middle and you spin out.
+XTRA.jetski=L=>{
+  const pools=[[.12,-7],[.6,6],[.86,-6]].map(([f,l])=>{const i=wrapI(Math.floor(f*N)),p=edge(i,l,.2);return{x:p[0],y:p[1],z:p[2],r:10};});
+  const swT=ltex(128,128,(x,w,h)=>{x.fillStyle='#0e5a8a';x.fillRect(0,0,w,h);x.strokeStyle='rgba(220,250,255,.85)';x.lineWidth=5;for(let a=0;a<4;a++){x.beginPath();for(let t=0;t<1;t+=.02){const r=t*60,an=a*Math.PI/2+t*7;x.lineTo(64+Math.cos(an)*r,64+Math.sin(an)*r);}x.stroke();}});
+  const mat=new THREE.MeshBasicMaterial({map:swT,transparent:true,opacity:.85,depthWrite:false});
+  for(const p of pools){p.m=addL(new THREE.Mesh(new THREE.CircleGeometry(p.r,32).rotateX(-Math.PI/2),mat));p.m.position.set(p.x,p.y+.05,p.z);}
+  wrapTick((k,dt)=>{if(k.respawnT>0||!k.onGround)return;for(const p of pools){const dx=k.x-p.x,dz=k.z-p.z,d=Math.hypot(dx,dz);if(d>p.r)continue;
+    if(d<p.r*.28){if(k.spinT<=0&&!(k.poolCD>0)){k.spinT=.9;k.speed*=.5;k.heading+=Math.PI*.6;k.moveAng=k.heading;k.poolCD=3;k.pooled=(k.pooled||0)+1;burst(FX,k.x,k.y+1,k.z,30,14,.5,1,.7,.9,1,10,5);if(k.human)SFX.splash();}}
+    else{k.speed=Math.min(k.maxS*1.28,k.speed+26*dt);const tx=-dz/d,tz=dx/d;k.x+=tx*8*dt;k.z+=tz*8*dt;if(!(k.slingT>0)){k.slingT=1;k.slings=(k.slings||0)+1;}}}
+    if(k.poolCD>0)k.poolCD-=dt;if(k.slingT>0)k.slingT-=dt;});
+  wrapUpd(dt=>{for(const p of pools)p.m.rotation.y-=dt*2.5;});};
+// 2. Avalanche Run: carve cleanly and a snowball grows in front of you; ram someone with it to bury them.
+XTRA.avalanche=L=>{const sm=new THREE.MeshLambertMaterial({color:0xcfe0f4}),sg=SPH(1,14,10);
+  wrapTick((k,dt)=>{if(k.spinT>0||k.respawnT>0){if((k.snowball||0)>.3)burst(SMOKE,k.x,k.y+1,k.z,14,8,.8,2.4,1,1,1,4,3);k.snowball=0;return;}
+    if(k.onGround&&k.carveT>0)k.snowball=Math.min(3,(k.snowball||0)+dt*.3);
+    const s=k.snowball||0;if(s<.8)return;
+    for(const q of G.karts){if(q===k||q.respawnT>0||q.spinT>0)continue;const a=ahead(k,q),d=Math.hypot(q.x-k.x,q.z-k.z);
+      if(a>0&&d<4+s*2.2&&Math.abs(q.y-k.y)<4){q.spinT=1.3;q.speed*=.25;burst(SMOKE,q.x,q.y+1,q.z,26,14,1,3,1,1,1,6,4);burst(FX,q.x,q.y+2,q.z,20,12,.5,1,1,1,1,8,5);
+        k.snowball=0;k.buries=(k.buries||0)+1;if(k.human)cams[k.pi].shake=.3;break;}}});
+  wrapUpd(()=>{for(const k of G.karts){const v=k.v;if(!v)continue;const s=k.snowball||0;if(s>.05||v.snowball){const m=attach(k,'snowball',sg,sm,[0,0,0]);m.visible=s>.05;
+    m.scale.setScalar(Math.max(.01,1+s*1.3));m.position.set(0,.6+s*1.3,4.5+s*1.6);m.rotation.x+=Math.abs(k.speed)*.004;}}});};
+// 3. Transformer Track: split gates. One half is the wrong form for the next section (boat on the road, sled on
+// the water). Whoever goes through the good half first makes that half the bad one for the karts behind.
+XTRA.transformer=L=>{
+  const gates=[.16,.42].map(f=>({i:wrapI(Math.floor(f*N)),bad:R()<.5?-1:1,meshes:{}}));
+  const gm=c=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false});
+  for(const g of gates){for(const sd of[-1,1]){const mid=edge(g.i,sd*WALL/2,0);const pl=addL(new THREE.Mesh(new THREE.PlaneGeometry(WALL,10),gm(0x2ac85a)));pl.position.set(mid[0],mid[1]+5,mid[2]);pl.rotation.y=TA[g.i]+Math.PI/2;
+    const bar=addL(new THREE.Mesh(new THREE.BoxGeometry(WALL,1.2,1.2),new THREE.MeshBasicMaterial({color:0x2ac85a})));bar.position.set(mid[0],mid[1]+10.6,mid[2]);bar.rotation.y=TA[g.i];g.meshes[sd]=[pl,bar];}}
+  const paint=g=>{for(const sd of[-1,1]){const c=sd===g.bad?0xe8343a:0x2ac85a;for(const m of g.meshes[sd])m.material.color.setHex(c);}};gates.forEach(paint);
+  wrapTick((k,dt)=>{const p=k._xg==null?k.idx:k._xg;k._xg=k.idx;if(k.respawnT>0){k.wrongT=0;return;}
+    for(const g of gates){if(wrapI(p-g.i)>N-40&&wrapI(k.idx-g.i)<40&&p!==k.idx){const sd=(k.lat||0)<0?-1:1;
+      if(sd===g.bad){k.wrongT=7;k.wrongKind=k.tmode==='jet'?'sled':'boat';k.wrongs=(k.wrongs||0)+1;burst(SMOKE,k.x,k.y+1,k.z,16,8,.7,2,.9,.3,.3,4,3);if(k.human)SFX.pop();}
+      else{g.bad=sd;paint(g);}}}
+    if(k.wrongT>0){k.wrongT-=dt;const m=k.tmode;
+      if(k.wrongKind==='boat'&&m==='kart'){k.gripMul=.3;k.yawMul=1.25;}
+      else if(k.wrongKind==='sled'&&m==='jet'){k.gripMul=.35;k.heading+=Math.sin(G.time*7+k.seed*4)*1.1*dt;k.speed=Math.min(k.speed,k.maxS*.75);}
+      else k.wrongT=0;}});
+  wrapUpd((dt,t)=>{for(const k of G.karts){const v=k.v;if(!v)continue;const w=k.wrongT>0;
+    if(w||v.wrongHull){const h=attach(k,'wrongHull',jetHullG,vcPhong,[0,-.2,0]);h.visible=w&&k.wrongKind==='boat';h.position.y=-.2+Math.sin(t*3+k.seed)*.15;}
+    if(w||v.wrongSled){const s=attach(k,'wrongSled',sledG,vcPhong,[0,-.6,0]);s.visible=w&&k.wrongKind==='sled';s.rotation.z=Math.sin(t*5+k.seed)*.25;}}});};
+// 4. The Drop: window-washer cradles hang off the tower on the big drop. Land on one and it catapults you on.
+XTRA.drop=L=>{
+  const cr=[[.386,-6,12],[.394,6,11],[.402,0,10]].map(([f,l,up])=>{const i=wrapI(Math.floor(f*N)),p=edge(i,l,up);return{i,x:p[0],y:p[1],z:p[2],sw:0,ry:TA[i]};});
+  const cg=build([[new THREE.BoxGeometry(9,.6,4),0xffd21f,M(0,0,0)],[new THREE.BoxGeometry(9,1.6,.3),0x3a3a44,M(0,1,2)],[new THREE.BoxGeometry(9,1.6,.3),0x3a3a44,M(0,1,-2)],
+    [new THREE.CylinderGeometry(.08,.08,30,4),0x222222,M(-4,15,0)],[new THREE.CylinderGeometry(.08,.08,30,4),0x222222,M(4,15,0)]],0,true);
+  for(const c of cr){c.m=addL(new THREE.Mesh(cg,vcPhong));c.m.position.set(c.x,c.y,c.z);c.m.rotation.y=c.ry;}
+  wrapTick((k,dt)=>{if(k.onGround||k.respawnT>0||k.vy>4)return;if(k.cradleCD>0){k.cradleCD-=dt;return;}
+    for(const c of cr){if(Math.hypot(k.x-c.x,k.z-c.z)<6.5&&k.y>c.y-2&&k.y<c.y+5){k.vy=22;k.speed=Math.max(k.speed,k.maxS*1.15);k.cradleCD=1;c.sw=1;k.cradles=(k.cradles||0)+1;
+      burst(FX,k.x,k.y,k.z,24,12,.4,.9,1,.85,.3,6,5);if(k.human){SFX.boost();cams[k.pi].shake=.3;}break;}}});
+  wrapUpd((dt,t)=>{for(const c of cr){c.sw=toward(c.sw,0,dt*.8);c.m.rotation.z=Math.sin(t*6)*.35*c.sw;c.m.rotation.x=Math.sin(t*1.3+c.x)*.05;}});};
+// 5. Tube Twister: ride the wall long enough and you barrel-roll right round the tube onto the other wall with a
+// boost. Bump someone mid-roll and they drop off the ceiling.
+XTRA.tube=L=>{const DUR=.9;
+  wrapTick((k,dt)=>{if(k.respawnT>0){k.barrelT=0;k.visRoll=0;return;}
+    if(k.barrelT>0){k.barrelT-=dt;const u=1-Math.max(0,k.barrelT)/DUR;k.visRoll=k.barrelSide*Math.PI*2*u;k.onGround=true;
+      if(u>.5&&!k.barrelFlipped){k.barrelFlipped=true;const l=-(k.lat||0)*.85;k.x=TP[k.idx].x+TR[k.idx].x*l;k.z=TP[k.idx].z+TR[k.idx].z*l;k.lat=l;}
+      for(const q of G.karts){if(q===k||q.respawnT>0)continue;if(Math.hypot(q.x-k.x,q.z-k.z)<5&&Math.abs(q.y-k.y)<6){k.barrelT=0;k.visRoll=0;k.spinT=.9;k.speed*=.45;const l=Math.sign(k.lat||1)*4;k.x=TP[k.idx].x+TR[k.idx].x*l;k.z=TP[k.idx].z+TR[k.idx].z*l;
+        burst(FX,k.x,k.y+2,k.z,24,12,.5,1,.4,.9,1,6,5);k.rollDrops=(k.rollDrops||0)+1;return;}}
+      if(k.barrelT<=0){k.visRoll=0;k.boostT=Math.max(k.boostT||0,1.4);k.rolls=(k.rolls||0)+1;if(k.human)SFX.boost();}return;}
+    k.visRoll=0;const h=featHPH(k.idx,k.lat||0);
+    if(k.onGround&&k.spinT<=0&&(k.wallT||0)>.55&&h>6&&k.speed>k.maxS*.7){k.barrelT=DUR;k.barrelSide=-Math.sign(k.lat||1);k.barrelFlipped=false;k.wallT=0;if(k.human)cams[k.pi].shake=.2;}});
+  LR.camRoll=k=>k.barrelT>0?Math.sin((1-k.barrelT/DUR)*Math.PI)*.9*k.barrelSide:0;};
+// 6. Shrink Ray Raceway: when you're tiny, catch a giant from behind to ride on its roof at its speed. It can
+// shake you off by swerving; brake to hop off, and you leap off with a boost just before the line.
+XTRA.shrink=L=>{
+  wrapTick((k,dt,gas,brake)=>{const q=k.rideOn;
+    if(q){const turn=Math.abs(adiff(q.heading,q._rh==null?q.heading:q._rh))/Math.max(dt,1e-3);q._rh=q.heading;
+      const nearLine=k.idx>N-Math.round(40/SP)&&k.lap>=G.laps;
+      if(k.respawnT>0||q.respawnT>0||q.gate!==2||k.gate!==1||brake||turn>2.2||nearLine||(k.rideT-=dt)<=0){k.rideOn=null;k.rideCD=2;k.onGround=false;k.vy=9;
+        if(nearLine||brake){k.speed=q.speed*1.25;k.boostT=Math.max(k.boostT||0,1);}else k.speed=q.speed*.8;burst(FX,k.x,k.y,k.z,16,8,.4,.8,1,.4,.9,6,4);return;}
+      k.x=q.x;k.z=q.z;k.y=q.y+4.2;k.vy=0;k.onGround=false;k.heading=q.heading;k.moveAng=q.moveAng;k.speed=q.speed;k.idx=q.idx;return;}
+    if(k.rideCD>0){k.rideCD-=dt;return;}
+    if(k.gate!==1||k.respawnT>0||k.spinT>0)return;
+    for(const g of G.karts){if(g===k||g.gate!==2||g.respawnT>0)continue;const a=ahead(g,k),d=Math.hypot(g.x-k.x,g.z-k.z);
+      if(a<0&&d<7.5){k.rideOn=g;k.rideT=9;k.rides=(k.rides||0)+1;burst(FX,k.x,k.y+3,k.z,20,10,.4,.8,1,.4,.9,6,4);if(k.human)SFX.hop();break;}}});};
+// riders don't get flattened by their own giant
+{const _fl=flatten;flatten=function(q,k){if(q&&q.rideOn)return false;return _fl(q,k);};}
+// 7. Wrong Way Rally: two karts meeting head-on joust. The faster one sends the other flying backwards and
+// steals their item.
+XTRA.wrongway=L=>{
+  wrapTick((k,dt)=>{if(k.joustCD>0)k.joustCD-=dt;if(k.respawnT>0||k.joustCD>0)return;
+    for(const q of G.karts){if(q===k||q.respawnT>0||q.joustCD>0)continue;if(Math.hypot(q.x-k.x,q.z-k.z)>6.5||Math.abs(q.y-k.y)>3)continue;
+      if(Math.cos(adiff(k.heading,q.heading))>-.5)continue;
+      const w=Math.abs(k.speed)>=Math.abs(q.speed)?k:q,l=w===k?q:k;
+      l.spinT=1.4;l.speed=-Math.abs(l.speed)*.4;l.onGround=false;l.vy=9;w.boostT=Math.max(w.boostT||0,.8);
+      if(!w.item&&l.item){w.item=l.item;w.itemN=l.itemN;l.item=null;l.itemN=0;w.steals=(w.steals||0)+1;}
+      w.jousts=(w.jousts||0)+1;k.joustCD=q.joustCD=1.5;burst(FX,(k.x+q.x)/2,k.y+2,(k.z+q.z)/2,40,20,.5,1.1,1,.85,.3,10,6);
+      for(const h of[k,q])if(h.human){SFX.boom();cams[h.pi].shake=.5;}break;}});};
+// 8. Vertigo: lift off the gas (or get hit) on a climb and you slide back down, bowling over anyone behind.
+XTRA.vertigo=L=>{
+  wrapTick((k,dt,gas)=>{if(k.respawnT>0){k.slipping=false;return;}const sl=k.vSlope||0;
+    k.noGasT=gas?0:(k.noGasT||0)+dt;
+    if(!k.slipping&&k.onGround&&sl>.5&&H[k.idx]>20&&(k.noGasT>.45||k.spinT>0)){k.slipping=true;k.slipT=0;k.slips=(k.slips||0)+1;}
+    if(!k.slipping)return;k.slipT+=dt;
+    if(sl<.25||(gas&&k.slipT>1&&k.spinT<=0)){k.slipping=false;return;}
+    k.speed=toward(k.speed,-k.maxS*.75,70*dt);if(R()<.6)FX.emit(k.x,k.y+.3,k.z,rr(-2,2),rr(1,3),rr(-2,2),.3,.5,1,.7,.3,0,8);
+    for(const q of G.karts){if(q===k||q.respawnT>0||q.spinT>0||q.slipping)continue;if(ahead(k,q)<0&&Math.hypot(q.x-k.x,q.z-k.z)<6&&Math.abs(q.y-k.y)<5){
+      q.spinT=1.2;q.speed*=.3;q.onGround=false;q.vy=8;k.bowled=(k.bowled||0)+1;burst(FX,q.x,q.y+2,q.z,30,14,.5,1,1,.8,.3,8,5);if(q.human)cams[q.pi].shake=.4;}}});};
+// 9. Ski Jump: steer in the air to spin. Land a clean full spin for a bigger boost; land mid-spin and you crash.
+// Mid-air bumps knock spins off.
+XTRA.skijump=L=>{
+  wrapTick((k,dt)=>{const air=!!k.skiAir&&!k.onGround;
+    if(air){if(!k._sa){k._sa=true;k.trickRot=0;k.aiTrick=!k.human&&R()<.55?Math.PI*2*(R()<.8?1:1.4):0;}
+      const st=k.human?((k.prev&&k.prev.steer)||0):(k.aiTrick>Math.abs(k.trickRot)?1:0);
+      if(Math.abs(st)>.35)k.trickRot+=Math.sign(st)*8.5*dt;
+      for(const q of G.karts){if(q===k||q.onGround||!q.skiAir||q.bumpAirCD>0)continue;if(Math.hypot(q.x-k.x,q.z-k.z)<5&&Math.abs(q.y-k.y)<4){q.trickRot=(q.trickRot||0)+1;k.trickRot+=1;q.bumpAirCD=k.bumpAirCD=1;}}
+      if(k.bumpAirCD>0)k.bumpAirCD-=dt;k.visRoll=k.trickRot;return;}
+    if(k._sa&&k.onGround){k._sa=false;const r=Math.abs(k.trickRot||0);k.visRoll=0;
+      if(r>1){const rem=r%(Math.PI*2);if(rem<.75||rem>Math.PI*2-.75){k.boostT=Math.max(k.boostT||0,2.6);k.speed=Math.max(k.speed,k.maxS*1.2);k.tricks=(k.tricks||0)+1;burst(FX,k.x,k.y+1,k.z,40,18,.6,1.1,1,.85,.3,10,6);if(k.human)SFX.boost();}
+        else{k.spinT=1.3;k.speed*=.35;k.trickCrash=(k.trickCrash||0)+1;burst(SMOKE,k.x,k.y+.5,k.z,20,10,.8,2.4,1,1,1,4,4);if(k.human)cams[k.pi].shake=.4;}}
+      k.trickRot=0;}
+    if(k.onGround)k.visRoll=0;});};
+// 10. Cliff Hanger: the ravine crossing is a rope bridge. It sways towards the drop, harder the more karts are on it,
+// and slides everyone towards the edge.
+XTRA.cliff=L=>{const out=L.ufSide,B=L.bridge;const i0=Math.floor(B[0]*N),i1=Math.floor(B[1]*N);const on=i=>i>=i0&&i<i1;
+  const pts=[];for(let i=i0;i<i1;i+=Math.max(1,Math.round(2.4/SP)))pts.push(i);
+  const plank=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial({color:0x6a4222}),pts.length);addL(plank);
+  const ropeM=new THREE.MeshLambertMaterial({color:0xc8a878});const posts=[];
+  for(let n=0;n<pts.length;n+=4)for(const sd of[-1,1]){const p=edge(pts[n],sd*(ROAD+2),0);const m=addL(new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,3,6),ropeM));m.position.set(p[0],p[1]+1.5,p[2]);posts.push({m,i:pts[n],sd});}
+  const S={amp:.1,ang:0};LR.bridge=S;
+  wrapTick((k,dt)=>{if(k.respawnT>0||!on(k.idx)||!k.onGround)return;const push=out*S.ang*16*dt;k.x+=TR[k.idx].x*push;k.z+=TR[k.idx].z*push;k.bridgeT=(k.bridgeT||0)+dt;});
+  LR.camRoll=k=>on(k.idx)&&k.onGround?-S.ang*.6*out:0;
+  wrapUpd((dt,t)=>{let n=0,w=0;for(const k of G.karts)if(on(k.idx)&&k.respawnT<=0){n++;w+=k.weight||1;}
+    S.amp=toward(S.amp,.08+w*.07,dt*.5);S.ang=S.amp*(.55+.45*Math.sin(t*2.3));
+    pts.forEach((i,j)=>{const p=edge(i,0,.35);plank.setMatrixAt(j,M(p[0],p[1],p[2],0,TA[i],S.ang*out*.6,(ROAD+3)*2,.5,1.7));});plank.instanceMatrix.needsUpdate=true;
+    for(const p of posts){const e=edge(p.i,p.sd*(ROAD+2),0);const tilt=S.ang*out*.6;p.m.position.set(e[0],e[1]+1.5-p.sd*(ROAD+2)*Math.sin(tilt)*out*0,e[2]);p.m.rotation.z=tilt;}});};
+for(const t of WF_LATE_TRACKS){const x=XTRA[t.id];if(!x)continue;const b=t.build;t.build=function(L){b(L);x(L);};}
 // ================= race setup =================
 function setupRace(){
   for(const k of G.karts)scene.remove(k.v.root);G.karts=[];
@@ -5601,7 +5735,7 @@ function updateCameras(dt){
     if(k.lookBack)c.position.copy(want);else c.position.lerp(want,Math.min(1,dt*9.5));
     if(G.battle&&AR.ceil){const cl=AR.ceil(c.position.x,c.position.z,k.y);if(c.position.y>cl-1.3)c.position.y=cl-1.3;}c.position.y=Math.max(c.position.y,k.y+2.2);featCam(k,c);
     cam.shake=Math.max(0,cam.shake-dt*1.6);const sh=cam.shake*cam.shake;
-    c.lookAt(k.x+hx*8.2,k.y+(k.lookBack?1.9:isTouch?(innerHeight>innerWidth?1.2:2.2):2.85)+(LR.camDy&&!k.lookBack?LR.camDy(k):0),k.z+hz*8.2);if(sh>0){c.rotation.z+=rr(-1,1)*sh*.15;c.position.x+=rr(-1,1)*sh*1.2;c.position.y+=rr(-1,1)*sh*1.2;}
+    c.lookAt(k.x+hx*8.2,k.y+(k.lookBack?1.9:isTouch?(innerHeight>innerWidth?1.2:2.2):2.85)+(LR.camDy&&!k.lookBack?LR.camDy(k):0),k.z+hz*8.2);if(LR.camRoll&&!k.lookBack)c.rotation.z+=LR.camRoll(k);if(sh>0){c.rotation.z+=rr(-1,1)*sh*.15;c.position.x+=rr(-1,1)*sh*1.2;c.position.y+=rr(-1,1)*sh*1.2;}
     const fast=k.boostT>0||k.hyperT>0;cam.fov=lerp(cam.fov,68+clamp(sp/k.maxS,0,1.4)*12+(fast?9:0),Math.min(1,dt*4));c.fov=cam.fov;c.updateProjectionMatrix();}
 }
 const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
