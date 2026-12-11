@@ -543,7 +543,7 @@ function edge(i,l,y){return[TP[i].x+TR[i].x*l,H[i]-l*Math.sin(BANK[i])+y,TP[i].z
     new_fence_build = """  const fe=th.fence;
   for(const s of[-1,1]){const f=addL(new THREE.Mesh(wallRibbon(s*WALL,i=>H[i]-s*WALL*LW[i]*Math.sin(BANK[i]),i=>H[i]-s*WALL*LW[i]*Math.sin(BANK[i])+fe.h,fe.color,i=>(UNFENCED[i]===1&&(!UF_SIDE||s===UF_SIDE))||(fe.skip&&fe.skip(i))||featSkip(i,s)),fe.mat||vcLambertDS));f.castShadow=true;}
   if(UNFENCED.some(v=>v===1)){const ufCol=i=>Math.floor(i/3)%2?C(0xffb22e):C(0x26d3d0);
-    for(const s of[-1,1])if(!UF_SIDE||s===UF_SIDE)addL(new THREE.Mesh(ribbon(s*(WALL-1.4),s*WALL,.14,ufCol,8,i=>UNFENCED[i]===1),new THREE.MeshBasicMaterial({vertexColors:true})));}
+    for(const s of[-1,1])if((!UF_SIDE||s===UF_SIDE)&&!th.noUfStripe)addL(new THREE.Mesh(ribbon(s*(WALL-1.4),s*WALL,.14,ufCol,8,i=>UNFENCED[i]===1),new THREE.MeshBasicMaterial({vertexColors:true})));}
   buildCornerChevrons(L);
   if(window.WFV2)WFV2.buildAntiGravProps(L);"""
     html = must_replace(html, old_fence_build, new_fence_build, "fence_unfenced_chevrons")

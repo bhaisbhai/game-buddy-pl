@@ -8127,13 +8127,13 @@ function buildTrackMeshes(L){
   const roadNorm=window.WFV2?WFV2.makeRoadNormalTex(th):null;const road=addL(new THREE.Mesh(ribbon(-ROAD,ROAD,.05,i=>(Math.floor(i/10)%2?C(0xffffff):C(th.roadAlt||0xf1eef5)),20),new THREE.MeshStandardMaterial({map:roadTex,normalMap:roadNorm,normalScale:new THREE.Vector2(.42,.42),vertexColors:true,roughness:th.roadRough||.82,metalness:th.roadMetal||0,envMap,envMapIntensity:th.roadEnv||.35})));road.receiveShadow=true;LR.roadMesh=road;
   const curbCol=i=>(Math.floor(i/4)%2?C(th.curb[0]):C(th.curb[1]));
   for(const s of[-1,1]){const k=addL(new THREE.Mesh(ribbon(s*ROAD,s*(ROAD+CURB),.07,curbCol,10),vcLambert));k.receiveShadow=true;}
-  for(const s of[-1,1]){const k=addL(new THREE.Mesh(ribbon(s*(ROAD+CURB),s*WALL,.03,th.shoulder,10),vcLambert));k.receiveShadow=true;}
+  for(const s of[-1,1]){if(th.shoulderSide&&th.shoulderSide!==s)continue;const k=addL(new THREE.Mesh(ribbon(s*(ROAD+CURB),s*WALL,.03,th.shoulder,10),vcLambert));k.receiveShadow=true;}
   const sk=th.skirt;
   for(const s of[-1,1]){const m=addL(new THREE.Mesh(wallRibbon(s*WALL,sk.bottom,i=>H[i]+.03,sk.color,sk.skip,sk.uvW,sk.uvH),sk.mat||vcLambertDS));m.receiveShadow=true;}
   const fe=th.fence;
   for(const s of[-1,1]){const f=addL(new THREE.Mesh(wallRibbon(s*WALL,i=>H[i]-s*WALL*LW[i]*Math.sin(BANK[i]),i=>H[i]-s*WALL*LW[i]*Math.sin(BANK[i])+fe.h,fe.color,i=>(UNFENCED[i]===1&&(!UF_SIDE||s===UF_SIDE))||(fe.skip&&fe.skip(i))||featSkip(i,s)),fe.mat||vcLambertDS));f.castShadow=true;}
   if(UNFENCED.some(v=>v===1)){const ufCol=i=>Math.floor(i/3)%2?C(0xffb22e):C(0x26d3d0);
-    for(const s of[-1,1])if(!UF_SIDE||s===UF_SIDE)addL(new THREE.Mesh(ribbon(s*(WALL-1.4),s*WALL,.14,ufCol,8,i=>UNFENCED[i]===1),new THREE.MeshBasicMaterial({vertexColors:true})));}
+    for(const s of[-1,1])if((!UF_SIDE||s===UF_SIDE)&&!th.noUfStripe)addL(new THREE.Mesh(ribbon(s*(WALL-1.4),s*WALL,.14,ufCol,8,i=>UNFENCED[i]===1),new THREE.MeshBasicMaterial({vertexColors:true})));}
   buildCornerChevrons(L);
   if(window.WFV2)WFV2.buildAntiGravProps(L);
   // gap end faces
@@ -11492,7 +11492,38 @@ function cliffGaps(L){
   // open side = away from the mountain (track centre)
   let cx=0,cz=0;for(let i=0;i<N;i++){cx+=TP[i].x;cz+=TP[i].z;}cx/=N;cz/=N;let s=0;
   for(let i=0;i<N;i+=20)s+=(cx-TP[i].x)*TR[i].x+(cz-TP[i].z)*TR[i].z;L.ufSide=s>0?-1:1;L.mtn={x:cx,z:cz};
+  L.theme.shoulderSide=-L.ufSide;L.theme.noUfStripe=true;
   return[fgap(.5,28,{rampH:3.6})];}
+// Crumbling ledge: the open-side shoulder is two rows of rock slabs. Every kart going past wears them down
+// (more if you drive on them); worn slabs shake, then fall into the valley, so the ledge narrows lap by lap.
+// Drive onto a gap and you drop. Revenge rocket: whoever drops blasts back up on a jetpack and homes in on the
+// nearest rival ahead; land on them to flatten them and take a boost.
+const CLIFF_ROWS=[[ROAD+CURB,20.1],[20.1,WALL+.6]];
+function cliffEdgeAt(i){const C=LR.crumb;if(!C)return WALL+1;const c=C.at[i];if(c<0)return WALL+1;const s=C.slabs;
+  return s[c*2+1].state<2?WALL+1:s[c*2].state<2?20.1:ROAD+CURB;}
+function cliffKartTick(k,dt){const C=LR.crumb;
+  if(k.respawnT>0)return;
+  // wear the slabs at this spot
+  const c=C.at[k.idx];if(c>=0&&c!==k._cc){k._cc=c;const onSide=(k.lat||0)*C.out;for(let r=0;r<2;r++){const s=C.slabs[c*2+r];if(s.state)continue;
+    const on=onSide>CLIFF_ROWS[r][0]-1&&onSide<CLIFF_ROWS[r][1];s.wear+=on?3:(r===1?1:.5);if(s.wear>=s.max&&(r===1||C.slabs[c*2+1].state)){s.state=1;s.t=1.2;}}}
+  // driving off the broken edge
+  if(k.onGround&&(k.lat||0)*C.out>cliffEdgeAt(k.idx)+.3&&!(k.revT>0)){k.onGround=false;k.vy=-10;k.y=H[k.idx]-2.5;k.edgeFalls=(k.edgeFalls||0)+1;}
+  // revenge rocket flight
+  if(k.revT>0){k.revT-=dt;k.vy=Math.max(k.vy,k.revT>.9?18:-6);k.speed=Math.max(k.speed,k.maxS*1.15);
+    let tgt=null,bd=1e9;for(const q of G.karts){if(q===k||q.respawnT>0||q.finished)continue;const d=wrapI(q.idx-k.idx);if(d>0&&d<Math.round(90/SP)&&d<bd){bd=d;tgt=q;}}
+    if(tgt){const want=Math.atan2(tgt.x-k.x,tgt.z-k.z);k.heading+=adiff(k.heading,want)*Math.min(1,dt*3);k.moveAng=k.heading;k.revTgt=tgt;}
+    for(let n=0;n<3;n++)FX.emit(k.x-Math.sin(k.heading)*2,k.y+.5,k.z-Math.cos(k.heading)*2,rr(-2,2),rr(-12,-6),rr(-2,2),.35,.6,1,.6,.15,0,10);
+    if(k.revT<=0)k.revLanding=true;}
+  if(k.revLanding&&k.onGround){k.revLanding=false;let hitAny=false;
+    for(const q of G.karts){if(q===k||q.respawnT>0||q.flatT>0)continue;if(Math.hypot(q.x-k.x,q.z-k.z)<7&&flatten(q,k)){hitAny=true;k.revenges=(k.revenges||0)+1;}}
+    if(hitAny){k.boostT=Math.max(k.boostT||0,1.6);if(k.human){SFX.boost();cams[k.pi].shake=.5;}}burst(SMOKE,k.x,k.y+.5,k.z,18,10,.7,2.2,.8,.75,.7,4,4);}}
+const _respawnCliff=respawn;
+respawn=function(k){const r=_respawnCliff.apply(this,arguments);
+  if(LV&&LV.id==='cliff'&&G.state==='race'&&!k.finished){k.revT=1.6;k.onGround=false;k.vy=20;k.y+=2;k.revLanding=false;k.revUses=(k.revUses||0)+1;
+    // land back on solid ground: nudge towards the mountain side
+    k.lat=-(LR.crumb?LR.crumb.out:1)*4;k.x=TP[k.idx].x+TR[k.idx].x*k.lat;k.z=TP[k.idx].z+TR[k.idx].z*k.lat;
+    burst(FX,k.x,k.y,k.z,40,18,.5,1,1,.6,.2,12,6);if(k.human)SFX.boost();}
+  return r;};
 function buildCliff(L){
   const ctr=trackCentre();LR.center=ctr;LR.orbitR=620;LR.titleH=160;LR.look=new THREE.Vector3(ctr.x,30,ctr.y);LR.sunAt=new THREE.Vector3(ctr.x,0,ctr.y);LR.dust=()=>[.8,.75,.65];
   const out=L.ufSide;
@@ -11509,16 +11540,31 @@ function buildCliff(L){
   const rockT=ltex(128,128,(x,w,h)=>{x.fillStyle='#8a7a6a';x.fillRect(0,0,w,h);const r2=rng(83);for(let k=0;k<60;k++){x.fillStyle=['#7a6a5a','#9a8a7a','#6a5a4a'][k%3];x.fillRect(r2()*w,r2()*h,r2()*30+8,r2()*14+4);}},true);
   addL(new THREE.Mesh(wallRibbon(-out*(WALL+.2),i=>H[i]-1,i=>H[i]+22,()=>C(0xffffff),i=>GAP[i],12,12),new THREE.MeshLambertMaterial({map:rockT,side:THREE.DoubleSide})));
   addL(new THREE.Mesh(wallRibbon(out*(WALL+.5),i=>-140,i=>H[i]-.4,()=>C(0xffffff),i=>GAP[i],12,12),new THREE.MeshLambertMaterial({map:rockT,side:THREE.DoubleSide})));
-  // little rope-and-post markers right at the open edge (low, you can drive straight through them)
-  {const pm=new THREE.MeshLambertMaterial({color:0xffb22e});for(let i=0;i<N;i+=Math.round(16/SP)){if(GAP[i]||!UNFENCED[i])continue;const p=edge(i,out*(WALL-.6),0);
-    const m=addL(new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,1.6,6),pm));m.position.set(p[0],p[1]+.8,p[2]);}}
+  // the crumbling slabs along the open edge
+  {const at=new Int16Array(N).fill(-1),slabs=[];const step=Math.max(3,Math.round(9/SP));let c=0;
+   const slabT=ltex(64,64,(x,w,h)=>{x.fillStyle='#9a8a78';x.fillRect(0,0,w,h);const r2=rng(87);for(let k=0;k<40;k++){x.fillStyle=['#8a7a68','#a89a88','#7a6a58'][k%3];x.fillRect(r2()*w,r2()*h,r2()*14+4,r2()*8+3);}x.strokeStyle='rgba(60,50,40,.6)';x.lineWidth=2;x.strokeRect(1,1,w-2,h-2);});
+   const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial({map:slabT}),Math.ceil(N/step)*2+4);addL(im);im.receiveShadow=true;
+   for(let i0=0;i0<N;i0+=step){let ok=true;for(let j=0;j<step;j++){const ii=wrapI(i0+j);if(!UNFENCED[ii]||GAP[ii])ok=false;}if(!ok)continue;
+     const mid=wrapI(i0+(step>>1));for(let j=0;j<step;j++)at[wrapI(i0+j)]=c;
+     for(let r=0;r<2;r++){const[l0,l1]=CLIFF_ROWS[r];const p=edge(mid,out*(l0+l1)/2,0);const len=step*SP*1.12,wd=l1-l0;
+       slabs.push({mid,x:p[0],y:p[1]-1.5,z:p[2],ry:TA[mid],len,wd,state:0,wear:0,max:rr(6,16)*(r?1:1.5),t:0,vy:0,rx:0});}
+     c++;}
+   im.count=slabs.length;const upd=s=>{im.setMatrixAt(slabs.indexOf(s),M(s.x,s.y,s.z,s.rx,s.ry,0,s.wd,3,s.len));};
+   slabs.forEach((s,n)=>im.setMatrixAt(n,M(s.x,s.y,s.z,0,s.ry,0,s.wd,3,s.len)));im.instanceMatrix.needsUpdate=true;
+   LR.crumb={at,slabs,out,im,
+     tick(dt,t){let dirty=false;for(let n=0;n<slabs.length;n++){const s=slabs[n];if(s.state===1){s.t-=dt;const sh=Math.sin(t*60+n)*.12;im.setMatrixAt(n,M(s.x+sh,s.y,s.z,0,s.ry,sh*.3,s.wd,3,s.len));dirty=true;
+         if(R()<.3)SMOKE.emit(s.x,s.y+1.5,s.z,rr(-1,1),rr(0,2),rr(-1,1),.4,1.2,.7,.62,.52,0,2);
+         if(s.t<=0){s.state=2;s.vy=0;burst(SMOKE,s.x,s.y+1,s.z,10,6,.7,2,.7,.62,.52,0,3);}}
+       else if(s.state===2&&s.y>-150){s.vy-=40*dt;s.y+=s.vy*dt;s.rx+=dt*1.5;im.setMatrixAt(n,M(s.x,s.y,s.z,s.rx,s.ry,0,s.wd,3,s.len));dirty=true;}}
+       if(dirty)im.instanceMatrix.needsUpdate=true;}};}
   // eagles circling below the road
   LR.birds=[];{const bg=build([[new THREE.BoxGeometry(6,.3,1.4),0x3a2a1a,M(0,0,0)],[new THREE.BoxGeometry(1,.6,2.4),0x3a2a1a,M(0,0,0)]],0,true);
     for(let n=0;n<6;n++){const m=addL(new THREE.Mesh(bg,vcPhong));LR.birds.push({m,a:R()*6,r:rr(380,600),y:rr(-90,-30),s:rr(.08,.16)});}}
   {const parts=[[new THREE.CylinderGeometry(.5,.7,4,6),0x6a4a2a,M(0,2,0)],[new THREE.ConeGeometry(4,8,8),0x2f6b3a,M(0,7,0)]];
    const im=addL(new THREE.InstancedMesh(build(parts,.04,true),new THREE.MeshLambertMaterial({vertexColors:true}),220));let n=0;
    for(let t=0;t<9000&&n<220;t++){const a=R()*6.28,r=rr(600,1400);const x=L.mtn.x+Math.cos(a)*r,z=L.mtn.z+Math.sin(a)*r;im.setMatrixAt(n++,M(x,-140,z,0,R()*6,0,rr(1.2,2.4)));}im.count=n;}
-  LR.update=(dt,t)=>{for(const b of LR.birds){b.a+=dt*b.s;b.m.position.set(L.mtn.x+Math.cos(b.a)*b.r,b.y+Math.sin(t+b.r)*4,L.mtn.z+Math.sin(b.a)*b.r);b.m.rotation.y=-b.a;b.m.rotation.z=Math.sin(t*3+b.r)*.3;}};
+  LR.kartTick=cliffKartTick;
+  LR.update=(dt,t)=>{LR.crumb.tick(dt,t);for(const b of LR.birds){b.a+=dt*b.s;b.m.position.set(L.mtn.x+Math.cos(b.a)*b.r,b.y+Math.sin(t+b.r)*4,L.mtn.z+Math.sin(b.a)*b.r);b.m.rotation.y=-b.a;b.m.rotation.z=Math.sin(t*3+b.r)*.3;}};
   LR.fin={msg:'FINAL LAP! MIND THE EDGE',atmo:{sky:[0x3a5ab8,0xe8a070,0xffe0b0],bg:0xe8c8a0,hemi:.85,light:1}};}
 {
 WF_LATE_TRACKS.push(
@@ -11531,7 +11577,7 @@ WF_LATE_TRACKS.push(
   theme:{roadBase:'#3a3a48',speck:spk(60,90,[0,5,15]),edgeLine:'#ffffff',centre:'#e8343a',roadAlt:0xe8e8f0,curb:[0x2a6fdb,0xffffff],
     shoulder:()=>C(0xf4f8fc),skirt:{bottom:()=>-1.6,color:i=>Math.floor(i/4)%2?C(0x2a6fdb):C(0xe8f0f8)},fence:{h:1,color:i=>Math.floor(i/3)%2?C(0xe8343a):C(0xffffff)},gapFace:0x5a6a8a,
     arch:{bg:'#2a6fdb',fg:'#ffffff',edge:'#e8343a',text:'SKI JUMP',post:0x5a6a8a,stripe:0xffffff,cap:0xe8343a}}},
- {id:'cliff',name:'Cliff Hanger',tag:'A narrow ledge cut into a mountain. Rock wall on one side, a sheer drop on the other with no fence at all. Bash your rivals over the edge, and don\'t go over yourself!',mech:'Unfenced cliff ledge + bash rivals off + ravine jump',champ:'Cliff King!',fallMsg:'OVER THE EDGE!',fall:'cloud',S:1.1,
+ {id:'cliff',name:'Cliff Hanger',tag:'A narrow ledge cut into a mountain, with a sheer drop and no fence. The edge crumbles away as you race, so the road gets narrower every lap. Get knocked off and you blast back up on a revenge rocket: land on a rival to flatten them!',mech:'Crumbling cliff ledge + revenge rocket + ravine jump',champ:'Cliff King!',fallMsg:'OVER THE EDGE!',fall:'cloud',S:1.1,
   RAW:[[0,-260,20],[110,-235,28],[200,-170,40],[250,-80,52],[262,20,60],[230,120,52],[160,200,40],[60,250,30],[-50,255,24],[-150,215,30],[-225,140,44],[-262,40,56],[-250,-60,50],[-190,-160,36],[-100,-235,24]],
   unfenced:[[.04,.47],[.54,.96]],gaps(){return cliffGaps(this);},boxF:[.08,.24,.4,.6,.76,.9],pads:[[.48,0],[.2,0],[.7,0]],coinF:[[.06,0,0],[.3,0,0],[.65,0,0],[.85,0,0]],build:buildCliff,music:'manteca',ui:['#ffb22e','#8a7a6a','#2a86c4'],
   atmo:{bg:0xe8c8a0,fog:[0xf0d8b8,700,3000],sky:[0x2a6ad8,0x8ab8e8,0xffe0b0],sunCol:[1,.94,.82],sun:[.5,.7,.3],stars:0,hemi:[0xfff0e0,0x6a5a4a,.85],light:[0xfff0d8,1],fill:[0xffb07a,.3],env:{top:'#2a6ad8',mid:'#8ab8e8',hor:'#ffe0b0',ground:'#4f8a3e'}},
