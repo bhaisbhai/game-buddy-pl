@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T17:46:47.051Z",
+  "updated": "2026-12-11T19:04:03.490Z",
   "snapshot": {
     "1": 62,
     "2": 49,
@@ -144,7 +144,7 @@
     "141": 50,
     "142": 52,
     "143": 55,
-    "144": 48,
+    "144": 47,
     "145": 50,
     "146": 45,
     "147": 43,
@@ -202,7 +202,7 @@
     "199": 44,
     "200": 58,
     "201": 52,
-    "202": 49,
+    "202": 48,
     "203": 47,
     "204": 43,
     "205": 45,
@@ -683,36 +683,20 @@
   },
   "changes": [
     {
-      "id": 8,
-      "web_name": "Calafiori",
-      "team_name": "Arsenal",
-      "direction": "fall",
-      "old_price": 57,
-      "new_price": 56
-    },
-    {
-      "id": 199,
-      "web_name": "Benitez",
-      "team_name": "Crystal Palace",
-      "direction": "fall",
-      "old_price": 45,
-      "new_price": 44
-    },
-    {
-      "id": 231,
-      "web_name": "Keane",
-      "team_name": "Everton",
-      "direction": "fall",
-      "old_price": 47,
-      "new_price": 46
-    },
-    {
-      "id": 243,
-      "web_name": "Alcaraz",
-      "team_name": "Everton",
+      "id": 144,
+      "web_name": "Gusto",
+      "team_name": "Chelsea",
       "direction": "fall",
       "old_price": 48,
       "new_price": 47
+    },
+    {
+      "id": 202,
+      "web_name": "Richards",
+      "team_name": "Crystal Palace",
+      "direction": "fall",
+      "old_price": 49,
+      "new_price": 48
     }
   ]
 }
