@@ -1,13 +1,20 @@
 {
   "slug": "leicester",
-  "updated": "2026-12-12T09:01:18.505Z",
+  "updated": "2026-12-12T21:18:59.816Z",
   "articles": [
     {
-      "title": "Leicester City 2-0 Sheffield Wednesday",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPQjFscTBxazVpRVlBT2dXcHNGSU1TeDFJUnpCRUt1NndjZWtGVWZCWUpkS3BFTkEtZ2F3SnRMUGFKVklJOU9KdnhnN01CY1JXVmZNSnZydDdha0l6VE9LbVdZSmxkRmxmTkdVM3U5S2RJNEhRSzI0RkZlamc0RmRhZTFOaS12NVExcFduSE1pbmY?oc=5",
-      "pubDate": "Fri, 11 Dec 2026 10:52:59 GMT",
+      "title": "Leicester into play-off spots as Owls lose again",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5Cd1JDNm9MdEc2OFROVGRGbk16RUxEc3ozT3NKWmhuV1YzNVYxc2JsRHQta1VzT2pMbHZqdzRkVWVkS1VBUC1Yc2dGUUhZR1dlbWllM3Vpbjk3Uk9sel9ULXVFcw?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 13:58:38 GMT",
       "category": "general"
+    },
+    {
+      "title": "Aluko, Thomas, Burns - Leicester City injury news and return dates ahead of Reading",
+      "source": "Leicester Mercury",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPQ21acWxuQmFJZVpjMlJNRlc4RVNoVW5LWFVKRGNFZGZUaWlYb3g2MTlIemNaSlc4MklPNS1fLWU5YVo1a0FqN215bHJCQUVrVDBGT3BYTG5LenIwVWZXZFRxN3VzZjN2ZE1LdzA0MW1vb0tZZmdXd2hKc1AzQk83Zm56aDhDT3NibnZHdWVUSUU5ZjdHUll5Sk85RVF6VEcwLUljRDZHMm8?oc=5",
+      "pubDate": "Fri, 11 Dec 2026 15:58:35 GMT",
+      "category": "fitness"
     },
     {
       "title": "Leicester City 2-0 Sheffield Wednesday | League One highlights",
@@ -24,24 +31,38 @@
       "category": "general"
     },
     {
-      "title": "Midfielder Braybrooke signs new Leicester deal",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBmSlluSlVyLXRfam5sZXBZTVVSZnk1cEJzZEFyX0p1c1RRbHJYdU9NcUVvOUZFeVRxTHhFTU9QZVdKVTJxRGE3a1lVMm5ZRFZzZms2VzRzS1NRMmlIT3ByZVp1SG00THZOWGk4?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 16:52:03 GMT",
+      "title": "Three things Leicester City must do in the January transfer window",
+      "source": "LiveScore",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPODFJMFJVTzdhX2tUdGxGbWViM2FxdVZDSFcwY3BfMV9VdHhqZzNoXzdCdTRUUXE3TWpqSkVoNkYyQjdWaUNJTmdBZElvNTJVZ09ZVEcySnFNaTFsOUVEbXFvN285QUZYY3JqRm5GR01NeDVlQzRvdEUtM3RuVVlkeDlGamJ2OHVqenNUeXM5WENVc09oTGJYVUtDMjFRb2lmbEhaNlU1YlhHWVNBUFdDVmZscjd3dHdHRzJoamtaV2NXUTVqWXhYd19EOFF5cGswNm5RNEV5eUtLUTBQRkxFWTFn?oc=5",
+      "pubDate": "Sat, 12 Dec 2026 11:20:32 GMT",
       "category": "transfer"
     },
     {
-      "title": "Aluko, Thomas, Burns - Leicester City injury news and return dates ahead of Reading",
-      "source": "Leicester Mercury",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPQ21acWxuQmFJZVpjMlJNRlc4RVNoVW5LWFVKRGNFZGZUaWlYb3g2MTlIemNaSlc4MklPNS1fLWU5YVo1a0FqN215bHJCQUVrVDBGT3BYTG5LenIwVWZXZFRxN3VzZjN2ZE1LdzA0MW1vb0tZZmdXd2hKc1AzQk83Zm56aDhDT3NibnZHdWVUSUU5ZjdHUll5Sk85RVF6VEcwLUljRDZHMm8?oc=5",
-      "pubDate": "Fri, 11 Dec 2026 15:58:35 GMT",
-      "category": "fitness"
+      "title": "Leicester City vs Sheffield Wednesday: Pre-match stat pack",
+      "source": "EFL",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPOTFhSWhnX3NpaEtqcGVFWU5vQ3dCRGY2SDJrb1k1bldDUV9NR2NfS2dfNWtvNnJ1LVMzTEQ0M1dLQmdXQ0Y3RlZ1OC1SNlotM3VtSDhEbkdKQW1oVlVXV3U5T05POUJGYy1HQlR1ODliLWNoTjRmellySjQ0WndkTVRObjd5eXRCOVNlX2Zoa0lzUV9nQVFoWWNEaE5OQQ?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 11:28:47 GMT",
+      "category": "match"
     },
     {
-      "title": "Challinor on Leicester test, progress and positivity",
-      "source": "Sheffield Wednesday FC",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSnlhM3B3MV9STTUyNXVNekxqcFN1TDhYNGdhM2lka2ZsTmE2dmhiMmkwQUFPVlNWc2U4OHl0YnhXZ2pCQU11akZUczJzNUJVU0llM0VhanJ3ZlptY1JPaWhLMEd6WHVvd2V5TUFqQW5hOVVEd3hiZDhBUDJ6R1F5VmxBMnM5dm9RZWd1T093WnRaWEQxYmc0WS05WHU?oc=5",
-      "pubDate": "Thu, 10 Dec 2026 22:52:28 GMT",
+      "title": "Sammy Braybrooke Signs New Contract",
+      "source": "LCFC | Official Website",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQVEJ6Q1kwanI0dzZ6MnJ2bTc1cy03Wko2ZWRSQVU3Y2toMGEyUGZzeDRkM0RHek5tYjRURExSWWRPV2E2emw5aVF4YTFUbFZpcXBsZTNLaVluN1dWekVnN1hfWk5LbXJiYjVwQTlGU1Y2TU8xVEJHSW5UY0Z6MTlkOEVsY2xSd0dsTHN0QVRR?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 09:00:47 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Leicester City 2 Sheffield Wednesday 0: Fans hit the boos with Owls showing no signs of progress",
+      "source": "Yorkshire Post",
+      "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNNGd5YjJEV3JqTFM4Z3hSZm5XaUNQRHFGMW9QNXhFeUY5NzJVV2kzcjRkSlFkU1FTdFBYNjJKaWZEbzJrVE5KWEE1SFhOeHVzZ2lDd3FqV0RGZG5DRU0yQzVUUGJsc2dadElJYWdGNkJDZy1Ia3NQRmJvVG9sWk9fSkR2djBVQ2ZDQXZCZGhRYloyYTZ5dGp5VGhUTHZzSEhsT2F0SGdCZmtqd2pGNE5kQkptMEtPbVliY1lvYlhYTEFOZVdhM0s4bmFyeTU1ZktkODVaVGE4OElBbDZYc0NHUjdrU1lJS1g1WEcwU0RZY2s4VVlPX0dBMThhLXJDRVk?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 21:59:00 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Leicester 2-0 Sheffield Wed (10 Dec, 2026) Final Score - ESPN (UK)",
+      "source": "ESPN",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE96dU9BUEFyc1NZaFIxOGNuM3hRVXhlOUMwbXVEMHVYQUprWFQ0Q1lpSHFmUWw3Y1pFOWh0S0taeE83MXU0aDQ1RC13TW1vejAzZHpNU2gzSmV2Z0NsRXpTZkxJVTlmdVE?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 20:32:51 GMT",
       "category": "general"
     },
     {
@@ -52,34 +73,6 @@
       "category": "match"
     },
     {
-      "title": "Dover Athletic 0-5 Leicester City - FA Cup result as Emil Riis and Caleb Okoli hit doubles to fire five-star former holders into third round draw",
-      "source": "TNT Sports",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPelp6QkdZMzBKa1BaRWFsM0JoNmpLeUlBVWRzcTA3bGxVVXpYTW94Y2hGajNsdEQ5NWZsV1FEZGdta1phMjdHS0FwaGk3ZTNBMjRiZzg0SGdfZERfdGE4TjJ0bmVzUU1QMk9PVC1GQ0s2NXZ5QmFtUkRWbU1laHlyZkdfcTlqcC1IUEs1V0VBX1JUdUlKX3dRQ2ZVTDBtUEg0SHpRcGpGaEExTnRxaEVVel9GY3hvMzBUMGE4c1IzdG4xQTRMUVlySGNB?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 19:32:36 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Leicester 2-0 Sheffield Wed (10 Dec, 2026) Final Score - ESPN (UK)",
-      "source": "ESPN",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE96dU9BUEFyc1NZaFIxOGNuM3hRVXhlOUMwbXVEMHVYQUprWFQ0Q1lpSHFmUWw3Y1pFOWh0S0taeE83MXU0aDQ1RC13TW1vejAzZHpNU2gzSmV2Z0NsRXpTZkxJVTlmdVE?oc=5",
-      "pubDate": "Thu, 10 Dec 2026 20:32:51 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Leicester City vs Sheffield Wednesday: Pre-match stat pack",
-      "source": "EFL",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPOTFhSWhnX3NpaEtqcGVFWU5vQ3dCRGY2SDJrb1k1bldDUV9NR2NfS2dfNWtvNnJ1LVMzTEQ0M1dLQmdXQ0Y3RlZ1OC1SNlotM3VtSDhEbkdKQW1oVlVXV3U5T05POUJGYy1HQlR1ODliLWNoTjRmellySjQ0WndkTVRObjd5eXRCOVNlX2Zoa0lzUV9nQVFoWWNEaE5OQQ?oc=5",
-      "pubDate": "Thu, 10 Dec 2026 11:28:47 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Jansson Could Feature In FA Cup, Says Passmoor",
-      "source": "LCFC | Official Website",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZ0tpTThrNjF5VGdxZXl1SEZ2ZTRLUDdBQklfSkJNemVOWUM1bndQOFdoWGV0S00xZXMtQ2pjSVJXazRnLVJheUZhanRvYkhQMllqemJVY2RBYTEzMUZpYWVINDVVY192a2t1NGxlUjJyRTRyWFVWckg0SmM0RG15NmFCWUVza2w0bkxMWXBOWnMtd1hBdGtrZTJxdXhhYlpha1hsVFNnaWlLdnZJRFpzSEs3eWttQQ?oc=5",
-      "pubDate": "Sat, 12 Dec 2026 03:30:56 GMT",
-      "category": "general"
-    },
-    {
       "title": "Leicester City, the Blue and Whites’ first pre-season rival",
       "source": "Málaga CF",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPX0w1UzNLRmxZc1c2ajdrNmtXZ3dVVjZiNG15Mzl3WGxIUkp1di04VlRrRXprdTFyYmQ2cnBCa0hBZDNMUmpSV09Fb1EtcXAzN19vY3l1ODFZSW1KaEFVWVJwa0wyMi1BWGM1Yjk1a3U2SnFtVExkU1htMFdmUEVPdDBVNEkxTFRKazhqZ2lGWENRRUVWR3c?oc=5",
@@ -87,10 +80,10 @@
       "category": "general"
     },
     {
-      "title": "Emil Riis fires Leicester City ahead at non-league Dover Athletic in Emirates FA Cup second round",
-      "source": "TNT Sports",
-      "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOcG5Sc2ZhLUZXdkpwTFJERm5nRjNLaDNGWFZOOXRzLTlyeXdINy1LcVZITWdlSGVabXhhSWtoZHU3dko1YW42bEdBUk1CbHE3aVRFczgxaXQ1S0oxWmlXeDV3YUxEMEdZajNpZk1oRmw4S3lWZENUM2ZHM2E1ZDdUMFA1WndwMmFLOFZCZGhFU191bk9iYm1YWDQzcVNxYWYwNTl4cVF3MWk2eVpISlBCMGRKb1JsU1BCWGdubHA3QlJNRUhzMkJDQk5qdGJhQVBadHlPblBPbDB5cURnUW1BcXlGRU1Xbk5PcThXS1dtX3J5ZnJpdzlZM2YtQ0pxeGgxN2c?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 17:54:00 GMT",
+      "title": "Challinor on Leicester test, progress and positivity",
+      "source": "Sheffield Wednesday FC",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNX3FGQjJEV2NjVUtnd3RNNmlCdTM0UnJ0UWFXWjZ2UDViNWx2dUJaVHB0cGJVazJDWDFhODIwc2kwcWczX2ItWjZ1ZnNOcjFzV19xTy1pQVJIZ2ZkYTZMUk02aHpxSzFKNkszbXQya1BGOUdNLWlBYTJSZ2xIcUZIWUxFTEJWQVpUV0FjSmhiWVZVSHRxaUNiaGdMcEc5Zw?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 02:02:46 GMT",
       "category": "general"
     },
     {
@@ -101,10 +94,17 @@
       "category": "match"
     },
     {
-      "title": "How to Watch and Follow the EFL this weekend",
-      "source": "EFL",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZU5QTUtXaUM4aGx2S3BGdlJGLTBmcEJlTHhicHA2Q2I0dHdJM2ZVbVRNbGdwR2JVc3MxV003QUxGS1UtaGxKMjF0ZDhiSXczQmxZYlNEOEFlUmc1SW45TjVOeDVMMFN0Q2VHQ3F5Sk03S21FbVlFY3FocHJ5eHpRZllFa3lyeXREV3RB?oc=5",
-      "pubDate": "Thu, 10 Dec 2026 10:52:14 GMT",
+      "title": "Emil Riis fires Leicester City ahead at non-league Dover Athletic in Emirates FA Cup second round",
+      "source": "TNT Sports",
+      "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOcG5Sc2ZhLUZXdkpwTFJERm5nRjNLaDNGWFZOOXRzLTlyeXdINy1LcVZITWdlSGVabXhhSWtoZHU3dko1YW42bEdBUk1CbHE3aVRFczgxaXQ1S0oxWmlXeDV3YUxEMEdZajNpZk1oRmw4S3lWZENUM2ZHM2E1ZDdUMFA1WndwMmFLOFZCZGhFU191bk9iYm1YWDQzcVNxYWYwNTl4cVF3MWk2eVpISlBCMGRKb1JsU1BCWGdubHA3QlJNRUhzMkJDQk5qdGJhQVBadHlPblBPbDB5cURnUW1BcXlGRU1Xbk5PcThXS1dtX3J5ZnJpdzlZM2YtQ0pxeGgxN2c?oc=5",
+      "pubDate": "Sat, 05 Dec 2026 17:54:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Leicester City: Owner Khun Top takes Foxes off the market",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1BbzByWFZvS2lXRE5LMklkajc1QnNFUGlPTC1yVWVFeDlGU0NRR2sxaDB5YXI1WkhqMHpTYkN5RDlCVjd4YVc5LWFKVXBoRExNcEdqQUpuOWllXzExY2xXazhWV1dLNDdX?oc=5",
+      "pubDate": "Wed, 25 Nov 2026 08:00:00 GMT",
       "category": "general"
     }
   ],
