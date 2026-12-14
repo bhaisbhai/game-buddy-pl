@@ -4,7 +4,12 @@
     "target": {
       "namespace": "android_app",
       "package_name": "uk.co.gamebuddy.wheeliefunturbo",
-      "sha256_cert_fingerprints": ["3B:65:F5:FC:C0:2D:67:A8:AA:4B:28:C3:FA:C2:C3:72:66:2E:54:25:62:60:90:11:09:B4:DF:E4:D8:8D:B9:12"]
+      "sha256_cert_fingerprints": [
+        "A6:D3:9D:A6:63:B5:59:4D:77:40:E3:81:EC:C4:DC:7F:B3:44:4E:A3:97:F3:46:43:92:12:40:53:03:C8:77:91",
+        "F6:A0:3B:0A:14:27:AA:C2:45:34:34:24:65:52:CE:3E:61:5F:EA:8C:9E:B3:7A:19:CB:99:C2:C6:12:F2:CD:5F",
+        "DA:89:21:84:17:CC:41:C3:93:54:55:67:9A:05:8B:24:2F:34:54:07:D8:87:4E:BB:B6:69:F3:83:D8:B7:5E:D2",
+        "3B:65:F5:FC:C0:2D:67:A8:AA:4B:28:C3:FA:C2:C3:72:66:2E:54:25:62:60:90:11:09:B4:DF:E4:D8:8D:B9:12"
+      ]
     }
   }
 ]

@@ -45,7 +45,7 @@ Google requires **personal** developer accounts created after 13 November 2023 t
    - `signing.keystore` and `signing-key-info.txt`: **keep both safe forever** (a password manager plus a backup). You need them for every future update.
    - `assetlinks.json`: **send this to me**. It only holds a public fingerprint, not a secret. I'll publish it so Android trusts the app and hides the address bar.
 
-   > **Status (14 Dec 2026):** the package was built with a new upload key, and its fingerprint (`3B:65:F5:…:B9:12`) is live in `/.well-known/assetlinks.json`. The Play App Signing fingerprint (from Play Console → Setup → App signing) still needs to be added next to it.
+   > **Status (14 Dec 2026):** done. `/.well-known/assetlinks.json` lists Google Play's app signing certificate (`A6:D3:9D:…:77:91`), its two hybrid signing certificates (`F6:A0:3B:…:CD:5F` and the post-quantum one `DA:89:21:…:5E:D2`), and your upload key (`3B:65:F5:…:B9:12`).
 
 ## Step 2 – Play Console
 
