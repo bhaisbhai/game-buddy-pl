@@ -45,6 +45,8 @@ Google requires **personal** developer accounts created after 13 November 2023 t
    - `signing.keystore` and `signing-key-info.txt`: **keep both safe forever** (a password manager plus a backup). You need them for every future update.
    - `assetlinks.json`: **send this to me**. It only holds a public fingerprint, not a secret. I'll publish it so Android trusts the app and hides the address bar.
 
+   > **Status:** `/.well-known/assetlinks.json` already contains one fingerprint (`3E:81:8D:…:C2:86`) from an earlier package build. If you still have that build's `signing.keystore`, reuse it ("use existing key") and nothing changes. If you don't, create a new key and send me the new `assetlinks.json`, and I'll swap it in.
+
 ## Step 2 – Play Console
 
 1. Create a developer account at **https://play.google.com/console**. There's a one-off fee and an identity check.
@@ -65,12 +67,14 @@ Google requires **personal** developer accounts created after 13 November 2023 t
 **Full description:**
 > Race, bash and wheelie your way to the trophy!
 >
-> 🏁 8 cups and 32 tracks – sunny beaches, monsoon streets, Himalayan ice, the moon, haunted temples and even a bathroom.
+> 🏁 14 cups and 54 tracks – sunny beaches, Himalayan ice, the moon, haunted temples, skyscraper rooftops and even a bathroom.
+> 🌊 Your kart transforms – jet skis on the rapids, sleds down the mountain, gliders off the top of giant towers.
+> 🤯 Crazy tracks – barrel-roll round glass tubes, shrink tiny or turn giant, race the last lap backwards, and knock rivals off a crumbling cliff.
 > 🐝 Bonkers items – bees, chillies, goo, bouncy balls, duck floods, teleports and more.
 > 🏎️ 10 racers, each with their own feel.
 > 🎨 My Kart – earn coins every race and spend them on paint, helmets, under-glow and monster wheels.
 > 🎁 Daily bonus – your first race each day pays double, and streaks earn extra.
-> 👥 Play with friends – online cups, plus Battle and Death Race modes.
+> 👥 Play with friends – online cups, Battle and Death Race modes, and Party Night on one screen with game controllers (friends can join with their phones too).
 >
 > Easy to pick up: hold the arrows to steer and tap to fire your special. No account needed, no ads.
 
@@ -78,7 +82,7 @@ Google requires **personal** developer accounts created after 13 November 2023 t
 |---|---|
 | App icon | `app_icon_512.png` |
 | Feature graphic | `feature_graphic_1024x500.png` |
-| Phone screenshots | `screenshots/1_title.png` … `4_results.png` (1080×1920) |
+| Phone screenshots | `screenshots/1_title.png` … `7_transformer.png` (7 shots, **landscape 1920×1080**, because the game is played sideways) |
 | Category | Games → Racing |
 | Tags | Kart racing, Arcade, Casual |
 | Privacy policy | `https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/privacy.html` |
