@@ -1,34 +1,83 @@
 {
   "slug": "arsenal",
-  "updated": "2026-12-16T08:17:16.161Z",
+  "updated": "2026-12-16T16:30:09.366Z",
   "articles": [
     {
-      "title": "Transfer news LIVE: New Arsenal striker target; Man Utd signing announced",
+      "title": "Transfer news LIVE: Arsenal deal announced; Man Utd sign striker",
       "source": "London Evening Standard",
       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPS0U4eDJ6TVBwQlJhSnpZWW5VN3VEbXVvWFo2cExCT0JjMzNLbDd3MDc2LW9TLXVJQkE1SF9ybEVlQVQ3VVdlMkxUMnI3MlJMbWsydk9MSXg4TXRPM1dwNWRtSllzeGkxVDVjNjZwVHFsU1FkTkVkSEtUOWNOREJaWHhkQ2dDRWR6SElzRVlyRnZPaEJEeDVHZlJfVl9ibmVtTl9SSGpCZk5tdVV2RDIzdVM0ODZUNkczdWlGZU9nRQ?oc=5",
       "pubDate": "Wed, 16 Dec 2026 07:35:26 GMT",
       "category": "transfer"
     },
     {
-      "title": "'He's top of Arsenal's wish list' - David Ornstein provides update on Mikel Arteta's sides' pursuit for Antonio Nusa",
+      "title": "Arsenal willing to spend eight-figure transfer fee on player yet to make senior debut",
+      "source": "Football London",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxON3dTU3lsWlpZaTJ5SlhhSVBscC1CMVFSaWJpT25nR1RIbThjb2VEUll3N3hvUXVpQUtSbWRBbzVXcFJ3ZVk1Mm1CX1dFbGJ6TVBVZ0RCYjVDbndVWTZUSjVHbm5DV2pQYVVKVS1ydmRVNzBFTXhFQ1hXQnd2c28tZlY1OVg0RktVQnptMllxaTVpYlJheV9PY0xxc9IBoAFBVV95cUxQdVB2N1RSZ1U2M216LTdiUExMbU9sX2dRTHFwUmVlam5sSllQcVQycUU4bDUteWtvenJvczVITGk5YlRjRUdFOUhNTGZnTURPQ1ZsWEtldWJhaWI0djJwV1g2cG9IY2pTWlhpS1h4THdlZml1Um1jZGphVGExVzhJTko1TmltSmVwUzQ4QTdMUFFhZUtOaUhWR1ItT3c0WjlL?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 15:32:43 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Jurriën Timber signs new Arsenal contract through to 2031",
+      "source": "ESPN",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNWHN0cnhKcndWak1qZ0FOLXFVenpvWFhLcDl1cnpmRklNTjFHRlBWMGtWTV9JX3lZTVlmeW9tcFhsRFJKM0NlNnM0THhndk50Z1pJc3lzLVNLeGFfdFA0bWFteFJQZDVIY1ZiOHFDTVNMamZVR19HYUZ2dGduYUloOFVnTGhlTjlfaWU3Z2UwN3F6MjNFRTVlODNR?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 10:20:00 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Jurrien Timber: All action",
+      "source": "Arsenal.com",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1vNlgxTGVDTV9uZmtBTERDT1FiUEVTNTZUTW9FOTV0enBLbkZKcGJEWkd0OHFIQ1lsYjZIaU0xOE9kMnJMd1lNOUQ5NVhzWllibmNnZmhGcGc0YWw2cnlfTmZPN2k1REc2aGdWUzdfVUI5ZzNjMWc?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 12:00:06 GMT",
+      "category": "general"
+    },
+    {
+      "title": "‘Trust me’: Jurrien Timber makes exciting Arsenal claim after new contract announcement",
+      "source": "London Evening Standard",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSktMZXM1b3EzaUhQWGdjS3J4VHMySUx4X2IzRTRTemg3TV9xQzlzTW9weXBTMjNsZGVIaHFvbnFGczVSWVB5SUtpY2RIVk9TVWRQWXFHbVpOeEQwblV0UHpGX1B4OHhhS0NuMDYzQldOVjBiVlEwaW5FTlAtbmlrQ19xZ05DdHdCZTBDeTJlclN4Rm81aVNTYkhQWl9uQXZNUV9TSzFRWnlRMU0?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 10:37:16 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Arsenal’s first Premier League title in 22 years came at cost of 102 injuries, report finds - The Athletic",
+      "source": "The New York Times",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOT0FueHhLQTBYRlYtR1VqY01PMkhFcFdVRTliTjZSTkRmdmp0N3NTODJ6XzNFUHdYV0JOR0l0MUhaazVmSFo3cDR1ZGx2R1RoODk5N2VDeTRVMXJ4NW9sbVBUUlRFOC1WSWxva3N0Tng2UGdHRkU2LXgwM2wxcm8tMEJYWm1ZMnBIQ2xuUkFzcXowb2RHY3RxTDc4RmVtNzBfOGc?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 15:00:15 GMT",
+      "category": "fitness"
+    },
+    {
+      "title": "Bayern interested in £50m Arsenal signing",
+      "source": "Daily Cannon",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9Qa2RfNW13Q09JeXpvY0tOeWpwd1ZQRHlWSzV0RHRlOXVOaFpPdEtoTG45ekhSQmVEZHhDNTZuVzJ1NW92RGlMMndpLTA0VDdjT3d5WmNxRHloT0JVdVJTQjI2S3F5b05mQTlPcjNWalVrWTYwbFhBSktkTmx1QQ?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 14:01:00 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "No move yet but Arsenal star open to transfer to Champions League giants",
+      "source": "CaughtOffside",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMEtsMWVuX2VkbTdVZ0ZUaFZBZTZvekpERkR3NUNhVmtHS0YyeTBMa1Zla1ZITWluMmdRVTUwdER4YW9fSXI1ejNva2k4MWhaR1dVeVpDb3hLb1FST0d5clpVQzVKNUE2OXgyd1dnSGFPSmhFVENkX1lNRGZlV0dmODRnM041OFBXUWNJcNIBkgFBVV95cUxONWpJUzRJXzBGR25WTFg1TGJsVWtxZFY0YUdNbjJYb2x3a0ctU05YbnM5T0g4WE40VXlQbWhsdUp0UjNTTVEtQzA1YmpfenB0YWhpZGxDWmFCZURiUEJwa2JHbmhxeWNLTVdSNnBrOFpFaUNpa3piNWZPalNta0oybU9mbkhoekRobm4yMVhkVW9zdw?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 14:07:36 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Arsenal must avoid digging a Kai Havertz hole at all costs",
+      "source": "Pain in the Arsenal",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxObC1ENThOSTVoREZXdlN0bnJhZFJmUkRTSWhfM0dBM3N1dTBFV25QcUhwQnFUd2JGSEtuNC1oWjNvLWtIbEMzNjFFQ3J5aV9xTmVGLXo1YjBlNGt6UjAxV1k1LWpWZTlrUVlIbmhiQnJkWDFnVlhhRWcyTlNVV1FMdW1KUTFEUzdabGc?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 08:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Arsenal transfer news: David Ornstein provides update on Mikel Arteta's sides' pursuit for Antonio Nusa",
       "source": "Sky Sports",
       "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPdnhKY2Qwd1Fhc0ZTMllTUDl1N25LZElnSm01dktLVjZXdDJDR2VUVXlUNWhUVngxbGYtWDFGaEkwc0NCUmlzTWw2Y3pwbXRTdVR3VW11UUpHLXMybHc2VE1jaHJHM3RIX3N2WFRzUFBnSUdZbG4zUHNGVG5tZHJEbmplLVRidW5SMmtEaFVWV3ItWWl0RXhiajh1QWhzMHNvVUQwQk1sUFlFTlpzSTZCaGFRSG1qcm9QYWJ5QUZ2TWY1amstMU9lTWcya3FrR01tTUxvLUNyN2Q1RjZjWkxja2prdVhFYXUybXg4SzlvUHZxMEVTVUE?oc=5",
       "pubDate": "Tue, 15 Dec 2026 23:20:29 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Arne Slot explained why Mikel Arteta is right to show caution with Arsenal starlet Max Dowman",
-      "source": "Football London",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPOV9IU1A0d0VteTNjX0ZwVmtpc3FNYmNjYXJramplYkxiXzdoTC1kemlmQVl5TDB4UlF1SXpsc0pMa0t0YnNXVmJ4eWtjSmFGRUJGaHRXQkNaNTk2WHhDUGVYR3ItUzF3Q2ZrNjI0Y2QwMGVkLVRpS2UtNzh3bHZZUFZhMVNLX1N0OGNsajR30gGTAUFVX3lxTE9CZGxrUmlhUzcxRlZuUE9fN1l2YldlRkdLdFZqSFRseHpqWG1iNVRKdVdxMWlPQkY4ZE5sc1J4VEs0bi1RZ2s5a283ZHlrbWNSQ3B6c3h3SDFHbGZ1TmhSdG9TN1g4RUlCd01rWlZYX3JjbWltcFVJUC1iblZjZm1JcDVqUFhldUc5X0RPSDdoVmFrTQ?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 06:03:05 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Transfer news LIVE: Shock Arsenal striker target, Nusa twist; Osimhen to Man Utd; Chelsea, Liverpool latest",
-      "source": "London Evening Standard",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOWkFGTEpTdzRJMjduZno1ai1jY1NEbjRncmlfajloRTd2WTR0ZTJIWmROZ05XTFpTNlg5ZnN6OGY1MllrOHdMMjBkQXhya2s3YlctcnRBR2hWbnEwNjlqTmFaMlpkY0pMRXV2Vm93MHBfOWhxV3ZOeG1Tc1cyNUt1NGhIZHFkMEJFdVptU3lZMDRvdEZXa2lrWFZuRG83M2k2R3lELTJMZ051dHJkLTkyT1htUXc2bFFLNWgybTJhc2tEZTIxVzlGa201NHdqWkE?oc=5",
-      "pubDate": "Tue, 15 Dec 2026 17:44:39 GMT",
       "category": "transfer"
+    },
+    {
+      "title": "2 more Arsenal players set to confirm contract extensions",
+      "source": "Daily Cannon",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE54ZjhuN1dHLWhhaFBFSEpsTkt0SWlFazkxd1VKVlFEUjBsejhuVlBrRGh3cFVyQndWREhnNDR4TDNVdGlydlFackdFUUtLeU53UnBsdkFpNDRLZUZPX0J6XzZqb2NsUFgyNGFvY1AyS05FTFdrTzdN?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 11:31:00 GMT",
+      "category": "general"
     },
     {
       "title": "Arsenal need to break transfer record for £108m-rated Antonio Nusa",
@@ -45,45 +94,10 @@
       "category": "general"
     },
     {
-      "title": "Young Gun: Vincent Joseph",
-      "source": "Arsenal.com",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE42LU1uVHZZNC01LXhNUGRKdW1tUnpvZDNoaXJpNUZ5cjF2Y0VvM1FEaHpzemVBT3NhSmd1MXhWS2VhVlJvSjkzTWRSallmZ2UyUm1iSnZ6RWZONHEzUVdyc05nN0g0dmJSVzVNQWc0ckFIX1J2Q0pPTg?oc=5",
-      "pubDate": "Tue, 15 Dec 2026 10:48:09 GMT",
-      "category": "general"
-    },
-    {
-      "title": "David Ornstein’s The Athletic FC Q&A: Is Antonio Nusa an Arsenal target in January? And who is Marcus Reed?",
-      "source": "The New York Times",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUzNyY3VYU1pBajBQem5heGxaMkFvakhxOHJjWHNOUTNVV05WaWhJeExGb2JPVjFrQmZSYmVtT2VVaUlhMFc0YmcwcFNvWk91NzExWnd6VXpQTXRUZmRsN29fX1BZY2g5Z3dxc1N4ZEpxQ2tzX3p4YzBNY2FBR1JOaDNGRnlsWElEV3R6MDBpZjE?oc=5",
-      "pubDate": "Tue, 15 Dec 2026 20:16:08 GMT",
-      "category": "rumour"
-    },
-    {
       "title": "Arsenal hold direct talks with £67m Spaniard: report",
       "source": "FourFourTwo",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSnM1OFhUMk0xRW1aZTF5VFhXQ05WckhJSWREZ1ZuOUtRenhkMWVQa3d3NlJka0lOWWc0YmxnSi03bnp2UHdxM3BfVkFnM2JGU3FXZlF4SG9IVVczNWxOcGZyc3I1czBhVlk1VGc0al96dVlTLW1GaHJKLTFGUVlXUnRlRDdYUWNPRXAzYkZURkI2S1VN?oc=5",
       "pubDate": "Tue, 15 Dec 2026 10:21:46 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Bayern Munich 'could make £50m Havertz move to replace Kane and Musiala'",
-      "source": "The Sun",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPUzNma1RsY1ZwSnJYUk5hXzBvdXNOczRlVGFNb1c1WHBMWHFoOGhWd2hfSklwSW1mZEg4VDlITUJndlZETW1QQ0c3X2tKdDFaSk9MYjUxUi1ydXhNM1N4bTNFNllib1RKWUMzcnZ6MlJWZ3cya3J6cUpRNzE1YlRtRXBjWG5MUDh5UGZ3YzEtWDhzaXd1bXBLdlgxaERjUkJOTFE?oc=5",
-      "pubDate": "Mon, 14 Dec 2026 17:47:00 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Preview: Arsenal v Bournemouth",
-      "source": "Arsenal.com",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBXOVZobm5WOWlJbVI1eTFkSnpPbFluVy1YZ1dUYzBjampuUHJYWGs0dGVIaW5YaTZjQkwxOE0zZHBsTkVITUVkWGNBMlFUN2lGMU9xUW8xU2NKUXd4eDlnSjhiOXlfSTlCQ2dlb2NxNm92X0l0a3NoR1B4VQ?oc=5",
-      "pubDate": "Sun, 13 Dec 2026 08:00:00 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Inter Milan vs Arsenal: UEFA Women's Champions League stats & head-to-head",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1WQUpWSk5LMTU4TXRUMU9MaExtdnFqU1NROUJtMUZCMEs0TkZwTVRwMC1EallONm9aMEpnLXFNREt0bGJFOTJhVGlybmdXdE9SdDJqc05GcFBwSWZuOXVOZTNrSnJndw?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 04:12:51 GMT",
       "category": "match"
     },
     {
@@ -92,20 +106,6 @@
       "link": "https://news.google.com/rss/articles/CBMirgJBVV95cUxPb0ZoZ0FVa3pFNXhqbzlYN1JmdFpOQUFkMzk4TE4tZWp2OTdtTWFXQThCZkRobkZmVXo3dW1FdXhYTXdCbldBak03eTVPTjl2TWs4SHNtY3NaSS1NQXBtYkxiSEFjSDFyNmZsT0RkcjV5VG9QeUpKeC11Ym1zSDZYN3Zncy04NVktZ1lRNHpDWUx1U3hYVFM2RzI3VmRoTkdaMFg0WGZiRUdxckNPNVkxYWNvLWpVT0gxeW10ZWJWVGp4LU9pcXhZTkgwcFl6OVNSS1lXdmpWYXN5WE9YaExIcHJpbGpBU1Y0OWhlU3FJYnI3N3E4X1ZYWERWR3VyZE5SRkc5TU9oWU91a3E5al8wVXFFRmJLT25pVlg3alBaVVZtaXdrckQyRU1wWUprdw?oc=5",
       "pubDate": "Wed, 09 Dec 2026 22:25:00 GMT",
       "category": "general"
-    },
-    {
-      "title": "Watch a Men's training session | Member Experience",
-      "source": "Arsenal.com",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPM1RuSXJkcUNCZWtOX240Y2hqSVBSR0xEMHM1b0NxbXpCSGV3ckdubWRwandIbUhTNDRNQTBoVHhKZ1JfRktXSU5zT0RHRFYwSHpyNDB1ekNmODRWRGhEdW1SWXFIVXNIT1cyWUFYSGFmMWxWREF5WkZmN0psTWFMaWJ6M1BBWk50dU0zU1RydEV3bUdVaHdhc0tQSGh4U2lhQkhKWWZzcXFkem00WVE?oc=5",
-      "pubDate": "Tue, 15 Dec 2026 11:56:38 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Nusa has already told Arsenal his transfer preference amid PSG links",
-      "source": "London Evening Standard",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOZjdzQkYxNURHRkFJMklvd0pqV19ud24wOXVSTGhDeUNTQXRNQlduQzR1cWlycG5zMy1TTTlCTW5tUTZXZnJ6UE05T2M2N1djRE1ZNnE2RWNaS3NKMDA2WG9STnRjUjhrZEFyQ1hIcDdRSmItM1EzekpjQi1mdjhrcmo2NEt4Vk9udkxRZ0M0S056MUh5MWNCWC10M1hhZw?oc=5",
-      "pubDate": "Tue, 15 Dec 2026 15:58:44 GMT",
-      "category": "transfer"
     }
   ],
   "reddit": []
