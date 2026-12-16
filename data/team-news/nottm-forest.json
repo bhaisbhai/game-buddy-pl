@@ -1,6 +1,6 @@
 {
   "slug": "nottm-forest",
-  "updated": "2026-12-16T16:30:09.366Z",
+  "updated": "2026-12-16T23:40:54.099Z",
   "articles": [
     {
       "title": "Nottingham Forest hit with Murillo blow as defender banned for Everton clash",
@@ -17,6 +17,48 @@
       "category": "general"
     },
     {
+      "title": "Dan Ndoye stat explains Oliver Glasner's mindset",
+      "source": "Nottingham Forest News",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTHNDXzVhZ2dndm9STGhnUV9kVllaQjNPR3hhMFJNSUpySC1jMVhSc2FpUExUbWdpWUFuekdmWTlMLS1BT0RfV1Vuam5rZDloTW9zUi1oREE5dlRoTFBUNFJzMmdTUm1ZQXFyUVI0ZHk2MkI4dWY3QlJiZVNCbXNHQW1pd2dlLVliUDFLbFZCRmNBUlZ3Y2F1bjY5b1A2X1hvcmVtbGNHcXF1R24yNFZZOUNiU1pXSTd4QzlzSA?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 19:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Nottingham Forest should sign Man City star Rayan Ait-Nouri",
+      "source": "Nottingham Forest News",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNZG5CdGdCRHlyaGVoRTRXcWkyWFpyQmFPUUltLUFBX2lTcE1BekdfRFluZ2pTSGVaYTVZQ0JRQWxXYkU4TU1DcWFoZ2RwMGlYdHo3ZmhhekFpTXV6ek5QaUFPNzJ5UVBQVy12RG90aXFrS3YyX1VIMkRRNjJfeW5hQUpTSTR5Q3JBVTdRbTBoRDBNZGx1Y1NCaHd3WGxBTG8yTHJvZ2ZmN1h4Mzg?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 19:00:00 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "GLASNER'S UPDATED ON IGOR JESUS",
+      "source": "Nottingham Forest FC",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONTU4dGZMSm5CYlJKc2VfZHEzdGwyWndSRjZLZ0pxMk5LRVpSbjZpNTNCa0VLbkFLMFBUaktBaDFRQ3JuWTFfeGZvaGVDTWk4bHNtMXotSS1ERy1XX2cwQ2lDY3RBMnF2X3B4M1FyVWFOR0tlR2VqcHVzeUZxLUZBaDFhcExuSlJqU0E3dE8wSU4tejA?oc=5",
+      "pubDate": "Mon, 14 Dec 2026 15:16:44 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Birmingham City vs Nottingham Forest: Women's Players Cup stats & head-to-head",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5kbEFvbDhQcVY5QkgzSjNwdDV5R0szNU94VXFVSzhqeDl4cllWTlk1QjJnT2p5RHpKWE9YYUNVOU1ZXzg1T0tqaWFLUUdPME9BZnVOdnFuejFSS3JpUHZyRE5GTmZZUQ?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 21:05:56 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Sunderland 2-2 Nottingham Forest: Luke O'Nien equaliser rescues point for Black Cats",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9wMmlhNW5PcUVJNjVGc3RoRG5NOU51Rnh3YzlaVG10bDIzQ0dtTHBrdVU2eGNTSjc3bm45R3lrcERuS245U0lncWxNa0t0YXRHbmtRRzdsR0VKZWV3NFV3bWR2SQ?oc=5",
+      "pubDate": "Sun, 13 Dec 2026 03:07:59 GMT",
+      "category": "general"
+    },
+    {
+      "title": "TICKET DETAILS | LIVERPOOL (FA CUP)",
+      "source": "Nottingham Forest FC",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOektSekdPTzFwVHhYV3pyRlIwSXNHQ3VzenhaYkJrajN4d1ZyTXZGaExDcm5xdFQ4MG81dzNvWlNBSXZNSkZ2SGJaLWJNRjV4R0ZIRnoxVjkyRUF4SFk5cDdRQzNWbXBxMFR0cUoyT0llZ1ZmSjZLRGJlNXJBYXZVMGJkcjVVU0ctRnItWG9PWHNyWFlKalRtRw?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 02:38:23 GMT",
+      "category": "general"
+    },
+    {
       "title": "Sources reveal chances of Nottingham Forest selling Liam Delap for \"quick profit\"",
       "source": "Football Insider",
       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOeF8ta3BDbTZaY011THc5ekZlR0NUaGRZejFxZDUydjRFYTY5TDZtRTc3ODNCOXpoQ3g5UEtLaFhGLU5kTG5uaUlpSEJTcmtydnh2ODlaMjN6VUR6N3E3U09qd1MwN3k1QnFGMV96elNWQjNlblRwRnFDbjVPMTE2YkJTMmVoVnlkUWh1TVdscl9YSHFESzVFUTBTVDNsV1ZqX0RydkJfWkg4QzRwNVlOc2lwZVdzRkdOZEo0b2RHOWtyZUY5YVoxRnFSdTlvNnZ6UzQ0Y2lOQk1CUQ?oc=5",
@@ -24,24 +66,17 @@
       "category": "general"
     },
     {
-      "title": "TICKET DETAILS | LIVERPOOL (FA CUP)",
-      "source": "Nottingham Forest FC",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOektSekdPTzFwVHhYV3pyRlIwSXNHQ3VzenhaYkJrajN4d1ZyTXZGaExDcm5xdFQ4MG81dzNvWlNBSXZNSkZ2SGJaLWJNRjV4R0ZIRnoxVjkyRUF4SFk5cDdRQzNWbXBxMFR0cUoyT0llZ1ZmSjZLRGJlNXJBYXZVMGJkcjVVU0ctRnItWG9PWHNyWFlKalRtRw?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 00:27:59 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Birmingham City vs Nottingham Forest: Women's Players Cup stats & head-to-head",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5kbEFvbDhQcVY5QkgzSjNwdDV5R0szNU94VXFVSzhqeDl4cllWTlk1QjJnT2p5RHpKWE9YYUNVOU1ZXzg1T0tqaWFLUUdPME9BZnVOdnFuejFSS3JpUHZyRE5GTmZZUQ?oc=5",
-      "pubDate": "Mon, 23 Nov 2026 08:00:00 GMT",
-      "category": "match"
-    },
-    {
       "title": "Milan satisfied with Hutchinson: How much Nottingham Forest could earn from sale",
       "source": "Football Italia",
       "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE45bENQMXc4dlh5X19aVmZTaGMwZmlyck9PZ2laSmhhYmZMd0F3dXI5Y0Nxb1E1QVptQnl0YnFKRHlabkMzUkpCd09CTG5qQUpObjZVYU8wODZ4UmRWSEpnWURyMDNLWi1GNEVFUFZIVXdNQ0VSa0RaQXlFOGxOUdIBgwFBVV95cUxNMTV6SkpkX3dKemVxOWpTZ24xTTdlSjRzbWJSV1lieUFpNGpPZHQyZ0dTNms1bTdyQmgtNzZVVnBibXhyeXNFbWhMN2FRQ05kSXhHZDI4WXVGNkxWZ1loQjJNNVhKNEZtTXdJcXV3UUhwMWYyQlpidTNyNkFKbExZa3A1NA?oc=5",
       "pubDate": "Tue, 15 Dec 2026 21:21:21 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Nottingham Forest beat chaotic Chelsea to pile pressure on Alonso",
+      "source": "The Telegraph",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONkxBdW8xTGZXZmlVOGswOU5oSWRYWlI5S2VtbmZNbW1ZS3p4M0FQd05zRkdpUVhST3hOcTJvajJVOWtIMEE4SEVoTXgxemhCWE9tODRielhHTThrTGRhWDRrdWVRRkpDR1BtSG9qbzdfX3hsTVdMRUV6N2xzbTBHdnJ2d0NaS3ZhVGMzcE5QVkNwVUFfMlMya01ibEtVeGVndjJ5QjBzYnB0Y1B1?oc=5",
+      "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT",
       "category": "general"
     },
     {
@@ -52,60 +87,25 @@
       "category": "general"
     },
     {
-      "title": "Joshua Zirkzee reacts after Nottingham Forest enquire about signing him from Man Utd in January",
-      "source": "TEAMtalk",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOOXpuVFE2WTctRFRMaWdTWlgyMUFLOVFMM2dfOFlWUFh3T0pNRjdBbWVpTkJ2X091R0JJZHF5cnV2SUd6LVVWU2ZVd0twb3d1dnNlMmh3THlGdzdlWng5T2xVMU9jdm1ZREdFUmI3ZWZKQzI5ZzNyUXV4OVZlOHMxT1dwbFBaQWc3dHlrVnVEWjNSUjAyUk91LWR6QlltbXhvMDZSeU91OFdmWnBxS0E?oc=5",
-      "pubDate": "Mon, 14 Dec 2026 21:20:09 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Nottingham Forest U21 vs Real Sociedad B live score, H2H and lineups",
-      "source": "Sofascore",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQNkM4VjN2ZUdnNkROcWJEN1RDX3BMY0hKdzlhN3NaMzBZZTAxNDdQZ1l5VVpoQnhUcWhqZlkwOGVuR3lPeU1wZzJ6N1pyRGJNcER0bFN0U3BYTG1uVDhvalBJUkR0YWJ0LWtlcUNkX1hhQ3J4bV9XTXVpZ3hjaHNPemctY2ZUSDBpNWpRU2h3?oc=5",
-      "pubDate": "Sun, 16 Aug 2026 11:53:35 GMT",
-      "category": "match"
-    },
-    {
-      "title": "How to get Nottingham Forest vs Hull City tickets: Premier League prices, fixture information, last-minute sales & more",
-      "source": "Goal.com",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQTWI5czFKWHotZDBqUnh6ZmhMb0trcEFtaTVRV3RXNHdZZEJGWFBObm8tX2JaRWtuc0RKcS1IMzBzZkFsMjdTdjRtRmxUQUd3LXJpTXJWX053NTRmTEd2NUFTMWhaeGlzU1NtYjVNVkdEQ1I1d1dEckV6R3BOYXNjSTZIT21FanljT0NjN1F2MkJ0dlpnN0NOWVVvd0stWGUxblphWA?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 08:36:55 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Nottingham Forest v Liverpool: FA Cup fixture details",
-      "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdDNSMmZSdU5wVEFuSjV6QjhaWE1lQVNUV1FlQnhqc2tkOEkwVTZva2hpdHpIekFRUW9BUW5zTVNuWDAzR19aWHRWRWtnNGxQRmY2YkRMd1pVbFdkUU9rMmNNSUhxS20xQm5EVVJJbFhYd09xZURJMjlwM3h1NWpOMUxKSkxxaTBTa0ZHTDcwSVhtMkJyalRjRkRzbw?oc=5",
-      "pubDate": "Fri, 11 Dec 2026 15:00:57 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Inside Nottingham Forest’s recruitment strategy",
-      "source": "The Telegraph",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVDIzYTVVcWFvSUFkS3pLOVVuQjBzS3dCcFJrUF9SNm9TVERaMHBROXpLbjFLa2NaT3BKNHF3WG9Rcll6SUIteFdySVlmY0F2QW9udzZFemlUTmljejA5eUFNUTNkR2pFXzN2dDIwME1iSFBxcm00YUpuUnZNT3I2NTF4U2pINGtIWkhhSGNJVUVQZjVucE16RGh6SUpBcGhQaTFBWVBn?oc=5",
-      "pubDate": "Sun, 13 Dec 2026 06:30:00 GMT",
+      "title": "Nottingham Forest await Webb verdict as City Ground plans progress",
+      "source": "LiveScore",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOTlRheWpqYlUxaE95VUMyRFBxY2IzMUR3V0lvaWdWN2hudjE0MjhhSlhHMVIxbFZQczFkUDJtSkszWGx5UGphRnNUbldzMFFXRllDeEZZV2hxbTk3YzVRc0NTOE1KNzFVb3NsZnlTN1hhb3BGUUx2cmdibThFUFFQYlA4SlNpbXFCcVBLNTNIdjU4ZkthS1hnVlpXcXhtYnpibmh3Y2ljSm9JQjNXNDdPc1YyS0FjdWxieHBHbQ?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 08:00:00 GMT",
       "category": "general"
     },
     {
-      "title": "Dan Ndoye taps home Nottingham Forest's equaliser against Sunderland on the stroke of half-time!",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUDFSZ1dHOHF3Ujd5QjRJQ3RnSzktVWxfU3ZmQW9UVXhrekJGX2RKOUM1eEp2R0NxNEUwbFo2cVhNdHVZaDhOVkN5cFlIcHhqdExqWXR4Z094QlU5Q0tzRGtFYUhoaFdqMW5ZMTE5S0pERjZsTmpjSFJaQVVPS3hkeWhNSmpuMGdTX09fR0FrV3RWSHU4V21RT1ptZw?oc=5",
-      "pubDate": "Sun, 13 Dec 2026 14:58:57 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Oliver Glasner sets fresh challenge for Nottingham Forest ace Murillo after fitness talk",
-      "source": "Nottingham Post",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNWUZDUWdPc1lIZFJHWENlTTlNTC1DV1hDemc0R1lQYTdoNEFsc19Mc2txRFN6TnpqNFM2eENFR3NTejZoM1IxZTl2b0J6WGg5OTFqZE5vd0EtUGZqSTh0TUpnWFJtXzJxMVJ5TWNxbE5tUG9TRWRiajdKWlNxenlqb2lSWDlJT0RfME9PWjZEZ1g0QU9SSmpjSDNZcm95RXc1bV9aYklxVHdhTnVYUWc?oc=5",
-      "pubDate": "Sun, 13 Dec 2026 07:02:51 GMT",
-      "category": "fitness"
-    },
-    {
-      "title": "Nottingham Forest vs Everton Prediction, Stats & Lineups",
-      "source": "Squawka",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ1VWSV9rT25TY2E5ZGJVRjdtMTFYMmgtdUtlaGY5ZHd1dzdFeDFTcUI5Mk5XSTlleWdGWmZKV1FCUkRqWUVmOHM0WmozX0pLaTRtRUpkcHdOdWV0WFc0UDRVclY1YThXOWJiUG9sbWt4Q1dqWTFQVFVBYnU2QjNtMHJnVTV3aWxNZUx1bDJkNGRkUFpUcVRuZUtzbW92Xzh5TUJVM1FnVU9UVmpicjRyOWF0bkU?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 14:12:20 GMT",
+      "title": "Full-match replay: Nottingham Forest v City - Under-18 Premier League North",
+      "source": "Manchester City FC",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPaGkxYk91N1R4YnIybVFrbm1CbEY3dTl5dlRQY3NxUV9uOVNscFgyOXViR3VnTGZhX3pnQmRFdy1JWWRSLUlSTHYyLUZtWDBtQ0xkWmoyY1JqQXpRdzUwaUpfNDQzYlA4SFBjZ1U2SlUxQ3A0a25BV1pFekE1TE1mNk1yb2w0TTZMRkpUYTgycmo3bjVrbUZCTzA3MkI2TDVleUNkNzlIc3NoeGJiVXR3RzB4RzNxcHcwNlVMVzNoekljeG1oN3Z4R1liaw?oc=5",
+      "pubDate": "Fri, 11 Dec 2026 21:30:00 GMT",
       "category": "match"
+    },
+    {
+      "title": "Nottingham Forest 27-28 Away Kit Design Leaked - Tribute to 14-15 Away Kit",
+      "source": "Footy Headlines",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQaE0zdW1EX2dMQ3RJVHY1VHFUN213LTJrdDZhSFZVWWhrT3NwT1BMQmU5cXlyYU05WDEyMEVCa2ZTWUxFMC15TmNlNjlRbXdBa196WVNBcHpPQlVPRDd0ZU5TMXZDVkV3U25sS3BzMDgtdERnWDVsdHE0VTN6MmMya09FSTBCV1Bwdmcwa05NWmxjNmU4WGVRaTh4MUpmSFFjVEVHYmF4c0JnWm1EUElVSzlqRnJ0cFJuMURZ?oc=5",
+      "pubDate": "Mon, 14 Dec 2026 19:12:00 GMT",
+      "category": "general"
     }
   ],
   "reddit": []

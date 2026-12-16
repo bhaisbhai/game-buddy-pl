@@ -1,14 +1,7 @@
 {
   "slug": "man-united",
-  "updated": "2026-12-16T16:30:09.366Z",
+  "updated": "2026-12-16T23:40:54.099Z",
   "articles": [
-    {
-      "title": "Man Utd's January shortlist assessed by the Transfer Talk Podcast!",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNMWU5Y0RiaUZkT2xkR21ncW4xUy1mZ0V1dDRTWmViX3VYWklYZGdvM2xnaFV3VTVablBnYXcyaWlJbDJTZnJ5RmhRa1V5Um8tdjU0VmRGc3BNSXhsYy1lOHBIdUQwcUVuS2E5NXpsa0xyZ0VDM3VleW1kMTBnUDlYY0VGQ21lSldFaWw5VzVLeE1keUdhT19jVldmZGxSbFpnd1RfZ1ZEaEpfbUpmNWRXbm9ZOW4?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 05:48:35 GMT",
-      "category": "transfer"
-    },
     {
       "title": "Man Utd reportedly nearing £6.6bn takeover after Beckham approval",
       "source": "Bournemouth Echo",
@@ -17,24 +10,59 @@
       "category": "rumour"
     },
     {
-      "title": "Watch Under-21s live on MUTV this Friday",
-      "source": "Manchester United Website",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWUJuVjgtcnRtb1VMdTVueGJZQmxXNjJjbTMxdTJTRmJlRW5mdEhHOGtVWm9yVjQ5cHNZOGF6cXVfS1VuWDVPUm55ZUYzbXZvQWJzWUg2RGpRTXdsd1QxbmxrTzBfa0lZUnJBbzFqSWJ4RzFjbnZVWFBobG5nTFRLQ1QyRkdEZ3lSdTZkcFZDSld1R3hBRWxoSWE0Yw?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 15:00:00 GMT",
-      "category": "general"
+      "title": "Matheus Cunha: Confidence issues behind Man Utd's nightmare season - but we can win at Arsenal",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQdVlBVWthU3EtX0ZrWTJ3V1JWUlFYQ1pqWVltVVpjX1dyOHFfRExTRGV4cllTRUU1d0E3ZzZkMzAzNnlmTmVYSko3WTdNbHBIVG12X0RsMFF5Um5YQmZKbEJSNUIzZE5rLWE4c2MzbVl2MU9jenBtX2Y2MEZpaDVHeFl3b0JaVnpydDVFRXJKandjd0tfNEw2STNHeUdVZGc1alh0bmRmaFdldTBJLUVvZmRzLS11eGxYVmFjRm5Dd21ObjNDclZkalZoaGVzUk9uM2hIUnNn?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 22:08:21 GMT",
+      "category": "match"
     },
     {
-      "title": "Everton transfer news: David Moyes now making personal checks on £40m striker who ‘would love to go to Man Utd’",
-      "source": "TEAMtalk",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQRnc1SndZTk5SNmhWTFVNak1zdjhRZ09tZ3pvQjd2R1JQajdmN2dVWGNoTERyYTFvUGhOcDU5eDJoUWlKZWJQcVI5M1ZfX2tPUHVoa3lnbFRlQWRtUzRFbHJNU05MSllHanF1OWY2YWE0ZExpeF9hOGpLMXZlOFJmaDBtdHZJWTZMaE5JVEd1cGVZVFMwbzN3aEZPSmFWVW41amV5WHJJWENCeVgyRDc0YUZEenpuX21LX2N1Umh3?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 14:19:15 GMT",
+      "title": "Transfer news LIVE: Arsenal deal announced, Nusa boost; Man Utd sign striker; Chelsea, Liverpool latest",
+      "source": "London Evening Standard",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxON1BXZ3E0SzJvblloN2ROcEhkcXVGb2twUnRtLU1LUS1ERnVBamI1YVJzSC1oRHFnQ2puZXZJWWxmZkhockx5XzMtRFBpTDVLbFBYZmdEUURpck42NnRXMTI4bF9hT0JCX3VsTG5XQ1ZIU0tFektHNjZKZDFET2F5czhLZGdFSzhrXzYwN1V6RS1UMXFDWmd0Qk5HQWJJTms5RF9FR3hsQXpqaXY0SWFkZ1JKSHVLTF9MaUktRjctVUw1VFdwLUJscw?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 16:31:26 GMT",
       "category": "transfer"
     },
     {
-      "title": "Every Premier League club should refuse to sell players to Man Utd in January",
-      "source": "The Telegraph",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNNkpFYWh3QTVIcFFiS0x1bHN3MDRidlFfZVd4eDJZUmJuRDBtWElDTUtJVk93YWZEUDVLQk5qRWszRVBBcF9qeVpKUC12NmVNRXpIdFpndFlsbjVOc3hNUE9JcnNjTUJxNkVyUjIxX19qVG9qRWhQeUdoMUtwZzg0a1k5ZHdwMnc3YlpGR0VZeEdHdk83YnFKT3MzU2RaOElGUVVDMzBDTQ?oc=5",
-      "pubDate": "Tue, 15 Dec 2026 07:00:00 GMT",
+      "title": "Liverpool and Man United scout prolific 22-year-old forward",
+      "source": "Liverpool FC",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNR1Nvc3l2bG9rWm40Mk1CdEZhN1RBNXVSTFdIN1ctQ2NIX2ZPUjNlLWIzRE1oZEo0ZFN0czUzc3BvQWI2UWJjSFhacVJJaGgtUV8xZko4MTVSZ1p4c0lqTGhzOFE2NGJmR3pIMTNKbXJGa3dhRzdJRHFOU2ZPdnE4V2VtUkNkWE9Md3ZYcnZaNGNMa1dwVFlj?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 19:40:21 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Mauricio Pochettino identifies £60m Dortmund star as new Man Utd target for January",
+      "source": "Metro.co.uk",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVTloOWhKTmN6UmdQSWxiOGRCYlp0UFBnUndGSlRIN2c1UzBJNTl3WnFBazZ6SnpzWThuVTZydHlmR29qS2RLczZYM192RzNGdXpuNXg5NDhLUFdOdlItbE5vaGtER3BRNE1YMDNtYTVuR25rYzU5a3lxdVF4T0ktWnFxZ1JKRTE3X08zV19YUEs5bWFyYlZYaWR5Z1FSb1NBWDZYQnFQWWlSRFRyNlE5Wjlaejc4VFnSAbwBQVVfeXFMT0haSVh6eWQ0Ny01MzFUSE9zeGdIOXdCYVhpZjE4bHM0RzlZRnBBZG5qcGx2TE54SEpuUTlqN3prajZQYTkwZDVEcjdfVEo4dUMydEQ0VlNrbm85UE9BTGU3Ni1HY2ZNV2xQZDBpMkh6V2JlQmRwZDFsM2pfRjFvSE1LcnRCUzVaenk1VmhHbndaMVRhZkRpMzBzZkRFRU1DSjVJUUo3NVg0c2FxbXRmMUV3Y1dHcjl1NnhTVW8?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 16:13:00 GMT",
+      "category": "rumour"
+    },
+    {
+      "title": "109-game Man Utd star submits transfer request as INEOS hijack £60m Liverpool move",
+      "source": "TEAMtalk",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOS1JDMmc2cGNReVlTSmJaMk9BMUp0REJOcnlPYWhzYVBhd2w0eEtvZnZwcVNMYk1BMHcySE5ZMTVIODduVkIyV2dqYm03MmEyZzFhYjFHcjNtVnNTZVYtMEVlUVJ6dUtpcmhna0NQeTAxazVNTEFScktyLXVHNEdtdXZJNFFFVzlMd0RMWEdHdVVieGJudFl6d0FSdTEyUFRLRGlqLW1TSzZrMjBBZjc1M2ZR?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 21:31:15 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Man United consider £60m raid for Bundesliga defender with Champions League pedigree",
+      "source": "CaughtOffside",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPeU1ic0cwU3d1OW1Cczc1YW0zTTZ6OE0tY0hVSG05c0swUVJvc01NZkxuT2cyU01hYU9wSkp4RDI0cVFlZDlvcWtad2VPZ1F5Wjk3V3ZoZjBHZkE0N2kyYUlTR0JfMlluNGRlQS1OS3hFc3dhX1lXQlVvalJ2Q0lrTVJ2cWxtS3I2V2FKaGpnVVNSVWNzcHRtakZxU1dmNTNFWUlDbTdwR2tiakVmVzVCeEgzVDRXSnBrMTJBYTRSTGRZS0XSAcgBQVVfeXFMTWFUTmwzNzB0dXUyTlkzRUU0aXBRUkVlSEFIb01jUDdZZTdFbDFncmJtNTFTazVhMzRzWXl6ckhaSGFrXzFtQnVETmNGUWJMb2N3YUJ3Y05GTzZmYkpwNkJHVjh0dGd6WFV1SURSd2JxQkYtUkthSm95WmEtT3BTc1h4UlhXUk1jbkR5MU1QdGg4RFE5S0dURGJfWkNlcVh6TzMxTkpXd0E2Q2NJdTBtZVBvUC01cWhhSkNwdlcxSktUTlFKdVpnUzc?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 22:00:01 GMT",
+      "category": "general"
+    },
+    {
+      "title": "From Man Utd exit to a 'good moment' - what Amorim did next",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1PRlYwVVVmRFRiamJTOVZacUVGM3g5Mi13aW51cnJCUmNEUHlkYjh0Sm5iRV9Lbm5IUFdROFZsWFNjQnZzVk9fS1hIcGtaRTB0WkJKQXBKbzRvOUQ2WVp5dldUWGxvZEVO?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 07:28:27 GMT",
+      "category": "general"
+    },
+    {
+      "title": "The best training snaps ahead of Manchester United",
+      "source": "Arsenal.com",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNHVkT05hRjBGOGVZNHRoaXJlVXNhc0lMaHVhS3NMbTZBZjcweGNTUTZYa2o4MDBrTTMzTTdSOFN4azBTaXBkS1J3emU3T3RyZERmcDlzVGhZRmlGWXdaRXlrT2dISFV1dUUzaFNmVnBTRG1HWTFFUTItRjFuYUx5WDV1YlI2UUtlTWVwMm93ZGhteDhIZTcw?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 17:54:18 GMT",
       "category": "general"
     },
     {
@@ -45,67 +73,39 @@
       "category": "transfer"
     },
     {
-      "title": "Glazers won't sell Manchester United until the Premier League's 35th anniversary - and this is why",
-      "source": "FourFourTwo",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQazRNUmtvaTBQUnkyY1NqcW1MaC0wLU00VXF3Mk12QWFhQ2tPQXhJR19zQ2FsV2tCMnBOenNqTkpRYlRJRmh2dThUaG5aVnRLN3lfdmtlZ0FWZFlEYVJRV3ZHb0xxcmZXWjJNcUwxa1llUjhJOFp1c21uVlZQNE9RVHhYckV2VWtZc2VNeGpCV3Bya240ZkRpdnZ0UXhubFUzQVM3Yk9UVlJqMHR4UXUzaFRfMktiUk1vSkY5bDI3YUJVemY4bW1CbXVlWQ?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 11:09:25 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Inside Man Utd’s annual staff meeting: Berrada channeling Churchill, pin badges and pay concerns",
-      "source": "The New York Times",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPMk5iamZYakQ4bWxBR2RrenNkMHZITlFsNWtsVTNBaEFMbi1kRDA2SElhMVVHRW4wa242WHpjRjI1S2NLRzFQNVZoc1d5TXQyMkdFb2gyUW9xRVJzdjZQUy1WZmxpRGFZWDIwdnNyYUIxMncxTVlURWpQWGFFZzRQN016VU80c3lfTUZFTEJsOHZyTjVuc3l1VFhNWUZ6dzdGOEozaUNVTnBIOTFR?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 13:15:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Man Utd takeover: Glazers make final decision on sale after Saudi offer talks",
-      "source": "The Mirror",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMm9RZ2I2TTRGQkJtWWpueVpzbWFmWXVWTklNMXB5QTExYjFNVjN3WFBxdzUzRjQ5NGdnZ3FxSWxFOS16X3J3bFJLc3lnamNxTFlZdmIzbGNxSTRkUFJUazB1QzRNME14SUxocjBsQ0dULXVOSGlrUC1JRHhEVDU0YzM0VTlkQ3YtN2tZ0gGQAUFVX3lxTFBFMzBLei1rc202eS15WmhVOVpMRnpxRXdGM3FzYXR6YnY0U1dSdWxlZmY0WEFiY0VGRUhLRDhRajhOQUR0ZFRkUm5abFcyel83V3NQZXoydEN2eWtLa1NNV3pYblVDLXJMUXQ3SVJlUTV6LTBoZjM2Wmt6MGdaUlFaNXFoNXFlNEJPZUl4cFgxbA?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 11:06:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Victor Osimhen issues angry response to Man Utd transfer link",
-      "source": "Metro.co.uk",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPU0g1b2Y3bUxNaTFCZkdWbk53TjJBRFBjdUV3QmpEY3liSWlRczJ0c3lNTlNxMUcxdDlxN3JfY1pXS2JkMmNMMzVrZ3kxSU56UHV6NkVjaUl5SWNucU9wQnBqRXgwZDNPdW5ZM3JGbTUxS3U2WVg4ZkpZd3hQaV9xVDcyTXhPWi1veER1RWplYTJxbEprNHFLUEk3Mks2aWlB0gGmAUFVX3lxTE1kMHRFVEFLa0xJam5iZnJ6RmQzLWZsVjdYaTNFNVNRdGtoeWN5Nm1USGJ2SF9yNGtVT2tiSVJVMWNDNUExZ240THFDWkJQRkNkOWNxQUNEbnQzMktMOFJxRnFneGxlTk50bjJ0M01uaVhKcmN4RmtrS3RpbFQxczQwelM1SXdfaXpsV1RTR0pMc2tvRnZzVmJtUzROZXlFYUJ6ZGM5RkE?oc=5",
-      "pubDate": "Tue, 15 Dec 2026 17:20:00 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Mauricio Pochettino axed 11 players in brutal clear-out as Man Utd squad handed warning",
-      "source": "Daily Express",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZ2lWcjJXQ1V3TmwwY29obVVsUEJ6bGxkN0w1cW5lVnJsZjZ6bXpmMXdtcjhHTWhnaGMxRG5ZVXRfWGxzSzdrSmZRZVFhZU1xaF9WamttcmdUd0VRTUFGbjYwX3IweFNzdEFHRFFqamJzTDJEVTY0Sk9Rdkd4blk3akx30gGHAUFVX3lxTE5wdVNtRTFpYzB1Zkt3YmJTZlQ0VW56TEJLVjNhTmhBcmt2NlFXdUtwT3pmRUlGaGNNNWRqNjRfT2xTNE51dU9oclNWaGJYWjFHTm5KR2l3UVAtV21uRjBWbUdmblp1NFlUN0lEOENRc3p5RHVrQ2I1RWlIUU9JU0FwSTEzRC1yaw?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 09:49:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Man Utd ‘target £70m Middlesbrough striker Will Lankshear in shock January transfer’ as they look to beat drop",
-      "source": "The Sun",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQWkhEblVPeUtreXRqbkpjVHpJemR2ZE5odVhSaEgzODlyQldHN1BCVmZxTl9hUW5PekhPc3p0REZESVdaOGpSVk9vTk9vMkxOUzRDMTlHRWlfSzJLT202QjF6d3gzcFV2c0k4ODg2eEwzUGVBR0JIT2U1TkNvS1pCaGczWEtoZF9vbE1fQzZad1FjcjQ4V2lFUnl2RGEyV0dfMkt1ag?oc=5",
-      "pubDate": "Tue, 15 Dec 2026 14:27:00 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Simon Jordan outlines full ramifications of Man United relegation",
+      "title": "Manchester United backed to make surprise move for zero-goal Premier League striker",
       "source": "talkSPORT",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQazFYNHRCVmhfWHZRU3BEdnhNUURoR3VraGhOeGlNcVphOEFqajUzOWNyUnpGQVF0bDRvczZtQnJHYXVxYVJwYzhqS25RTEczcWxNSlB3cTBsSTlBckV5SjFVVkxmVWJobmExSTVqLXAtS0xybmNfZjBaTm11UlZQZVI5Q3U0SlNNd3c?oc=5",
-      "pubDate": "Tue, 15 Dec 2026 19:19:43 GMT",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWmV0ODlzUmkzNTMxdXdQcW84VjlvdzZyS0tOV29uTHhKZFg1YS1ZM2o2WFN3VmotT0tZZlZTaUk3M3pDZ29GX1hBVWg5cTlWNzQweHFVX1phdFNEdEgtbzBFRjJSSjVQd0tmUm9lb1FyWFdMTUY5VDdNcGtCYm5NcGt2dG5uNmJWX0MxeQ?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 15:00:00 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Every Premier League club should refuse to sell players to Man Utd in January",
+      "source": "The Telegraph",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNNkpFYWh3QTVIcFFiS0x1bHN3MDRidlFfZVd4eDJZUmJuRDBtWElDTUtJVk93YWZEUDVLQk5qRWszRVBBcF9qeVpKUC12NmVNRXpIdFpndFlsbjVOc3hNUE9JcnNjTUJxNkVyUjIxX19qVG9qRWhQeUdoMUtwZzg0a1k5ZHdwMnc3YlpGR0VZeEdHdk83YnFKT3MzU2RaOElGUVVDMzBDTQ?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 07:00:00 GMT",
       "category": "general"
     },
     {
-      "title": "Man Utd’s transfer targets: a £19m left-back, Saudi duo and Spanish striker on radar",
-      "source": "The i Paper",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRXZOUFdtSVhVZ2RRQThsTzd0VjA3U3Vhb2dTcVNoMk5zWnZxNF9KWFJ1MHVScUxQeXBYRGVjZ3JERmtNcy1Xd3EyOEtBX1dfdmwxMlNTc2ZMem5mcDhSbTZHNi15RHR6SVFPXzRmVFp3V3VIRnRyVno5YmNkWHk3Y01ocVdIUmpPelQzYXl6WURlOGVoTXc?oc=5",
-      "pubDate": "Tue, 15 Dec 2026 17:41:02 GMT",
-      "category": "transfer"
+      "title": "Adjei joins United",
+      "source": "Manchester United",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5nekFPb1I5T0VJUWJRT0sxMy10bEpKYUd4YUV3Qkp5Szh4cFZtVDBPTDhidTNUb3hvY0tfU0tOdFhxdVloMDBrbnp1RmJFRm5BVnZyTTRDMjZEZTVicWh5TTFFcTJ4eG1JR1dXcDBKNmE2QWRmdEtmeHVn?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 21:25:26 GMT",
+      "category": "general"
     },
     {
-      "title": "Reading FC academy star Tyler Adjei officially unveiled as Manchester United signing",
-      "source": "Reading Chronicle",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNdkNQeUdxRnlmTU92Mk9zMEhHS3YzUTNYTVV0bGxPMTBKTEpBUHVWNXBNR0ZMOTZ2MUhlRzQzUThSYk5sOEl5dlB2VzRSZ0NEUE5nSzVDUnNTS2ttSDVrZVFzUUNWbE4yeWUwazlMRU1SOXBkb3RtQTJVTmVUa24ydE8ybl9CeFVFRWxZdW96cXJrTUQzNnB1LW9EYWFVWU9rQnlkOHRWVWk?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 12:22:00 GMT",
-      "category": "transfer"
+      "title": "How to watch Arsenal v Manchester United live on TV",
+      "source": "Arsenal.com",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOOWhyNGJrZHRiV2trcmRJRzlteWdqRW5Yd3dnVTlGVUNYdEhnaU1COWhkOW5PdHFPWEphUEt2a2hlVTlOZHZ3VklxdGVTb3FtNU1iWWZacTVabXlXN2tNMU44SWZoOVoxY0Nxb29vcUR4XzZCVnN0cHRPQWtGSkVFR1NMY21JcnREZkg2czJlQWJ5SWVhbDRKRw?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 14:00:39 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Man United target Borussia Dortmund star to solve centre-back issue",
+      "source": "The Independent",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWjBzZHZqc1FZSVozYk5OSDA1YzBiODduUUJZaTRrcThCQTlKbURUbXd1WnRNZGEzdFhhaEhoVWtsRDdTOE4xN3VKNUJaazQ2dFI2Qi1SZXh1YnQ3R3BaT3Y4bUsyZlkyOXd4T0tIenU4TnE3c0MzdE9ZVzVPU3VYdmh3SlhQWm1xNTlDeWxxSWVPcndaSWdxOVdmYjV6VlRvNHYxMUg1dzN5QQ?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 13:35:00 GMT",
+      "category": "rumour"
     }
   ],
   "reddit": []
