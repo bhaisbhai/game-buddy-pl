@@ -729,10 +729,14 @@ function phoneConnect(){if(PL.ws||PL.peer)return;
   // with distance from the centreline instead of switching on at a hard edge -- an undamped, switching
   // version made the kart weave left-right. With no finger steering (and not drifting) it keeps a small
   // floor so straights hold their line; while the player steers, it only grows near the edge.
-  else if((touch.on||k.phoneAssist)&&k.human&&!G.battle&&k.onGround&&k.speed>5){const li=wrapI(k.idx+22),want=Math.atan2(TP[li].x-k.x,TP[li].z-k.z),d=adiff(k.heading,want);
+  else if((touch.on||k.phoneAssist)&&k.human&&!G.battle&&k.onGround&&k.speed>5){const A=WF_ASSIST,li=wrapI(k.idx+A.look),kl=clamp(k.lat||0,-ROAD,ROAD)*A.keep;
+    const want=Math.atan2(TP[li].x+TR[li].x*kl-k.x,TP[li].z+TR[li].z*kl-k.z),d=adiff(k.heading,want);
     const dd=k.asD==null?0:adiff(k.asD,d)/Math.max(dt,1e-3);k.asD=d;
-    const A=WF_ASSIST,fix=clamp(-d*A.kp-dd*A.kd,-1,1);k.asFix=(k.asFix||0)+(fix-(k.asFix||0))*Math.min(1,dt*A.smooth);
+    const fix=clamp(-d*A.kp-dd*A.kd,-A.cap,A.cap);k.asFix=(k.asFix||0)+(fix-(k.asFix||0))*Math.min(1,dt*A.smooth);
     let w=clamp((Math.abs(k.lat||0)-A.from)*A.ramp,0,A.max);const hands=Math.abs(steer)<.05&&!k.driftDir;if(hands)w=Math.max(w,A.floor);
+    // never amplify a turn the player is already making toward the road: only step in when they steer
+    // the wrong way or not at all -- stacking both made the kart over-steer and shoot across to the other side
+    if(!hands&&Math.sign(steer)===Math.sign(k.asFix))w=0;
     if(w>0)steer=clamp(steer*(1-w)+k.asFix*w,-1,1);}
   else{k.asD=null;k.asFix=0;}
   if(k.stinkT>0){k.stinkT-=dt;steer=clamp(steer+Math.sin(G.time*6.5+k.seed)*.6,-1,1);}

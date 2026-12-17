@@ -1344,7 +1344,9 @@ const ROAD=13,CURB=2.2,WALL=25,LIM=23.6,N=1800;
 // damping against overshoot; smooth = how fast the correction can change (per second); from/ramp/max =
 // assist weight starts `from` units off the centreline, grows by `ramp` per unit, caps at `max`;
 // floor = minimum weight while the player isn't steering at all.
-const WF_ASSIST={kp:2.0,kd:.6,smooth:8,from:6,ramp:.1,max:.5,floor:.22};
+// toned down from kp 2 / max .5: a softer pull (kp, cap), slower reactions (smooth) and a lower ceiling (max/floor);
+// look = how far ahead it aims, keep = how much of your current line it holds (0 = road centre).
+const WF_ASSIST={kp:1.6,kd:.5,smooth:6,from:6.5,ramp:.09,max:.42,floor:.2,cap:.8,look:26,keep:0};
 const wrapI=i=>((i%N)+N)%N;
 let LV=null,LR={},S=1.7,RAW=null,curve=null,TP=[],SP=1,TT=[],TR=[];
 const TA=new Float32Array(N),H=new Float32Array(N),GAP=new Uint8Array(N),CURV=new Float32Array(N),SURF=new Uint8Array(N),WIND=new Int8Array(N),LIPG=new Int8Array(N),DIST=new Float32Array(N);
