@@ -1102,9 +1102,9 @@ thumbs steer -- park the emotes in a slim column on the right edge instead. */
           <div class="wfoChars">${charPickerHtml}</div>
         </div>
         <div class="wfoStack">
-          <button type="button" class="btn alt wfoWide" id="wfoReadyBtn">${me && me.ready ? 'Ready ✓ (tap to undo)' : 'Ready Up'}</button>
-          ${isHost ? `<button type="button" class="btn wfoWide" id="wfoStartBtn">${R.mode === 'cup' ? 'Start Race Cup ▶' : 'Start Race ▶'}</button>` : ''}
-          <button type="button" class="btn ghost wfoWide" id="wfoLeaveBtn">Leave Room</button>
+          <button type="button" class="btn alt wfoWide" id="wfoReadyBtn">${me && me.ready ? 'Ready ✓' : 'Ready'}</button>
+          ${isHost ? `<button type="button" class="btn wfoWide" id="wfoStartBtn">Start ▶</button>` : ''}
+          <button type="button" class="btn ghost wfoWide" id="wfoLeaveBtn">Leave</button>
         </div>
       </div>`;
     } else if (!inRoom) {

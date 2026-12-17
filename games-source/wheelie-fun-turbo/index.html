@@ -8394,6 +8394,65 @@ body.wfLobby #title #walletChip .wcCircle{display:none!important}
 body.wfLobby #title #walletChip .wcRow{font-size:15px!important;gap:6px}
 body.wfLobby #title #walletChip .wcRow .ceCoin{width:16px!important;height:16px!important}
 body.wfLobby #title #walletChip .wcKart{display:inline-flex!important;font-size:11px;padding:4px 8px}
+/* ===== Multiplayer menu on sideways phones: two columns, everything above the fold ===== */
+@media (orientation:landscape) and (max-height:540px){
+  #online .wfoCard:has(#wfoCreateBtn){display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+    grid-template-areas:"head head" "name host" "drv host" "join host";grid-template-rows:auto auto auto 1fr;column-gap:14px;row-gap:8px;align-content:start;
+    width:min(860px,calc(100vw - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))!important;max-width:none!important;max-height:calc(100vh - 16px)!important;overflow:auto!important;padding:10px 14px 12px!important;box-sizing:border-box;margin:0}
+  #online .wfoCard:has(#wfoCreateBtn) p.wfoLead{display:none!important}
+  #online .wfoCard:has(#wfoCreateBtn)>.wfoHead{grid-area:head;margin:0!important;justify-content:center;min-height:38px;align-items:center}
+  #online .wfoCard:has(#wfoCreateBtn)>.wfoHead h2{font-size:22px!important;margin:0!important}
+  #online .wfoCard:has(#wfoCreateBtn)>.btns:has(#wfoBackBtn){grid-area:head;justify-self:start;align-self:center;margin:0!important;width:auto;z-index:1}
+  #wfoBackBtn{width:auto!important;min-width:0!important;margin:0!important;padding:8px 14px 7px!important;font-size:12px!important}
+  #online .wfoField:has(#wfoNameIn){grid-area:name;margin:0!important}
+  #online .wfoField:has(.wfoChars){grid-area:drv;margin:0!important}
+  #online .wfoBox:has(#wfoCreateBtn){grid-area:host;margin:0!important;display:flex;flex-direction:column;gap:8px;padding:10px 12px!important}
+  #online .wfoBox:has(#wfoJoinBtn){grid-area:join;margin:0!important;padding:10px 12px!important;align-self:start}
+  #online .wfoCard:has(#wfoCreateBtn) .wfoBox h3{font-size:13px!important;margin:0 0 2px!important}
+  #online .wfoCard:has(#wfoCreateBtn) .wfoField label{font-size:10px!important}
+  #wfoNameIn{padding-top:8px!important;padding-bottom:8px!important;min-height:0}
+  #online .wfoCard:has(#wfoCreateBtn) .wfoChars{margin:2px 0 0!important;padding-bottom:2px}
+  #online .wfoCard:has(#wfoCreateBtn) .wfoCh{flex:0 0 62px!important;padding:6px 2px!important}
+  #online .wfoCard:has(#wfoCreateBtn) .wfoCh i{width:22px;height:22px}
+  #online .wfoCard:has(#wfoCreateBtn) .wfoSeg{margin:0!important;gap:6px}
+  #online .wfoCard:has(#wfoCreateBtn) .wfoSeg button{padding:7px 6px!important;min-height:0}
+  #online .wfoBox:has(#wfoCreateBtn) .wfoField{margin:0!important;min-width:0}
+  #online .wfoBox:has(#wfoCreateBtn) select{padding-top:8px!important;padding-bottom:8px!important}
+  #wfoCreateBtn{width:100%!important;margin:auto 0 0!important;padding:12px 0 11px!important;font-size:18px!important}
+  #online .wfoJoinRow{margin:0!important;gap:8px}
+  #wfoJoinCodeIn{padding-top:8px!important;padding-bottom:8px!important;min-width:0}
+  #wfoJoinBtn{margin:0!important;padding:9px 18px!important}
+}
+/* ===== Multiplayer waiting room on sideways phones ===== */
+@media (orientation:landscape) and (max-height:540px){
+  #online .wfoCard:has(#wfoReadyBtn){display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+    grid-template-areas:"inv set" "share set" "plyr drv" "plyr act";grid-template-rows:auto auto auto 1fr;column-gap:14px;row-gap:8px;align-content:start;
+    width:min(900px,calc(100vw - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))!important;max-width:none!important;max-height:calc(100vh - 16px)!important;overflow:auto!important;padding:10px 14px 12px!important;box-sizing:border-box;margin:0}
+  #online .wfoCard:has(#wfoReadyBtn)>.wfoAlert{grid-column:1/-1;margin:0!important;padding:6px 10px!important;font-size:12px}
+  #online .wfoCard:has(#wfoReadyBtn)>.wfoInvite{grid-area:inv;margin:0!important;gap:12px;align-items:center}
+  #online .wfoCard:has(#wfoReadyBtn) .wfoInviteQr{width:96px!important;height:96px!important;flex:0 0 96px;padding:6px!important}
+  #online .wfoCard:has(#wfoReadyBtn) .wfoInviteQr svg,#online .wfoCard:has(#wfoReadyBtn) .wfoInviteQr canvas,#online .wfoCard:has(#wfoReadyBtn) .wfoInviteQr img{width:100%!important;height:100%!important}
+  #online .wfoCard:has(#wfoReadyBtn) .wfoInviteTxt small{display:none!important}
+  #online .wfoCard:has(#wfoReadyBtn) .wfoCodeBig{font-size:30px!important;line-height:1.1}
+  #wfoShareBtn{grid-area:share;margin:0!important;padding:10px 0 9px!important;font-size:15px!important}
+  #online .wfoCard:has(#wfoReadyBtn)>.wfoBox:has(.wfoPlayers){grid-area:plyr;margin:0!important;padding:8px 10px!important;min-height:0;overflow:auto}
+  #online .wfoCard:has(#wfoReadyBtn) .wfoPlayers{margin:0!important;gap:6px}
+  #online .wfoCard:has(#wfoReadyBtn) .wfoPl{padding:6px 10px!important}
+  #online .wfoCard:has(#wfoReadyBtn)>.wfoBox:not(:has(.wfoPlayers)){grid-area:set;margin:0!important;padding:8px 10px!important;display:flex;flex-direction:column;gap:6px}
+  #online .wfoCard:has(#wfoReadyBtn) .wfoBox h3{font-size:12px!important;margin:0 0 4px!important}
+  #online .wfoCard:has(#wfoReadyBtn) .wfoSeg{margin:0!important;gap:6px}
+  #online .wfoCard:has(#wfoReadyBtn) .wfoSeg button{padding:6px!important;min-height:0}
+  #online .wfoCard:has(#wfoReadyBtn) .wfoBox .wfoField{margin:0!important;min-width:0}
+  #online .wfoCard:has(#wfoReadyBtn) .wfoField label{font-size:10px!important}
+  #online .wfoCard:has(#wfoReadyBtn) select{padding-top:7px!important;padding-bottom:7px!important}
+  #online .wfoCard:has(#wfoReadyBtn)>.wfoField:has(.wfoChars){grid-area:drv;margin:0!important;min-width:0}
+  #online .wfoCard:has(#wfoReadyBtn) .wfoChars{margin:2px 0 0!important;padding-bottom:2px}
+  #online .wfoCard:has(#wfoReadyBtn) .wfoCh{flex:0 0 60px!important;padding:6px 2px!important}
+  #online .wfoCard:has(#wfoReadyBtn) .wfoCh i{width:22px;height:22px}
+  #online .wfoCard:has(#wfoReadyBtn)>.wfoStack{grid-area:act;display:flex!important;flex-direction:row!important;gap:8px;margin:0!important;align-self:end}
+  #online .wfoCard:has(#wfoReadyBtn)>.wfoStack .btn{margin:0!important;flex:1 1 0;min-width:0;width:auto!important;padding:11px 6px 10px!important;font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #wfoLeaveBtn{flex:0 0 auto!important;padding-left:12px!important;padding-right:12px!important}
+}
 </style>
 
 </body>
