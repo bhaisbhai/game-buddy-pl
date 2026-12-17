@@ -124,9 +124,11 @@ The iPhone app carries its own copy of the game, so website updates **don't** re
 
 **Age rating:** cartoon or fantasy violence "Infrequent/Mild", everything else "None". Unrestricted web access: No. Expect 4+ or 9+.
 
-**App Privacy** (App Store Connect → App Privacy):
-- Data used to track you: **None**.
-- Usage Data → Product Interaction: collected, **not linked** to the user, purpose **Analytics** (anonymous counts with no identifiers).
-- User Content → Other User Content: collected, **not linked**, purpose **App Functionality** (only the leaderboard or online nickname a player chooses).
+**App Privacy** (App Store Connect → App Privacy), checked against what the iPhone build actually sends:
+- Data used to track you: **None**. The CrazyGames SDK (ads) only loads on crazygames.com, never in the app.
+- **Identifiers → User ID**: the leaderboard nickname ("Racer 42" or one the player picks). Not linked, not tracking, purpose **App Functionality**.
+- **User Content → Gameplay Content**: lap times and cup points sent to the leaderboards with that nickname. Not linked, not tracking, purpose **App Functionality**.
+- **Usage Data → Product Interaction**: anonymous play counters (races, menus, where players stop), with no IDs. Not linked, not tracking, purpose **Analytics**.
+- Online multiplayer names and race positions are only relayed live between players and not stored, so they don't count as collected.
 
 **Export compliance:** the app already declares no non-exempt encryption (`ITSAppUsesNonExemptEncryption` = NO), so no questions.
