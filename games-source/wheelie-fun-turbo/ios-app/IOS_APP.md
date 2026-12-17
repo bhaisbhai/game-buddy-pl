@@ -104,7 +104,7 @@ The iPhone app carries its own copy of the game, so website updates **don't** re
 | Support URL | https://www.game-buddy.co.uk/wheelie-fun/ |
 | Privacy policy URL | https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/privacy.html |
 | Copyright | 2026 Rajiv Arjan |
-| Screenshots (6.9" iPhone) | `appstore-screenshots/` (7 landscape shots, 2868×1320) |
+| Screenshots (6.9" iPhone) | `appstore-screenshots/` (8 landscape shots, 2868×1320: home screen, six tracks and My Kart) |
 
 **Description:**
 

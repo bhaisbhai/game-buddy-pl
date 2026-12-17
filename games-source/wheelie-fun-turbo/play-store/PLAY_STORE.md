@@ -82,7 +82,7 @@ Google requires **personal** developer accounts created after 13 November 2023 t
 |---|---|
 | App icon | `app_icon_512.png` |
 | Feature graphic | `feature_graphic_1024x500.png` |
-| Phone screenshots | `screenshots/1_title.png` … `7_transformer.png` (7 shots, **landscape 1920×1080**, because the game is played sideways) |
+| Phone screenshots | `screenshots/1_title.png` … `8_mykart.png` (8 shots: home screen, six tracks and My Kart, **landscape 1920×1080**, because the game is played sideways) |
 | Category | Games → Racing |
 | Tags | Kart racing, Arcade, Casual |
 | Privacy policy | `https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/privacy.html` |
