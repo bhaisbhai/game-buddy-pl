@@ -103,7 +103,7 @@ The iPhone app carries its own copy of the game, so website updates **don't** re
 | Keywords (100 max, no spaces after commas) | kart,racing,race,cars,arcade,multiplayer,party,battle,drift,karting,driving,family,go kart,offline |
 | Support URL | https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/support.html |
 | Privacy policy URL | https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/privacy.html |
-| Copyright | 2026 Rajiv Arjan |
+| Copyright | 2026 Ganda Games |
 | Screenshots (6.9" iPhone) | `appstore-screenshots/` (8 landscape shots each: `iphone-6.9/` 2868×1320, `iphone-6.3/` 2622×1206, `ipad-13/` 2752×2064) |
 
 **Description:**

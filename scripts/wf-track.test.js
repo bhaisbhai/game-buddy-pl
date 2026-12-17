@@ -8,7 +8,7 @@ test('race finish counts totals, device and track splits', () => {
 });
 test('unknown events, unknown dimensions and odd values are dropped', () => {
   assert.deepStrictEqual(fieldsFor({ e: 'hack', d: {} }), []);
-  const f = fieldsFor({ e: 'rs', d: { dev: 'd', trk: '<script>', who: 'raj', n: '1' } });
+  const f = fieldsFor({ e: 'rs', d: { dev: 'd', trk: '<script>', who: 'tester', n: '1' } });
   assert.ok(!f.some((k) => k.includes('script') || k.includes('who')));
   assert.ok(f.includes('rs|n=1'));
 });
