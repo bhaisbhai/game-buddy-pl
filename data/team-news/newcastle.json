@@ -1,91 +1,7 @@
 {
   "slug": "newcastle",
-  "updated": "2026-12-16T23:40:54.099Z",
+  "updated": "2026-12-17T12:07:14.379Z",
   "articles": [
-    {
-      "title": "Newcastle United reveal plans to explore building a new 'world-class' stadium to replace St James' Park",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOdi1xZF9sMmxrbGM1ZDlNZDZhYWVDU2NLUzgyZkljR2VtbVhTTE1fVnZySUp1Q3A0cnVGMzhJWGNfbUpGRW4xaDhGRlRVSkhvLWlDMEVacm5OM190M0ZFV3BrbFZTeExLZFBjYU1aLXUxS2dHcENUYU1abXl6VDZmZVFfY0ZTbjRUaEZtZEVpZndqaHRISTFLYTB5aXV2QXBFWmJ3NXJ2SU9GVW1oTVFRT0U1Z20xUHhVd1BfZG1IWWVTWlgxdGVFLWJuQ1hNdW5JZ0xaLTdNRlRQSG9vYnNyS2xOeGtXRFVYTTlpVw?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 12:05:39 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Wor Flags release official statement after Newcastle United stadium announcement",
-      "source": "Yahoo Sports",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObXN6OUV6allJRng1SjNOd2JlZk9xbGc0SFFlal9WNk1Hd0ZtZ0tVZ2tPcldFMFRzR2s2UFk2TkIwTWhGZ1dCaktZaUR4ajNyR04tb0o4N0s2ZzBJVUUzZ3hwbWlkM3NlRUNtZnRZZEx1blpfYlluMkhRWTdOaU9xdmtzUmZ6UWk0NzRBaHFpMmlUTjJnY0lJ?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 21:24:47 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Ipswich Town 0-3 Newcastle United: Matias Fernandez-Pardo hits two goals in Premier League win",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5aNnNjWTYzajFpWVMtSTFkY3RoaF9YV2lzWEVHWVVod21KcDVzejJpLWc5Sy04MVVZWlJrWlVKOXBNMDA5bS14UjdldUFtOWEta0JPNXFwbFVmR2pHaFFkcGwxbXExQQ?oc=5",
-      "pubDate": "Sat, 12 Dec 2026 17:04:50 GMT",
-      "category": "match"
-    },
-    {
-      "title": "United Women's line-up for live Newcastle clash",
-      "source": "Manchester United Website",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPdW4ySmVCN3p6SGVTSTBHemQ5T1loYmEzbTlvcFExUmE2NjRDakwxR2xTY1pyTlN5cTFJdmw5c3hSUmlTaWc4Vk1fUHI3S1RUbHdiT3RWZlhSWFM3R1phc3VjR3ZraXZZNGVhci1qRE9kd05iUElrY0dPUFdXeHlma3ptdGV1d240cS0tdU5WLTB2dw?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 18:06:04 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Prince William speaks out in defence of Newcastle United after Premier League 'pain'",
-      "source": "The Northern Echo",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNa2ZGcXQzSjNlbVhuVjhZRS05bEUtbEx0VGpXS09DU3BReF9XUmJmajlYV3hRSVVjU0I3MjI5SHVtckRHYmR2MGZ4MF9LVGRZX19mdEkzbndTbVZlUGlZYVdUN19KVVVhemZQam5NNm1mdkVyVjZFSG1fMll3SlRwWHdWRjhJS1NTRUY5UnowdFh1MmJ4dkFJX0o0QlVicUk2ZGRB?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 08:09:30 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Mike Ashley was willing to pay, why can’t these Newcastle United owners?",
-      "source": "The Mag",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5jZGR5X3JMeVZMSzE5eExIR3Y3VzdFdk9VVUp6Y3ZDSzl2eXZGN2ZJbE12U01uTWE0dndpaXdLWDZaM3hGUFVCSFZSV1hiLURxMkNuX1dzNE1NalBIVnRpSXhpOWdjc0lMTVFuVDh1QzQtQ0FSWURUcg?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 09:57:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Newcastle growing into new identity, says The Athletic's Chris Waugh",
-      "source": "Brentford FC",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPYXRTWDF6b2R3dTZ1SmNfX2tJZDJoeGhvOHQ2WU1DQ3Z0ZDI4aW9BZ3dHZEtpNmptRC1ZMDNBb2JINDVQS3NPY1pERWhJc2xaWkVSQlo5YWZEZHhRNElNWnNJcVdhUlFLdWljX09xam02MDlyUGs4Z3NIVXhvTVVDZ0NvV3dJNm90UGlFRWlsWHliRVhINFpEbG5HZlhDMDJPbHdCUC1kSHhEa09sRU1pVnNBaw?oc=5",
-      "pubDate": "Tue, 15 Dec 2026 10:07:21 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Newcastle v City - 26 Dec 2026",
-      "source": "Manchester City FC",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNTmlNeDBxSDhHWk5vQ2I1bE1hc1VpVVdYNGF2N2R4VllrazBYR3A0Mzd4elMtNUZLSV9RTjZ2cjM1YUpsTnpZOG9NZUNpOEJzckpxYTJUQkpUR1FoQkhCMW5McEtxTF9JbENzdkROZVRfcG9aWExRS3lOQnFqRjhTRmxHYzlfOF9fMVo3NkVJdFg1TlB6U1VXVGhNdTg3ZDV2?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 19:02:29 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Newcastle 0-1 Sunderland: Hume penalty enough for visitors to secure derby victory - as it happened",
-      "source": "ESPN",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPelI0NTE1Um9relpvVUVZRlVINTdJckZEazQ1Q3NxMDU1aGVyWXZvdll4QTd2d3ZPSkJmc0FoRk8xVzhUWFNkcjBPdU9YUElnUWdUYW5hRUl4UE9lWlJUYkVtd0xoNHdNUTVmREtHdDVET3ZheVFWeFo2SW1vZFh4ZWN2V1BLT0VmWFJ0d19LT2pia2UtNjUxcnU5cDA5YnNkR0E?oc=5",
-      "pubDate": "Sun, 06 Dec 2026 08:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Newcastle United vs Manchester United: Women's Players Cup stats & head-to-head",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE94QkQxN3VoVFFlbVRCUGx6Z1R4UHQwanNOd2VIdGtBMU9zOTZ3XzFld1I5bGRkOVVDalJRejFoeVBEeVA0WkpneWZUQ01zZGNGaUJVOURKQzdqTWsxdXQwQS1mbw?oc=5",
-      "pubDate": "Tue, 15 Dec 2026 12:18:48 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Latest. Newcastle United sets out bold ambition for a new world-class stadium",
-      "source": "Newcastle United",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOa3lGcnBPSm9PWE55U1NYbXZNcTFtZWppVlZEcGV2bHFWbl9EUDFCVWRYY1pLMEFpRkNfSmVQZUF5dXJrZDVMZnZWaUIzeEF4elU2Q3N4bDBtd3Z5Q0hHRTZjV0pnSl8tNzQ1SHZ3b2Vfdkp2VFFfR2tCTzRzTU1uTjJYUkFPUW9pSVJzdDBKVDg5akJlUlFsSmF1bmJFLURmSTl6aGlRWUthRDJYSmc?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 12:37:02 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Newcastle United announce plans for new 'world-class stadium'",
-      "source": "TNT Sports",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQZHlkZmY4WVYxOHkwekhNdUNYdnpsZThERGg0VHBoc05qQm5WNnhLOFVPcDBDcEZpQUtheG13VHduN3BVQ2pIcUUwSm0wNHVMMkloMTdDa2RIbVFRSlN6S3FZMzd1SVhWMm1NTlhCTTMydHUxZmhKRWJhQmFzN1NFeUpDbWNkVmR2anJVa1BsUlQtYmtKWGdGeXU3MVZGX0xQN3VKbFI4T3lSd3RtcTl0aGZTOE5FbWRPZG03d29aTWVhUEhzRDB3MWZPeUFsSm02NVpzZTREVVI?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 18:16:00 GMT",
-      "category": "general"
-    },
     {
       "title": "Newcastle United announce plan to build new stadium",
       "source": "BBC",
@@ -94,17 +10,101 @@
       "category": "general"
     },
     {
-      "title": "Brentford v Newcastle United - match preview, kick-off time and more",
-      "source": "Brentford FC",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQMlhaMHRSS3Rfa3hrR09qYTA5THJ1a2pQWnBWUEpvUXJuUGxFVko4RWdRalFsc1M5Vl9qWjRtN0dKSFhGWlRweEliQzRpS3NsdDdwM21OVVRHVXY4SjVza1hBUVNzc0p1R1pDd0F5MnZRRXZGVS1OUVlFSGhXbEpta0pQSVVuQjAtcVNodm1NTUZndWtZc2F5Tm9XRUZMWEdDSTNMZWtvYlg?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 20:21:12 GMT",
+      "title": "NUFC imminent departure confirmed in social media statement",
+      "source": "Shields Gazette",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNelhQZkgwV3Rod0lYRHpvQUdQLU9pSjFGeXFUdGQ3ekhBaEN5RnkwdU43SG1uaW8tX3hUOXQwV09qaW1qLU41a3Z4ak1mcXF5ZDU1Y3ZFbmxjM3FxWW1ycVV6X05Nblo4eTFtcGpCM2FEMG9ZNDB1Umo2VVVQbExOa1lWZng1NXJ3bTFpSlFrYW9nUHMyaTRvemI5dHFjdWlLMGZWX3hB?oc=5",
+      "pubDate": "Thu, 17 Dec 2026 08:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Newcastle react after learning Bayern Munich want to sign Lewis Hall",
+      "source": "TEAMtalk",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPUXk2RnY1d0FkR0lzWEt2d2tWVzNvU0tWeDBrZXJ1UHZHakhnUnVpRnQzZmlmQllGa3h1UUo1ejkxY1k0VFNQMmFKaEYwV2Z0SDFNUS13VXFWeFRIYkxURG05ZGhzN0FiSGppSlBDSnBESTljdG1rUTN4VkNBcEk0RXFCazRJUm43STllYk14aV9MaVF2UzNuRlZuVzQ4YW9UdXc?oc=5",
+      "pubDate": "Thu, 17 Dec 2026 09:29:15 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Newcastle United contracts situation now updated after latest news",
+      "source": "The Mag",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA4T0VWSE0wb1pRdmwxR0RzeDNZSmVuZUFQVWpUZjNuY0lqeVhnM1I5YzAyTjlSdV9wc3BfZ1hiZnNBWjBuejZxa0E4eXVZMmh6MFYzZ2xyZVFidk9WTHhYYjZ0a2JHZ2o2RE53SWtlaXJaaDZvRGlv?oc=5",
+      "pubDate": "Thu, 17 Dec 2026 11:02:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "The 'huge benefit' that is anticipated as Newcastle confirm key contract development",
+      "source": "The Northern Echo",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZ2V3X2JJTlBnVHUyVTJZWnNYZDBidld5aF9WWnQyckpDRk9xUENMcWRFNlJZTVVjbXFGWUVtQjJockZrSzFzRUZ6X1docHU5aTk4dWtnZjdFaHdkeUJrN1lXZHY0LVJ6WVVlRVA3b29ZM3dGbVpLZUhJQjJNcGF1VkFpYzg5eDNQeEVOQWVqMTd5R2t2a0hnRXFmamdEVjdHZjQwVmFoY2tRU2h1YjF5b0xn?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 12:20:43 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Latest. Jacob Murphy extends Newcastle United stay",
+      "source": "Newcastle United",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOeks3alV3NTJLcDN1cVN1SG1KQXo0M0N5cUhqdmY5VF9aSXJ5eWNsUm03NXlxeWNqVExDTlI0UDRpRDBvdEpabGt4aEhrNUpwNjgxMWd5TnUwTXlLY0xETkhxR21vcFFMdkdUeVNlOUpwbXVEbjlnNjBRTkJ1b1FiQWVVZTdJYllCa3c?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 04:56:46 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Newcastle United vs Manchester United: Women's Players Cup stats & head-to-head",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9ESkNQamJQV1IwRzB6THBJLVlRYUZIWlFBS1NYZThHYnNmWlFXQ0NYVnFXWkcxaUtNM2RMTDdhaHB2VVpEMjF3V2hyVU53M3FMZmlJQ0o2NUlxbnRnNXJNcnNJWTZrZw?oc=5",
+      "pubDate": "Thu, 17 Dec 2026 07:20:12 GMT",
       "category": "match"
     },
     {
-      "title": "Newcastle United / Manchester United - Subway Players Cup - St. James' Park, Newcastle upon Tyne",
-      "source": "Manchester United Website",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPT1JRQm5HRUxLSnBwOTNQcTkwTEw0MTJUU3VudDJGNUdhZWw3ZkpQX0NUR2M0UVIyUEpMeWlsM0ppZnpyU0diOVlfVDJ5akFobjNiQXhuWEkxNmVBM0RrSHZHT3BGTWd0ZUNEcVVZNnhxZXdXQ0JCV240VDFscXVya2trNGhtRGdQdDJNejRNcDJ3R2U1VUdBQTZ4bG1LR2ZYSGFVeW1nRGl1a040Sy1N?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 20:08:59 GMT",
+      "title": "Brentford v Newcastle United - match preview, kick-off time and more",
+      "source": "Brentford FC",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQMlhaMHRSS3Rfa3hrR09qYTA5THJ1a2pQWnBWUEpvUXJuUGxFVko4RWdRalFsc1M5Vl9qWjRtN0dKSFhGWlRweEliQzRpS3NsdDdwM21OVVRHVXY4SjVza1hBUVNzc0p1R1pDd0F5MnZRRXZGVS1OUVlFSGhXbEpta0pQSVVuQjAtcVNodm1NTUZndWtZc2F5Tm9XRUZMWEdDSTNMZWtvYlg?oc=5",
+      "pubDate": "Thu, 17 Dec 2026 11:02:32 GMT",
+      "category": "match"
+    },
+    {
+      "title": "NUFC key man on the verge of Premier League ban after Ipswich Town incident",
+      "source": "Shields Gazette",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPNG5uYWExSVhxdlhuQVpmcUs2MXV3bUZVZWE0ejRRaEtmUVJxYWtsTzVEU3VrWHRRc0wyLXNiR3JuSEZ6YS1BVzBGb0tQeHJRN1k2am1faVB5MEtuaUNvWTNUYm9ESXJoaXJZNWhMN2hRQnlMdTJoaXFFOF9EeHJBbmlqZEQzeDlpcWpVemJWRHJjNTVRMWZPZ2M5NG54V3BZa2ZTN0d5YVlQX28tNUVNbVhvMzRrd3RmeEQzeGY2NA?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 08:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "In-form Brentford take on Newcastle with top-four target - All the key details",
+      "source": "TNT Sports",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNeTBRVzNaWEJYdUR4eFBYczRNdGZpbHhMSE1QRmZObVV4ck05NjduZ3cxeWc4eUdoc1NDcTcteS1iLS05cV9vcUo0c0FrWmNSVmdxT2o2WXh3NVNrczB0UURVQ2hzRE12djMtdkpqQzJUOTNvSlIzOXM3eHZGOHFMd2tMOWotU2FqSTVMTURscDN5TE5lS3pJTXA0S3d4b3c5cVVxZC1YbmlTcVM2MmVzRWoxcDkyRXhNOFY1OEp3WDBCa3JXNWxMaGhyQzNraU9lcnZVNEZCcnNhaUViNGV6UllR?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 07:41:00 GMT",
+      "category": "rumour"
+    },
+    {
+      "title": "Expert panel reach penalty conclusions after Newcastle Sunderland controversy",
+      "source": "The Northern Echo",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNTkdqdGJBS1JqbDRiMFNHeTFjYUtMMlhxNWNxYXRPTTZNbjhxMUo2dFUwRl9VRUd5cmx1dGVBMXMtcmVMWTBTNDIxRDIzWGxQMmdUdEx4aWdOS1lBYzZoczVGM3VHVzBNamNRdzVYVC14ZjZYcVVLZUpBbmJJZ0tmQ3pJZmpmUEFTdmpMcWRWR2NxcFk?oc=5",
+      "pubDate": "Thu, 17 Dec 2026 05:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Amar Dedic set for key Newcastle role after 'update'",
+      "source": "Football Insider",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdGV3UGtLbkl5dlBhblBXZk95aXhIeTFSZXdwci1NTXVjLTZmRVdIRXQ4NFlZbW9rU3Jna2NRLTZXR1FGMWNrX1JyNmFLdEdac0VBNm1Fa1lFRzdTYnRyYl9ZRTk5LVhOeVFPWU9hZ0xYZXlocGpmVVZfX1FNZV9Pd2RVRnEwWlFoZ1hhdVREaGZYaDlRT2stazdGQUxyNEJNVmtSVQ?oc=5",
+      "pubDate": "Thu, 17 Dec 2026 06:50:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Report: Newcastle 0 United Women 0 (3-5 on pens)",
+      "source": "Manchester United",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOSXl0cC11RFVYMTJkMXRfa1B0cWFjb2RWTVNlRlYwVnBZM0tQd1U1V2FPRjdoVmhkSVFaTEEtWlF1NFVDcXZnSnBOaWExQ2x1SUlTUHVQNzVBaUhaU3VmbE5Obm5MS25Ub1FLSU1kczVNU1dsVWhMdDc0cGtRUDhsekxR?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 21:38:15 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Newcastle United frontrunners to sign top defender over Everton as Man United bag £15m striker transfer boost",
+      "source": "3 Added Minutes",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOMU9pdEtYc0RQdzd2VWFZcnB4UFU4TUFlbEdMY1U2UjR4U3hCcE9iMTVrQXpuMUlzdlVXOEI4bTBfOXR0QlA0c3RKNTRjWGhidkt1U0FUWjZlME1HT01GaDdnc3UxRjZWbXVlUXYyZ25uMVBDRU85dHZpR1V3UnFJNm1qQm1ZZms0UEExMWRVNUUwejRqa242azQyWkNBbGR3b1kyWHFNaF9sQ0RVX200d1BGci1OalJxNEltNlViVEJHOWdNQlNYaG52NVhOZU9mQmhhcVZWOWNnaTg4cDlYcA?oc=5",
+      "pubDate": "Thu, 17 Dec 2026 08:42:00 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Newcastle United FC sets out plans for new stadium",
+      "source": "The Architects’ Journal",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPR1hzMmVoVHk0UjBzMWxOZFgxZmJ2XzZFc1I4VFJVdV82M2FZUmVBbUp0RkRBQ1RuOEJlM0VSMTNsTC16b21GMHhseVhia2V4cmNoY2t5Rm5HaUFLVG5wdzRER0t4SXRRMV9tZmZ2clBuSmlGdi1HTFRnVHRJcmFrdi1iR1FzanpneVJzZkFrTnFFQko5UkE?oc=5",
+      "pubDate": "Thu, 17 Dec 2026 11:48:45 GMT",
       "category": "general"
     }
   ],
