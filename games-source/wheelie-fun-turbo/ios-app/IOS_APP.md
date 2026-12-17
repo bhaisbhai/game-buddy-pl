@@ -4,7 +4,7 @@ The iPhone app is a **Capacitor** app: the whole game is bundled inside it, so i
 
 - **Bundle ID:** `uk.co.gamebuddy.wheeliefunturbo` (same as Android)
 - **Version / build:** 1.0 / 1
-- **Minimum iOS:** 15
+- **Minimum iOS:** 17 (current Xcode builds for iOS 17 and later; every iPhone from the XS/XR onwards)
 - **App Store screenshots** (iPhone 6.9", 2868×1320 landscape): `appstore-screenshots/`
 
 ---
