@@ -145,8 +145,12 @@ characters before browsing freely. */
         <span class="iconLabel">Settings</span>
       </button>
       <button class="btn iconBtn" data-act="lb" id="lbBtn">
-        <span class="iconCircle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 0 1-8 0V4z"/><path d="M8 5H5a2 2 0 0 0 2 4M16 5h3a2 2 0 0 1-2 4"/><path d="M12 12v4M9 20h6M10 16h4l1 4H9l1-4z"/></svg></span>
+        <span class="iconCircle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20V9h6v11"/><path d="M3 20v-6h6M15 20v-8h6v8"/><path d="M2 20h20"/><path d="M12 4l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 6.1l2-.3z"/></svg></span>
         <span class="iconLabel">Leaderboards</span>
+      </button>
+      <button class="btn iconBtn" data-act="trophies" id="trophyBtn" aria-label="Trophies">
+        <span class="iconCircle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 0 1-8 0V4z"/><path d="M8 5H5a2 2 0 0 0 2 4M16 5h3a2 2 0 0 1-2 4"/><path d="M12 12v4M9 20h6M10 16h4l1 4H9l1-4z"/></svg><i class="trophyCount" id="trophyCount"></i></span>
+        <span class="iconLabel">Trophies</span>
       </button>
     </div>"""
     html = must_replace(html, old_title_btns, new_title_btns, "title_btns")
