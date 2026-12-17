@@ -1,5 +1,6 @@
 import UIKit
 import Capacitor
+import WebKit
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -56,6 +57,13 @@ class GameViewController: CAPBridgeViewController {
     override var prefersHomeIndicatorAutoHidden: Bool { true }
     override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { .all }
 
+    // Turn off WebKit's press-and-hold text interaction (the magnifier/zoom loupe) for the whole game
+    override func webViewConfiguration(for instanceConfiguration: InstanceConfiguration) -> WKWebViewConfiguration {
+        let config = super.webViewConfiguration(for: instanceConfiguration)
+        if #available(iOS 14.5, *) { config.preferences.isTextInteractionEnabled = false }
+        return config
+    }
+
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
         view.backgroundColor = UIColor(red: 0x1a / 255.0, green: 0x0f / 255.0, blue: 0x2b / 255.0, alpha: 1)
@@ -66,6 +74,9 @@ class GameViewController: CAPBridgeViewController {
         wv.scrollView.bounces = false
         wv.scrollView.contentInsetAdjustmentBehavior = .never
         wv.isMultipleTouchEnabled = true
+        wv.scrollView.pinchGestureRecognizer?.isEnabled = false
+        wv.scrollView.minimumZoomScale = 1
+        wv.scrollView.maximumZoomScale = 1
         if #available(iOS 16.4, *) { wv.isInspectable = true } // lets you debug the game from Safari on the Mac
     }
 }

@@ -7590,4 +7590,8 @@ window.__tiki={ev:s=>eval(s),hit,get PHONES(){return PHONES;},useItem,itemRoll,g
   #select .grid .ch b,#select .grid .ch span{font-size:10px}
   #tracks .trkGrid,#tracks .trkGrid.cupsView{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+/* No press-and-hold magnifier, text selection or callout anywhere (iPhone/iPad loupe) */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+canvas{touch-action:none}
 </style>
