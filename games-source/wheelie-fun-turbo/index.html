@@ -12,6 +12,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* sideways phone: never flash the classic home screen while the game boots -- the garage lobby replaces it on the
+   first frame (same test as lobbyWanted(): pointer: coarse + landscape). Lives in the first stylesheet so it applies
+   before the big inline scripts have been parsed. */
+@media (pointer:coarse) and (orientation:landscape){body:not(.wfLobby) #title .logoWrap{visibility:hidden!important}body:not(.wfLobby) #title{background:linear-gradient(90deg,rgba(26,15,43,0) 0%,rgba(26,15,43,.1) 42%,rgba(26,15,43,.72) 62%,rgba(26,15,43,.88) 100%)}}
+
 /* Layout: full-bleed 3D canvas; each player's HUD pins to the corners of their own viewport; menus are carved tiki boards floating over the live island. Single committed dusk-arcade look. */
 :root{
   --night:#1a0f2b;      /* deep volcanic purple: panels, ink */
