@@ -12071,9 +12071,60 @@ function updateWorld(dt){
 
 // ================= cameras & render =================
 let preview=null,previewIdx=-1;
+// ===== Garage lobby: the home screen on sideways phones =====
+// Your racer on the turntable (left, swipe or ◀ ▶ to change), one big RACE that carries on your cup
+// (right), the next cup with race pips, and four labelled mode tiles. Desktop keeps the classic title.
+const LOBBY={built:false,ci:-1,lastT:0};
+function lobbyWanted(){return !!isTouch&&innerWidth>innerHeight;}
+function lobbyRacers(){const a=[];for(let i=0;i<CHARS.length;i++)if(okRacer(i))a.push(i);return a.length?a:[0];}
+function lobbyMe(){const run=loadCupRun();return run&&okRacer(run.racer)?run.racer:lastRacer();}
+function lobbyBuild(){if(LOBBY.built)return;const t=document.getElementById('title');if(!t)return;LOBBY.built=true;
+  const ic={tracks:'<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',party:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M12 20c0-4 2-6 4-6s6 2 6 6"/>',
+    battle:'<ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M12 16l-1 2h2zM12 18c0 2-2 2-2 4"/>',death:'<path d="M6 10a6 6 0 0 1 12 0v4l-2 2v3H8v-3l-2-2z"/><circle cx="9.5" cy="11" r="1.4"/><circle cx="14.5" cy="11" r="1.4"/>'};
+  const modes=[['p1pick','Tracks','tracks','#26d3d0'],['party','Multiplayer','party','#9a7bff'],['battle','Battle','battle','#ff4fd8'],['death','Death Race','death','#ff5b1f']];
+  t.insertAdjacentHTML('beforeend',`<div class="lbWrap" id="lobby">
+    <div class="lbLogo">WHEELIE<span>FUN</span></div>
+    <div class="lbKartZone" id="lbKartZone"></div>
+    <div class="lbName"><button class="lbArr" id="lbPrev" aria-label="Previous racer">◀</button><span id="lbNm"></span><button class="lbArr" id="lbNext" aria-label="Next racer">▶</button></div>
+    <div class="lbRight">
+      <button class="btn lbGo" data-act="p1">RACE</button>
+      <div class="lbNext" id="lbNextCard"></div>
+      <div class="lbModes">${modes.map(([a,l,k,c])=>`<button class="btn lbMode" data-act="${a}" style="--c:${c}"><span class="lbTile"><svg viewBox="0 0 24 24">${ic[k]}</svg></span><span class="lbLab">${l}</span></button>`).join('')}</div>
+    </div></div>`);
+  const sw=d=>e=>{e.stopPropagation();e.preventDefault();lobbySwap(d);};
+  document.getElementById('lbPrev').addEventListener('click',sw(-1));document.getElementById('lbNext').addEventListener('click',sw(1));
+  // swipe the kart itself to change racer; a plain tap spins it
+  const z=document.getElementById('lbKartZone');let sx=null;
+  z.addEventListener('pointerdown',e=>{sx=e.clientX;});
+  z.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>36)lobbySwap(dx<0?1:-1);else LOBBY.spin=1.2;});
+}
+function lobbySwap(d){const list=lobbyRacers(),cur=lobbyMe();let i=list.indexOf(cur);if(i<0)i=0;const n=list[(i+d+list.length)%list.length];if(n===cur)return;
+  store.set('wheeliefun.lastRacer',String(n));
+  // mid-cup: keep your points when you change racer (standings are kept per racer)
+  const run=loadCupRun();if(run){const p=run.pts||{};const a=p[cur],b=p[n];if(b==null)delete p[cur];else p[cur]=b;if(a==null)delete p[n];else p[n]=a;run.pts=p;run.racer=n;store.set('wheeliefun.cupRun',JSON.stringify(run));}
+  try{SFX.box();}catch(e){}lobbyRefresh();}
+function lobbyRefresh(){if(!LOBBY.built)return;const me=lobbyMe();const nm=document.getElementById('lbNm');if(nm)nm.textContent=(CHARS[me]&&CHARS[me].name)||'';
+  const one=lobbyRacers().length<2;for(const id of['lbPrev','lbNext']){const b=document.getElementById(id);if(b)b.style.visibility=one?'hidden':'';}
+  const run=loadCupRun(),ci=run?run.ci:frontierCup(),cup=CUPS[ci];const n=run?run.order.length:((cup&&cup.ids&&cup.ids.length)||4),r=run?run.race:0;
+  const card=document.getElementById('lbNextCard');if(card&&cup){const won=trophyOf(cup.id);
+    card.innerHTML=`<svg class="lbCupIc" viewBox="0 0 24 24"><path d="M7 3h10v4a5 5 0 0 1-10 0V3zM5 4H3v2a4 4 0 0 0 4 4M19 4h2v2a4 4 0 0 1-4 4M12 12v4M8 20h8"/></svg><b></b><span class="pips">${Array.from({length:n},(_,j)=>`<i class="${j<r?'w':j===r?'n':''}"></i>`).join('')}</span>`;
+    card.querySelector('b').textContent=cup.name;card.classList.toggle('won',!!won);}}
+function lobbyCam(dt){const want=lobbyWanted();document.body.classList.toggle('wfLobby',want);if(!want||G.state!=='title')return false;
+  lobbyBuild();const now=performance.now();if(now-LOBBY.lastT>400)lobbyRefresh();LOBBY.lastT=now;
+  const me=lobbyMe();
+  if(!preview||previewIdx!==-2||LOBBY.ci!==me){if(preview)podium.remove(preview.root);const ch=CHARS[me];let pch=ch;try{pch=cosmCh(ch);}catch(e){}
+    preview=makeKart(pch);if(window.WFV2){try{WFV2.applyGarageVisuals(preview,WFV2.getPartsForKart(true,0,0));}catch(e){}}try{cosmWheels(preview,pch);}catch(e){}
+    preview.root.position.y=1.9;preview.root.rotation.y=-.9;podium.add(preview.root);previewIdx=-2;LOBBY.ci=me;}
+  podium.visible=true;LOBBY.spin=Math.max(0,(LOBBY.spin||0)-dt);preview.root.rotation.y+=dt*(.55+LOBBY.spin*5);
+  // frame the podium on the left third: aim the camera to the kart's right
+  const p=podium.position,c=cams[0].c,a=-.55,d=19;const px=p.x+Math.sin(a)*d,pz=p.z+Math.cos(a)*d;
+  c.fov=40;c.updateProjectionMatrix();c.position.set(px,p.y+6.2,pz);
+  const fx=p.x-px,fz=p.z-pz,fl=Math.hypot(fx,fz)||1,rx=-fz/fl,rz=fx/fl;const asp=innerWidth/innerHeight,off=d*Math.tan(20*Math.PI/180)*asp*.5;
+  c.lookAt(p.x+rx*off,p.y+3.4,p.z+rz*off);return true;}
 function setPreview(ci){if(ci===previewIdx)return;if(preview)podium.remove(preview.root);preview=makeKart(CHARS[ci]);if(window.WFV2)WFV2.applyGarageVisuals(preview,WFV2.getPartsForKart(true,0,0));preview.root.position.y=1.9;podium.add(preview.root);previewIdx=ci;}
 function refreshPreviewGarage(){previewIdx=-1;if(G.state==='select')updateWho();}
 function updateCameras(dt){
+  if(G.state==='title'&&lobbyCam(dt))return;
   if(G.state==='title'||G.state==='how'||G.state==='bmode'||G.state==='dmode'||G.state==='party'||G.state==='online'){const a=G.time*.06;const c=cams[0].c;c.fov=55;c.position.set(LR.center.x+Math.cos(a)*LR.orbitR,LR.titleH,LR.center.y+Math.sin(a)*LR.orbitR);c.lookAt(LR.look);return;}
   if(G.state==='cup'){const c=cams[0].c;c.fov=42;const a=G.time*.25;c.position.set(steps.position.x+Math.sin(a)*30,steps.position.y+11,steps.position.z+Math.cos(a)*30);c.lookAt(steps.position.x,steps.position.y+5,steps.position.z);return;}
   if(G.state==='select'){const c=cams[0].c;const a=-.55;
@@ -14700,6 +14751,34 @@ canvas{touch-action:none}
 @keyframes wfThumb{0%,100%{transform:translate(-50%,22%)}50%{transform:translate(-50%,-6%) scale(.9)}}
 @keyframes wfPoint{0%,100%{transform:translate(-14px,-50%)}50%{transform:translate(0,-50%) scale(.92)}}
 @media (prefers-reduced-motion:reduce){.touch.teach .tBtn::before,.touch.teachSpec .tSpec::before{animation:none;transform:translate(-50%,0)}.touch.teachSpec .tSpec::before{transform:translateY(-50%)}}
+/* ===== Garage lobby home screen (sideways phones) ===== */
+.lbWrap{display:none}
+body.wfLobby #title{background:linear-gradient(90deg,rgba(26,15,43,0) 0%,rgba(26,15,43,.1) 42%,rgba(26,15,43,.72) 62%,rgba(26,15,43,.88) 100%)}
+body.wfLobby #title .logoWrap>*:not(.utilityIcons){display:none!important}
+body.wfLobby #title .utilityIcons{position:absolute;left:auto;right:calc(16px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));gap:10px}
+body.wfLobby #title .utilityIcons .iconLabel{display:none}
+body.wfLobby .lbWrap{display:block;position:absolute;inset:0;pointer-events:none;z-index:1}
+body.wfLobby .lbWrap>*{pointer-events:auto}
+.lbLogo{position:absolute;left:calc(18px + env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));font-family:var(--display);font-size:24px;line-height:1;color:#ffb22e;text-shadow:0 3px 0 #c2650b}
+.lbLogo span{color:#26d3d0;text-shadow:0 3px 0 #0f7f7d;margin-left:7px}
+.lbKartZone{position:absolute;left:0;top:20%;width:50%;bottom:26%;touch-action:none}
+.lbName{position:absolute;left:calc(7% + env(safe-area-inset-left,0px));width:min(36%,300px);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--display);font-size:21px;color:var(--cream);text-shadow:0 2px 0 #1a0f2b;text-transform:uppercase}
+.lbArr{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,244,223,.35);background:rgba(26,15,43,.82);color:var(--cream);font-size:16px;display:grid;place-items:center;padding:0;cursor:pointer}
+.lbRight{position:absolute;right:calc(18px + env(safe-area-inset-right,0px));top:calc(64px + env(safe-area-inset-top,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(46%,420px);display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,2.4vh,12px)}
+body.wfLobby #title .lbGo{margin:0;width:100%;height:clamp(58px,21vh,96px);padding:0;font-size:clamp(28px,9vh,44px);letter-spacing:.06em}
+.lbNext{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.09);border-radius:14px;padding:7px 12px;font-family:var(--display);font-size:14px;color:var(--cream);min-width:0}
+.lbNext b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lbCupIc{flex:none;width:22px;height:22px;fill:none;stroke:#ffb22e;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lbNext.won .lbCupIc{fill:#ffb22e}
+.lbNext .pips{margin-left:auto;display:flex;gap:6px;flex:none}
+.lbNext .pips i{width:10px;height:10px;border-radius:50%;background:rgba(255,244,223,.25)}
+.lbNext .pips i.w{background:#ffb22e}.lbNext .pips i.n{background:#fff4df;box-shadow:0 0 0 2px #ffb22e}
+.lbModes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+body.wfLobby #title .lbMode{margin:0;padding:0;background:none;border:0;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;width:auto;height:auto;transform:none}
+.lbTile{width:100%;height:clamp(40px,14vh,60px);border-radius:14px;background:var(--c);display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.lbMode:active .lbTile{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.lbTile svg{width:40%;height:62%;fill:none;stroke:#1a0f2b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lbLab{font-family:var(--display);font-size:10.5px;line-height:1.1;color:var(--cream);white-space:nowrap;text-shadow:0 1px 0 #1a0f2b}
 </style>
 
 </body>
