@@ -91,3 +91,42 @@ The iPhone app carries its own copy of the game, so website updates **don't** re
 - **"No such module 'Capacitor'" or the build fails on the first open:** wait for the package download to finish, then **File → Packages → Reset Package Caches** and build again.
 - **Signing errors:** check that **Team** is set and the bundle ID is exactly `uk.co.gamebuddy.wheeliefunturbo`.
 - **Debugging the game on the phone:** on the Mac, open Safari, then **Develop → [your iPhone] → Wheelie Fun**, to see the game's console. In Safari settings, turn on **Advanced → Show features for web developers** first.
+
+## App Store listing (copy and paste)
+
+| Field | Value |
+|---|---|
+| Name (30 max) | Wheelie Fun |
+| Subtitle (30 max) | Bash, boost & wheelie to win |
+| Category | Games → Racing (secondary: Games → Arcade) |
+| Promotional text (170 max) | Race 54 crazy tracks: jet skis, gliders, giant tubes and a crumbling cliff. Race friends online, pop balloons in Battle, then deck out your kart. |
+| Keywords (100 max, no spaces after commas) | kart,racing,race,cars,arcade,multiplayer,party,battle,drift,karting,driving,family,go kart,offline |
+| Support URL | https://www.game-buddy.co.uk/wheelie-fun/ |
+| Privacy policy URL | https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/privacy.html |
+| Copyright | 2026 Rajiv Arjan |
+| Screenshots (6.9" iPhone) | `appstore-screenshots/` (7 landscape shots, 2868×1320) |
+
+**Description:**
+
+> Race, bash and wheelie your way to the trophy!
+>
+> 🏁 14 cups and 54 tracks – sunny beaches, Himalayan ice, the moon, haunted temples, skyscraper rooftops and even a bathroom.
+> 🌊 Your kart transforms – jet skis on the rapids, sleds down the mountain, gliders off the top of giant towers.
+> 🤯 Crazy tracks – barrel-roll round glass tubes, shrink tiny or turn giant, race the last lap backwards, and knock rivals off a crumbling cliff.
+> 🐝 Bonkers items – bees, chillies, goo, bouncy balls, duck floods, teleports and more.
+> 🏎️ 10 racers, each with their own feel.
+> 🎨 My Kart – earn coins every race and spend them on paint, helmets, under-glow and monster wheels.
+> 🎁 Daily bonus – your first race each day pays double, and streaks earn extra.
+> 👥 Play with friends – online cups with room codes and QR invites, plus Battle and Death Race modes.
+> 🎮 Game controllers supported.
+>
+> Easy to pick up: tap the arrows to steer and tap to fire your special. Races play offline; online play needs a connection. No account needed.
+
+**Age rating:** cartoon or fantasy violence "Infrequent/Mild", everything else "None". Unrestricted web access: No. Expect 4+ or 9+.
+
+**App Privacy** (App Store Connect → App Privacy):
+- Data used to track you: **None**.
+- Usage Data → Product Interaction: collected, **not linked** to the user, purpose **Analytics** (anonymous counts with no identifiers).
+- User Content → Other User Content: collected, **not linked**, purpose **App Functionality** (only the leaderboard or online nickname a player chooses).
+
+**Export compliance:** the app already declares no non-exempt encryption (`ITSAppUsesNonExemptEncryption` = NO), so no questions.
