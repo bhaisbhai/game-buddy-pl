@@ -13677,13 +13677,13 @@ function mkBuild(){if($('#mykart'))return;
   <div class="mkHead"><h2 class="mkTitle">My Kart</h2><div class="mkBank"><span class="ceCoin"></span><b id="mkBank">0</b></div></div>
   <div class="mkPanel"><div class="mkTabs">${COSM_CATS.map(c=>`<button class="mkTab" data-mktab="${c}"><i>${COSM[c].icon}</i>${COSM[c].label}</button>`).join('')}</div>
   <div class="mkGrid" id="mkGrid"></div>
-  <div class="mkBtns"><button class="btn ghost" id="mkBack">Back</button><button class="btn" id="mkGo">Race ▶</button></div></div></div>`);
+  <div class="mkBtns"><button class="btn ghost" id="mkBack">Back</button><button class="btn" id="mkGo">Buy</button></div><button class="btn alt mkRace" id="mkRace" hidden>Race ▶</button></div></div>`);
   if(typeof screens!=='undefined'&&!screens.includes('mykart'))screens.push('mykart');
   const S=$('#mykart');
   S.addEventListener('click',e=>{audioInit();const tab=e.target.closest('[data-mktab]');if(tab){MK.cat=tab.dataset.mktab;MK.try=null;mkPreview();mkRender();SFX.menu&&SFX.menu();return;}
     const tile=e.target.closest('[data-mki]');if(tile){mkTap(+tile.dataset.mki);return;}
-    if(e.target.closest('#mkBack')){mkClose(false);return;}if(e.target.closest('#mkGo'))mkGo();});}
-function mkOpen(from,focus){try{trk('mk',{from});}catch(e){}mkBuild();cancelAutoNext&&cancelAutoNext();MK.from=from;MK.sel=cosmLoad();MK.try=null;
+    if(e.target.closest('#mkBack')){mkClose(false);return;}if(e.target.closest('#mkRace')){mkClose(true);return;}if(e.target.closest('#mkGo'))mkGo();});}
+function mkOpen(from,focus){try{trk('mk',{from});}catch(e){}mkBuild();cancelAutoNext&&cancelAutoNext();MK.from=from;MK.sel=cosmLoad();MK.try=null;MK.bought=false;
   if(from==='results'&&G.humans_k&&G.humans_k[0])MK.ci=Math.max(0,CHARS.indexOf(G.humans_k[0].ch));else{let run=null;try{run=loadCupRun();}catch(e){}MK.ci=run&&okRacer(run.racer)?run.racer:lastRacer();}
   if(focus){MK.cat=focus.cat;const i=COSM[focus.cat].items.findIndex(x=>x.id===focus.id);if(i>=0)MK.try=i;}
   podium.visible=true;G.state='mykart';document.body.classList.add('mk');show('mykart');mkPreview();mkRender();}
@@ -13699,10 +13699,10 @@ function mkTap(i){const cat=MK.cat,it=COSM[cat].items[i];SFX.menu&&SFX.menu();
   else{MK.try=i;if(it.p&&walletGet()<it.p)store.set('wheeliefun.wish',JSON.stringify({cat,id:it.id}));}
   MK.rot=preview?preview.root.rotation.y:null;mkPreview();mkRender();}
 function mkGo(){const cat=MK.cat,it=MK.try!=null?COSM[cat].items[MK.try]:null;
-  if(!it){mkClose(true);return;}
+  if(!it)return; // nothing picked yet: Buy stays greyed out
   if(it.lock||!it.p||walletGet()<it.p)return;
   if(!walletSpend(it.p))return;const own=cosmOwned();own.add(cat+':'+it.id);store.set('wheeliefun.owned',JSON.stringify([...own]));
-  MK.sel[cat]=it.id;cosmSave(MK.sel);MK.try=null;try{trk('buy',{cat});}catch(e){}try{const w=JSON.parse(store.get('wheeliefun.wish')||'null');if(w&&w.cat===cat&&w.id===it.id)store.set('wheeliefun.wish','');}catch(e){}
+  MK.sel[cat]=it.id;cosmSave(MK.sel);MK.try=null;MK.bought=true;try{trk('buy',{cat});}catch(e){}try{const w=JSON.parse(store.get('wheeliefun.wish')||'null');if(w&&w.cat===cat&&w.id===it.id)store.set('wheeliefun.wish','');}catch(e){}
   try{SFX.coin();SFX.box();}catch(e){}if(preview){const p=podium.position;for(let n=0;n<40;n++)burst(FX,p.x+rr(-3,3),p.y+4+rr(0,2),p.z+rr(-3,3),1,18,1,1.2,R(),R(),R(),10,8);}
   MK.rot=preview?preview.root.rotation.y:null;mkPreview();mkRender(i=>i===COSM[cat].items.indexOf(it));}
 function mkRender(popAt){const own=cosmOwned(),bank=walletGet(),cat=MK.cat;$('#mkBank').textContent=bank.toLocaleString();
@@ -13712,7 +13712,8 @@ function mkRender(popAt){const own=cosmOwned(),bank=walletGet(),cat=MK.cat;$('#m
     const tag=on?'<span class="mkOk">✓</span>':has?'':it.lock?'<span class="mkP">🔒</span>':`<span class="mkP${bank>=it.p?' can':''}"><span class="ceCoin sm"></span>${it.p}</span>`;
     return`<button class="mkTile${on&&MK.try==null?' sel':''}${tr?' sel try':''}${!has&&it.lock?' lock':''}${popAt&&popAt(i)?' pop':''}" data-mki="${i}" aria-label="${cat} ${it.id}"><span class="mkSw${it.e?' wh':''}" style="${swatchCSS(cat,it,MK.ci)}">${it.e||''}</span>${tag}</button>`;}).join('');
   const go=$('#mkGo'),it=MK.try!=null?COSM[cat].items[MK.try]:null;go.disabled=false;go.className='btn';
-  if(!it)go.innerHTML='Race ▶';
+  const rb=$('#mkRace');if(rb)rb.hidden=!MK.bought;
+  if(!it){go.disabled=true;go.innerHTML='Buy';}
   else if(it.lock){go.disabled=true;go.innerHTML='🏆 '+(CUPS.find(c=>c.id===it.lock)||{name:''}).name;}
   else if(bank>=it.p){go.classList.add('buy');go.innerHTML=`Buy <span class="ceCoin"></span> ${it.p}`;}
   else{go.disabled=true;go.innerHTML=`<span class="ceCoin"></span> ${(it.p-bank).toLocaleString()} more`;}
@@ -14855,6 +14856,16 @@ body.wfLobby #title #walletChip .wcKart{display:inline-flex!important;font-size:
   #online .wfoCard:has(#wfoReadyBtn)>.wfoStack .btn{margin:0!important;flex:1 1 0;min-width:0;width:auto!important;padding:11px 6px 10px!important;font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #wfoLeaveBtn{flex:0 0 auto!important;padding-left:12px!important;padding-right:12px!important}
 }
+/* ===== My Kart: readable title on any background, tabs that always fit, Buy first ===== */
+.mkHead{background:rgba(26,15,43,.92);border:2px solid rgba(255,178,46,.5);border-radius:18px;padding:6px 8px 6px 16px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.mkTitle{font-size:clamp(22px,3.4vw,36px)!important;text-shadow:0 3px 0 #a3420c!important;line-height:1}
+.mkHead .mkBank{background:rgba(255,255,255,.08);border-color:rgba(255,178,46,.35)}
+.mkTabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.mkTab{min-width:0;overflow:hidden;flex-direction:column!important;justify-content:center;gap:3px!important;padding:6px 2px 5px!important;font-size:clamp(9px,1.25vw,13px)!important;letter-spacing:.02em!important;white-space:nowrap}
+.mkTab i{font-size:clamp(16px,2.4vw,22px)!important}
+.mkRace{width:100%;margin:0!important}
+.mkRace[hidden]{display:none!important}
+@media (max-height:540px) and (orientation:landscape){.mkHead{padding:4px 6px 4px 12px;gap:10px}.mkHead .mkBank{padding:4px 10px;font-size:15px}.mkRace{padding-top:9px!important;padding-bottom:8px!important}}
 </style>
 
 </body>
