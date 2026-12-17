@@ -793,12 +793,12 @@
 
       // Inject Time Trials + Speed Class buttons onto #title
       const onlineBtn = document.getElementById('onlineBtn');
-      if (onlineBtn && !document.getElementById('ttBtn')) {
+      if (onlineBtn && !document.getElementById('tracksBtn')) {
         const tt = document.createElement('button');
         tt.className = 'btn chip tt';
-        tt.id = 'ttBtn';
-        tt.dataset.act = 'tt';
-        tt.textContent = '⏱ Time Trials';
+        tt.id = 'tracksBtn';
+        tt.dataset.act = 'p1pick';
+        tt.textContent = '🏁 Tracks';
         onlineBtn.insertAdjacentElement('afterend', tt);
       }
       const diffBtn = document.getElementById('diffBtn');

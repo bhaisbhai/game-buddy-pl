@@ -1154,7 +1154,7 @@ function show(id){for(const s of screens){const el=$('#'+s);if(el)el.hidden=s!==
   let html='';if(!G.deathNext)CUPS.forEach((c,ci)=>{const t=trophyOf(c.id);const names=cupOrder(c).map(i=>LEVELS[i].name).join(', ');html+=`<button class="trk cup" data-trk="${-1-ci}"><svg viewBox="0 0 200 94"><rect width="200" height="94" fill="${c.col}"/><g transform="translate(68 14) scale(1)">${TROPHY(t?TCOL[t-1]:'#ffb22e')}</g></svg><b>${c.name}</b><span>${names}</span><em>${t?['Gold','Silver','Bronze'][t-1]+' trophy won':'No trophy yet'}</em></button>`;});
   LEVELS.forEach((L,i)=>{const b=getBest(L);html+=`<button class="trk" data-trk="${i}">${L.random?'<svg viewBox="0 0 200 94"><defs><linearGradient id="grnd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fd8"/><stop offset=".5" stop-color="#9f3dff"/><stop offset="1" stop-color="#26d3d0"/></linearGradient></defs><rect width="200" height="94" fill="url(#grnd)"/><text x="100" y="74" text-anchor="middle" font-family="Bungee,Impact" font-size="72" fill="#fff" opacity=".92">?</text></svg>':trackSVG(L)}<b>${L.random?'Mystery Track':L.name}</b><span>${L.tag}</span><em>${isFinite(b)?'Best lap '+fmt(b):L.mech}</em></button>`;});
   g.innerHTML=html;show('tracks');}"""
-    new_go_tracks = """function goTracks(){G.state='tracks';ATLAS.view=(G.deathNext||G.timeTrial)?'tracks':'cups';renderTrackAtlas();show('tracks');}"""
+    new_go_tracks = """function goTracks(){G.state='tracks';ATLAS.view=(G.deathNext||G.timeTrial||G.tracksPick)?'tracks':'cups';renderTrackAtlas();show('tracks');}"""
     html = must_replace(html, old_go_tracks, new_go_tracks, "go_tracks_atlas")
 
     html = must_replace(
@@ -1220,7 +1220,7 @@ function dismissCtrlTut(){store.set('wheeliefun.seenCtrlTut','1');startRace();}"
     html = must_replace(html, old_start_race, new_start_race, "ctrl_tutorial_gate")
 
     old_click_acts = """if(a==='p1'){G.battleNext=false;G.deathNext=false;G.bind=null;goSelect(1);}else if(a==='death'){G.state='dmode';show('dmode');}else if(a==='d1'){G.battleNext=false;G.deathNext=true;G.bind=null;goSelect(1);}else if(a==='dparty'){G.deathNext=true;goParty(false);G.deathNext=true;}else if(a==='diff'){cycleDiff();}else if(a==='party'){G.deathNext=false;goParty(false);}else if(a==='bparty'){goParty(true);}else if(a==='partyGo'){partyGo();}else if(a==='battle'){G.state='bmode';show('bmode');}"""
-    new_click_acts = """if(a==='online'){G.timeTrial=false;if(window.WFOnline)WFOnline.openMenu(WF_API_BRIDGE);return;}else if(a==='tt'){G.onlineGrid=null;G.battleNext=false;G.deathNext=false;G.timeTrial=true;G.bind=null;goSelect(1);return;}else if(a==='cc'){if(window.WFV2)WFV2.cycleCC();return;}else if(a==='copyGhost'){if(window.WFV2&&WFV2.GHOSTS.lastCode){try{navigator.clipboard.writeText(WFV2.GHOSTS.lastCode);}catch(e){}const gb=$('#copyGhostBtn');if(gb)gb.textContent='Copied Ghost Code! ✓';}return;}else if(a==='importGhost'){const code=typeof prompt==='function'?prompt('Paste a Friend Ghost Code (WFG1:...):'):'';if(code&&window.WFV2){const imp=WFV2.importGhostCode(code);if(imp){const tIdx=LEVELS.findIndex(L=>L.id===imp.trk);if(tIdx>=0){G.timeTrial=true;startLevel(tIdx);}else startRace();}}return;}else if(a==='items'){cycleItemsMode();return;}else if(a==='settings'){G.state='settings';show('settings');return;}else if(a==='lb'){openLeaderboards();return;}else if(a==='lbNameSave'){const el=$('#lbNameIn');if(el){el.value=renameLbName(el.value);b.textContent='Saved ✓';setTimeout(()=>{b.textContent='Update Name';},1200);}return;}else if(a==='cupNameSave'){const el=$('#cupNameIn');if(el){el.value=renameLbName(el.value);b.textContent='Saved ✓';setTimeout(()=>{b.textContent='Update Name';},1200);}return;}else if(a==='ctrlTutGo'){dismissCtrlTut();return;}else if(a==='trkBack'){back();return;}else if(a==='p1'){G.timeTrial=false;G.onlineGrid=null;G.battleNext=false;G.deathNext=false;G.bind=null;
+    new_click_acts = """if(a==='online'){G.timeTrial=false;if(window.WFOnline)WFOnline.openMenu(WF_API_BRIDGE);return;}else if(a==='tt'){G.onlineGrid=null;G.battleNext=false;G.deathNext=false;G.timeTrial=true;G.bind=null;goSelect(1);return;}else if(a==='cc'){if(window.WFV2)WFV2.cycleCC();return;}else if(a==='copyGhost'){if(window.WFV2&&WFV2.GHOSTS.lastCode){try{navigator.clipboard.writeText(WFV2.GHOSTS.lastCode);}catch(e){}const gb=$('#copyGhostBtn');if(gb)gb.textContent='Copied Ghost Code! ✓';}return;}else if(a==='importGhost'){const code=typeof prompt==='function'?prompt('Paste a Friend Ghost Code (WFG1:...):'):'';if(code&&window.WFV2){const imp=WFV2.importGhostCode(code);if(imp){const tIdx=LEVELS.findIndex(L=>L.id===imp.trk);if(tIdx>=0){G.timeTrial=true;startLevel(tIdx);}else startRace();}}return;}else if(a==='items'){cycleItemsMode();return;}else if(a==='settings'){G.state='settings';show('settings');return;}else if(a==='lb'){openLeaderboards();return;}else if(a==='lbNameSave'){const el=$('#lbNameIn');if(el){el.value=renameLbName(el.value);b.textContent='Saved ✓';setTimeout(()=>{b.textContent='Update Name';},1200);}return;}else if(a==='cupNameSave'){const el=$('#cupNameIn');if(el){el.value=renameLbName(el.value);b.textContent='Saved ✓';setTimeout(()=>{b.textContent='Update Name';},1200);}return;}else if(a==='ctrlTutGo'){dismissCtrlTut();return;}else if(a==='trkBack'){back();return;}else if(a==='p1'){G.timeTrial=false;G.tracksPick=false;G.onlineGrid=null;G.battleNext=false;G.deathNext=false;G.bind=null;
     /* quick start: with only the starting racer unlocked there's nothing to pick yet, so go straight
     into the first cup -- new players were leaving during the menus before they ever raced. */
     quickStart();return;
@@ -1543,6 +1543,7 @@ function renderTrackAtlas(){
       html+=`<button class="trk cup" data-trk="${-1-ci}"><svg viewBox="0 0 200 94"><rect width="200" height="94" fill="${c.col}"/><g transform="translate(68 14) scale(1)">${TROPHY(t?TCOL[t-1]:'#ffb22e')}</g></svg><b>🏆 ${c.name}</b><span class="desc">${names}</span><em>${t?['Gold','Silver','Bronze'][t-1]+' trophy won':'4-Race Cup · No trophy yet'}</em></button>`;
     });
   }
+  let hiddenLocked=0;
   if(ATLAS.view==='all'||ATLAS.view==='tracks'||G.timeTrial||q||ATLAS.cat!=='all'||ATLAS.diff){
     LEVELS.map((L,i)=>i).sort((a,b)=>(trackLocked(LEVELS[a])?1:0)-(trackLocked(LEVELS[b])?1:0)).forEach(i=>{
       const L=LEVELS[i];
@@ -1552,17 +1553,15 @@ function renderTrackAtlas(){
       if(ATLAS.diff&&m.diff!==ATLAS.diff)return;
       if(q&&!(L.name.toLowerCase().includes(q)||L.tag.toLowerCase().includes(q)||L.mech.toLowerCase().includes(q)||(m.tags||[]).some(t=>t.toLowerCase().includes(q))))return;
       const locked=trackLocked(L);
-      if(locked){
-        const ci=trackCupIndex(L.id);const cupName=ci>=0?CUPS[ci].name:'its cup';
-        html+=`<button class="trk locked" data-trk="${i}" disabled><svg viewBox="0 0 200 94"><rect width="200" height="94" fill="#15101c" opacity=".6"/></svg><i class="lockBadge">🔒</i><b>${L.name}</b><span class="desc">${L.tag}</span><em>Unlock via ${cupName}</em></button>`;
-        return;
-      }
+      // only unlocked tracks are listed; the rest are counted into one "more to unlock" tile at the end
+      if(locked){hiddenLocked++;return;}
       const b=getBest(L);
       const stars='★'.repeat(m.diff||2)+'☆'.repeat(3-(m.diff||2));
       const chips=(m.isNew?'<i class="tTag new">NEW</i>':'')+(m.tags||[]).slice(0,3).map(t=>`<i class="tTag">${t}</i>`).join('')+`<i class="tTag stars">${stars}</i>`;
       html+=`<button class="trk" data-trk="${i}">${L.random?'<svg viewBox="0 0 200 94"><defs><linearGradient id="grnd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fd8"/><stop offset=".5" stop-color="#9f3dff"/><stop offset="1" stop-color="#26d3d0"/></linearGradient></defs><rect width="200" height="94" fill="url(#grnd)"/><text x="100" y="74" text-anchor="middle" font-family="Bungee,Impact" font-size="72" fill="#fff" opacity=".92">?</text></svg>':trackSVG(L)}<b>${L.random?'Mystery Track':L.name}</b><span class="desc">${L.tag}</span><div class="trkMeta">${chips}</div><em>${isFinite(b)?'⏱ Best '+fmt(b):L.mech}</em></button>`;
     });
   }
+  if(hiddenLocked)html+=`<div class="trk lockedMore"><i class="lockBadge">🔒</i><b>${hiddenLocked} more track${hiddenLocked>1?'s':''}</b><em>Win cups to unlock them</em></div>`;
   if(!html)html='<div class="card" style="grid-column:1/-1;text-align:center"><p style="margin:0 auto">No tracks match that filter. Try clearing the search or category!</p></div>';
   g.innerHTML=html;
   G.focus=0;refreshFocus();

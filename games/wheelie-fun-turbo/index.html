@@ -830,7 +830,7 @@ characters before browsing freely. */
 <div class="screen shade" id="how" hidden>
   <div class="card">
     <h2>Race school</h2>
-    <p>Three laps per race, twenty wild tracks in five cups, including a Mystery Track that's different every time. Drift through corners, launch over the gaps and learn each track's trick. Win a cup by scoring the most points over all four races of a cup. You must finish in the top 4 of each cup race to qualify for the next one; finish 5th or 6th and you race it again. On every track the final lap has a twist, so save something for the end.</p>
+    <p>Three laps per race, 54 wild tracks in 14 cups, including a Mystery Track that's different every time. Drift through corners, launch over the gaps and learn each track's trick. Win a cup by scoring the most points over all four races of a cup. You must finish in the top 4 of each cup race to qualify for the next one; finish 5th or 6th and you race it again. On every track the final lap has a twist, so save something for the end.</p>
     <div class="ctrl" id="howCtrlKeys">
       <div><h3>PS4 / XBOX PAD</h3><dl>
         <dt>R2 or bottom button</dt><dd>Accelerate</dd><dt>L2 or left button</dt><dd>Brake / reverse</dd>
@@ -4590,12 +4590,12 @@ window.registerWheelieNewTracks = function (api) {
 
       // Inject Time Trials + Speed Class buttons onto #title
       const onlineBtn = document.getElementById('onlineBtn');
-      if (onlineBtn && !document.getElementById('ttBtn')) {
+      if (onlineBtn && !document.getElementById('tracksBtn')) {
         const tt = document.createElement('button');
         tt.className = 'btn chip tt';
-        tt.id = 'ttBtn';
-        tt.dataset.act = 'tt';
-        tt.textContent = '⏱ Time Trials';
+        tt.id = 'tracksBtn';
+        tt.dataset.act = 'p1pick';
+        tt.textContent = '🏁 Tracks';
         onlineBtn.insertAdjacentElement('afterend', tt);
       }
       const diffBtn = document.getElementById('diffBtn');
@@ -13583,10 +13583,10 @@ function quickStart(){G.onlineGrid=null;G.battleNext=false;G.deathNext=false;G.t
   G.sel=[me,...[0,1,2,3].filter(i=>i!==me)].slice(0,4);G.humans=[me];
   if(run){G.cup=newCup(run.ci);G.cup.order=run.order;G.cup.race=run.race;G.cup.pts=run.pts||{};}else G.cup=newCup(frontierCup());
   startLevel(G.cup.order[G.cup.race]);}
-function pickerStart(){G.onlineGrid=null;G.battleNext=false;G.deathNext=false;G.timeTrial=false;G.bind=null;goSelect(1);}
+function pickerStart(){G.onlineGrid=null;G.battleNext=false;G.deathNext=false;G.timeTrial=false;G.bind=null;G.tracksPick=true;goSelect(1);}
 function trackCupIndex(id){return CUPS.findIndex(c=>c.ids.includes(id));}
 function trackLocked(L){if(L.random)return false;const ci=trackCupIndex(L.id);return ci>=0&&cupLocked(ci);}
-function goTracks(){G.state='tracks';ATLAS.view=(G.deathNext||G.timeTrial)?'tracks':'cups';renderTrackAtlas();show('tracks');}
+function goTracks(){G.state='tracks';ATLAS.view=(G.deathNext||G.timeTrial||G.tracksPick)?'tracks':'cups';renderTrackAtlas();show('tracks');}
 $('#trkGrid').addEventListener('click',e=>{const b=e.target.closest('[data-trk]');if(!b)return;audioInit();SFX.box();const i=+b.dataset.trk;
   if(i<0){G.cup=newCup(-1-i);startLevel(G.cup.order[0]);}else{G.cup=null;if(LEVELS[i].random)G.level=-1;startLevel(i);}});
 $('#trkGrid').addEventListener('mouseover',e=>{const b=e.target.closest('[data-trk]');if(!b)return;const f=focusables().indexOf(b);if(f>=0&&f!==G.focus){G.focus=f;refreshFocus();}});
@@ -14347,7 +14347,7 @@ $('#lbTrackSel').addEventListener('change',e=>{lbTrack=e.target.value;loadLeader
 $('#lbNameIn').addEventListener('change',e=>{e.target.value=renameLbName(e.target.value);});
 const _cupNameIn=$('#cupNameIn');if(_cupNameIn)_cupNameIn.addEventListener('change',e=>{e.target.value=renameLbName(e.target.value);});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;audioInit();const a=b.dataset.act;
-  if(a==='online'){G.timeTrial=false;if(window.WFOnline)WFOnline.openMenu(WF_API_BRIDGE);return;}else if(a==='tt'){G.onlineGrid=null;G.battleNext=false;G.deathNext=false;G.timeTrial=true;G.bind=null;goSelect(1);return;}else if(a==='cc'){if(window.WFV2)WFV2.cycleCC();return;}else if(a==='copyGhost'){if(window.WFV2&&WFV2.GHOSTS.lastCode){try{navigator.clipboard.writeText(WFV2.GHOSTS.lastCode);}catch(e){}const gb=$('#copyGhostBtn');if(gb)gb.textContent='Copied Ghost Code! ✓';}return;}else if(a==='importGhost'){const code=typeof prompt==='function'?prompt('Paste a Friend Ghost Code (WFG1:...):'):'';if(code&&window.WFV2){const imp=WFV2.importGhostCode(code);if(imp){const tIdx=LEVELS.findIndex(L=>L.id===imp.trk);if(tIdx>=0){G.timeTrial=true;startLevel(tIdx);}else startRace();}}return;}else if(a==='items'){cycleItemsMode();return;}else if(a==='settings'){G.state='settings';show('settings');return;}else if(a==='lb'){openLeaderboards();return;}else if(a==='lbNameSave'){const el=$('#lbNameIn');if(el){el.value=renameLbName(el.value);b.textContent='Saved ✓';setTimeout(()=>{b.textContent='Update Name';},1200);}return;}else if(a==='cupNameSave'){const el=$('#cupNameIn');if(el){el.value=renameLbName(el.value);b.textContent='Saved ✓';setTimeout(()=>{b.textContent='Update Name';},1200);}return;}else if(a==='ctrlTutGo'){dismissCtrlTut();return;}else if(a==='trkBack'){back();return;}else if(a==='p1'){G.timeTrial=false;G.onlineGrid=null;G.battleNext=false;G.deathNext=false;G.bind=null;
+  if(a==='online'){G.timeTrial=false;if(window.WFOnline)WFOnline.openMenu(WF_API_BRIDGE);return;}else if(a==='tt'){G.onlineGrid=null;G.battleNext=false;G.deathNext=false;G.timeTrial=true;G.bind=null;goSelect(1);return;}else if(a==='cc'){if(window.WFV2)WFV2.cycleCC();return;}else if(a==='copyGhost'){if(window.WFV2&&WFV2.GHOSTS.lastCode){try{navigator.clipboard.writeText(WFV2.GHOSTS.lastCode);}catch(e){}const gb=$('#copyGhostBtn');if(gb)gb.textContent='Copied Ghost Code! ✓';}return;}else if(a==='importGhost'){const code=typeof prompt==='function'?prompt('Paste a Friend Ghost Code (WFG1:...):'):'';if(code&&window.WFV2){const imp=WFV2.importGhostCode(code);if(imp){const tIdx=LEVELS.findIndex(L=>L.id===imp.trk);if(tIdx>=0){G.timeTrial=true;startLevel(tIdx);}else startRace();}}return;}else if(a==='items'){cycleItemsMode();return;}else if(a==='settings'){G.state='settings';show('settings');return;}else if(a==='lb'){openLeaderboards();return;}else if(a==='lbNameSave'){const el=$('#lbNameIn');if(el){el.value=renameLbName(el.value);b.textContent='Saved ✓';setTimeout(()=>{b.textContent='Update Name';},1200);}return;}else if(a==='cupNameSave'){const el=$('#cupNameIn');if(el){el.value=renameLbName(el.value);b.textContent='Saved ✓';setTimeout(()=>{b.textContent='Update Name';},1200);}return;}else if(a==='ctrlTutGo'){dismissCtrlTut();return;}else if(a==='trkBack'){back();return;}else if(a==='p1'){G.timeTrial=false;G.tracksPick=false;G.onlineGrid=null;G.battleNext=false;G.deathNext=false;G.bind=null;
     /* quick start: with only the starting racer unlocked there's nothing to pick yet, so go straight
     into the first cup -- new players were leaving during the menus before they ever raced. */
     quickStart();return;
@@ -14700,6 +14700,7 @@ function renderTrackAtlas(){
       html+=`<button class="trk cup" data-trk="${-1-ci}"><svg viewBox="0 0 200 94"><rect width="200" height="94" fill="${c.col}"/><g transform="translate(68 14) scale(1)">${TROPHY(t?TCOL[t-1]:'#ffb22e')}</g></svg><b>🏆 ${c.name}</b><span class="desc">${names}</span><em>${t?['Gold','Silver','Bronze'][t-1]+' trophy won':'4-Race Cup · No trophy yet'}</em></button>`;
     });
   }
+  let hiddenLocked=0;
   if(ATLAS.view==='all'||ATLAS.view==='tracks'||G.timeTrial||q||ATLAS.cat!=='all'||ATLAS.diff){
     LEVELS.map((L,i)=>i).sort((a,b)=>(trackLocked(LEVELS[a])?1:0)-(trackLocked(LEVELS[b])?1:0)).forEach(i=>{
       const L=LEVELS[i];
@@ -14709,17 +14710,15 @@ function renderTrackAtlas(){
       if(ATLAS.diff&&m.diff!==ATLAS.diff)return;
       if(q&&!(L.name.toLowerCase().includes(q)||L.tag.toLowerCase().includes(q)||L.mech.toLowerCase().includes(q)||(m.tags||[]).some(t=>t.toLowerCase().includes(q))))return;
       const locked=trackLocked(L);
-      if(locked){
-        const ci=trackCupIndex(L.id);const cupName=ci>=0?CUPS[ci].name:'its cup';
-        html+=`<button class="trk locked" data-trk="${i}" disabled><svg viewBox="0 0 200 94"><rect width="200" height="94" fill="#15101c" opacity=".6"/></svg><i class="lockBadge">🔒</i><b>${L.name}</b><span class="desc">${L.tag}</span><em>Unlock via ${cupName}</em></button>`;
-        return;
-      }
+      // only unlocked tracks are listed; the rest are counted into one "more to unlock" tile at the end
+      if(locked){hiddenLocked++;return;}
       const b=getBest(L);
       const stars='★'.repeat(m.diff||2)+'☆'.repeat(3-(m.diff||2));
       const chips=(m.isNew?'<i class="tTag new">NEW</i>':'')+(m.tags||[]).slice(0,3).map(t=>`<i class="tTag">${t}</i>`).join('')+`<i class="tTag stars">${stars}</i>`;
       html+=`<button class="trk" data-trk="${i}">${L.random?'<svg viewBox="0 0 200 94"><defs><linearGradient id="grnd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fd8"/><stop offset=".5" stop-color="#9f3dff"/><stop offset="1" stop-color="#26d3d0"/></linearGradient></defs><rect width="200" height="94" fill="url(#grnd)"/><text x="100" y="74" text-anchor="middle" font-family="Bungee,Impact" font-size="72" fill="#fff" opacity=".92">?</text></svg>':trackSVG(L)}<b>${L.random?'Mystery Track':L.name}</b><span class="desc">${L.tag}</span><div class="trkMeta">${chips}</div><em>${isFinite(b)?'⏱ Best '+fmt(b):L.mech}</em></button>`;
     });
   }
+  if(hiddenLocked)html+=`<div class="trk lockedMore"><i class="lockBadge">🔒</i><b>${hiddenLocked} more track${hiddenLocked>1?'s':''}</b><em>Win cups to unlock them</em></div>`;
   if(!html)html='<div class="card" style="grid-column:1/-1;text-align:center"><p style="margin:0 auto">No tracks match that filter. Try clearing the search or category!</p></div>';
   g.innerHTML=html;
   G.focus=0;refreshFocus();
@@ -14747,6 +14746,75 @@ window.__tiki={ev:s=>eval(s),WF_API_BRIDGE,get WFV2(){return window.WFV2;},CUPS,
   sim(n,dt){for(let i=0;i<n;i++){G.time+=dt;if(G.state==='race'||G.state==='countdown')updateRace(dt);if(LR.update&&i%2===0)LR.update(dt*2,G.time);finTick(dt);}}};
 })();
 </script>
+<style>
+/* ===== landscape phones: every menu fits on one screen =====
+   The game is played sideways on phones, so menus get a short, wide screen (about 375-430px tall).
+   Each screen is laid out to fit without scrolling the page; long lists scroll inside their own panel. */
+.trk.lockedMore{align-items:center;justify-content:center;text-align:center;border-style:dashed;opacity:.8;cursor:default;min-height:90px}
+.trk.lockedMore .lockBadge{position:static;font-size:22px;font-style:normal}
+#pickBtn{display:none!important}
+@media (orientation:landscape){.sideHint{display:none}}
+@media (orientation:landscape) and (max-height:540px){
+  /* title: keep the tagline clear of the tilted logo */
+  #title .sub{margin-top:14px}
+  /* Track & Cup Atlas: compact header, tiles grid fills the rest and scrolls inside */
+  #tracks{align-items:stretch;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+  #tracks .trkWrap{height:100%;max-width:none;gap:6px}
+  #tracks .trkWrap>div:first-child{flex-wrap:nowrap!important}
+  #tracks .trkHead{font-size:20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  #tracks .trkHead small{display:inline;margin:0;font-size:11px}
+  #tracks [data-act="trkBack"]{padding:6px 14px!important;font-size:13px!important}
+  #tracks .atlasTabsMobile .chipBtn{padding:5px 10px 4px;font-size:13px}
+  #tracks .trkGrid,#tracks .trkGrid.cupsView{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;align-content:start;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;padding:2px 2px 8px}
+  #tracks .trk{padding:5px 6px 6px!important;gap:2px!important;border-radius:12px;border-width:2px}
+  #tracks .trk svg{aspect-ratio:2.5}
+  #tracks .trk b{font-size:12px!important;line-height:1.15}
+  #tracks .trk span.desc,#tracks .trk.cup span,#tracks .trk .tTag{display:none!important}
+  #tracks .trk em{font-size:10px!important}
+  #tracks .trk.lockedMore{min-height:64px}
+  /* Party Night: players + buttons on the left, the join QR on the right */
+  #party .partyCard{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;text-align:left;padding:12px 18px;max-height:100%}
+  #party .partyCard>*{grid-column:1}
+  #party .partyCard h2{font-size:22px;margin:0 0 4px}
+  #party .partyHelp{font-size:12px;margin:0 0 6px}
+  #party .slots{gap:8px;margin:4px 0 10px}
+  #party .join{grid-column:2;grid-row:1 / span 6;margin:0;flex-direction:column;text-align:center;gap:6px}
+  #party .qr{width:min(150px,40vh);height:min(150px,40vh)}
+  #party .join small{font-size:11px}
+  #party .btns{justify-content:flex-start;gap:10px}
+  /* Leaderboards: name + tabs on the left, the scores list scrolls on the right */
+  #lb .card{max-width:880px!important;display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:20px;align-items:start;padding:12px 18px;overflow:hidden}
+  #lb .card>*{grid-column:1}
+  #lb .card h2{font-size:22px;margin:0 0 4px}
+  #lb .card>p{display:none}
+  #lb .wfoField{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:end;max-width:none!important}
+  #lb .wfoField label{grid-column:1/-1}
+  #lb .wfoField input{min-width:0;padding-top:8px;padding-bottom:8px}
+  #lb .wfoField .btn{margin-top:0!important;padding:9px 10px!important;font-size:12px!important}
+  #lb .lbTabs{flex-wrap:nowrap}
+  #lb .lbTabs .chipBtn{font-size:12px;padding:6px 9px 5px;white-space:nowrap}
+  #lb .wfoField{margin:8px 0 2px!important}
+  #lb .lbTabs{margin:8px 0}
+  #lb .lbTrackRow{margin-bottom:6px}
+  #lb #lbList{grid-column:2;grid-row:1 / span 7;margin:0;max-height:calc(100vh - 56px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto}
+  #lb .btns{margin-top:8px!important;justify-content:flex-start}
+  /* How to Play: the long guide scrolls, the button stays pinned at the bottom */
+  #how .card{padding:14px 20px}
+  #how .card>.btns{position:sticky;bottom:-14px;margin:8px -20px -14px;padding:10px 0 12px;background:#24163a;border-top:2px solid rgba(255,255,255,.1)}
+  /* Settings */
+  #settings .card{padding:14px 20px}
+  #settings .card h2{margin:0 0 10px}
+  #settings .btns{gap:10px}
+  /* Racer select on narrow phones: all racers in one row */
+  #select .grid{gap:6px}
+  #select .grid>*{flex:1 1 0!important;min-width:0!important}
+}
+@media (orientation:landscape) and (max-height:540px) and (max-width:720px){
+  #select .grid .ch{padding-left:2px;padding-right:2px}
+  #select .grid .ch b,#select .grid .ch span{font-size:10px}
+  #tracks .trkGrid,#tracks .trkGrid.cupsView{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+</style>
 
 </body>
 </html>
