@@ -3401,7 +3401,7 @@ function buildCats(L){const ctr=trackCentre();LR.center=ctr;LR.orbitR=460;LR.tit
   mergeLR([life,...yarns,paws,...zoomies]);
 }
 
-// ================= Nightmare Hollow, Supermarket Sweep, Pumpkin Patch, Connecticut =================
+// ================= Nightmare Hollow, Trolley Dash, Pumpkin Patch, Connecticut =================
 // ---------------- Nightmare Hollow (scary: darkness, fog, things that watch you; no flashing) ----------------
 function buildScary(L){const ctr=trackCentre();LR.center=ctr;LR.orbitR=380;LR.titleH=90;LR.look=new THREE.Vector3(ctr.x,8,ctr.y);LR.sunAt=new THREE.Vector3(ctr.x,0,ctr.y);LR.dust=i=>[.25,.25,.28];
   groundPlane(ctr,'#15151a',['rgba(40,40,45,.6)','rgba(25,30,25,.6)','rgba(60,55,50,.4)']);
@@ -3446,7 +3446,7 @@ function buildScary(L){const ctr=trackCentre();LR.center=ctr;LR.orbitR=380;LR.ti
   LR.reset=null;
   mergeLR([life,hands]);const r0=LR.reset;LR.reset=()=>{r0&&r0();thing.visible=false;TH.prog=null;};
 }
-// ---------------- Supermarket Sweep ----------------
+// ---------------- Trolley Dash (supermarket) ----------------
 function buildSupermarket(L){const ctr=trackCentre();LR.center=ctr;LR.orbitR=380;LR.titleH=60;LR.look=new THREE.Vector3(ctr.x,8,ctr.y);LR.sunAt=new THREE.Vector3(ctr.x,0,ctr.y);LR.dust=i=>[.85,.85,.85];
   const floorT=tileTex('#a8a296','#8a8478',8,.1);floorT.repeat.set(160,160);{const g=addL(new THREE.Mesh(new THREE.PlaneGeometry(6000,6000).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:floorT,roughness:.25,metalness:.05})));g.position.set(ctr.x,-1.2,ctr.y);g.receiveShadow=true;}
   // shelving aisles both sides of the road, stocked with colourful products
@@ -3874,12 +3874,12 @@ LEVELS.push(
   theme:{roadBase:'#2a2a2e',speck:spk(40,70,[0,0,4]),edgeLine:'#5a5a60',centre:'#5a0a0a',roadAlt:0x8a8a90,curb:[0x3a3a3e,0x5a5a60],
     shoulder:i=>Math.floor(i/7)%2?C(0x1a1e18):C(0x161a14),skirt:{bottom:()=>-1.2,color:i=>Math.floor(i/5)%2?C(0x2a2622):C(0x221e1a)},fence:{h:1.3,color:i=>Math.floor(i/4)%2?C(0x2a2622):C(0x3a3430)},gapFace:0x15151a,
     arch:{bg:'#0a0a0e',fg:'#8a8a9a',edge:'#5a0a0a',text:'NIGHTMARE HOLLOW',post:0x2a2622,stripe:0x5a0a0a,cap:0x3a3a3e}}},
- {id:'supermarket',name:'Supermarket Sweep',tag:'Racing the aisles of a giant supermarket. Runaway trolleys, wet floors, falling tins and an icy freezer aisle.',mech:'Trolleys + spills + falling tins + icy freezers',champ:'Employee of the Month!',fallMsg:'CLEAN-UP ON AISLE 6!',fall:'street',S:1.6,
+ {id:'supermarket',name:'Trolley Dash',tag:'Racing the aisles of a giant supermarket. Runaway trolleys, wet floors, falling tins and an icy freezer aisle.',mech:'Trolleys + spills + falling tins + icy freezers',champ:'Employee of the Month!',fallMsg:'CLEAN-UP ON AISLE 6!',fall:'street',S:1.6,
   RAW:[[75, -190, 5], [145, -98, 5], [172, -37, 6], [169, 54, 5], [127, 79, 4], [29, 138, 5], [-18, 162, 4], [-166, 110, 4], [-162, 36, 4], [-202, -50, 3], [-154, -156, 3], [-113, -173, 4]],surf:[[.5,.6,2]],gaps(){return[fgap(bestStraight(0.6,0.85),28,{rampH:4})];},boxF:[.08,.34,.64,.88],pads:[[.9,-5],[.93,5],[.96,0]],build:buildSupermarket,music:'muzak',ui:['#1a4a9a','#ffd23f','#d8202a'],
   atmo:{bg:0x9aa0a8,fog:[0xa8acb2,380,1300],sky:[0x8a9098,0xa8acb2,0xc0c2c6],sunCol:[1,.98,.94],sun:[.2,.9,.2],stars:0,hemi:[0xfff8f0,0x8a8478,.72],light:[0xfff8f0,.55],fill:[0xe8f0ff,.35],env:{top:'#d8dce4',mid:'#e8ecf0',hor:'#ffffff',ground:'#e8e4dc'}},
   theme:{roadBase:'#6a6e78',speck:spk(150,190,[0,0,6]),edgeLine:'#ffffff',centre:'#1a4a9a',roadAlt:0xe8e4dc,curb:[0x1a4a9a,0xffffff],
     shoulder:i=>Math.floor(i/7)%2?C(0x9a948a):C(0x8e887e),skirt:{bottom:()=>-1.2,color:i=>Math.floor(i/5)%2?C(0xa8a4a0):C(0x989490)},fence:{h:1.3,color:i=>Math.floor(i/4)%2?C(0x1a4a9a):C(0xffd23f)},gapFace:0x8a8a90,
-    arch:{bg:'#1a4a9a',fg:'#ffffff',edge:'#ffd23f',text:'SUPERMARKET SWEEP',post:0xc8ccd6,stripe:0xd8202a,cap:0xffd23f}}},
+    arch:{bg:'#1a4a9a',fg:'#ffffff',edge:'#ffd23f',text:'TROLLEY DASH',post:0xc8ccd6,stripe:0xd8202a,cap:0xffd23f}}},
  {id:'pumpkins',name:'Pumpkin Patch',tag:'Dusk on the farm at Halloween. Smash pumpkins for coins, dodge the giant rolling ones and the hay ride, and stay out of the corn.',mech:'Smashable pumpkins + rolling giants + hay ride',champ:'Pumpkin King!',fallMsg:'SPLASH! INTO THE CREEK',fall:'street',S:1.6,
   RAW:[[-205, 15, 2], [-177, -126, 7], [-114, -203, 5], [7, -190, 5], [90, -160, 7], [107, -74, 9], [213, -15, 11], [141, 97, 6], [127, 157, 8], [7, 225, 7], [-43, 132, 7], [-144, 108, 7]],gaps(){return[fgap(bestStraight(.4,.7),34,{rampH:4})];},boxF:[.1,.3,.62,.84],pads:[[.22,0],[.78,5]],build:buildPumpkins,music:'spooky',ui:['#ff7a1a','#3a2a4a','#ffd23f'],
   atmo:{bg:0xc87a4a,fog:[0xb87a5a,300,1500],sky:[0x3a2a5a,0xc86a3a,0xffb060],sunCol:[1,.75,.5],sun:[.6,.35,.5],stars:0.2,hemi:[0xffd0a0,0x5a4020,.75],light:[0xffb070,.85],fill:[0x8a5aaa,.3],env:{top:'#3a2a5a',mid:'#c86a3a',hor:'#ffb060',ground:'#6a5028'}},
@@ -4627,7 +4627,7 @@ WF_LATE_TRACKS.push(
     shoulder:()=>C(0xf4f8fc),skirt:{bottom:()=>-1.2,color:i=>Math.floor(i/5)%2?C(0xd8e2ee):C(0xc8d4e2)},fence:{h:1.2,color:i=>Math.floor(i/3)%2?C(0xff7a1a):C(0xffffff)},gapFace:0xc8d4e2,
     arch:{bg:'#2a6fdb',fg:'#ffffff',edge:'#e8343a',text:'AVALANCHE RUN',post:0x8a5a36,stripe:0xffffff,cap:0xe8343a}}});
 Object.assign(FEAT,{avalanche:{kick:[[.3,2.8],[.45,3],[.72,2.8],[.86,3]]}});
-// ================= Transformer Track: every lap your kart changes four times =================
+// ================= Shape Shifter: every lap your kart changes four times =================
 // Kart on the road -> big ramp into the river where it becomes a jet ski -> hooked onto the ski lift up the
 // mountain -> a sled for the carve back down to the finish. Each change has a gate, a puff and a new handling.
 const TRANS_SEC={lift:[.572,.664],snow:[.664,.948]};
@@ -4696,7 +4696,7 @@ function buildTransformer(L){
   LR.update=(dt,t)=>{riv.offset.y-=dt*.35;belt.offset.y-=dt*1.4;transVisual(dt,t);for(const g of gates)g.material.color.offsetHSL(dt*.15,0,0);};
   LR.fin={msg:'FINAL LAP! KART, JET SKI, LIFT, SLED',atmo:{sky:[0x2a5ab8,0x7ac0ff,0xdff4ff],bg:0x9fd4ff,hemi:.85,light:.9}};}
 WF_LATE_TRACKS.push(
- {id:'transformer',name:'Transformer Track',laps:2,tag:'Every lap your kart changes four times. Race the road, fly off the big ramp into the river as a jet ski, get hooked onto the ski lift up the mountain, then sled back down to the finish.',mech:'Kart, jet ski, ski lift and sled every lap',champ:'Master of Disguise!',fallMsg:'WIPEOUT!',fall:'cloud',S:2.6,HS:1.5,
+ {id:'transformer',name:'Shape Shifter',laps:2,tag:'Every lap your kart changes four times. Race the road, fly off the big ramp into the river as a jet ski, get hooked onto the ski lift up the mountain, then sled back down to the finish.',mech:'Kart, jet ski, ski lift and sled every lap',champ:'Master of Disguise!',fallMsg:'WIPEOUT!',fall:'cloud',S:2.6,HS:1.5,
   RAW:[[0,0,12],[90,-30,12],[180,-10,12],[230,60,12],[235,140,12],[190,210,3],[110,240,3],[30,220,3],[-40,260,3],[-120,250,3],[-170,200,5],[-200,140,40],[-210,80,72],[-260,20,64],[-250,-60,54],[-180,-110,44],[-110,-130,36],[-50,-80,24],[-35,-25,14]],
   surf:[[.282,.572,3]],gaps(){return[fgap(.25,26,{rampH:4})];},boxF:[.1,.2,.36,.5,.74,.86],pads:[[.06,0],[.16,-5],[.8,5]],
   coinF:[[.04,-5,5],[.34,0,0],[.46,-6,6],[.72,4,-4],[.88,-4,4]],build:buildTransformer,music:'sky',ui:['#ff7a1a','#1c86c4','#ffd21f'],
@@ -4705,7 +4705,7 @@ WF_LATE_TRACKS.push(
     shoulder:i=>SURF[i]===3?C(0x1c86c4):(i/N>=TRANS_SEC.lift[0]&&i/N<TRANS_SEC.snow[1])?C(0xf4f8fc):C(0x5aa84a),
     skirt:{bottom:()=>-1.6,color:i=>{const f=i/N;return f>=TRANS_SEC.lift[0]&&f<TRANS_SEC.snow[1]?(Math.floor(i/5)%2?C(0xe4ecf4):C(0xd2dce8)):(Math.floor(i/5)%2?C(0x8a7a68):C(0x7a6a5a));}},
     fence:{h:1.2,color:i=>Math.floor(i/3)%2?C(0xff7a1a):C(0xffffff)},gapFace:0x6f6a64,
-    arch:{bg:'#ff7a1a',fg:'#ffffff',edge:'#1c86c4',text:'TRANSFORMER TRACK',post:0x4a4a58,stripe:0xffd21f,cap:0x1c86c4}}});
+    arch:{bg:'#ff7a1a',fg:'#ffffff',edge:'#1c86c4',text:'SHAPE SHIFTER',post:0x4a4a58,stripe:0xffd21f,cap:0x1c86c4}}});
 Object.assign(FEAT,{transformer:{kick:[[.42,2.6],[.78,2.8],[.88,3]]}});
 // ================= The Drop: one run down three levels of a city =================
 // Start on the skyscraper roofs (hop between towers), take the big drop onto the multi-storey car park, wind
@@ -5176,7 +5176,7 @@ XTRA.avalanche=L=>{const sm=new THREE.MeshLambertMaterial({color:0xcfe0f4}),sg=S
         k.snowball=0;k.buries=(k.buries||0)+1;if(k.human)cams[k.pi].shake=.3;break;}}});
   wrapUpd(()=>{for(const k of G.karts){const v=k.v;if(!v)continue;const s=k.snowball||0;if(s>.05||v.snowball){const m=attach(k,'snowball',sg,sm,[0,0,0]);m.visible=s>.05;
     m.scale.setScalar(Math.max(.01,1+s*1.3));m.position.set(0,.6+s*1.3,4.5+s*1.6);m.rotation.x+=Math.abs(k.speed)*.004;}}});};
-// 3. Transformer Track: split gates. One half is the wrong form for the next section (boat on the road, sled on
+// 3. Shape Shifter: split gates. One half is the wrong form for the next section (boat on the road, sled on
 // the water). Whoever goes through the good half first makes that half the bad one for the karts behind.
 XTRA.transformer=L=>{
   const gates=[.16,.42].map(f=>({i:wrapI(Math.floor(f*N)),bad:R()<.5?-1:1,meshes:{}}));
