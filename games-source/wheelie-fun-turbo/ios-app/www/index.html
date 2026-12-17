@@ -895,17 +895,14 @@ characters before browsing freely. */
 <div class="screen shade" id="lb" hidden>
   <div class="card" style="max-width:560px">
     <h2>LEADERBOARDS</h2>
-    <p style="color:var(--muted);font-size:13px;margin:0">Solo play only &middot; best lap per track, and total cup points across every cup you've won.</p>
+    <p style="color:var(--muted);font-size:13px;margin:0">Total cup points across every cup you've won (solo play).</p>
     <div class="wfoField" style="margin:14px 0 4px;max-width:240px">
       <label>YOUR LEADERBOARD NAME</label>
       <input class="wfoInput" id="lbNameIn" maxlength="16" placeholder="Your Name">
       <button type="button" class="btn alt" data-act="lbNameSave" style="margin-top:4px;padding:8px 16px;font-size:13px;align-self:flex-start">Update Name</button>
     </div>
-    <div class="lbTabs">
-      <button type="button" class="chipBtn" data-lb="laptime">⏱ Time Trial</button>
-      <button type="button" class="chipBtn on" data-lb="cup">🏆 Cup Points</button>
-    </div>
-    <div class="lbTrackRow"><select id="lbTrackSel"></select></div>
+    <!-- cup points is the only board (the Time Trial board was retired with the Time Trials button) -->
+    <div class="lbTrackRow" hidden><select id="lbTrackSel"></select></div>
     <div id="lbList" class="lbList"><p style="color:var(--muted);text-align:center">Loading…</p></div>
     <div class="btns" style="margin-top:14px"><button class="btn ghost" data-act="back">Back</button></div>
   </div>
