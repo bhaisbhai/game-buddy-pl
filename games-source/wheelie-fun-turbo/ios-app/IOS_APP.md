@@ -169,3 +169,9 @@ Sign-in required: **No**. Contact details: your name, phone and **ganda-games@go
 - [ ] Pricing and Availability: untick "Make this app available on Apple Silicon Macs" and Apple Vision Pro (touch controls, not tested there).
 - [ ] Age rating questionnaire: Cartoon or Fantasy Violence **Infrequent/Mild**; User-Generated Content **Yes** (public nicknames); Messaging/Chat **No**; Advertising **No**; everything else **None/No**.
 - [ ] App Privacy: User ID + Gameplay Content (App Functionality) and Product Interaction (Analytics), all **not linked**, **no tracking**.
+
+## Updating the iPhone app (one step)
+
+Double-click **`update.command`** in this folder, or run `./update.command` in Terminal. It pulls the newest game while keeping your own Xcode settings, copies the game into the Xcode project, and sets a fresh build number. Then in Xcode choose **Any iOS Device (arm64) → Product → Archive**.
+
+If macOS says it can't open the file the first time: right-click it, choose **Open**, then **Open** again.
