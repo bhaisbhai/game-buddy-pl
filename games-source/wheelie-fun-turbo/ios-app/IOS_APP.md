@@ -132,3 +132,12 @@ The iPhone app carries its own copy of the game, so website updates **don't** re
 - Online multiplayer names and race positions are only relayed live between players and not stored, so they don't count as collected.
 
 **Export compliance:** the app already declares no non-exempt encryption (`ITSAppUsesNonExemptEncryption` = NO), so no questions.
+
+## Product page header and search results art
+
+In `appstore-promo/`, both PNG with no transparency, as Apple requires. Blaze sits inside Apple's art safe area.
+
+- `header_3840x1646.png`: product page header, 21:9. Safe area 1646×661 at x 1097, y 493.
+- `search_3840x2560.png`: search results, 3:2. Safe area 2168×1030 at x 836, y 765.
+
+These show on iOS 27 and later. Without them Apple falls back to screenshots.
