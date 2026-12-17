@@ -7381,7 +7381,7 @@ function resV2(){const R=$('#results'),card=R&&R.querySelector('.card');if(!card
 // sent from a downloaded copy (file://), from localhost, from automated browsers, or with ?notrack in the URL.
 // where this copy is running: the Android app (launched with ?src=app, or opened from the app), an installed
 // home-screen app, CrazyGames, itch, our own site, or somewhere else
-function trkPlat(){try{const S=window.sessionStorage;
+function trkPlat(){try{if(window.__wfPlat)return window.__wfPlat;const S=window.sessionStorage;
   if(/[?&]src=app\b/.test(location.search)||/^android-app:\/\/uk\.co\.gamebuddy\./.test(document.referrer||'')){try{S.setItem('wf.plat','app');}catch(e){}return 'app';}
   try{const v=S.getItem('wf.plat');if(v)return v;}catch(e){}
   if(window.WFSave&&window.WFSave.onCrazyGames)return 'cg';

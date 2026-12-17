@@ -1,0 +1,93 @@
+# Wheelie Fun: iPhone app (App Store)
+
+The iPhone app is a **Capacitor** app: the whole game is bundled inside it, so it plays offline. Online play, leaderboards and stats still use the live site when there's signal. It's landscape-only and iPhone-only, with no status bar, a home bar that fades out, and edge swipes that need a second swipe so steering doesn't throw you out of the game.
+
+- **Bundle ID:** `uk.co.gamebuddy.wheeliefunturbo` (same as Android)
+- **Version / build:** 1.0 / 1
+- **Minimum iOS:** 14
+- **App Store screenshots** (iPhone 6.9", 2868×1320 landscape): `appstore-screenshots/`
+
+---
+
+## One-time setup on your Mac (about 30 minutes, mostly downloads)
+
+1. **Install Xcode** from the Mac App Store, about 10 GB. Open it once, accept the licence, and let it install the iOS components.
+2. **Install Node.js** (the "LTS" button) from https://nodejs.org.
+3. **Get the code:** open **Terminal** and run:
+   ```bash
+   cd ~/Documents
+   git clone https://github.com/bhaisbhai/game-buddy-pl.git
+   cd game-buddy-pl/games-source/wheelie-fun-turbo/ios-app
+   npm install
+   npx cap sync ios
+   npx cap open ios
+   ```
+   Xcode opens the project. The first time, it downloads the Capacitor package, which takes a minute; wait for the progress bar at the top to finish.
+
+## Run it on your iPhone (free, no developer account needed yet)
+
+1. In Xcode's left sidebar, click **App** (the blue icon at the top), then the **App** target, then the **Signing & Capabilities** tab.
+2. Tick **Automatically manage signing**, then under **Team** choose **Add an Account…** and sign in with your Apple ID. Pick your name as the team.
+3. Plug your iPhone in with a cable. On the phone, tap **Trust**. If asked, turn on **Settings → Privacy & Security → Developer Mode** and restart the phone.
+4. At the top of Xcode, choose your iPhone as the device, then press **▶ Run**.
+5. The first time, the phone says "Untrusted Developer". Go to **Settings → General → VPN & Device Management**, tap your Apple ID, then **Trust**. Run again.
+
+**Check:** the game opens full-screen and sideways, steering and items work, and it plays in Airplane Mode.
+
+## Put it on the App Store
+
+1. **Join the Apple Developer Program** at https://developer.apple.com/programs/ (£79 a year). Verification takes up to a couple of days.
+2. In Xcode's **Signing & Capabilities**, switch **Team** to your paid developer team.
+3. **App Store Connect** (https://appstoreconnect.apple.com): go to **Apps → + → New App**:
+   - Platform: iOS
+   - Name: Wheelie Fun
+   - Primary language: English (UK)
+   - Bundle ID: `uk.co.gamebuddy.wheeliefunturbo` (it appears once Xcode has signed with your team)
+   - SKU: `wheeliefun`
+4. **Upload a build:** in Xcode, set the device to **Any iOS Device (arm64)**, then **Product → Archive**. When the Organizer opens, choose **Distribute App → App Store Connect → Upload**.
+5. **TestFlight** (optional but recommended): the build appears in App Store Connect after about 10–30 minutes. Add yourself and friends as testers and install with the TestFlight app.
+6. **Fill in the listing**, then click **Submit for Review**. Apple usually reviews in **1–3 days**.
+
+### Listing answers
+
+| Field | Answer |
+|---|---|
+| Subtitle (30 chars) | Bouncy kart racing chaos |
+| Category | Games → Racing (secondary: Casual) |
+| Description | use the full description in `../play-store/PLAY_STORE.md` |
+| Keywords (100 chars) | kart,racing,race,cars,arcade,party,multiplayer,jet ski,glider,drift,family,fun |
+| Screenshots | the 7 files in `appstore-screenshots/` (6.9" iPhone display) |
+| Support URL | `https://www.game-buddy.co.uk/wheelie-fun/` |
+| Privacy policy URL | `https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/privacy.html` |
+| Price | Free |
+| Age rating | Infrequent/Mild Cartoon or Fantasy Violence: **Yes**. Everything else: None/No. It includes online play with friends (room codes) but no chat. Expect **4+** or **9+**. |
+| Copyright | 2026 your name |
+
+### App Privacy (the "nutrition label")
+
+- **Data collection:** Yes.
+- **Usage Data → Product Interaction:** used for **Analytics**, **not linked** to the user, **not used for tracking**. These are anonymous counts of races played, tracks and so on.
+- **User Content → Other User Content:** **App Functionality**, **not linked**, **not tracking**. This is the leaderboard nickname, and only if the player submits one.
+- Nothing else is collected: no identifiers, location, contacts or advertising ID.
+
+### Review notes (paste into "Notes" for the reviewer)
+
+> Wheelie Fun is a 3D kart racing game. No account or login is needed: tap START to race. Steer with the on-screen arrows; tap the item box to use specials. The game is fully bundled and plays offline; online multiplayer (room codes, no chat) and leaderboards are optional.
+
+## Updating the iPhone app
+
+The iPhone app carries its own copy of the game, so website updates **don't** reach it automatically. To ship a new version:
+
+1. **On the build side:** run the usual build scripts, then `python3 build_ios.py`. This copies the latest game into `ios-app/www`. Commit and push.
+2. **On the Mac:**
+   ```bash
+   cd ~/Documents/game-buddy-pl && git pull
+   cd games-source/wheelie-fun-turbo/ios-app && npx cap sync ios && npx cap open ios
+   ```
+3. **In Xcode:** bump **Build** (e.g. 2, 3…) under the App target's **General** tab, and **Version** when it's a bigger release. Then **Product → Archive → Distribute → Upload**, and submit the new build in App Store Connect.
+
+## Troubleshooting
+
+- **"No such module 'Capacitor'" or the build fails on the first open:** wait for the package download to finish, then **File → Packages → Reset Package Caches** and build again.
+- **Signing errors:** check that **Team** is set and the bundle ID is exactly `uk.co.gamebuddy.wheeliefunturbo`.
+- **Debugging the game on the phone:** on the Mac, open Safari, then **Develop → [your iPhone] → Wheelie Fun**, to see the game's console. In Safari settings, turn on **Advanced → Show features for web developers** first.

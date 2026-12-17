@@ -1,0 +1,12 @@
+{
+  "appId": "uk.co.gamebuddy.wheeliefunturbo",
+  "appName": "Wheelie Fun",
+  "webDir": "www",
+  "backgroundColor": "#1a0f2b",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#1a0f2b",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false
+  }
+}
