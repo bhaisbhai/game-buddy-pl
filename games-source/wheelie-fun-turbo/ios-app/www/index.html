@@ -214,7 +214,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--night);color:var
 .view.small .finRib{font-size:clamp(14px,2.4vw,40px);top:40%}
 @keyframes finRib{0%{transform:translateX(-105%)}12%{transform:translateX(0)}72%{transform:translateX(0) scale(1);opacity:1}100%{transform:translate(.4em,-6.8em) scale(.18);opacity:0}}
 @keyframes finShine{from{background-position:120% 0}to{background-position:-60% 0}}
-.lap.final small{color:#ffd23f}.lap.final small::after{content:' · FINAL'}
+.lap.final small{color:#ffd23f}
 .lap.final .lv{color:#ffd23f;display:inline-block;transform-origin:left center;text-shadow:0 0 12px rgba(255,190,50,.45);animation:finPulse .5s 3s ease-out 1}
 .lap.final::before{content:'';position:absolute;left:-6px;top:2px;bottom:2px;width:4px;border-radius:2px;background:repeating-linear-gradient(#fff 0 4px,#141018 4px 8px)}
 .lap{position:relative}
@@ -7914,7 +7914,10 @@ for(const[id,k]of[['tL','l'],['tR','r'],['tD','drift'],['tI','item'],['tB','brak
       sp.innerHTML=html;if(fresh){sp.classList.remove('pop');void sp.offsetWidth;sp.classList.add('pop');}});}
   // the first race's driving tip lives on the buttons themselves on a phone: they pulse while it would show
   const tip=document.getElementById('ctrlTip');
-  requestAnimationFrame(function teachTick(){requestAnimationFrame(teachTick);const on=!!(touch.on&&tip&&!tip.hidden&&!tip.classList.contains('out'));document.getElementById('touch').classList.toggle('teach',on);});
+  requestAnimationFrame(function teachTick(){requestAnimationFrame(teachTick);const on=!!(touch.on&&tip&&!tip.hidden&&!tip.classList.contains('out'));document.getElementById('touch').classList.toggle('teach',on);
+    // and the item lesson: a finger taps the item button while the (keyboard) item tip would be up
+    const st=document.getElementById('specTip'),sb=document.getElementById('tbSpec');
+    document.getElementById('touch').classList.toggle('teachSpec',!!(touch.on&&st&&!st.hidden&&!st.classList.contains('out')&&sb&&!sb.hidden));});
 }
 document.getElementById('pauseBtn').addEventListener('pointerdown',e=>pauseTap(e));
 // tapping the HYPE meter once it's full fires Signature Hype on mobile, where there's no button
@@ -14333,7 +14336,11 @@ function frame(now){requestAnimationFrame(frame);phoneTick();let dt=Math.min(.05
   // the pause button itself isn't touch-only -- mouse/gamepad players need a visible way to
   // pause too, not just an undiscoverable Escape/P key or gamepad Start button.
   {const wantPause=G.humans.length===1&&(G.state==='race'||G.state==='countdown');
-    if(pauseBtnOn!==wantPause){pauseBtnOn=wantPause;$('#pauseBtn').classList.toggle('on',wantPause);}}
+    if(pauseBtnOn!==wantPause){pauseBtnOn=wantPause;$('#pauseBtn').classList.toggle('on',wantPause);}
+    // keep the pause button just right of the lap counter, however wide its label gets (never overlapping it)
+    if(wantPause&&!(G._pbT>0)){G._pbT=.25;const lp=document.querySelector('.view .tl .lap');
+      if(lp){const r=lp.getBoundingClientRect();if(r.width)$('#pauseBtn').style.left=Math.round(Math.max(r.right+14,70))+'px';}}
+    if(G._pbT>0)G._pbT-=1/60;}
   // CrazyGames gameplay signal: fires once per edge, covering every way in/out of actual driving
   // (race start, pause/resume, quit, results, battle/death modes) without patching each call site.
   if(window.WFSave.sdkReady){const nowPlaying=G.state==='race';
@@ -14788,6 +14795,24 @@ window.__tiki={ev:s=>eval(s),WF_API_BRIDGE,get WFV2(){return window.WFV2;},CUPS,
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 canvas{touch-action:none}
+/* Pause menu: everything visible on short landscape screens (phones) */
+@media (orientation:landscape) and (max-height:540px){
+  #pause .card{padding:14px 18px!important;max-width:560px!important;width:min(560px,calc(100vw - 32px))}
+  #pause h2{font-size:28px;margin:0 0 10px}
+  #pause .btns{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+  #pause .btns .btn{margin:0;padding-top:12px;padding-bottom:12px;font-size:15px;min-width:0}
+  #pause .btns .btn[data-act=resume]{grid-column:1 / -1}
+}
+/* Phone first-race lesson, no words: a thumb taps each steer button, then the item button */
+.touch.teach .tBtn::before{content:'👆';position:absolute;left:50%;top:58%;font-size:calc(var(--tb,110px) * .44);line-height:1;pointer-events:none;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));animation:wfThumb 1s ease-in-out infinite;z-index:2}
+.touch.teach .tBtn.r::before{animation-delay:.5s}
+.touch.teachSpec .tSpec::before{content:'👉';position:absolute;right:100%;top:50%;margin-right:6px;font-size:calc(var(--ts,64px) * .8);line-height:1;pointer-events:none;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));animation:wfPoint .8s ease-in-out infinite;z-index:2}
+.touch.teachSpec .tSpec{box-shadow:0 0 0 6px rgba(255,210,63,.55),0 0 28px rgba(255,210,63,.8)}
+@keyframes wfThumb{0%,100%{transform:translate(-50%,22%)}50%{transform:translate(-50%,-6%) scale(.9)}}
+@keyframes wfPoint{0%,100%{transform:translate(-14px,-50%)}50%{transform:translate(0,-50%) scale(.92)}}
+@media (prefers-reduced-motion:reduce){.touch.teach .tBtn::before,.touch.teachSpec .tSpec::before{animation:none;transform:translate(-50%,0)}.touch.teachSpec .tSpec::before{transform:translateY(-50%)}}
 </style>
 
 </body>
