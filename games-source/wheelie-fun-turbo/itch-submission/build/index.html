@@ -12085,7 +12085,7 @@ function lobbyBuild(){if(LOBBY.built)return;const t=document.getElementById('tit
   t.insertAdjacentHTML('beforeend',`<div class="lbWrap" id="lobby">
     <div class="lbLogo">WHEELIE<span>FUN</span></div>
     <div class="lbKartZone" id="lbKartZone"></div>
-    <div class="lbName"><button class="lbArr" id="lbPrev" aria-label="Previous racer">◀</button><span id="lbNm"></span><button class="lbArr" id="lbNext" aria-label="Next racer">▶</button></div>
+    <div class="lbName" id="lbNameRow"><button class="lbArr" id="lbPrev" aria-label="Previous racer"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="lbNm"></span><button class="lbArr" id="lbNext" aria-label="Next racer"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="lbRight">
       <button class="btn lbGo" data-act="p1">RACE</button>
       <div class="lbNext" id="lbNextCard"></div>
@@ -12112,15 +12112,22 @@ function lobbyRefresh(){if(!LOBBY.built)return;const me=lobbyMe();const nm=docum
 function lobbyCam(dt){const want=lobbyWanted();document.body.classList.toggle('wfLobby',want);if(!want||G.state!=='title')return false;
   lobbyBuild();const now=performance.now();if(now-LOBBY.lastT>400)lobbyRefresh();LOBBY.lastT=now;
   const me=lobbyMe();
-  if(!preview||previewIdx!==-2||LOBBY.ci!==me){if(preview)podium.remove(preview.root);const ch=CHARS[me];let pch=ch;try{pch=cosmCh(ch);}catch(e){}
-    preview=makeKart(pch);if(window.WFV2){try{WFV2.applyGarageVisuals(preview,WFV2.getPartsForKart(true,0,0));}catch(e){}}try{cosmWheels(preview,pch);}catch(e){}
-    preview.root.position.y=1.9;preview.root.rotation.y=-.9;podium.add(preview.root);previewIdx=-2;LOBBY.ci=me;}
+  if(!preview||previewIdx!==-2||LOBBY.ci!==me){if(preview)podium.remove(preview.root);
+    // each racer's kart is built once and kept: rebuilding on every swap leaked GPU memory until iOS killed the app
+    let ck='';try{ck=JSON.stringify(cosmLoad());}catch(e){}LOBBY.cache=LOBBY.cache||{};let hit=LOBBY.cache[me];
+    if(!hit||hit.ck!==ck){const ch=CHARS[me];let pch=ch;try{pch=cosmCh(ch);}catch(e){}const kv=makeKart(pch);if(window.WFV2){try{WFV2.applyGarageVisuals(kv,WFV2.getPartsForKart(true,0,0));}catch(e){}}try{cosmWheels(kv,pch);}catch(e){}
+      kv.root.position.y=1.9;kv.root.rotation.y=-.9;hit=LOBBY.cache[me]={kv,ck};}
+    preview=hit.kv;podium.add(preview.root);previewIdx=-2;LOBBY.ci=me;}
   podium.visible=true;LOBBY.spin=Math.max(0,(LOBBY.spin||0)-dt);preview.root.rotation.y+=dt*(.55+LOBBY.spin*5);
   // frame the podium on the left third: aim the camera to the kart's right
   const p=podium.position,c=cams[0].c,a=-.55,d=19;const px=p.x+Math.sin(a)*d,pz=p.z+Math.cos(a)*d;
   c.fov=40;c.updateProjectionMatrix();c.position.set(px,p.y+6.2,pz);
   const fx=p.x-px,fz=p.z-pz,fl=Math.hypot(fx,fz)||1,rx=-fz/fl,rz=fx/fl;const asp=innerWidth/innerHeight,off=d*Math.tan(20*Math.PI/180)*asp*.5;
-  c.lookAt(p.x+rx*off,p.y+3.4,p.z+rz*off);return true;}
+  c.lookAt(p.x+rx*off,p.y+3.4,p.z+rz*off);
+  // keep the name + arrows centred under the kart wherever it lands on screen (notches shift the page, not the 3D view)
+  c.updateMatrixWorld();const v=new THREE.Vector3(p.x,p.y+2,p.z).project(c),row=document.getElementById('lbNameRow');
+  if(row&&isFinite(v.x)){const x=Math.round((v.x+1)/2*innerWidth);if(row._x!==x){row._x=x;row.style.left=x+'px';}}
+  return true;}
 function setPreview(ci){if(ci===previewIdx)return;if(preview)podium.remove(preview.root);preview=makeKart(CHARS[ci]);if(window.WFV2)WFV2.applyGarageVisuals(preview,WFV2.getPartsForKart(true,0,0));preview.root.position.y=1.9;podium.add(preview.root);previewIdx=ci;}
 function refreshPreviewGarage(){previewIdx=-1;if(G.state==='select')updateWho();}
 function updateCameras(dt){
@@ -14762,8 +14769,10 @@ body.wfLobby .lbWrap>*{pointer-events:auto}
 .lbLogo{position:absolute;left:calc(18px + env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));font-family:var(--display);font-size:24px;line-height:1;color:#ffb22e;text-shadow:0 3px 0 #c2650b}
 .lbLogo span{color:#26d3d0;text-shadow:0 3px 0 #0f7f7d;margin-left:7px}
 .lbKartZone{position:absolute;left:0;top:20%;width:50%;bottom:26%;touch-action:none}
-.lbName{position:absolute;left:calc(7% + env(safe-area-inset-left,0px));width:min(36%,300px);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--display);font-size:21px;color:var(--cream);text-shadow:0 2px 0 #1a0f2b;text-transform:uppercase}
-.lbArr{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,244,223,.35);background:rgba(26,15,43,.82);color:var(--cream);font-size:16px;display:grid;place-items:center;padding:0;cursor:pointer}
+.lbName{position:absolute;left:25%;transform:translateX(-50%);width:min(36%,300px);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--display);font-size:21px;color:var(--cream);text-shadow:0 2px 0 #1a0f2b;text-transform:uppercase}
+.lbArr{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,244,223,.35);background:rgba(26,15,43,.82);color:var(--cream);display:flex;align-items:center;justify-content:center;padding:0;margin:0;line-height:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.lbArr svg{display:block}
+#lbNm{flex:1;text-align:center;line-height:1;padding-top:2px}
 .lbRight{position:absolute;right:calc(18px + env(safe-area-inset-right,0px));top:calc(64px + env(safe-area-inset-top,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(46%,420px);display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,2.4vh,12px)}
 body.wfLobby #title .lbGo{margin:0;width:100%;height:clamp(58px,21vh,96px);padding:0;font-size:clamp(28px,9vh,44px);letter-spacing:.06em}
 .lbNext{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.09);border-radius:14px;padding:7px 12px;font-family:var(--display);font-size:14px;color:var(--cream);min-width:0}
@@ -14779,6 +14788,14 @@ body.wfLobby #title .lbMode{margin:0;padding:0;background:none;border:0;box-shad
 .lbMode:active .lbTile{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
 .lbTile svg{width:40%;height:62%;fill:none;stroke:#1a0f2b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .lbLab{font-family:var(--display);font-size:10.5px;line-height:1.1;color:var(--cream);white-space:nowrap;text-shadow:0 1px 0 #1a0f2b}
+/* lobby: the coins / My Kart chip sits beside the logo, clear of the icons and RACE */
+body.wfLobby #title #walletChip{position:fixed!important;left:calc(196px + env(safe-area-inset-left,0px))!important;right:auto!important;top:calc(10px + env(safe-area-inset-top,0px))!important;bottom:auto!important;transform:none!important;
+  flex-direction:row!important;align-items:center;gap:8px;background:rgba(26,15,43,.82)!important;border:2px solid rgba(255,178,46,.55)!important;border-radius:999px!important;padding:4px 6px 4px 10px!important;font-size:15px!important;box-shadow:none}
+body.wfLobby #title #walletChip[hidden]{display:none!important}
+body.wfLobby #title #walletChip .wcCircle{display:none!important}
+body.wfLobby #title #walletChip .wcRow{font-size:15px!important;gap:6px}
+body.wfLobby #title #walletChip .wcRow .ceCoin{width:16px!important;height:16px!important}
+body.wfLobby #title #walletChip .wcKart{display:inline-flex!important;font-size:11px;padding:4px 8px}
 </style>
 
 </body>
