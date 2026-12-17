@@ -13480,7 +13480,7 @@ function garNav(dx,dy){
   return false;}
 function moveFocus(dx,dy){if(G.state==='select'&&garNav(dx,dy))return;const f=focusables();if(!f.length)return;if(G.state==='select'||G.state==='tracks'||G.state==='arenas'){const cols=G.state==='tracks'?(innerWidth<=980?2:4):G.state!=='select'?(innerWidth<=900?2:4):(innerWidth<=720?3:5);let i=G.focus+dx+dy*cols;G.focus=clamp(i,0,f.length-1);}else{G.focus=(G.focus+(dx||dy)+f.length)%f.length;}SFX.menu&&AU.ctx&&SFX.menu();refreshFocus();}
 function activate(){if(G.state==='select'&&G.garFocus!=null&&garAvail()){const sl=$('#garageBar').querySelectorAll('.gSlot')[G.garFocus];const b=sl&&sl.querySelector('[data-gdir="1"]');if(b)b.click();updateWho();markGarage();return;}const f=focusables()[G.focus];if(f)f.click();}
-function back(){if(G.state==='select'&&G.garFocus!=null){G.garFocus=null;refreshFocus();return;}if(G.state==='party'){G.bind=null;G.state=G.battleNext?'bmode':G.deathNext?'dmode':'title';show(G.state);}else if(G.state==='bmode'||G.state==='dmode'){G.state='title';show('title');}else if(G.state==='arenas'){goSelect(G.mode);}else if(G.state==='how'){G.state='title';show('title');}else if(G.state==='select'){if(G.selP>0){G.selP--;buildGrid();}else if(G.bind){goParty(G.battleNext);}else{G.state='title';show('title');}}else if(G.state==='tracks'){goSelect(G.mode);}else if(G.state==='pauseHow'){G.state='paused';show('pause');}else if(G.state==='paused')resume();}
+function back(){if(G.state==='select'&&G.garFocus!=null){G.garFocus=null;refreshFocus();return;}if(G.state==='party'){G.bind=null;G.state=G.battleNext?'bmode':G.deathNext?'dmode':'title';show(G.state);}else if(G.state==='bmode'||G.state==='dmode'){G.state='title';show('title');}else if(G.state==='arenas'){goSelect(G.mode);}else if(G.state==='how'){G.state='title';show('title');}else if(G.state==='select'){if(G.selP>0){G.selP--;buildGrid();}else if(G.bind){goParty(G.battleNext);}else{G.state='title';show('title');}}else if(G.state==='tracks'){if(G.fromTrophies){G.fromTrophies=false;G.state='title';show('title');}else goSelect(G.mode);}else if(G.state==='pauseHow'){G.state='paused';show('pause');}else if(G.state==='paused')resume();}
 const BLOCK=['race','countdown','loading'];
 function menuKey(code){if(BLOCK.includes(G.state))return;
   if(['ArrowUp','KeyW'].includes(code))moveFocus(0,-1);else if(['ArrowDown','KeyS'].includes(code))moveFocus(0,1);else if(['ArrowLeft','KeyA'].includes(code))moveFocus(-1,0);else if(['ArrowRight','KeyD'].includes(code))moveFocus(1,0);
@@ -13524,7 +13524,7 @@ function updateWho(){const c=CHARS[G.focus];if(!c)return;setPreview(G.focus);
 // touch taps a racer to preview it (see updateWho); this actually locks it in and advances, same as a desktop click always did
 function commitPick(i){if(charLocked(i))return;G.sel[G.selP]=i;if(G.mode===1)store.set('wheeliefun.lastRacer',String(i));SFX.box();if(G.selP+1<G.mode){G.selP++;buildGrid();}else{G.humans=G.sel.slice(0,G.mode);if(G.battleNext)goArenas();else goTracks();}}
 function confirmSelect(){const tk=new Set(G.sel.slice(0,G.selP));if(tk.has(G.focus))return;commitPick(G.focus);}
-function goSelect(mode){G.mode=mode;G.selP=0;G.state='select';show('select');buildGrid();}
+function goSelect(mode){G.fromTrophies=false;G.mode=mode;G.selP=0;G.state='select';show('select');buildGrid();}
 // ---- multiplayer lobby: controllers press X, keyboards press Enter / Right Shift, phones scan the QR code ----
 function goParty(battle){G.battleNext=battle;G.bind=[];G.state='party';show('party');for(const ph of PHONES.values())if(ph.on)partyJoin({kind:'pad',id:ph.id,label:'Phone: '+ph.name});padPrev.length=0;partyRefresh();}
 function partyJoin(b){if(G.state!=='party'||!G.bind||G.bind.length>=4||G.bind.some(x=>x.id===b.id))return;G.bind.push(b);G.joinT=performance.now();if(AU.ctx)SFX.box();partyRefresh();if(b.id.startsWith('ph'))phoneSync(b.id);}
@@ -13603,7 +13603,7 @@ function quickStart(){G.onlineGrid=null;G.battleNext=false;G.deathNext=false;G.t
   if(run){G.cup=newCup(run.ci);G.cup.order=run.order;G.cup.race=run.race;G.cup.pts=run.pts||{};}else G.cup=newCup(frontierCup());
   startLevel(G.cup.order[G.cup.race]);}
 // Trophies icon: straight to the Cups screen, where every cup shows the trophy you've won
-function trophyRoom(){G.onlineGrid=null;G.battleNext=false;G.deathNext=false;G.timeTrial=false;G.tracksPick=false;G.bind=null;G.mode=1;goTracks();}
+function trophyRoom(){G.fromTrophies=true;G.onlineGrid=null;G.battleNext=false;G.deathNext=false;G.timeTrial=false;G.tracksPick=false;G.bind=null;G.mode=1;goTracks();}
 function pickerStart(){G.onlineGrid=null;G.battleNext=false;G.deathNext=false;G.timeTrial=false;G.bind=null;G.tracksPick=true;goSelect(1);}
 function trackCupIndex(id){return CUPS.findIndex(c=>c.ids.includes(id));}
 function trackLocked(L){if(L.random)return false;const ci=trackCupIndex(L.id);return ci>=0&&cupLocked(ci);}
