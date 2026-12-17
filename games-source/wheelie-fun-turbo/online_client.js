@@ -1270,7 +1270,9 @@ thumbs steer -- park the emotes in a slim column on the right edge instead. */
     const saveIdentity = () => {
       const nmEl = root.querySelector('#wfoNameIn');
       if (nmEl) {
-        S.playerName = nmEl.value.trim() || 'Racer';
+        const typed = nmEl.value.trim();
+        S.playerName = (typed && (!window.wfNameOk || window.wfNameOk(typed))) ? typed : (S.playerName || 'Racer');
+        if (nmEl.value.trim() !== S.playerName) nmEl.value = S.playerName;
         try { window.WFSave.storage.setItem('wheeliefun.onlineName', S.playerName); } catch (e) {}
       }
       const wsEl = root.querySelector('#wfoWsIn');
@@ -1616,7 +1618,7 @@ thumbs steer -- park the emotes in a slim column on the right edge instead. */
         const s2 = document.createElement('script');
         s2.src = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
         s2.onload = () => resolve(window.Peer);
-        s2.onerror = () => reject(new Error('Could not load PeerJS from CDN.'));
+        s2.onerror = () => reject(new Error("You're offline. Connect to the internet to play online."));
         document.head.appendChild(s2);
       };
       document.head.appendChild(s);
@@ -1729,6 +1731,7 @@ thumbs steer -- park the emotes in a slim column on the right edge instead. */
     }
 
     if (msg.t === 'room_state') {
+      if (window.wfSafeName && Array.isArray(msg.players)) for (const p of msg.players) p.name = window.wfSafeName(p.name);
       S.room = msg;
       if (msg.cc) S.cc = normCC(msg.cc, S.cc);
       // If host migrated to us mid-race, immediately promote synced AI bots to local host AI!

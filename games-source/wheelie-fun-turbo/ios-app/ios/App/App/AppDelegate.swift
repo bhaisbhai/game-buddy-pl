@@ -77,6 +77,8 @@ class GameViewController: CAPBridgeViewController {
         wv.scrollView.pinchGestureRecognizer?.isEnabled = false
         wv.scrollView.minimumZoomScale = 1
         wv.scrollView.maximumZoomScale = 1
-        if #available(iOS 16.4, *) { wv.isInspectable = true } // lets you debug the game from Safari on the Mac
+        #if DEBUG
+        if #available(iOS 16.4, *) { wv.isInspectable = true } // debug builds only: inspect the game from Safari on the Mac
+        #endif
     }
 }

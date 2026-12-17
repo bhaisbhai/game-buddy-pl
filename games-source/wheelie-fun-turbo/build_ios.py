@@ -16,8 +16,15 @@ ICONS = ROOT.parent.parent / "games" / "wheelie-fun-turbo" / "icons"
 html = SRC.read_text(encoding="utf-8")
 marker = "<head>"
 assert html.count(marker) >= 1, "no <head> in wheelie-fun.html"
+# the app never downloads code: the online-play (PeerJS) and QR libraries ship inside it, and the game uses
+# them because it checks for window.Peer / window.qrcode before fetching from a CDN
+VENDOR = ROOT / "vendor"
+libs = "".join("<script>" + (VENDOR / f).read_text(encoding="utf-8") + "</script>\n" for f in ("peerjs-1.5.4.min.js", "qrcode.min.js"))
 inject = "<head>\n<script>window.__wfPlat='ios';window.__wfTrackForce=true;</script>"
 html = html.replace(marker, inject, 1)
+charset = '<meta charset="utf-8">'
+assert html.count(charset) >= 1, "no charset meta in wheelie-fun.html"
+html = html.replace(charset, charset + "\n" + libs, 1)  # after the charset tag, so emoji are still read as UTF-8
 WWW.mkdir(parents=True, exist_ok=True)
 (WWW / "index.html").write_text(html, encoding="utf-8")
 (WWW / "icons").mkdir(exist_ok=True)

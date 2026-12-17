@@ -67,7 +67,7 @@ Google requires **personal** developer accounts created after 13 November 2023 t
 **Full description:**
 > Race, bash and wheelie your way to the trophy!
 >
-> 🏁 14 cups and 54 tracks – sunny beaches, Himalayan ice, the moon, haunted temples, skyscraper rooftops and even a bathroom.
+> 🏁 14 cups and 53 tracks – sunny beaches, Himalayan ice, the moon, haunted temples, skyscraper rooftops and even a bathroom.
 > 🌊 Your kart transforms – jet skis on the rapids, sleds down the mountain, gliders off the top of giant towers.
 > 🤯 Crazy tracks – barrel-roll round glass tubes, shrink tiny or turn giant, race the last lap backwards, and knock rivals off a crumbling cliff.
 > 🐝 Bonkers items – bees, chillies, goo, bouncy balls, duck floods, teleports and more.

@@ -99,9 +99,9 @@ The iPhone app carries its own copy of the game, so website updates **don't** re
 | Name (30 max) | Wheelie Fun |
 | Subtitle (30 max) | Bash, boost & wheelie to win |
 | Category | Games → Racing (secondary: Games → Arcade) |
-| Promotional text (170 max) | Race 54 crazy tracks: jet skis, gliders, giant tubes and a crumbling cliff. Race friends online, pop balloons in Battle, then deck out your kart. |
+| Promotional text (170 max) | Race 53 crazy tracks: jet skis, gliders, giant tubes and a crumbling cliff. Race friends online, pop balloons in Battle, then deck out your kart. |
 | Keywords (100 max, no spaces after commas) | kart,racing,race,cars,arcade,multiplayer,party,battle,drift,karting,driving,family,go kart,offline |
-| Support URL | https://www.game-buddy.co.uk/wheelie-fun/ |
+| Support URL | https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/support.html |
 | Privacy policy URL | https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/privacy.html |
 | Copyright | 2026 Rajiv Arjan |
 | Screenshots (6.9" iPhone) | `appstore-screenshots/` (8 landscape shots each: `iphone-6.9/` 2868×1320, `iphone-6.3/` 2622×1206, `ipad-13/` 2752×2064) |
@@ -110,7 +110,7 @@ The iPhone app carries its own copy of the game, so website updates **don't** re
 
 > Race, bash and wheelie your way to the trophy!
 >
-> 🏁 14 cups and 54 tracks – sunny beaches, Himalayan ice, the moon, haunted temples, skyscraper rooftops and even a bathroom.
+> 🏁 14 cups and 53 tracks – sunny beaches, Himalayan ice, the moon, haunted temples, skyscraper rooftops and even a bathroom.
 > 🌊 Your kart transforms – jet skis on the rapids, sleds down the mountain, gliders off the top of giant towers.
 > 🤯 Crazy tracks – barrel-roll round glass tubes, shrink tiny or turn giant, race the last lap backwards, and knock rivals off a crumbling cliff.
 > 🐝 Bonkers items – bees, chillies, goo, bouncy balls, duck floods, teleports and more.
@@ -141,3 +141,31 @@ In `appstore-promo/`, both PNG with no transparency, as Apple requires. Blaze si
 - `search_3840x2560.png`: search results, 3:2. Safe area 2168×1030 at x 836, y 765.
 
 These show on iOS 27 and later. Without them Apple falls back to screenshots.
+
+## App Review Information (paste into "Notes")
+
+```
+Wheelie Fun is a kart racing game. No account or sign-in is needed, and races play fully offline.
+
+Controls: hold the ◀ ▶ buttons to steer (karts accelerate on their own) and tap the round button to fire an item.
+
+To see all content quickly: open Settings (the gear icon) and tap the Sound button 10 times. This unlocks every cup and track.
+
+Online play (Multiplayer → Create Room) connects two or more devices. A second device joins by scanning the QR code or typing the room code. Each device uses its own phone and needs an internet connection.
+
+Leaderboard nicknames are random by default ("Racer 42"). Offensive names are blocked, and players can report a name from the Leaderboards screen (it opens an email to ganda-games@googlegroups.com).
+
+The app has no ads, no in-app purchases and no tracking.
+```
+
+Sign-in required: **No**. Contact details: your name, phone and **ganda-games@googlegroups.com**.
+
+## Before you submit: checklist
+
+- [ ] Build number raised and the new build selected (the icon changed, and the review fixes are in builds after 17 Dec).
+- [ ] Support URL: `https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/support.html`.
+- [ ] Description and promotional text say **53** tracks.
+- [ ] iPhone screenshots only. The app is iPhone-only, so leave the iPad slots empty (iPad screenshots of an iPhone app can be flagged as not showing the real app).
+- [ ] Pricing and Availability: untick "Make this app available on Apple Silicon Macs" and Apple Vision Pro (touch controls, not tested there).
+- [ ] Age rating questionnaire: Cartoon or Fantasy Violence **Infrequent/Mild**; User-Generated Content **Yes** (public nicknames); Messaging/Chat **No**; Advertising **No**; everything else **None/No**.
+- [ ] App Privacy: User ID + Gameplay Content (App Functionality) and Product Interaction (Analytics), all **not linked**, **no tracking**.
