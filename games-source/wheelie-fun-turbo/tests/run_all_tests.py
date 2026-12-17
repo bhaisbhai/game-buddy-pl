@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Master Validation Suite for Wheelie Fun (Mario Kart Overhaul + 10 New Tracks + Online Cup Mode).
+Master Validation Suite for Wheelie Fun (Kart Overhaul + 10 New Tracks + Online Cup Mode).
 
 Runs 4 comprehensive test layers:
   1. JavaScriptCore (`jsc -c`) syntax verification of index.html, new_tracks.js, and online_client.js
@@ -10,7 +10,7 @@ Runs 4 comprehensive test layers:
      - Zero console/page errors on boot
      - All 44 tracks (including full 3D build + physics sim on all 10 new tracks!) & 11 Cups
      - 10-character roster, 8-kart pack, and all 10 Signature Hype abilities
-     - Mario Kart slip-angle counter-steer drift vs inward carve physics
+     - Arcade slip-angle counter-steer drift vs inward carve physics
      - Suspension spring-damper, squash-and-stretch, wheelie pitch, articulated driver rig, and tire skidmarks
      - Item trailing shield (blocking homing bees!), forward trap lobbing, backward projectile aiming, Classic/All item toggle
      - Unfenced drop-offs, Tiki Rescue Drone recovery + drop-boost, Wrong-Way alert, and un-silenced Toast Pill feed
@@ -214,7 +214,7 @@ BROWSER_TEST_JS = r"""
     hk.hyperT = 0;
   });
 
-  await test('3. Mario Kart Slip-Angle Counter-Steer Drift & Tire Skidmarks', () => {
+  await test('3. Arcade Slip-Angle Counter-Steer Drift & Tire Skidmarks', () => {
     T.startLevel(0, true);
     T.G.state = 'race';
     const kTight = T.G.karts[0], kWide = T.G.karts[1];
@@ -470,7 +470,7 @@ BROWSER_TEST_JS = r"""
     assert(V2.RIBBONS.count > 4, 'Boosting kart must emit continuous 3D GPU ribbon segments, got ' + V2.RIBBONS.count);
   });
 
-  await test('14. MK8 Frontrunning Music Mix, TV Replay Cams & Persistent Coin Vault', () => {
+  await test('14. Frontrunning Music Mix, TV Replay Cams & Persistent Coin Vault', () => {
     T.startLevel(0, true);
     T.G.state = 'race';
     const hk = T.G.humans_k[0];

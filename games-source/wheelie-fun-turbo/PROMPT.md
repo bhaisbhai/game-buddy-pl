@@ -31,7 +31,7 @@ optional Python server for online play and phone controllers. Read `README.md` f
 - Hazards use shared helpers in `original_index.html`: `crossers` (things that cross the road on a timer),
   `thrower`/`strikeAt` (things that land where a kart is heading), `roadBumps`, `mergeLR`. AI reaction to hazards goes
   through `LR.aiBrake(k)` (0 = ignore, 1 = lift off, 2 = stop) and `LR.aiAvoid`.
-- Items and specials: `useItem`, `useNewItem`, `activeSpecial` in `original_index.html` (Mario Kart-style rules:
+- Items and specials: `useItem`, `useNewItem`, `activeSpecial` in `original_index.html` (classic kart-racer rules:
   one special at a time).
 - Garage, speed classes, ghosts, anti-gravity, replay camera: `upgrades_v2.js` (exposed as `window.WFV2`).
 - Per-track colour grading for TVs: `TRACK_TONE` in `original_index.html`.

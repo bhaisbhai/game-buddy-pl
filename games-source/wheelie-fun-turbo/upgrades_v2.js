@@ -1,5 +1,5 @@
 /*
- * Wheelie Fun — Next-Gen Mario Kart Expansion (upgrades_v2.js)
+ * Wheelie Fun — Next-Gen Expansion (upgrades_v2.js)
  *
  * Implements:
  *   1. Speed Classes (50cc / 100cc / 150cc / 200cc + Brake-Drifting) & 150cc Mirror Mode
@@ -7,7 +7,7 @@
  *   3. Time Trials Mode + 10Hz Playable Ghost Replays + Dev Staff Ghosts + Shareable Ghost Codes
  *   4. True Anti-Gravity Zones (Hover-Wheel Transformation + Spin-Boost Bumpers & Kart Spin-Boosts)
  *   5. Next-Gen Shaders: Procedural Road Normal Maps, Stylized Rim-Light Kart Shader & 3D GPU Ribbon Trails
- *   6. MK8 "Frontrunning" Dynamic Music Layer, Character Voice Barks, Crowd Roars, TV Replay Cams & Coin Vault Unlocks
+ *   6. "Frontrunning" Dynamic Music Layer, Character Voice Barks, Crowd Roars, TV Replay Cams & Coin Vault Unlocks
  */
 (function () {
   'use strict';
@@ -723,7 +723,7 @@
 
     function playFrontrunLayer(step, noteFn, chord, stepDur, when, musicNode) {
       if (!isFrontrunning()) return;
-      // Extra crisp 16th-note ride shimmer + bright octave-up counter-arpeggio (MK8 Frontrunning Mix!)
+      // Extra crisp 16th-note ride shimmer + bright octave-up counter-arpeggio (frontrunning mix!)
       noise(0.028, 9800, 0.065, when, musicNode, 1.8);
       if (step % 2 === 0) {
         const note = chord[(step >> 1) % chord.length] + 24;

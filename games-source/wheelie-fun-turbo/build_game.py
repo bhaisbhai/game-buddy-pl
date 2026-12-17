@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Upgrades Wheelie Fun (original_index.html -> index.html) with:
-1. Mario Kart Drift Counter-Steering + Real AI Hop-Drifting + Road Banking (BANK[N])
+1. Arcade Drift Counter-Steering + Real AI Hop-Drifting + Road Banking (BANK[N])
 2. 1D Spring-Damper Suspension, Hop/Landing Squash & Stretch, Boost Wheelies
 3. Articulated Driver Rigging (leaning torso, steering arms, cheering fist-pump, wishbone struts)
 4. Persistent Tire Skidmarks & Rainbow Drift Ribbons (SkidSystem)
@@ -44,7 +44,7 @@ def build():
         )
 
     extra_css = """
-/* ===== Mario Kart Upgrade Styles: Toast Ticker, Wrong-Way, Track Atlas & Online Button ===== */
+/* ===== Kart Upgrade Styles: Toast Ticker, Wrong-Way, Track Atlas & Online Button ===== */
 .btn.online{background:linear-gradient(180deg,#26d3d0,#2a6fdb);color:#fff;box-shadow:0 6px 0 #143a78,0 10px 18px rgba(0,0,0,.35)}
 .toastFeed{position:absolute;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(118px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;z-index:4}
 .view.small .toastFeed{bottom:calc(82px + env(safe-area-inset-bottom,0px));transform:scale(.82);transform-origin:bottom right}
@@ -833,7 +833,7 @@ function phoneConnect(){if(PL.ws||PL.peer)return;
       if(impact>18){burst(SMOKE,k.x,k.y+.3,k.z,10,8,.6,2.4,.85,.8,.7,0,1);if(k.human){cams[k.pi].shake=Math.min(.4,impact/70);SFX.bump();}}
       k.hopping=false;k.airT=0;if(k.glide){k.glide=false;k.aiCut=false;}}}"""
 
-    new_drift_and_walls = """  // hop / drift / trick (Mario Kart slip-angle + Inside-Drift + 200cc Brake-Drift!)
+    new_drift_and_walls = """  // hop / drift / trick (arcade slip-angle + Inside-Drift + 200cc Brake-Drift!)
   if(pressed('drift')){
     if(k.rampAir&&!k.trickDone&&k.spinT<=0){k.trickDone=true;k.trickT=.55;k.cheerT=.85;if(k.human){SFX.hop();if(window.WFV2)WFV2.voiceBark(k.ch,'cheer');}}
     else if(k.onGround&&k.speed>12&&k.spinT<=0){k.vy=k.truckT>0?13:8.2;k.suspV=7.5;k.squash=.82;k.onGround=false;k.hopping=true;if(k.human)SFX.hop();if(Math.abs(steer)>.12)k.driftDir=Math.sign(steer);}
@@ -1236,7 +1236,7 @@ function dismissCtrlTut(){store.set('wheeliefun.seenCtrlTut','1');startRace();}"
     html = must_replace(html, old_click_acts, new_click_acts, "click_actions")
 
     new_subsystems = """
-// ================= MARIO KART UPGRADE SUBSYSTEMS =================
+// ================= KART UPGRADE SUBSYSTEMS =================
 const SKIDS=(()=>{
   const MAXQ=1600,pos=new Float32Array(MAXQ*18),col=new Float32Array(MAXQ*24),birth=new Float32Array(MAXQ).fill(-999);
   const g=new THREE.BufferGeometry();

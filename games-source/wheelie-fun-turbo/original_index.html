@@ -5079,8 +5079,8 @@ function hit(k,by){if(k.ch.fly&&k.downAt!=null&&G.raceT-k.downAt>=0&&G.raceT-k.d
 function releaseDrift(k){const c=k.driftCharge,lv=c>3?3:c>1.9?2:c>.9?1:0;
   if(lv&&k.spinT<=0){k.boostT=Math.max(k.boostT,[0,.55,1,1.5][lv]);k.hype=Math.min(1,k.hype+[0,.05,.1,.17][lv]);if(k.human){SFX.boost();if(lv===3)say(k.pi,'ULTRA TURBO!',.9);}}
   k.driftDir=0;k.driftCharge=0;k.lastLevel=0;}
-// Specials follow Mario Kart rules:
-//  - Rocket / Monster Truck are like Bullet Bill: no items (or Hype) at all while active; you keep what you hold.
+// Specials follow classic kart-racer rules:
+//  - Rocket / Monster Truck are autopilot specials: no items (or Hype) at all while active; you keep what you hold.
 //  - Rainbow Rush (Star), Jumbo (Mega) and Ghost Sheet (Boo) still let you use ordinary items; using the SAME
 //    special again just refreshes its timer, but a DIFFERENT special can't start on top (it's kept for later).
 //  - Signature Hype counts as a special too.
@@ -6748,7 +6748,7 @@ const CUPS=[{id:'wheeldeal',name:'Wheel Deal Cup',ids:['beach','mumbai','himalay
 const trophyOf=id=>+(store.get('wheeliefun.trophy.'+id)||0);
 const cupOrder=c=>c.ids.map(id=>LEVELS.findIndex(L=>L.id===id)).filter(i=>i>=0);
 function newCup(ci){const c=CUPS[ci];return{race:0,pts:{},order:cupOrder(c),id:c.id,name:c.name,ci};}
-// Mario-Kart-style progression: start with Cup 1 unlocked, finishing a cup (any placement) unlocks the next.
+// Classic kart-racer progression: start with Cup 1 unlocked, finishing a cup (any placement) unlocks the next.
 // unlockedCups is a plain count (how many cups from the start are open), kept in localStorage per-browser.
 function unlockedCupCount(){return Math.max(1,parseInt(store.get('wheeliefun.unlockedCups')||'1',10)||1);}
 function unlockCupsUpTo(n){if(n>unlockedCupCount())store.set('wheeliefun.unlockedCups',String(n));}

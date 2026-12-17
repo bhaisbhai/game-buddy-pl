@@ -56,10 +56,10 @@ Each new track now gets a colour grade on the 3D view (`TRACK_TONE` in `original
 slightly softer highlights, strongest on Pizza/Ramen/Crystal/Rainbow). HUD, minimap and menus are untouched.
 After: harsh 0–3.7% on every new track; frame rate unchanged. To adjust a track, edit its entry in `TRACK_TONE`.
 
-## Specials follow Mario Kart rules (later the same day)
-Five items also act as specials (Rainbow Rush ~ Star, Jumbo ~ Mega Mushroom, Ghost Sheet ~ Boo, Rocket ~ Bullet Bill,
-Monster Truck). Now (`useItem`/`activeSpecial` in `original_index.html`):
-- Rocket / Monster Truck (Bullet Bill-style): no items or Hype at all while active; you keep what you're holding.
+## Specials follow classic kart-racer rules (later the same day)
+Five items also act as specials (Rainbow Rush = invincibility, Jumbo = giant kart, Ghost Sheet = invisibility, Rocket = autopilot
+rocket, Monster Truck). Now (`useItem`/`activeSpecial` in `original_index.html`):
+- Rocket / Monster Truck (autopilot style): no items or Hype at all while active; you keep what you're holding.
 - Rainbow Rush / Jumbo / Ghost Sheet / Signature Hype: ordinary items still work; the SAME special again refreshes
   its timer; a DIFFERENT special can't start on top — it's kept ("SPECIAL ACTIVE · SAVE IT!").
 Verified with real key presses (10 scenarios).

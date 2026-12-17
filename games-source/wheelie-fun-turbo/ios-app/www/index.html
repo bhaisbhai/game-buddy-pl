@@ -730,7 +730,7 @@ and slim the Start button so the whole title screen fits. */
 .shelf{font-size:13px;color:var(--muted);font-weight:600}
 .shelf b{color:var(--ember)}
 
-/* ===== Mario Kart Upgrade Styles: Toast Ticker, Wrong-Way, Track Atlas & Online Button ===== */
+/* ===== Kart Upgrade Styles: Toast Ticker, Wrong-Way, Track Atlas & Online Button ===== */
 .btn.online{background:linear-gradient(180deg,#26d3d0,#2a6fdb);color:#fff;box-shadow:0 6px 0 #143a78,0 10px 18px rgba(0,0,0,.35)}
 .toastFeed{position:absolute;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(118px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;z-index:4}
 .view.small .toastFeed{bottom:calc(82px + env(safe-area-inset-bottom,0px));transform:scale(.82);transform-origin:bottom right}
@@ -3767,7 +3767,7 @@ window.registerWheelieNewTracks = function (api) {
 </script>
 <script>
 /*
- * Wheelie Fun — Next-Gen Mario Kart Expansion (upgrades_v2.js)
+ * Wheelie Fun — Next-Gen Expansion (upgrades_v2.js)
  *
  * Implements:
  *   1. Speed Classes (50cc / 100cc / 150cc / 200cc + Brake-Drifting) & 150cc Mirror Mode
@@ -3775,7 +3775,7 @@ window.registerWheelieNewTracks = function (api) {
  *   3. Time Trials Mode + 10Hz Playable Ghost Replays + Dev Staff Ghosts + Shareable Ghost Codes
  *   4. True Anti-Gravity Zones (Hover-Wheel Transformation + Spin-Boost Bumpers & Kart Spin-Boosts)
  *   5. Next-Gen Shaders: Procedural Road Normal Maps, Stylized Rim-Light Kart Shader & 3D GPU Ribbon Trails
- *   6. MK8 "Frontrunning" Dynamic Music Layer, Character Voice Barks, Crowd Roars, TV Replay Cams & Coin Vault Unlocks
+ *   6. "Frontrunning" Dynamic Music Layer, Character Voice Barks, Crowd Roars, TV Replay Cams & Coin Vault Unlocks
  */
 (function () {
   'use strict';
@@ -4491,7 +4491,7 @@ window.registerWheelieNewTracks = function (api) {
 
     function playFrontrunLayer(step, noteFn, chord, stepDur, when, musicNode) {
       if (!isFrontrunning()) return;
-      // Extra crisp 16th-note ride shimmer + bright octave-up counter-arpeggio (MK8 Frontrunning Mix!)
+      // Extra crisp 16th-note ride shimmer + bright octave-up counter-arpeggio (frontrunning mix!)
       noise(0.028, 9800, 0.065, when, musicNode, 1.8);
       if (step % 2 === 0) {
         const note = chord[(step >> 1) % chord.length] + 24;
@@ -11858,8 +11858,8 @@ function hit(k,by){if(k.ch.fly&&k.downAt!=null&&G.raceT-k.downAt>=0&&G.raceT-k.d
 function releaseDrift(k){const c=k.driftCharge,lv=c>3?3:c>1.9?2:c>.9?1:0;
   if(lv&&k.spinT<=0){k.boostT=Math.max(k.boostT,[0,.55,1,1.5][lv]*(k.mtMult||1));k.hype=Math.min(1,k.hype+[0,.05,.1,.17][lv]);if(k.human){SFX.boost();if(lv===3){say(k.pi,'ULTRA TURBO!',.9);if(window.WFV2)WFV2.voiceBark(k.ch,'pass');}}}
   k.driftDir=0;k.driftCharge=0;k.lastLevel=0;}
-// Specials follow Mario Kart rules:
-//  - Rocket / Monster Truck are like Bullet Bill: no items (or Hype) at all while active; you keep what you hold.
+// Specials follow classic kart-racer rules:
+//  - Rocket / Monster Truck are autopilot specials: no items (or Hype) at all while active; you keep what you hold.
 //  - Rainbow Rush (Star), Jumbo (Mega) and Ghost Sheet (Boo) still let you use ordinary items; using the SAME
 //    special again just refreshes its timer, but a DIFFERENT special can't start on top (it's kept for later).
 //  - Signature Hype counts as a special too.
@@ -11958,7 +11958,7 @@ function updateKart(k,inp,dt){
   else if(brake){k.speed=k.speed>0?k.speed-58*dt:Math.max(-15,k.speed-20*dt);}
   else k.speed=toward(k.speed,0,(k.onGround?13:3)*dt);
   if(LR.kartTick)LR.kartTick(k,dt,gas,brake);
-  // hop / drift / trick (Mario Kart slip-angle + Inside-Drift + 200cc Brake-Drift!)
+  // hop / drift / trick (arcade slip-angle + Inside-Drift + 200cc Brake-Drift!)
   if(pressed('drift')){
     if(k.rampAir&&!k.trickDone&&k.spinT<=0){k.trickDone=true;k.trickT=.55;k.cheerT=.85;if(k.human){SFX.hop();if(window.WFV2)WFV2.voiceBark(k.ch,'cheer');}}
     else if(k.onGround&&k.speed>12&&k.spinT<=0){k.vy=k.truckT>0?13:8.2;k.suspV=7.5;k.squash=.82;k.onGround=false;k.hopping=true;if(k.human)SFX.hop();if(Math.abs(steer)>.12)k.driftDir=Math.sign(steer);}
@@ -13603,7 +13603,7 @@ const CUPS=[{id:'wheeldeal',name:'Wheel Deal Cup',ids:['beach','mumbai','himalay
 const trophyOf=id=>+(store.get('wheeliefun.trophy.'+id)||0);
 const cupOrder=c=>c.ids.map(id=>LEVELS.findIndex(L=>L.id===id)).filter(i=>i>=0);
 function newCup(ci){const c=CUPS[ci];return{race:0,pts:{},order:cupOrder(c),id:c.id,name:c.name,ci};}
-// Mario-Kart-style progression: start with Cup 1 unlocked, finishing a cup (any placement) unlocks the next.
+// Classic kart-racer progression: start with Cup 1 unlocked, finishing a cup (any placement) unlocks the next.
 // unlockedCups is a plain count (how many cups from the start are open), kept in localStorage per-browser.
 function unlockedCupCount(){return Math.max(1,parseInt(store.get('wheeliefun.unlockedCups')||'1',10)||1);}
 function unlockCupsUpTo(n){if(n>unlockedCupCount())store.set('wheeliefun.unlockedCups',String(n));}
@@ -14444,7 +14444,7 @@ function frame(now){requestAnimationFrame(frame);phoneTick();let dt=Math.min(.05
 // boot: build the track Start will take the player to (so it opens without a loading pause),
 // and line karts up on the grid for the title attract
 
-// ================= MARIO KART UPGRADE SUBSYSTEMS =================
+// ================= KART UPGRADE SUBSYSTEMS =================
 const SKIDS=(()=>{
   const MAXQ=1600,pos=new Float32Array(MAXQ*18),col=new Float32Array(MAXQ*24),birth=new Float32Array(MAXQ).fill(-999);
   const g=new THREE.BufferGeometry();
