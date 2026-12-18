@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T09:20:04.763Z",
+  "updated": "2026-12-18T09:13:03.096Z",
   "snapshot": {
     "1": 62,
     "2": 49,
@@ -208,7 +208,7 @@
     "205": 45,
     "206": 43,
     "207": 42,
-    "208": 62,
+    "208": 61,
     "209": 57,
     "210": 53,
     "211": 55,
@@ -305,7 +305,7 @@
     "302": 39,
     "303": 38,
     "304": 39,
-    "305": 40,
+    "305": 39,
     "306": 38,
     "307": 40,
     "308": 39,
@@ -687,36 +687,20 @@
   },
   "changes": [
     {
-      "id": 15,
-      "web_name": "Ødegaard",
-      "team_name": "Arsenal",
-      "direction": "rise",
-      "old_price": 66,
-      "new_price": 67
-    },
-    {
-      "id": 649,
-      "web_name": "Maitland-Niles",
-      "team_name": "Everton",
+      "id": 208,
+      "web_name": "Sarr",
+      "team_name": "Crystal Palace",
       "direction": "fall",
-      "old_price": 44,
-      "new_price": 43
+      "old_price": 62,
+      "new_price": 61
     },
     {
-      "id": 315,
-      "web_name": "Fatawu",
+      "id": 305,
+      "web_name": "Davis",
       "team_name": "Ipswich Town",
       "direction": "fall",
-      "old_price": 54,
-      "new_price": 53
-    },
-    {
-      "id": 318,
-      "web_name": "Philogene",
-      "team_name": "Ipswich Town",
-      "direction": "fall",
-      "old_price": 54,
-      "new_price": 53
+      "old_price": 40,
+      "new_price": 39
     }
   ]
 }
