@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T08:55:43.129Z",
+  "updated": "2026-12-20T09:02:40.073Z",
   "snapshot": {
     "1": 62,
     "2": 49,
@@ -45,7 +45,7 @@
     "42": 53,
     "43": 56,
     "44": 54,
-    "45": 54,
+    "45": 53,
     "46": 48,
     "47": 50,
     "48": 49,
@@ -86,7 +86,7 @@
     "83": 44,
     "84": 54,
     "85": 49,
-    "86": 56,
+    "86": 57,
     "87": 47,
     "88": 45,
     "89": 43,
@@ -115,7 +115,7 @@
     "112": 52,
     "113": 43,
     "114": 45,
-    "115": 57,
+    "115": 58,
     "116": 45,
     "117": 45,
     "118": 45,
@@ -172,7 +172,7 @@
     "169": 45,
     "170": 49,
     "171": 40,
-    "172": 44,
+    "172": 43,
     "173": 39,
     "174": 40,
     "175": 38,
@@ -286,7 +286,7 @@
     "283": 40,
     "284": 40,
     "285": 39,
-    "286": 51,
+    "286": 50,
     "287": 50,
     "288": 43,
     "289": 43,
@@ -362,7 +362,7 @@
     "359": 49,
     "360": 49,
     "361": 39,
-    "362": 52,
+    "362": 53,
     "363": 39,
     "364": 48,
     "365": 40,
@@ -379,7 +379,7 @@
     "376": 50,
     "377": 64,
     "378": 43,
-    "379": 93,
+    "379": 92,
     "380": 74,
     "381": 49,
     "382": 45,
@@ -387,7 +387,7 @@
     "384": 54,
     "385": 52,
     "386": 44,
-    "387": 62,
+    "387": 61,
     "388": 59,
     "389": 59,
     "390": 55,
@@ -411,7 +411,7 @@
     "408": 50,
     "409": 45,
     "410": 49,
-    "411": 158,
+    "411": 159,
     "412": 47,
     "413": 45,
     "414": 40,
@@ -428,7 +428,7 @@
     "425": 40,
     "426": 117,
     "427": 76,
-    "428": 78,
+    "428": 77,
     "429": 68,
     "430": 54,
     "431": 57,
@@ -473,7 +473,7 @@
     "470": 50,
     "471": 54,
     "472": 55,
-    "473": 41,
+    "473": 40,
     "474": 44,
     "475": 45,
     "476": 39,
@@ -512,7 +512,7 @@
     "509": 40,
     "510": 39,
     "511": 40,
-    "512": 65,
+    "512": 64,
     "513": 59,
     "514": 56,
     "515": 62,
@@ -525,7 +525,7 @@
     "522": 49,
     "523": 50,
     "524": 43,
-    "525": 56,
+    "525": 55,
     "526": 58,
     "527": 59,
     "528": 45,
@@ -545,7 +545,7 @@
     "542": 56,
     "543": 53,
     "544": 52,
-    "545": 48,
+    "545": 47,
     "546": 49,
     "547": 48,
     "548": 47,
@@ -566,7 +566,7 @@
     "563": 49,
     "564": 43,
     "565": 52,
-    "566": 52,
+    "566": 53,
     "567": 50,
     "568": 53,
     "569": 56,
@@ -650,7 +650,7 @@
     "647": 54,
     "648": 48,
     "649": 43,
-    "650": 44,
+    "650": 43,
     "651": 44,
     "652": 55,
     "653": 44,
@@ -687,92 +687,132 @@
   },
   "changes": [
     {
-      "id": 53,
-      "web_name": "Manzambi",
+      "id": 45,
+      "web_name": "McGinn",
       "team_name": "Aston Villa",
       "direction": "fall",
-      "old_price": 63,
-      "new_price": 62
+      "old_price": 54,
+      "new_price": 53
     },
     {
-      "id": 79,
-      "web_name": "Evanilson",
+      "id": 566,
+      "web_name": "Silva",
       "team_name": "Bournemouth",
       "direction": "rise",
-      "old_price": 67,
-      "new_price": 68
+      "old_price": 52,
+      "new_price": 53
     },
     {
-      "id": 106,
-      "web_name": "Thiago",
+      "id": 86,
+      "web_name": "Lewis-Potter",
       "team_name": "Brentford",
       "direction": "rise",
-      "old_price": 77,
-      "new_price": 78
+      "old_price": 56,
+      "new_price": 57
     },
     {
-      "id": 124,
-      "web_name": "Groß",
+      "id": 115,
+      "web_name": "De Cuyper",
       "team_name": "Brighton",
       "direction": "rise",
-      "old_price": 63,
-      "new_price": 64
+      "old_price": 57,
+      "new_price": 58
     },
     {
-      "id": 504,
-      "web_name": "Vuskovic",
-      "team_name": "Brighton",
-      "direction": "rise",
-      "old_price": 55,
-      "new_price": 56
+      "id": 172,
+      "web_name": "Wilson",
+      "team_name": "Coventry City",
+      "direction": "fall",
+      "old_price": 44,
+      "new_price": 43
     },
     {
-      "id": 268,
-      "web_name": "King",
+      "id": 650,
+      "web_name": "Affengruber",
       "team_name": "Fulham",
       "direction": "fall",
-      "old_price": 52,
-      "new_price": 51
+      "old_price": 44,
+      "new_price": 43
     },
     {
-      "id": 336,
-      "web_name": "Okafor",
-      "team_name": "Leeds",
+      "id": 286,
+      "web_name": "Belloumi",
+      "team_name": "Hull City",
       "direction": "fall",
-      "old_price": 57,
-      "new_price": 56
+      "old_price": 51,
+      "new_price": 50
     },
     {
-      "id": 356,
-      "web_name": "Virgil",
+      "id": 362,
+      "web_name": "Jacquet",
       "team_name": "Liverpool",
+      "direction": "rise",
+      "old_price": 52,
+      "new_price": 53
+    },
+    {
+      "id": 379,
+      "web_name": "Isak",
+      "team_name": "Liverpool",
+      "direction": "fall",
+      "old_price": 93,
+      "new_price": 92
+    },
+    {
+      "id": 387,
+      "web_name": "O'Reilly",
+      "team_name": "Man City",
+      "direction": "fall",
+      "old_price": 62,
+      "new_price": 61
+    },
+    {
+      "id": 411,
+      "web_name": "Haaland",
+      "team_name": "Man City",
+      "direction": "rise",
+      "old_price": 158,
+      "new_price": 159
+    },
+    {
+      "id": 428,
+      "web_name": "Cunha",
+      "team_name": "Man Utd",
+      "direction": "fall",
+      "old_price": 78,
+      "new_price": 77
+    },
+    {
+      "id": 473,
+      "web_name": "Aina",
+      "team_name": "Nott'm Forest",
+      "direction": "fall",
+      "old_price": 41,
+      "new_price": 40
+    },
+    {
+      "id": 512,
+      "web_name": "Kudus",
+      "team_name": "Spurs",
       "direction": "fall",
       "old_price": 65,
       "new_price": 64
     },
     {
-      "id": 395,
-      "web_name": "Lewis",
-      "team_name": "Man City",
-      "direction": "fall",
-      "old_price": 43,
-      "new_price": 42
-    },
-    {
-      "id": 417,
-      "web_name": "Dalot",
-      "team_name": "Man Utd",
-      "direction": "fall",
-      "old_price": 47,
-      "new_price": 46
-    },
-    {
-      "id": 112,
-      "web_name": "Van Hecke",
+      "id": 525,
+      "web_name": "Fernandes",
       "team_name": "Spurs",
       "direction": "fall",
-      "old_price": 53,
-      "new_price": 52
+      "old_price": 56,
+      "new_price": 55
+    },
+    {
+      "id": 545,
+      "web_name": "Sadiki",
+      "team_name": "Sunderland",
+      "direction": "fall",
+      "old_price": 48,
+      "new_price": 47
     }
   ]
 }
