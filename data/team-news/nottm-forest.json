@@ -1,26 +1,33 @@
 {
   "slug": "nottm-forest",
-  "updated": "2026-12-19T20:45:59.866Z",
+  "updated": "2026-12-20T11:24:52.591Z",
   "articles": [
     {
-      "title": "Everton Team News For Nottingham Forest Trip",
-      "source": "Everton FC",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQdzM3ZmZGck9ZZUVYMll6blJiY1RIODg4RGpFNGZEcnoycHVQN2lCYl9ZejFFb1lzZVhycVJSdUt3WjNZSURPcnNCRTBFN1lQRmJpZ1FPeWVDdlBIaVAwRVNuME9iaXVfYVhVZXFUNTNxR1lHQXZMb1hoandicWI5cDNjcTZnSG1ZV3dEQVFrcXJlLVRRY1lKQw?oc=5",
-      "pubDate": "Fri, 18 Dec 2026 02:02:53 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Sunderland 2-2 Nottingham Forest: Luke O'Nien equaliser rescues point for Black Cats",
+      "title": "Nottingham Forest vs Everton: Premier League preview, team news, stats & head-to-head",
       "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBoSnR6RkxBUHA1RnJZQllOaFJrR1R4QmM0RUQwVlVza1FtWTFnbjZMa0xWa2U0TUxuZHlOUjQzY1J5aEIyamUwYVdXdUJXZ1ZfYkpXYUhDZ2xsMk1LY0JHRHFGdFRvUQ?oc=5",
-      "pubDate": "Sun, 13 Dec 2026 03:07:59 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE14NUVZZ282UlY0M1NPTkpIVnh1VGphbjd5SmVzQkw5VFdzWktwc01laVAzTng1T3lmSmF3VzBNWDhKOE80aGFhVzR2V1dqWHh5VDd1UWxMSm5xR3VSVGx3UFljc3o0Zw?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 03:04:14 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Nottingham Forest new boy Michael Noonan already impressing Oliver Glasner in training",
+      "source": "Nottingham Forest News",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxORUp1bUJxME82TU1LWEMybG16WlJsVkFpZi1SNlNmZEVBRkVaRWUxQjMxWFUtSE1STlRDdS1DSFU3aWhUeFNuZmJUd0dxZnNvME5TTlNnaWpJdE05WmJOQ3NFckY5SEkyQ0E1S0dNOXJaMXVYU0hrV21CT3V2VDhpSzJOVmIyanZMcHZhTFJpelJrREtUYkJsQUlPaDRPc0NVRW9hUEt2ZTB2WF8tYjY1aHZpcVJXMDd5NUo2Y0Q1cDNIb3puMGFXajhkNktuY0c5TGxSNg?oc=5",
+      "pubDate": "Sat, 19 Dec 2026 14:00:00 GMT",
       "category": "general"
     },
     {
-      "title": "Xaver Schlager unwilling to reveal details of Ryan Yates' speech",
-      "source": "Nottingham Forest News",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPakRCZW9FZ0tla19hLVR4NkQ1WFc3VkZjSXhTYjVQV1hxOVBnV3ZOb2ZHVUpCRUlKVy12SHRXaVJhTVhvdWVNQXpNdWZyQnpEOVVFMFpHaXpyT0lSTlEwOHJpSjJzenpaZXd1SVhyNXlhSUt6WVlPVkRPcFZPdGdsNlR5TUR3ZlZ1OTUyWVZnQ2hQNV9CTkZ4cjhRZ0U2S0dWS3h0TV9MR1Q1WnJlT0VIdw?oc=5",
-      "pubDate": "Sat, 19 Dec 2026 12:30:00 GMT",
+      "title": "Nottingham Forest FC",
+      "source": "Nottingham Forest FC",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRGxDaTFBNFV2dnFZc2p4YmFrTERieUNndDhCa2ljR0hEYTdLS0FKX2RqWnpMcnBFaHd0OGYtTzFZUjNwQzlZRFpSdVM3MTgtNGV5dXRPd0JuNnczUk1MSHFXZW5UcjdDMlNEWDRXN3BTMXctUlkzMTl2d1lFbjBMN1NXQmc4MF84eGtwM0VobW5hYXNuMkxLRjdHS1VjSkk?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 02:58:40 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Nottingham Forest transfers latest - Hudson-Odoi move 'explored', defender swap deal mooted",
+      "source": "Nottingham Post",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOaDdUTW5BT2lkNEJ6Zm45MTVkQnR1QTl3QUZ4MWdxVnFHMXB6OV9wNUJmTzVHS085M09kYWkxTXdfaFBieWJNTFk3VEZIbmp4QjRUTjd5NmdDV0taRnpfbVk4c1RQaFBEc2IzZDVKWWhSOG04Vms3dUs4VDI4ZTFmekhHNWtvN1N1dERLVHFCYlZYTFp4b296UW9SNlI1cFlyZ0xmWEN6SVVOaXpS0gGyAUFVX3lxTE41T1VkU1F5aV9SUmN5c3lwdWZQa3R4SFpBM1lxdTZ4UzNYdzdWNUEzeWxPZWk1Y2VHa2xWbGhENklhY1dSa00zVHRRYkpXdGRTWllwRjZ3WURjM2VwaFZzOTVFb01aYlBFVTZicDNwUk1OWUVRQ0RCbFEzRzZtME5RUzdMS2RheTJCM0hBZC1PQ3FacmtJQ0EyQ1NJbWpFY1lfZER5T0M3aFZSWE82Vkczdmc?oc=5",
+      "pubDate": "Fri, 11 Dec 2026 08:00:00 GMT",
       "category": "general"
     },
     {
@@ -31,59 +38,59 @@
       "category": "general"
     },
     {
-      "title": "Nottingham Forest 27-28 Home Kit Info Leaked",
-      "source": "Footy Headlines",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOWXd1dklsZjdnaXhPNGdVQmZiSTRJSjV3LXhUSGNWVWg1OEI3U1pGZ3lYNkdNX2t2NFlJVjRrOFMzNW9fNFZJS2FtYmRjd29lZk5SdWZRQUpBdC1BcmMxX1hpRktnWEtGWEduNkpPRWdqRmliQkZLd2gzaU15QlZkUWtVbGx3WGM0VVBLdm1XRUVneWYydXc?oc=5",
-      "pubDate": "Fri, 18 Dec 2026 07:17:00 GMT",
+      "title": "Away Fan Guide: Nottingham Forest",
+      "source": "Everton FC",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUVJTdVNJOXRra21wbjJzSzBVRENOWS1FZmdoalNfSERYV01QR1ZxbWplNGoxZ0JjWmxhRU5uNkQxbDUxOGZidUo5R3pZSnhOMWxyQld2WGNDdFFwblZNR09HQXNWTFI1UW5YWU9zVkkwTWNYTXpEdVVBUGw3QTVuZlpWaEppOXkw?oc=5",
+      "pubDate": "Fri, 18 Dec 2026 18:02:53 GMT",
       "category": "general"
     },
     {
-      "title": "Nottingham Forest beat chaotic Chelsea to pile pressure on Alonso",
-      "source": "The Telegraph",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONkxBdW8xTGZXZmlVOGswOU5oSWRYWlI5S2VtbmZNbW1ZS3p4M0FQd05zRkdpUVhST3hOcTJvajJVOWtIMEE4SEVoTXgxemhCWE9tODRielhHTThrTGRhWDRrdWVRRkpDR1BtSG9qbzdfX3hsTVdMRUV6N2xzbTBHdnJ2d0NaS3ZhVGMzcE5QVkNwVUFfMlMya01ibEtVeGVndjJ5QjBzYnB0Y1B1?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT",
+      "title": "Nottingham Forest - Everton Live - Premier League: Football Scores & Highlights - 20/12/2026",
+      "source": "TNT Sports",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNzZQZ2VjUkhYUTBuOWU2ZDlnRjBlWHJJUkZpRDZfN1dWU2Nfb1RFbVZLRElIUnRpZjlaYjZrN2FsZG42ZEhmZDJOOEJ3TUtwM2FTUTV6SkFJR0hDQ2NjOGFocEhOSVAxRUFzVnFnUElGaWtfRnBaWGZYdC1zbmRxS2h1OUZFYVpoNXQ3YzBPTWNzRXdPWVVQdm45WUVWVUo3akhwdWtxOUxVaTFOZmZV?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 03:02:02 GMT",
       "category": "general"
     },
     {
-      "title": "Nottingham Forest 3-2 Chelsea: Premier League – as it happened",
-      "source": "The Guardian",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQd3J1dGFwekZ0T28xdGNBTWFGaFk2UzdDV3pqbWNjd3VrUW1XaFBrUUVsS25JaEk5UHQtZGRZajctSXl2U3BHZUhBb0ZuX185N1pQZmdXZ2RuUE9DM1lENU54WlpsaHB6NzVhbHYtVUIwMjl1Z2syQTBzWXFYNXRhcGJRTUdpTF9ndjJ0cVZHV1c5Z1laV0NNdks5ajZJRENReUlj?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Nottingham Forest’s 2026: Three managers, Gibbs-White’s brilliance and European rollercoaster - The Athletic",
-      "source": "The New York Times",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxON2pZWnVrNnllSlFUMHpTenZYeDE4RlpWMjZJRTBkUjFIUWlDbWJzb1MtXzJqLWpUaE5OM0Vtc2lmZ0JtLXhyNWFGbkN1OGRwV1VyaEJmT3U1dzNhTG1HaE1tc0hVVFlEUmhVN0s1NTJUam04U1VhV1FTNU9fRVpWVWxZWXEzNVZORUE?oc=5",
-      "pubDate": "Fri, 18 Dec 2026 05:19:52 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Full-match replay: Nottingham Forest v City - Under-18 Premier League North",
-      "source": "Manchester City FC",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPaGkxYk91N1R4YnIybVFrbm1CbEY3dTl5dlRQY3NxUV9uOVNscFgyOXViR3VnTGZhX3pnQmRFdy1JWWRSLUlSTHYyLUZtWDBtQ0xkWmoyY1JqQXpRdzUwaUpfNDQzYlA4SFBjZ1U2SlUxQ3A0a25BV1pFekE1TE1mNk1yb2w0TTZMRkpUYTgycmo3bjVrbUZCTzA3MkI2TDVleUNkNzlIc3NoeGJiVXR3RzB4RzNxcHcwNlVMVzNoekljeG1oN3Z4R1liaw?oc=5",
-      "pubDate": "Fri, 11 Dec 2026 21:30:00 GMT",
+      "title": "How to watch Nottingham Forest vs Everton: Live streams and TV channels for Premier League Sunday 2pm clash",
+      "source": "FourFourTwo",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOajJQZ1pNaFJuUGdFMlliYjVxdkc1TkNINldTXzNWMWRzWnAtbUw5bmJkbmJUcmRLVmQyNlcxYnN2dVF6NDV0ZDVOckdZUXphSzc2a0VYX3R4dzdiVDExTXIyd0E3akxvNWxkYjZMZXBETzREOUZ4ck1MYUNWYVAzRUtRRi04T0RvcVluOWdxVmhEX1N6ZFU1MmdYd1Zjdw?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 11:00:00 GMT",
       "category": "match"
     },
     {
-      "title": "Middlesbrough should break West Ham hearts by signing 'incredible' Nottingham Forest star",
-      "source": "Football League World",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQbG9oamFSVnRuYk9KTUV4ZnZiek01cHJRVDJQczA2N01OcW9NdlN4U21SZnR4cFRBOHBYUklXQm5rZmw2TG5qamJ1T2U2bV9aaVVPQ3QxSnJhTGNfQnQ2SlEtM1JDR1RPOWMzbVVPcHA0czRxTjdydFgyQjVMUk41bGt5RzRoN3pGRFlpaXpkc0NlbXFXRXhPQ2N6eDIzU2V3NGNGWGI3cEQzMUFEQTFUTg?oc=5",
-      "pubDate": "Fri, 18 Dec 2026 08:00:12 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Nottingham Forest - Everton",
-      "source": "Flashscore.com",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSktDMGxhQ3A4ajI5SmFqWkFiTDZfZWFQbHJnVWZaWFROTTB1MjVEcU05UzJxMjVpQUFCeXcwM2xXNWdaSk8zdjdaODJ0amVnekpSYkVfUV9tTHFJclFydDZQLWxLVFpNZElRYnFvSXg2ZnBIblJaUDhCYmppSGpsa0NBYnlHZw?oc=5",
-      "pubDate": "Sat, 19 Dec 2026 11:19:48 GMT",
+      "title": "FA Cup TV schedule: BBC Sport to show Mansfield v Tottenham Hotspur and Nottingham Forest v Liverpool",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9lTEFhclpreHU0ejBfdDNFdENYNlhyVm8tRVBQOGNFbDdyb3VEbVAwdWNhZzh1V3E1RF8xRFJsdm52ZHVUSDg0VHBhX2FRX1hMRDV6YW9GcEZENzROTmhKWFFBeDVCNk1F?oc=5",
+      "pubDate": "Fri, 11 Dec 2026 08:00:00 GMT",
       "category": "general"
     },
     {
-      "title": "Nottingham Forest transfers latest - Hudson-Odoi move 'explored', defender swap deal mooted",
+      "title": "Nottingham Forest v Liverpool: FA Cup fixture details",
+      "source": "Liverpool FC",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdDNSMmZSdU5wVEFuSjV6QjhaWE1lQVNUV1FlQnhqc2tkOEkwVTZva2hpdHpIekFRUW9BUW5zTVNuWDAzR19aWHRWRWtnNGxQRmY2YkRMd1pVbFdkUU9rMmNNSUhxS20xQm5EVVJJbFhYd09xZURJMjlwM3h1NWpOMUxKSkxxaTBTa0ZHTDcwSVhtMkJyalRjRkRzbw?oc=5",
+      "pubDate": "Fri, 11 Dec 2026 08:00:00 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Oliver Glasner sets out January plan as Nottingham Forest braced for transfer 'noise'",
       "source": "Nottingham Post",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOaDdUTW5BT2lkNEJ6Zm45MTVkQnR1QTl3QUZ4MWdxVnFHMXB6OV9wNUJmTzVHS085M09kYWkxTXdfaFBieWJNTFk3VEZIbmp4QjRUTjd5NmdDV0taRnpfbVk4c1RQaFBEc2IzZDVKWWhSOG04Vms3dUs4VDI4ZTFmekhHNWtvN1N1dERLVHFCYlZYTFp4b296UW9SNlI1cFlyZ0xmWEN6SVVOaXpS0gGyAUFVX3lxTE41T1VkU1F5aV9SUmN5c3lwdWZQa3R4SFpBM1lxdTZ4UzNYdzdWNUEzeWxPZWk1Y2VHa2xWbGhENklhY1dSa00zVHRRYkpXdGRTWllwRjZ3WURjM2VwaFZzOTVFb01aYlBFVTZicDNwUk1OWUVRQ0RCbFEzRzZtME5RUzdMS2RheTJCM0hBZC1PQ3FacmtJQ0EyQ1NJbWpFY1lfZER5T0M3aFZSWE82Vkczdmc?oc=5",
-      "pubDate": "Fri, 11 Dec 2026 10:50:04 GMT",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTDNWZFRhRHoxbHBzb1Voc0hWWHZGcWYwSm1MQWdzcU9Ndjd2VEliMDZwZnZ0TEJHeDY1RTE3WGJlbDJpQnY5SWJ0VzFMMzlzeS1wb3V6NnZmSDBZZFFiXzhzdkZYdm00S2NzdGhRQ1ZxZGhXaWZ3VmZ2RFdEa3JES3lrYzdSUE84WWtvTmhFWGZOdlFiNWV5ajBmMkxpVlJ4QmJ0STlLVWk0aTZ6QzY4M25B?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 05:59:24 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "MATCHDAY GUIDE | FOREST V EVERTON",
+      "source": "Nottingham Forest FC",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPSXQ3QVYxQVZzQmNnLVRDTzh2dGJ3MGR5aEJPMDFWRXZmcUpvSnFoTTNvVF9aRTZxTzF5ZnYyN2NYYUZ1WjZscGE4dHBOMU5DR2c4XzM0SkpmaTh3ZHhjRmxNdWRaYjN6MXZxS0hXYlBSZThwNGNoM1hLaHo2WXlXMUEwUUxpUzhqXzNJR2w5cVBKbDNFcEE?oc=5",
+      "pubDate": "Fri, 18 Dec 2026 18:05:07 GMT",
+      "category": "general"
+    },
+    {
+      "title": "FOREST PLAYERS TAKE IN DONATIONS AT CITY GROUND FOOD AND MULTIBANK COLLECTION",
+      "source": "Nottingham Forest FC",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOWmhjX3ZpdXNKZFdTbnpYVjhrcnhsNElFZWl3TlJHNVk4UmRxWkNQOHdSSFhFbzFCb0U5RjliUzByb1c5dWpndUJPZTBHZEhaNzczYWpFY1VMX2pGUXJHLWQ1TWRSRVY1QmljSkxORmlpZGVtZDFMM1pFS3lsamI0UWxYTlJEZWRLck92Z3JnUWFPUlBHbFlibFV6OFVtcTVuVmRTWWRVQXI5UGlkSV9EYjRkZzh2dnBZem5tTnJ4UXBSb0J4eWo5V05EQmZBM21k?oc=5",
+      "pubDate": "Fri, 18 Dec 2026 14:05:07 GMT",
       "category": "general"
     },
     {
@@ -94,18 +101,11 @@
       "category": "match"
     },
     {
-      "title": "Away Fan Guide: Nottingham Forest",
-      "source": "Everton FC",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUVJTdVNJOXRra21wbjJzSzBVRENOWS1FZmdoalNfSERYV01QR1ZxbWplNGoxZ0JjWmxhRU5uNkQxbDUxOGZidUo5R3pZSnhOMWxyQld2WGNDdFFwblZNR09HQXNWTFI1UW5YWU9zVkkwTWNYTXpEdVVBUGw3QTVuZlpWaEppOXkw?oc=5",
-      "pubDate": "Fri, 18 Dec 2026 18:02:53 GMT",
-      "category": "general"
-    },
-    {
-      "title": "MATCHDAY GUIDE | FOREST V EVERTON",
-      "source": "Nottingham Forest FC",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPSXQ3QVYxQVZzQmNnLVRDTzh2dGJ3MGR5aEJPMDFWRXZmcUpvSnFoTTNvVF9aRTZxTzF5ZnYyN2NYYUZ1WjZscGE4dHBOMU5DR2c4XzM0SkpmaTh3ZHhjRmxNdWRaYjN6MXZxS0hXYlBSZThwNGNoM1hLaHo2WXlXMUEwUUxpUzhqXzNJR2w5cVBKbDNFcEE?oc=5",
-      "pubDate": "Fri, 18 Dec 2026 03:05:07 GMT",
-      "category": "general"
+      "title": "Nottingham Forest to make Pro Ref complaint over decisions in Hull draw - sources",
+      "source": "ESPN",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPNnIzQWdhbEVKOUthZnZRVjc2MWs1M1RSZ2YwWndBZmJaQlpmdkJDMkc2RUI3TVBpc3NoeDBCbHdxeFEzUTNRX3U4U2diTTl3VERQZENhZFQ5amQ5U3YyM1A3ZnVMclBUWUk4YnA5d25TQU94YVdaZ1VESzNSRURVaWc2ZnpRYUdFVVVIdks4Z2htNmxidW5N?oc=5",
+      "pubDate": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "category": "match"
     }
   ],
   "reddit": []
