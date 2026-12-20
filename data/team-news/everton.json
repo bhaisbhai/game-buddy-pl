@@ -1,83 +1,41 @@
 {
   "slug": "everton",
-  "updated": "2026-12-20T11:24:52.591Z",
+  "updated": "2026-12-20T20:57:59.257Z",
   "articles": [
     {
-      "title": "Everton Team News For Nottingham Forest Trip",
-      "source": "Everton FC",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQdzM3ZmZGck9ZZUVYMll6blJiY1RIODg4RGpFNGZEcnoycHVQN2lCYl9ZejFFb1lzZVhycVJSdUt3WjNZSURPcnNCRTBFN1lQRmJpZ1FPeWVDdlBIaVAwRVNuME9iaXVfYVhVZXFUNTNxR1lHQXZMb1hoandicWI5cDNjcTZnSG1ZV3dEQVFrcXJlLVRRY1lKQw?oc=5",
-      "pubDate": "Fri, 18 Dec 2026 02:03:33 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Jack Grealish will NOT play for Everton in Carabao Cup semi-final",
-      "source": "Daily Mail",
-      "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxQTDl1eFoxNjhqNUdWOU5GZHFUZ3JUZEhLM09fZEpaaXpnTzlYLWI4MXpnWGNwX3VUcS1UOTRVQ0VzR3NmU2VCOU8xeFBKSTJpUjdWMW90YlhCVHFaT2MtZDlmcnhJMXFjTkV1MWNSTTNmajhRZzUyYnE3WjllOThUSk9ZbHRuRjdoX2VUZm5wNVptcGdJWEFjWExRcDFKMnNXRENueWMtaVRYSy1WbmREcnBiU2xPYlNFY1FnTmFMSG9oektNTWRqZ1dWYVlyN21QcDZVYUh2ZHdhM3c4UGEzbmJXZ3RtOVNMUUwxRHFzUUZPamJDcGIyUnk4ZWFGMWstWVZTaWtEVXphTmVzenpDQVloampSMTBoU3MtMHd1VFV0NTBv?oc=5",
-      "pubDate": "Fri, 18 Dec 2026 22:30:46 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Jarrad Branthwaite and Tyrique George decisions made - Everton line-ups vs Nottingham Forest",
-      "source": "Liverpool Echo",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNY0dwZThKd1d5TWhROWlkUElldktpaGpQMnlWSjg3THlkdm44SDFPOGhadTBaVUl5bGphRjN5dDI4Rkt2UHpfckJXN0VNQTRrX1hQLXRtam53R3ZXNlRlZHp4eE8tMWI4WFpYTHQ5TS1KU3NrZmVzM3VncDZkRFhoeGJtOGhWX3lvLUJXRWhiRllscTJ3eEhFbk9iblVzRGFPeWVReVA5WHjSAa4BQVVfeXFMT3gyRzVhU2NacUZwdGJWM21zOTQ1ZDBHMElkTEtuQl9TV01wcHByRVdVREd6TVQwak54QzRyM2lvNWtLc2R5alNQcVg1VnN1X0hsNmNSQ05CajBtOFFOWHRwOVN2cm9VRE5SdFlSQ0owUlJuaUpMc1czQXRhaEh6T19UVXR6c2dUcFBzSEVfbjBJY1pRVlhwSWRjdVkxMUYxbXl5dndRRFVhb2hkcGpn?oc=5",
-      "pubDate": "Sun, 20 Dec 2026 07:00:00 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Richarlison in advanced talks over move amid Everton return rumours",
-      "source": "Read Everton",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOWWlvdXN5YWNNTDZqRFliMDZsUWV0Q1JKLWp4YVh3MDBRTkk3Wm41cjBfcmhsQUY1U212UXVXWFVvcVFFSG5ROXpueVZZT1RoRTA3S2pLRFlBNkZkbk9ycGFfMmxCbW9jbGo5UFpITzBXNkl1WFVFZ3BpR29YU0JzTW5SWDl2QQ?oc=5",
-      "pubDate": "Sun, 20 Dec 2026 07:04:57 GMT",
-      "category": "general"
-    },
-    {
-      "title": "What Everton must do against Man City as one word sums up season so far",
-      "source": "Liverpool Echo",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOcHBoMXFJLWdyQmFXTVdUNzFOMi1hM201U29uX0NVaTV1X2NhQXgxTl9TeWMtTE9MamxVSVItTTNXVUpqM1gzMllLZ0RSbnJPQ0RITTVtYldoQklHZmgzWHlMNEh1UkRYTTBXTC01TXFTZTFfRnJvQ0NWanFiRXJuVmt4Y0lENzZWTld3ZjhTRlRjbzRQWnZXOGVJX2l5elIwWGfSAacBQVVfeXFMUFpOZU42RC15Slk3MFNxXzNqZFJQNFBxWl9Wb204V0JTSGhUbms0OEJ4Wi1tTjhGLV80bjUyUHVXUWJIZl9OREVRRXVYdGlUR3g0YllIMjdfX0hNVEdhY3ZtVHRva0I2V05kZWxoRW5wVDMxekJKZTJwRjAwOW1aMEViNWJWOHQydkNmRGZ6Y2t1NXpKWFZ4SHZHX0xuNWJRQ1RpbjM4Q28?oc=5",
-      "pubDate": "Sun, 20 Dec 2026 08:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Teenage Villa sub Madjo hits winner against Everton",
+      "title": "Nottingham Forest 2-1 Everton: Oliver Glasner's side hang on for thoroughly-deserved win",
       "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5uemZPOW9fLThpOU5zeWJlTkhXS0JsZmZmekNzSE1NRkxzcWE1MTFtTFM4aDdJLVg0SVR0S3lWQmRJOUh4QTZjckJtcUNDaGF5cW1vTG1yWjlSRXNkVHNSTm42M3dIdw?oc=5",
-      "pubDate": "Wed, 02 Dec 2026 08:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Fleetwood 0-4 Everton: Thierno Barry scores twice as Toffees thrash League Two side to complete Carabao Cup semi-final line-up",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPSkNDSUdpTmpiTUJ1TmtJWjMzM0NyRjc3VTlVTXZBamM5TS1mYl9BMTRRMUtSeDdVQnVWWDZoU2FmbnEzSVM3cjJoZnFyTk9hU0pnOGswQmcydVBYd0dWdkljbXIxZGxYcTc4ZlB6bU0yczdwWG5OSHBaXzBWcHFIck5lWEt2WV92SGFHYVk1WVZqdFJVa3QtNExOQjBabFdJT2ROSlNUTEpDdUZFOFJ2ZDZTSktINE52T1Q3SnZXbjlYV2NSa2w5N0JIZ3VnZWgyRFh0NUVaYkVuZkQ5NHdPelVFb2xPZndKN3NQOXF6bmNvdXBKZ2tUQXNSc21ZQ3FRQjJVRA?oc=5",
-      "pubDate": "Fri, 18 Dec 2026 08:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Everton draw Man City after making first semi-final for 11 years",
-      "source": "The Telegraph",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQMDdwdnFoNk9Nb1dYSjlfb2R2SkdHNjM1ZFN3VDRkRkg5bXJqNTFPNVp2TXAtRmF5LW1kWVkyS3NWc05UUzFicERBVlh4c2hGbVZjZE55VVdMVEVPZ0wwV29qM2NEaTYzUklxQUZGQURnTmxCMnBZcXI1VXJ3RS1xcEpBUWxRYkJ2WDBTbFA0OGF2b2U1SE4zUWdFdUNHdEVEX0FvUXBudHZXQW8?oc=5",
-      "pubDate": "Thu, 17 Dec 2026 22:24:08 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE14NUVZZ282UlY0M1NPTkpIVnh1VGphbjd5SmVzQkw5VFdzWktwc01laVAzTng1T3lmSmF3VzBNWDhKOE80aGFhVzR2V1dqWHh5VDd1UWxMSm5xR3VSVGx3UFljc3o0Zw?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 16:35:49 GMT",
       "category": "match"
     },
     {
-      "title": "Everton player ratings as Thierno Barry and one more 8/10 in Fleetwood Carabao Cup romp",
-      "source": "Liverpool Echo",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWWN5R0dLLXAycFUwN1NWci1uRXBGWkZKZG9uOEt2NXpVMTlqVXc1TkZ4LXphSVl5Y1hIcjlwdU1hX2xjS3pRT0JZTkR0NW0zT3FHQjhtZXctOU95STRWM0RmcHp3N3NMS296SFZxYmlqYUZmaHdLbzBqdGt6b0E5X3JUYkpqXzVCbWxCUnl2UklQVC16WVpmaE1RWmxHZ0JTOUd0eWctcnFqYzBZdU5lMNIBtgFBVV95cUxQUDV5T25BSDBZcnlNczl6Rk9LdmtZR0VXaVlJdlkxQ245NUFFdEpQNmRzb1o0UlItWFN0ZmtuTjVoNXRVODh2OXZ1TUI4eXlDZXhNZVo2dWZhZXMycWdjVkhaSm94TnRPNDBNSC1kM1MycXZWUlRRRndqaHFmZm4xanpBc3JBMnEzcTMxSGROOC1SSUhlRlp4TmRWelI4azBSMm5KejFjWGIxNE81SnRPUExXek5BUQ?oc=5",
-      "pubDate": "Thu, 17 Dec 2026 22:06:51 GMT",
+      "title": "Everton’s Hikaru Kitagawa taken to hospital for tests on neck injury in WSL",
+      "source": "The Guardian",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONlBjYVlhVFFVSXBYNlNISnZJN1R4Q1hHNlZzYnhZM1FLckpjdFhQcWY2TmZhYm8zRjZqNEp2TW1uMWptZG1pZzlxN0dQcUh3bnNwNFBvWnlDRjFLeTB2NE1MdGVocHZ6SzY3M1BZUllFSlhLRE1XR2lnaFY3LWk3THNkT1dEZU5yWFNPVnY4SzQ4R1AyNUk3YjNPaEQ3U1Bzclo0?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 19:24:00 GMT",
+      "category": "fitness"
+    },
+    {
+      "title": "City v Everton - 20 Dec 2026",
+      "source": "Manchester City FC",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOU0w5MGh3N1hvSEVEcnFUYkd2ZklraGZCNWFscmVhZ2JFNnZOZldiV0xrbjlDTFFoQkhVWWFnOGtLSjJENFFPSWU0Z0RJVjNpUVVaYnVadEgzZ3NUQmRNeS0tMXRKbTRETmVZbFlFakluUDJiTlJWNExMVU5oSVBXV3RWUGtBMWRoMVYxcjZKTjA5bXJyUU1yakVpUFpDZw?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 16:51:42 GMT",
       "category": "general"
     },
     {
-      "title": "Konstantinos Mavropanos dazzles, 4/10 rotten, quintet get 7/10: West Ham player ratings vs Birmingham",
-      "source": "Football Insider",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxORkRyMkZjSmNfWU5SbE9mOVJRWGRWUjVRU1dxZnY4SUx6NHY2eXhWdlRyWE5BUzBMOG1VeVBINFlpckVXMFdhbzZxaU9fbmYtWE42ZDBudUNGdGtfZi1RVHpCTXRLMVdnVnhYbEJkWDR6T2JSdVN5THFvM3dYVDFqeVdlZkZMSWFJQXlWNzhnQnRrME9CckxnakR5ZzV2UFFDLTZXdEd4Zkt4ZDhuTUFsR2MzekRNNHc4cHZ3aUhWdWh6ckk0S2RQYmlGaEJvTFNxamYwU2RIMk55OUcwbUxCZA?oc=5",
-      "pubDate": "Sat, 19 Dec 2026 14:35:49 GMT",
+      "title": "Arsenal watch on as €60m Everton striker bid is rejected",
+      "source": "Daily Cannon",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5ZcmpkeDZYenlFMHY4LXJ6WXJJSk1Ja1ZsdHRhNWRXYnZ2d0FWMGd4Y2xRVGZYYUN4ekZtVkhUUWoyaHc0NTE5VjBjRGpNTENuWjRQeDRZbVN6QVd4U1hJMUJFVlh2STFyajI5SEpGY3NfVWM?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 15:01:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Moyes Reacts To Everton's Forest Defeat",
+      "source": "Everton FC",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQZC0tM0FnaUVtWWlJYmh6WEJQMGlFMnFDdmtLbDBNeVFHSXV0R1JwTVNYdEJXNTN1a2E5c0tTUjdLVkxyeUNlYnlkNFFRVGppeVVJOU9ZaE9tVTJtUFNDNnp6ZE9YS215bVE4ZmZrYzEwTW82bW5MVU9IVWQ2SzM2MzFDZ3BmRFd5NUxnd2dPN2JDdw?oc=5",
+      "pubDate": "Sat, 19 Dec 2026 13:03:33 GMT",
       "category": "match"
-    },
-    {
-      "title": "Everton’s January: Four striker targets, three right-backs and a £30m headache",
-      "source": "The i Paper",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQll5ZkM5LUdWU01zOS1jMFFFc0trVUhGWlZZa19ONmUtamdPVTA0YUx6UFZGZFRmQm53b0pwMHpsMmYzNVFuU0FKRW5wT3A2TEU0U3Z5U0gxeFdEaTFMWnVtdmVfb2RPT2hsWXRLWWxJLXRuNEpmclNnTXdOdTJQSU1lZG5uLUVzR0JxRUhB?oc=5",
-      "pubDate": "Fri, 18 Dec 2026 16:46:32 GMT",
-      "category": "general"
     },
     {
       "title": "Carabao Cup draw: Liverpool, Man City, Palace and Everton learn semi-final opponents",
@@ -87,6 +45,41 @@
       "category": "match"
     },
     {
+      "title": "Man City 5-1 Everton: Fujino double plus goals from Mead, Fowler and Wamser in WSL",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1lZUVHX2Y5Q3UtSE5hMldibXlOeVVuSDl0ZVY0YktKcm9lcnE4VzRmbG1SaDNKQVAyWlYwNEhNQ0J5WUlidjhKMGdEcHQ2Z3J0NGEyLVZyel81Y2hVbmJXdktBUkE5dw?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 14:43:11 GMT",
+      "category": "general"
+    },
+    {
+      "title": "How to watch Nottingham Forest vs Everton: Live streams and TV channels for Premier League Sunday 2pm clash",
+      "source": "FourFourTwo",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOajJQZ1pNaFJuUGdFMlliYjVxdkc1TkNINldTXzNWMWRzWnAtbUw5bmJkbmJUcmRLVmQyNlcxYnN2dVF6NDV0ZDVOckdZUXphSzc2a0VYX3R4dzdiVDExTXIyd0E3akxvNWxkYjZMZXBETzREOUZ4ck1MYUNWYVAzRUtRRi04T0RvcVluOWdxVmhEX1N6ZFU1MmdYd1Zjdw?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 11:00:00 GMT",
+      "category": "match"
+    },
+    {
+      "title": "David Moyes confirms one Everton move he wants in January",
+      "source": "Read Everton",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPczFtV1pkMHZoRzRVSWE2ZzljUVlXeThQWC1jWTNubmxCSnFzMlZHeXhfcHlXLUlJZEN6azFFeUZrRHI3b2trclF0Tjc1UTFWZUQxM2FveTRrN3ZSM2tLdFl4UFNYRjZNQmltdVJfMWlVOXlCdkswT1UtUXdRVHlDb3JZRVRORldLM0E?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 08:38:42 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Leeds and Everton eye €35m move for impressive Premier League striker",
+      "source": "CaughtOffside",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOYXF3eHIzZFdjVXZjWG93Tms3NFNFdjJ4TFNOLVdMeGVHbTE0MmhtM29mOEZHN05rTHRLWjg4ekQxVGFFZHlnMmNGa3kyOVp5cHhmT2p5R2tFQ1JKeF9adHhFWktUNnlMQzB5RW9RaVRoNVN2R0lVdElXSnc5eTluMXJpSjBhdTVjSmpRY3Y1MzlxYndjZkZ2a3otU1kxSEFjQmhPQ3ozcmlxZFhOdVJha9IBtgFBVV95cUxPWlJsQnFVYWstWDNtcVlDQXJsX3FiZ0pFZldmTEwzNlU1Zy1ZWkdidWZIVHJZa2owSXlYbWNfMHItUVM0aXBuQzFwamVFUFlmRGlJR3doLXFBczZMZ3BwVnhWb2RVRndsNHVQamJyQkNWSW5aQWc3MGtPSFI4SGIyOHV6elQ5V2tvMHJkZkY0MWJpdjVmU19yenBRckw0TnBUSlBMdUFTZW5odzBBeEpWSTc0SGVpdw?oc=5",
+      "pubDate": "Fri, 18 Dec 2026 16:30:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Nottingham Forest 2-1 Everton: Dan Ndoye and Liam Delap goals see Forest leapfrog Toffees despite late scares",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNZ0tOaS0ybm13SThGM1dZbV9CRDlObm15cFBKS0RDSldvckw0Ymt0X0llX2dxekVKekZMbnZ4bkdEakwtQ1RaWVZhV3ZMcktRRUZIbW92SF91cm15T0ltdm1pWFJDem82d0thU3R1Y0IxQXpOZDJEZGZFU0R6d3E2STRrbUNjNVhNb0pUVVp1WWJyT3M3am8yS2g3YU5SOS1INXRITDdjelJOcUkyaXpIR2pucjhTcEh6SzB2OXNmY2RTN251N3hxa0R1OHBaTlFXSnNJMERuZlF4T0hRczlWMkV1V0lpMHJIQWp3STBB?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 20:48:08 GMT",
+      "category": "general"
+    },
+    {
       "title": "Irvine Promises 'Strong' Everton Team For Fleetwood Clash",
       "source": "Everton FC",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQ0ZHNnFyQTdWRmxna0VxcTYxZGt4XzV4cnh1cXFFMjBSZFAwRnI4TFJ5d3pLY201WHFVd1Y5OVM5RE1NLXhJSFF6VXlhQXN0cnVaeTNiaHNNcGkyNTRtR0ZPRThjbVNfQ0sxZ19UZ1FtVkFCYV9SanRsOFFQUTZrZjNCOXNzblJLTXFJS2VNdUpkZw?oc=5",
@@ -94,10 +87,17 @@
       "category": "general"
     },
     {
-      "title": "Everton v Manchester City Cup Semi-Final Ticket News",
-      "source": "Everton FC",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTWpqVGREMG55c3JNODdHOTF5RVdCZ3RxdXJOem9oR1NvWXhQczlmSE56emhLMDE0cC1LeU9VS3FtS3VPVjBDN29nZEM1bUw4NjBJS2wxVzA1MHFOTzBUNFFHUzduMlZtSHVsR2hDaVdTMjh2THN2a1A5RWhoUWZZVG5rUm8yLWRjZko2NHIzTjFucWxhNDZyNkFSZzFGV1BRTW1r?oc=5",
-      "pubDate": "Fri, 18 Dec 2026 11:02:53 GMT",
+      "title": "Nottingham Forest vs Everton: Dan Ndoye gives Forest a deserved lead",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNNWc1cUVLNzBucmtueVFWdUtTX3RvRVBPTlFia0FENF9mbG90UDc3VmF1LXZmX0dEZy1ObXhrX1AxS1JxT0JRb0l1a1hDQUJjTi1LMDlvQTBZcGpMcUFteVBRU0tnZlJFZjVWa0VHRl9OSmFmLTl6T0dqRVZxanpFT3NCT2hOVFdGWEo4RVJIQUhGd01i?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 14:59:55 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Nottingham Forest 2-1 Everton | Premier League highlights",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPY1hpTTFScGFXRXFsUklkaTluTHVRQUltRkE0X293a3YzUldXWHlBZ0lhcHZIQ3VqWmhCM0wyMzZpVF9HU1pHZzJBNVlnOGVOZ0x3dUtweVNSckZpWUVmdWFQOW14Y2dTMUl0TV8za0RoT1JXUjBRbEtlVHJqUzNsM0NuYUg3R1JKSnRKdEx5ak5PcEFwMUxkUDJnRVZsQnJrR1JzT2d5OFg2Q0xCZGU0SXoyWjZwbUdTUlpPenVIYw?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 16:27:50 GMT",
       "category": "general"
     },
     {
