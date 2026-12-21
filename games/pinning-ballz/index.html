@@ -94,7 +94,7 @@ const LEVELS=[
 
 /* ---------- STATE ---------- */
 const ball={x:240,y:70,vx:0,vy:0,r:11,trail:[]};
-let post=0,score=0,best=0,balls=3,lvl=0,lap=1,L=null,T=0,saveT=0,shake=0,combo=0,lastHit=-9,msg=null,warpT=0,idleT=0,flashA=0;
+let post=0,state='title',score=0,best=0,balls=3,lvl=0,lap=1,L=null,T=0,saveT=0,shake=0,combo=0,lastHit=-9,msg=null,warpT=0,idleT=0,flashA=0;
 try{best=+localStorage.getItem('pb_best')||0;}catch(e){}
 const parts=[],pops=[];
 const lava=[...Array(16)].map(()=>({x:rnd(20,460),y:rnd(0,800),s:rnd(8,30),v:rnd(15,50)}));
