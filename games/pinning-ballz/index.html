@@ -10,10 +10,37 @@
 html,body{margin:0;height:100%;background:#05030c;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{display:flex;align-items:center;justify-content:center}
 canvas{display:block;border-radius:14px;box-shadow:0 0 70px #7b3cff55}
+#lbBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;font:900 15px system-ui,sans-serif;letter-spacing:.5px;padding:12px 22px;min-height:44px;border:0;border-radius:999px;background:#ffd23f;color:#1a0f00;box-shadow:0 0 24px #ffd23f88;cursor:pointer;display:none}
+#lb{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;background:#05030cd9;padding:16px;font:15px/1.4 system-ui,-apple-system,sans-serif;color:#fff;touch-action:auto}
+#lb.on{display:flex}
+#lb .box{width:min(400px,100%);max-height:100%;display:flex;flex-direction:column;background:linear-gradient(#1a0d3a,#0a1f3a);border:2px solid #3ff7e0;border-radius:18px;box-shadow:0 0 50px #3ff7e055;padding:18px;gap:12px}
+#lb h2{margin:0;text-align:center;font:900 26px system-ui,sans-serif;background:linear-gradient(90deg,#3ff7e0,#ffd23f,#ff4fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+#lb .sub{margin:0;text-align:center;color:#ffffffb0;font-size:13px}
+#lb .tabs{display:flex;gap:8px}
+#lb .tabs button,#lb .act button{flex:1;min-height:44px;border-radius:12px;border:2px solid #3ff7e0;background:transparent;color:#3ff7e0;font:800 14px system-ui,sans-serif;cursor:pointer}
+#lb .tabs button.on{background:#3ff7e0;color:#04140c}
+#lb .act{display:flex;gap:8px}#lb .act button.pri{background:#ffd23f;border-color:#ffd23f;color:#1a0f00}
+#lb .sub2{display:flex;gap:8px}#lb input{flex:1;min-width:0;font:700 16px system-ui,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid #ffffff44;background:#0006;color:#fff}
+#lb .sub2 button{min-height:44px;padding:0 14px;border-radius:12px;border:0;background:#ff4fd8;color:#fff;font:900 14px system-ui,sans-serif;cursor:pointer}
+#lb .sub2 button:disabled{opacity:.5}
+#lbList{overflow-y:auto;min-height:120px;flex:1;display:flex;flex-direction:column;gap:4px}
+#lbList .r{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;padding:7px 10px;border-radius:10px;background:#ffffff0d;font-variant-numeric:tabular-nums}
+#lbList .r b{text-align:right}#lbList .r.t1{background:#ffd23f33}#lbList .r.t2{background:#ffffff26}#lbList .r.t3{background:#ff8a3d2e}
+#lbList .r.me{outline:2px solid #ff4fd8}#lbList p{text-align:center;color:#ffffffa0}
+#lb button:focus-visible,#lbBtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
+<button id="lbBtn" type="button">🏆 LEADERBOARD</button>
+<div id="lb" role="dialog" aria-label="Leaderboard"><div class="box">
+  <h2>LEADERBOARD</h2>
+  <p class="sub" id="lbSub">Top scores from everyone playing</p>
+  <div class="sub2" id="lbForm" hidden><input id="lbName" maxlength="16" autocomplete="nickname" placeholder="Your name"><button id="lbSend" type="button">SUBMIT</button></div>
+  <div class="tabs"><button type="button" data-b="today" class="on">Today</button><button type="button" data-b="all">All time</button></div>
+  <div id="lbList"></div>
+  <div class="act"><button type="button" id="lbClose">Close</button><button type="button" class="pri" id="lbPlay">Play again</button></div>
+</div></div>
 <script>
 "use strict";
 const W=480,H=800,TAU=Math.PI*2;
@@ -149,7 +176,7 @@ function update(fd){
   if(ball.y>H+25){
     if(saveT>0){say('BALL SAVED!',1.2);serve();snd(600,.2,'triangle',.05,1.5);}
     else{balls--;combo=0;snd(300,.6,'sawtooth',.07,.2);
-      if(balls<=0){state='over';if(score>best){best=score;try{localStorage.setItem('pb_best',best);}catch(e){}}}
+      if(balls<=0){state='over';setTimeout(()=>openLB(true),900);if(score>best){best=score;try{localStorage.setItem('pb_best',best);}catch(e){}}}
       else{serve();say(balls===1?'LAST BALL!':balls+' BALLS LEFT',1.4);}}}
 }
 
@@ -274,7 +301,7 @@ function drawTitle(){drawBg();ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,W
   txt('Tap left / right half = flippers',240,650,13,'#ffffff99','center',600);
   txt('Keys: ← →  or  Z / M  ·  Space to launch',240,672,13,'#ffffff99','center',600);
   txt('Collect every ★ → shoot the portal → next table',240,694,13,'#ffffff99','center',600);txt('6-hit combo lights the saver post',240,716,13,'#ffffff99','center',600);
-  if(best)txt('BEST  '+best.toLocaleString(),240,740,15,'#ffd23f','center',800);}
+  if(best)txt('BEST  '+best.toLocaleString(),240,742,15,'#ffd23f','center',800);}
 function draw(){
   ctx.setTransform(S*DPR,0,0,S*DPR,0,0);
   if(state==='title'||!L){drawTitle();return;}
@@ -290,7 +317,7 @@ function draw(){
   ctx.setTransform(S*DPR,0,0,S*DPR,0,0);drawHUD();drawOverlay();
   if(state==='over'){ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(0,0,W,H);glow('#ff4fd8',30);txt('GAME OVER',240,330,52,'#fff');noGlow();
     txt(score.toLocaleString(),240,400,34,'#ffd23f');txt('BEST '+best.toLocaleString(),240,440,16,'#ffffffaa','center',700);
-    txt('TAP TO RETRY',240,520,24,'rgba(255,255,255,'+(.6+.4*Math.sin(T*5))+')');}
+    txt('TAP TO RETRY',240,500,24,'rgba(255,255,255,'+(.6+.4*Math.sin(T*5))+')');}
 }
 
 /* ---------- INPUT ---------- */
@@ -299,18 +326,57 @@ function tap(){initAudio();if(AC&&AC.state==='suspended')AC.resume();
 function setFlip(i,on){if(on&&!flips[i].on)snd(i?140:120,.05,'square',.04);flips[i].on=on;}
 const ptrs=new Map();
 function refresh(){let l=false,r=false;for(const s of ptrs.values()){if(s==='L')l=true;else r=true;}setFlip(0,l||keys.L);setFlip(1,r||keys.R);}
-addEventListener('pointerdown',e=>{e.preventDefault();const rc=cv.getBoundingClientRect();ptrs.set(e.pointerId,(e.clientX-rc.left)/rc.width<.5?'L':'R');
+addEventListener('pointerdown',e=>{if(lbOpen||e.target.id==='lbBtn')return;e.preventDefault();const rc=cv.getBoundingClientRect();ptrs.set(e.pointerId,(e.clientX-rc.left)/rc.width<.5?'L':'R');
   const st=state;tap();if(st==='play'||st==='serve')refresh();},{passive:false});
 const up=e=>{ptrs.delete(e.pointerId);refresh();};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 const keys={L:false,R:false};
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.repeat)return;
+addEventListener('keydown',e=>{if(lbOpen)return;const k=e.key.toLowerCase();if(e.repeat)return;
   if(['arrowleft','z','a','shift'].includes(k)){keys.L=true;refresh();if(state==='serve')tap();}
   else if(['arrowright','m','l','/'].includes(k)){keys.R=true;refresh();if(state==='serve')tap();}
   else if(k===' '||k==='enter'||k==='arrowdown'){e.preventDefault();tap();}});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(['arrowleft','z','a','shift'].includes(k))keys.L=false;if(['arrowright','m','l','/'].includes(k))keys.R=false;refresh();});
 addEventListener('contextmenu',e=>e.preventDefault());
 
+
+/* ---------- LEADERBOARD (shared, /api/pb-scores) ---------- */
+const LB_API='/api/pb-scores';
+const $=id=>document.getElementById(id);
+let lbOpen=false,lbBoard='today',lbPending=0,lbMe=null;
+const BAD_ANY=['fuck','fuk','fck','shit','cunt','bitch','bastard','pussy','penis','vagina','porn','slut','whore','nigg','faggot','retard','rapist','nazi','hitler','twat','wank','asshole','dildo','tranny','bollock','paedo','pedo','nonce','jizz','boobs','titties','motherf','blowjob','handjob','cocksuck','kys'];
+const BAD_WORD=['fag','rape','kkk','tit','tits','cum','anal','sex','sexy','dick','cock','arse','ass','piss','prick','homo','paki','spic','chink','kike','coon','lesbo','kill','die','suicide','nude','naked'];
+function nameOk(n){const f=String(n||'').toLowerCase().replace(/0/g,'o').replace(/[1!|]/g,'i').replace(/3/g,'e').replace(/[4@]/g,'a').replace(/[5$]/g,'s').replace(/7/g,'t');
+  if(BAD_ANY.some(w=>f.replace(/[^a-z]/g,'').includes(w)))return false;return !f.split(/[^a-z]+/).filter(Boolean).some(t=>BAD_WORD.includes(t));}
+function getName(){let n='';try{n=localStorage.getItem('pb_name')||'';}catch(e){}if(!n||!nameOk(n)){n='Bonk '+Math.floor(10+Math.random()*89);try{localStorage.setItem('pb_name',n);}catch(e){}}return n.slice(0,16);}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+async function loadLB(){const list=$('lbList');list.innerHTML='<p>Loading…</p>';
+  document.querySelectorAll('#lb .tabs button').forEach(b=>b.classList.toggle('on',b.dataset.b===lbBoard));
+  try{const r=await fetch(LB_API+'?board='+lbBoard,{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
+    if(d.offline){list.innerHTML='<p>Leaderboard is offline right now.</p>';return;}
+    const rows=d.scores||[];if(!rows.length){list.innerHTML='<p>No scores yet — be the first!</p>';return;}
+    list.innerHTML=rows.map(x=>`<div class="r${x.rank<=3?' t'+x.rank:''}${lbMe&&x.name===lbMe?' me':''}"><span>${x.rank}</span><span>${esc(x.name)}</span><b>${Number(x.score).toLocaleString()}</b></div>`).join('');
+  }catch(e){list.innerHTML="<p>Couldn't load the leaderboard. Try again later.</p>";}}
+function openLB(fromGame){lbOpen=true;$('lb').classList.add('on');flips[0].on=flips[1].on=false;
+  const f=$('lbForm');
+  if(fromGame&&score>0&&lbPending!==score){lbPending=score;f.hidden=false;$('lbName').value=getName();$('lbSend').disabled=false;$('lbSend').textContent='SUBMIT';
+    $('lbSub').textContent='You scored '+score.toLocaleString()+'! Add your name:';}
+  else{f.hidden=true;$('lbSub').textContent='Top scores from everyone playing';}
+  $('lbPlay').textContent=state==='title'?'Play':'Play again';loadLB();}
+function closeLB(){lbOpen=false;$('lb').classList.remove('on');}
+$('lbSend').addEventListener('click',async()=>{const b=$('lbSend');let n=$('lbName').value.replace(/\s+/g,' ').trim().slice(0,16);
+  if(!n||!nameOk(n)){$('lbSub').textContent='Pick a different name, please.';return;}
+  try{localStorage.setItem('pb_name',n);}catch(e){}
+  b.disabled=true;b.textContent='…';
+  try{const r=await fetch(LB_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,score:lbPending,lvl:lvl+1,lap})});
+    const d=await r.json().catch(()=>({}));lbMe=d.name||n;b.textContent='SAVED ✓';
+    $('lbSub').textContent=d.offline?'Leaderboard is offline — score not saved.':d.todayRank?'You\'re #'+d.todayRank+' today'+(d.rank?' · #'+d.rank+' all time':'')+'!':'Score saved!';
+    loadLB();}catch(e){b.disabled=false;b.textContent='RETRY';$('lbSub').textContent="Couldn't save — check your connection.";}});
+$('lbName').addEventListener('keydown',e=>{if(e.key==='Enter')$('lbSend').click();});
+document.querySelectorAll('#lb .tabs button').forEach(b=>b.addEventListener('click',()=>{lbBoard=b.dataset.b;loadLB();}));
+$('lbClose').addEventListener('click',closeLB);
+$('lbPlay').addEventListener('click',()=>{closeLB();initAudio();newGame();});
+$('lbBtn').addEventListener('click',e=>{e.stopPropagation();initAudio();openLB(state==='over');});
+setInterval(()=>{$('lbBtn').style.display=(!lbOpen&&(state==='title'||state==='over'))?'block':'none';},200);
 /* ---------- LOOP ---------- */
 let last=performance.now();
 function frame(now){const fd=Math.min(.033,(now-last)/1000);last=now;update(fd);draw();requestAnimationFrame(frame);}
