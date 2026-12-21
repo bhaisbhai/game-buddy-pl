@@ -18,7 +18,10 @@ canvas{position:fixed;inset:0;display:block;width:100vw;height:100vh;height:100d
 #hud{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .pill{position:fixed;z-index:5;font:800 15px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.5px;min-height:44px;padding:0 20px;border:0;border-radius:999px;cursor:pointer}
-#lbBtn{left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:#ffd23f;color:#1a1200;box-shadow:0 0 28px #ffd23f66;display:none;font-size:17px}
+#go{left:50%;top:60%;transform:translate(-50%,-50%);width:min(82vw,340px);min-height:88px;white-space:nowrap;font:italic 900 40px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:1px;background:#ffd23f;color:#141000;box-shadow:0 0 0 6px #ffd23f33,0 12px 50px #ffd23f66;display:none;animation:pulse 1.6s ease-in-out infinite}
+#go:active{transform:translate(-50%,-50%) scale(.96)}
+@keyframes pulse{50%{box-shadow:0 0 0 14px #ffd23f22,0 12px 60px #ffd23f88}}
+#lbBtn{left:50%;top:calc(60% + 84px);transform:translateX(-50%);background:transparent;color:#fff;border:2px solid #ffffff55;display:none;font-size:17px}
 #snd{left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));background:#0b1226cc;color:#cfd8ff;border:1px solid #ffffff22;font-size:13px;min-height:36px;padding:0 14px}
 .pill:focus-visible,#lb button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #lb{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;background:#03050cdd;padding:16px;font:15px/1.4 system-ui,-apple-system,sans-serif;color:#fff;touch-action:auto}
@@ -46,6 +49,7 @@ canvas{position:fixed;inset:0;display:block;width:100vw;height:100vh;height:100d
 <canvas id="gl"></canvas>
 <canvas id="hud" aria-label="Crossbar Challenge. Tap or press space to play."></canvas>
 <div id="boot">CROSSBAR CHALLENGE<small id="bootMsg">Floodlights warming up…</small></div>
+<button id="go" class="pill" type="button">START</button>
 <button id="lbBtn" class="pill" type="button">LEADERBOARD</button>
 <button id="snd" class="pill" type="button">SOUND ON</button>
 <div id="lb" role="dialog" aria-label="Leaderboard"><div class="box">
@@ -424,7 +428,7 @@ function setupShot(){G.state='aimX';G.ax=(Math.random()*2-1)*4;G.dirX=Math.rando
 function startLevel(L){
   G.level=L;G.d=dist(L);G.shots=3;G.wind=newWind(L);
   G.banner=2.4;G.bannerA='LEVEL '+L;G.bannerB=G.d.toFixed(1)+' m out';
-  G.bannerC=L===1?'Hit the bar. Three shots per level.':L===4?'Crosswind from here. Aim off to allow for it.':L===7?'Head and tail winds too. The ball rises or dips.':'';
+  G.bannerC=L===1?'Hit the bar.':L===4?'Crosswind from here. Aim off to allow for it.':L===7?'Head and tail winds too. The ball rises or dips.':'';
   if(windGain)windGain.gain.value=0.05+Math.hypot(G.wind.x,G.wind.z)*0.04;
   setupShot();placeCamera(true);aimShadow();drawScreen();
 }
@@ -488,7 +492,6 @@ function advance(){
   G.newBest=cleared>G.best.level||(cleared===G.best.level&&G.score>G.best.score);
   if(G.newBest){G.best={level:cleared,score:G.score};saveBest(G.best);}
   drawScreen('FULL TIME');
-  setTimeout(()=>{if(G.state==='over')openLB(true);},1400);
 }
 function newGame(){G.score=0;startLevel(1);sfx.whistle();}
 function tap(){
@@ -499,7 +502,6 @@ function tap(){
     case'aimX':G.lockX=G.ax;G.state='aimY';G.ay=0.1;G.dirY=1;sfx.tick();buzz(8);break;
     case'aimY':G.lockY=G.ay;shoot();break;
     case'result':if(G.rt>0.45)advance();break;
-    case'over':if(G.ot>0.9){G.state='title';G.inputLock=0.2;placeCamera(true);}break;
   }
 }
 hc.addEventListener('pointerdown',e=>{e.preventDefault();tap();});
@@ -621,9 +623,7 @@ function hud(){
     hx.save();hx.shadowColor='rgba(0,0,0,.7)';hx.shadowBlur=24;
     txt('CROSSBAR',W/2,y,sz,'#fff','center',900,true);txt('CHALLENGE',W/2,y+sz*0.86,sz,Y,'center',900,true);hx.restore();
     hx.fillStyle='#f6f8ff';hx.fillRect(W/2-Math.min(sz*2.2,W*0.42),y+sz*1.45,Math.min(sz*4.4,W*0.84),Math.max(4,sz*0.07));
-    ['Tap once to lock your direction.','Tap again to lock your height.','Hit the bar to step back. Three shots a level.'].forEach((l,i)=>txt(l,W/2,y+sz*1.95+i*26,Math.min(18,W/22),'rgba(255,255,255,.9)','center',600));
-    hx.globalAlpha=0.55+0.45*Math.sin(G.t*4);txt('TAP TO START',W/2,H*0.74,26,Y,'center',800);hx.globalAlpha=1;
-    if(G.best.level>0)txt('BEST  ·  LEVEL '+G.best.level+'  ·  '+dist(G.best.level).toFixed(1)+' m  ·  '+G.best.score+' pts',W/2,H*0.74+36,15,'rgba(255,255,255,.7)','center',600);
+    if(G.best.score>0)txt('BEST  '+G.best.score.toLocaleString(),W/2,H*0.6+150,17,'rgba(255,255,255,.75)','center',700);
     return;
   }
   const top=14,g=hx.createLinearGradient(0,0,0,96);g.addColorStop(0,'rgba(3,5,12,.85)');g.addColorStop(1,'rgba(3,5,12,0)');hx.fillStyle=g;hx.fillRect(0,0,W,96);
@@ -659,10 +659,8 @@ function hud(){
     const a=Math.min(1,G.ot*3);hx.fillStyle='rgba(3,5,12,'+(0.72*a)+')';hx.fillRect(0,0,W,H);hx.globalAlpha=a;
     const y=H*0.26,c=G.level-1;
     txt('FULL TIME',W/2,y,Math.min(76,W*0.17),'#fff','center',900,true);
-    txt(c>0?'Cleared '+c+(c===1?' level':' levels')+', furthest bar hit from '+dist(c).toFixed(1)+' m':'No bar hit this time',W/2,y+58,19,'rgba(255,255,255,.88)','center',600);
-    txt(String(G.score),W/2,y+124,68,Y,'center',900,true);txt('POINTS',W/2,y+166,14,'rgba(255,255,255,.6)','center',600);
-    if(G.newBest&&c>0)txt('NEW BEST',W/2,y+200,21,'#8fd3ff','center',800);
-    if(G.ot>0.9){hx.globalAlpha=a*(0.55+0.45*Math.sin(G.t*4));txt('TAP TO PLAY AGAIN',W/2,H-34,20,Y,'center',800);}
+    txt(String(G.score),W/2,y+90,80,Y,'center',900,true);
+    if(G.newBest&&c>0)txt('NEW BEST',W/2,y+150,22,'#8fd3ff','center',800);
     hx.globalAlpha=1;
   }
 }
@@ -702,6 +700,7 @@ document.querySelectorAll('#lb .tabs button').forEach(b=>b.addEventListener('cli
 $('lbClose').addEventListener('click',()=>{closeLB();if(G.state==='over')G.ot=Math.max(G.ot,1);});
 $('lbPlay').addEventListener('click',()=>{closeLB();A();newGame();});
 $('lbBtn').addEventListener('click',e=>{e.stopPropagation();A();openLB(G.state==='over');});
+$('go').addEventListener('click',e=>{e.stopPropagation();A();if(G.state==='title'||G.state==='over')newGame();});
 
 /* ================= LOOP ================= */
 let last=performance.now();
@@ -709,7 +708,10 @@ function frame(now){
   requestAnimationFrame(frame);
   const dt=Math.min(0.05,(now-last)/1000);last=now;
   try{update(dt);render();hud();
-    $('lbBtn').style.display=(!lbOpen&&(G.state==='title'||G.state==='over'))?'block':'none';
+    const menu=!lbOpen&&(G.state==='title'||(G.state==='over'&&G.ot>0.9));
+    $('lbBtn').style.display=$('go').style.display=menu?'block':'none';
+    const gl=G.state==='over'?'PLAY AGAIN':'START';if($('go').textContent!==gl)$('go').textContent=gl;
+    const lbl=G.state==='over'&&G.score>0&&lbPending!==G.score?'SAVE SCORE':'LEADERBOARD';if($('lbBtn').textContent!==lbl)$('lbBtn').textContent=lbl;
   }catch(err){console.error(err);}
 }
 addEventListener('resize',resize);
