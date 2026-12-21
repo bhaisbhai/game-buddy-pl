@@ -509,18 +509,22 @@ function liveWind(t){
 function worldWind(w){const f=G.u,r=G.rv;return{x:r.x*w.x+f.x*w.z,z:r.z*w.x+f.z*w.z};}
 function resetBall(){G.b={x:G.S.x,y:BR,z:G.S.z,phase:0};netHit=null;buildNet();trail.visible=false;}
 function setupShot(){G.state='aimX';G.ax=(Math.random()*2-1)*4;G.dirX=Math.random()<0.5?1:-1;resetBall();G.msg='';G.inputLock=0.25;}
-// Every level is a new spot on the pitch: goal line at z=0, pitch runs to z=105, touchlines at x=±34.
-const SPOTS=[
-  [0,11,'Penalty spot'],[-7,19,'Edge of the D'],[16,15,'Corner of the box'],[-12,3,'Tight on the byline'],
-  [4,30,'Thirty metres out'],[32,1.2,'Corner flag'],[-24,40,'Out on the wing'],[0,52.5,'Centre spot'],
-  [31,52.5,'Halfway line, touchline'],[-21,2.5,'Byline. Silly angle.'],[-15,75,'Your own half'],[0,94,'Your own penalty spot'],
-  [32,103.5,'Far corner flag'],[0,104.5,'Goal line to goal line']];
-function spotFor(L){
-  if(L<=SPOTS.length)return SPOTS[L-1];
-  let x,z;do{x=(Math.random()*2-1)*32;z=1+Math.random()*103;}while(Math.hypot(x,z)<30);
-  return[Math.round(x*2)/2,Math.round(z*2)/2,'Anywhere goes'];
+// Every level is further back (about 4.5 m a level) and from a new angle, mixing sides and widths.
+const ANGLES=[0,-16,22,-30,10,35,-40,28,-8,42,-34,18,-24,38,-12,30];
+function spotName(x,z){
+  const side=x<-7?'left':x>7?'right':'';
+  const zone=z<17?'In the box':z<34?'Outside the box':z<50?'Long range':z<60?'Halfway line':z<85?'Own half':'Deep in your own half';
+  return zone+(side?', '+side:'');
 }
-const TIPS={1:'Hit the bar.',3:'Angles from here.',4:'Crosswind. Aim off.',6:'From the corner flag.',7:'Head and tail winds. The ball rises or dips.',8:'Gusts. Kick in a lull.',10:'Rain. Same wind, worse view.',12:'Swirling wind. It turns while you aim.'};
+function spotFor(L){
+  const d=Math.min(11+(L-1)*4.5,100);
+  let deg=L<=ANGLES.length?ANGLES[L-1]:(Math.random()*2-1)*42;
+  const a=T.MathUtils.degToRad(deg),maxA=Math.asin(Math.min(1,31/d));
+  const ang=Math.max(-maxA,Math.min(maxA,a));
+  const x=Math.round(d*Math.sin(ang)*2)/2,z=Math.round(d*Math.cos(ang)*2)/2;
+  return[x,z,L===1?'Penalty spot':spotName(x,z)];
+}
+const TIPS={1:'Hit the bar.',2:'New angle every level.',4:'Crosswind. Aim off.',7:'Head and tail winds. The ball rises or dips.',8:'Gusts. Kick in a lull.',10:'Rain. Same wind, worse view.',12:'Swirling wind. It turns while you aim.'};
 function startLevel(L){
   const sp=spotFor(L);
   G.level=L;G.shots=3;G.wind=newWind(L);G.gp=Math.random()*6.28;G.spot=sp[2];
@@ -702,9 +706,8 @@ try{if(!window.__noFX&&T.EffectComposer&&T.UnrealBloomPass&&T.GammaCorrectionSha
 }}catch(e){composer=null;}
 
 /* ================= RENDER ================= */
-const goalCam=new T.PerspectiveCamera(10,2,0.1,400);
 function insetRect(){const w=Math.min(W-24,440),h=Math.round(w*0.44);return{x:Math.round((W-w)/2),y:104,w,h};}
-const insetOn=()=>!G.cine&&['aimX','aimY','flight','result'].includes(G.state)&&(G.d>=26||Math.abs(G.ang)>0.9);
+const insetOn=()=>false;
 
 function render(){
   G.push+=((G.state==='flight'||G.state==='result'?1:0)-G.push)*0.04;
@@ -728,13 +731,6 @@ function render(){
   if(beam.visible){beam.position.set(G.ax,0,0.25);beam.scale.set(sc*(1+Math.sin(G.t*9)*0.12),1,1);beam.rotation.y=yaw;}
   if(ring.visible){ring.position.set(G.lockX,G.ay,0.25);ring.scale.setScalar(sc*(1+G.lp*0.6+Math.sin(G.t*10)*0.06));ring.rotation.y=yaw;guide.position.set(G.lockX,2.3,0.24);guide.scale.set(sc,1,1);guide.rotation.y=yaw;}
   R.setViewport(0,0,W,H);R.setScissorTest(false);if(composer)composer.render();else R.render(scene,cam);
-  if(insetOn()){
-    const r=insetRect(),S=G.S,u=G.u,dd=Math.hypot(S.x,S.z);
-    goalCam.position.set(S.x-u.x*1.2,2.1,S.z-u.z*1.2);goalCam.lookAt(0,1.55,0);
-    goalCam.aspect=r.w/r.h;const hf=2*Math.atan(6.2/(dd+1.2));goalCam.fov=T.MathUtils.radToDeg(2*Math.atan(Math.tan(hf/2)/goalCam.aspect));goalCam.updateProjectionMatrix();
-    const yb=H-r.y-r.h;R.setScissorTest(true);R.setScissor(r.x,yb,r.w,r.h);R.setViewport(r.x,yb,r.w,r.h);
-    R.render(scene,goalCam);R.setScissorTest(false);R.setViewport(0,0,W,H);
-  }
 }
 
 /* ================= HUD ================= */
@@ -782,8 +778,6 @@ function hud(){
   if(G.level>=4)drawWind(W-44,H-(G.level>=8?190:160));
   txt((G.spot||'').toUpperCase()+(Math.abs(G.ang)>0.05?'  ·  '+Math.round(Math.abs(T.MathUtils.radToDeg(G.ang)))+'°':''),16,top+62,14,'#8fd3ff','left',700);
   }
-  if(insetOn()){const r=insetRect();hx.strokeStyle='rgba(255,210,63,.9)';hx.lineWidth=2;rr(r.x-1,r.y-1,r.w+2,r.h+2,10);hx.stroke();
-    rr(r.x+8,r.y+8,78,22,11);hx.fillStyle='rgba(5,8,15,.75)';hx.fill();txt('GOAL CAM',r.x+47,r.y+19.5,13,Y,'center',800);}
   if(G.state==='aimX'||G.state==='aimY'){
     const s=G.state==='aimX',y=H-62;rr(W/2-128,y-21,256,42,21);hx.fillStyle='rgba(5,8,15,.7)';hx.fill();
     txt((s?'1/2  ':'2/2  ')+(s?'TAP TO LOCK DIRECTION':'TAP TO LOCK HEIGHT'),W/2,y+1,19,Y,'center',800);
