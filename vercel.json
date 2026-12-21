@@ -40,6 +40,7 @@
       "headers": { "Location": "https://arms-house-edition-production.up.railway.app/$1" }
     },
     { "src": "/streatham-fighter/?", "dest": "/games/streatham-fighter/index.html" },
+    { "src": "/pinning-ballz/?", "dest": "/games/pinning-ballz/index.html" },
     { "src": "/(.*)", "dest": "/$1" }
   ]
 }
