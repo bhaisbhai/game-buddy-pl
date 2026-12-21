@@ -507,7 +507,7 @@ function liveWind(t){
   return{x,z};
 }
 function worldWind(w){const f=G.u,r=G.rv;return{x:r.x*w.x+f.x*w.z,z:r.z*w.x+f.z*w.z};}
-function resetBall(){G.b={x:G.S.x,y:BR,z:G.S.z,phase:0};netHit=null;buildNet();trail.visible=false;}
+function resetBall(){G.cine=false;G.b={x:G.S.x,y:BR,z:G.S.z,phase:0};netHit=null;buildNet();trail.visible=false;}
 function setupShot(){G.state='aimX';G.ax=(Math.random()*2-1)*4;G.dirX=Math.random()<0.5?1:-1;resetBall();G.msg='';G.inputLock=0.25;}
 // Every level is further back (about 4.5 m a level) and from a new angle, mixing sides and widths.
 const ANGLES=[0,-16,22,-30,10,35,-40,28,-8,42,-34,18,-24,38,-12,30];
@@ -593,7 +593,7 @@ function stepBall(dt){
     const back=(b.x-S.x)*G.u.x+(b.z-S.z)*G.u.z,vb=b.vx*G.u.x+b.vz*G.u.z;
     if(back<-1.2&&vb<0){b.vx-=2*vb*G.u.x*0.65;b.vz-=2*vb*G.u.z*0.65;}
     if(G.cine&&b.age>0.7)G.cine=false;
-    if(b.age>1.4&&G.state==='flight'){G.state='result';G.rt=0;}
+    if(b.age>0.9&&G.state==='flight'){G.state='result';G.rt=0;}
   }
 }
 function advance(){
@@ -613,7 +613,8 @@ function tap(){
     case'title':newGame();break;
     case'aimX':G.lockX=G.ax;G.state='aimY';G.ay=0.1;G.dirY=1;G.lp=1;sfx.lock();buzz(12);break;
     case'aimY':G.lockY=G.ay;G.lp=1;shoot();break;
-    case'result':if(G.rt>0.45)advance();break;
+    case'result':advance();break;
+    case'flight':if(G.b.phase===2&&G.b.age>0.2)advance();break;
   }
 }
 hc.addEventListener('pointerdown',e=>{e.preventDefault();tap();});
@@ -667,7 +668,7 @@ function update(dt){
   if(G.state==='aimX'){G.ax+=G.dirX*hSpeed(L)*dt;if(G.ax>5.6){G.ax=5.6;G.dirX=-1;}if(G.ax<-5.6){G.ax=-5.6;G.dirX=1;}}
   if(G.state==='aimY'){G.ay+=G.dirY*vSpeed(L)*dt;if(G.ay>4.6){G.ay=4.6;G.dirY=-1;}if(G.ay<0.1){G.ay=0.1;G.dirY=1;}}
   if(G.state==='flight'||G.state==='result')stepBall(gdt);
-  if(G.state==='result'){G.rt+=dt;if(G.rt>2.8)advance();}
+  if(G.state==='result'){G.rt+=dt;if(G.rt>(G.lastOutcome==='bar'?1.3:0.7))advance();}
   if(G.state==='over')G.ot+=dt;
   if(netHit){netHit.t+=dt;buildNet();if(netHit.t>2.5){netHit=null;buildNet();}}
   hitLight.intensity=Math.max(0,hitLight.intensity-dt*10);
@@ -790,8 +791,7 @@ function hud(){
     let ms=74;hx.font='italic 900 '+ms+'px '+FONT;ms=Math.min(ms,ms*W*0.9/hx.measureText(G.msg).width);
     txt(G.msg,0,0,ms,G.msgCol,'center',900,true);hx.restore();
     hx.save();hx.globalAlpha=k;hx.shadowColor='rgba(0,0,0,.8)';hx.shadowBlur=10;txt(G.sub,W/2,y+Math.min(46,W*0.1),Math.min(18,W/24),'rgba(255,255,255,.95)','center',600);hx.restore();
-    if(G.state==='result'&&G.rt>0.45){const nx=G.lastOutcome==='bar'?'TAP FOR NEXT LEVEL':G.shots>0?'TAP FOR NEXT SHOT':'TAP';
-      hx.globalAlpha=0.5+0.5*Math.sin(G.t*5);txt(nx,W/2,H-62,17,'#fff','center',700);hx.globalAlpha=1;}
+    if(G.b.age>0.2){hx.globalAlpha=0.55;txt('TAP TO SKIP',W/2,H-62,15,'#fff','center',700);hx.globalAlpha=1;}
   }
   if(G.banner>0&&!(G.msg&&G.b.phase===2)){
     const a=Math.min(1,G.banner*2,(2.6-G.banner)*5),y=insetOn()?Math.max(H*0.2,insetRect().y+insetRect().h+70):H*0.2;hx.globalAlpha=a;
