@@ -21,6 +21,7 @@ canvas{position:fixed;inset:0;display:block;width:100vw;height:100vh;height:100d
 #go{left:50%;top:62%;transform:translate(-50%,-50%);width:min(86vw,400px);min-height:112px;border-radius:30px;white-space:nowrap;font:italic 900 54px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:1px;background:#ffd23f;color:#141000;box-shadow:0 0 0 6px #ffd23f33,0 12px 50px #ffd23f66;display:none;animation:pulse 1.6s ease-in-out infinite}
 #go:active{transform:translate(-50%,-50%) scale(.96)}
 @keyframes pulse{50%{box-shadow:0 0 0 14px #ffd23f22,0 12px 60px #ffd23f88}}
+#shareBtn{left:50%;top:calc(62% + 86px);transform:translateX(-50%);white-space:nowrap;background:transparent;color:#ffd23f;border:2px solid #ffd23f;display:none;font-size:17px;min-height:46px}
 #lbBtn{left:50%;top:calc(62% + 86px);transform:translateX(-50%);background:transparent;color:#ffffffcc;border:1px solid #ffffff44;display:none;font-size:15px;min-height:40px}
 #snd{left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));background:#0b1226cc;color:#cfd8ff;border:1px solid #ffffff22;font-size:13px;min-height:36px;padding:0 14px}
 .pill:focus-visible,#lb button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -51,6 +52,7 @@ canvas{position:fixed;inset:0;display:block;width:100vw;height:100vh;height:100d
 <div id="boot">CROSSBAR CHALLENGE<small id="bootMsg">Floodlights warming up…</small></div>
 <button id="go" class="pill" type="button">START</button>
 <button id="lbBtn" class="pill" type="button">LEADERBOARD</button>
+<button id="shareBtn" class="pill" type="button">SHARE MY SCORE</button>
 <button id="snd" class="pill" type="button">SOUND ON</button>
 <div id="lb" role="dialog" aria-label="Leaderboard"><div class="box">
   <h2>CROSSBAR <span>KINGS</span></h2>
@@ -507,7 +509,7 @@ function liveWind(t){
   return{x,z};
 }
 function worldWind(w){const f=G.u,r=G.rv;return{x:r.x*w.x+f.x*w.z,z:r.z*w.x+f.z*w.z};}
-function resetBall(){G.b={x:G.S.x,y:BR,z:G.S.z,phase:0};netHit=null;buildNet();trail.visible=false;}
+function resetBall(){G.cine=false;G.b={x:G.S.x,y:BR,z:G.S.z,phase:0};netHit=null;buildNet();trail.visible=false;}
 function setupShot(){G.state='aimX';G.ax=(Math.random()*2-1)*4;G.dirX=Math.random()<0.5?1:-1;resetBall();G.msg='';G.inputLock=0.25;}
 // Every level is further back (about 4.5 m a level) and from a new angle, mixing sides and widths.
 const ANGLES=[0,-16,22,-30,10,35,-40,28,-8,42,-34,18,-24,38,-12,30];
@@ -558,7 +560,7 @@ function impact(b){
   if(b.out==='bar'){
     const first=G.shots===2,perfect=Math.abs(b.fy-GH)<0.05;
     const mult=1+Math.min(G.streak,4)*0.5;let pts=L*100;if(first)pts*=2;if(perfect)pts=Math.round(pts*1.5);pts=Math.round(pts*mult);
-    G.score+=pts;G.streak=first?G.streak+1:0;G.wob=1;fireworks(perfect?8:5);
+    G.score+=pts;G.far=Math.max(G.far||0,G.d);G.streak=first?G.streak+1:0;G.wob=1;fireworks(perfect?8:5);
     {const v=new T.Vector3(b.fx,GH,0).project(cam);G.pops.push({t:0,x:(v.x+1)/2*W,y:(1-v.y)/2*H,text:'+'+pts.toLocaleString()});}
     G.msg=perfect?'PURE CROSSBAR':'CROSSBAR!';G.msgCol=Y;
     G.sub=[first?'First time ×2':'',perfect?'Dead centre ×1.5':'',mult>1?'Streak ×'+mult:''].filter(Boolean).join('  ·  ')||'Clean hit';
@@ -593,7 +595,7 @@ function stepBall(dt){
     const back=(b.x-S.x)*G.u.x+(b.z-S.z)*G.u.z,vb=b.vx*G.u.x+b.vz*G.u.z;
     if(back<-1.2&&vb<0){b.vx-=2*vb*G.u.x*0.65;b.vz-=2*vb*G.u.z*0.65;}
     if(G.cine&&b.age>0.7)G.cine=false;
-    if(b.age>1.4&&G.state==='flight'){G.state='result';G.rt=0;}
+    if(b.age>0.9&&G.state==='flight'){G.state='result';G.rt=0;}
   }
 }
 function advance(){
@@ -605,7 +607,7 @@ function advance(){
   if(G.newBest){G.best={level:cleared,score:G.score};saveBest(G.best);}
   drawScreen('FULL TIME');
 }
-function newGame(){G.score=0;G.disp=0;G.streak=0;startLevel(1);sfx.whistle();}
+function newGame(){G.score=0;G.far=0;G.disp=0;G.streak=0;startLevel(1);sfx.whistle();}
 function tap(){
   A();
   if(G.inputLock>0||lbOpen)return;
@@ -613,7 +615,8 @@ function tap(){
     case'title':newGame();break;
     case'aimX':G.lockX=G.ax;G.state='aimY';G.ay=0.1;G.dirY=1;G.lp=1;sfx.lock();buzz(12);break;
     case'aimY':G.lockY=G.ay;G.lp=1;shoot();break;
-    case'result':if(G.rt>0.45)advance();break;
+    case'result':advance();break;
+    case'flight':if(G.b.phase===2&&G.b.age>0.2)advance();break;
   }
 }
 hc.addEventListener('pointerdown',e=>{e.preventDefault();tap();});
@@ -667,7 +670,7 @@ function update(dt){
   if(G.state==='aimX'){G.ax+=G.dirX*hSpeed(L)*dt;if(G.ax>5.6){G.ax=5.6;G.dirX=-1;}if(G.ax<-5.6){G.ax=-5.6;G.dirX=1;}}
   if(G.state==='aimY'){G.ay+=G.dirY*vSpeed(L)*dt;if(G.ay>4.6){G.ay=4.6;G.dirY=-1;}if(G.ay<0.1){G.ay=0.1;G.dirY=1;}}
   if(G.state==='flight'||G.state==='result')stepBall(gdt);
-  if(G.state==='result'){G.rt+=dt;if(G.rt>2.8)advance();}
+  if(G.state==='result'){G.rt+=dt;if(G.rt>(G.lastOutcome==='bar'?1.3:0.7))advance();}
   if(G.state==='over')G.ot+=dt;
   if(netHit){netHit.t+=dt;buildNet();if(netHit.t>2.5){netHit=null;buildNet();}}
   hitLight.intensity=Math.max(0,hitLight.intensity-dt*10);
@@ -714,8 +717,10 @@ function render(){
   const sh=G.shake*0.06,u=G.u||{x:0,z:-1},yaw=camBase.yaw||0;
   cam.position.set(camBase.x+u.x*G.push*0.8+Math.sin(G.t*0.4)*0.04+(Math.random()-0.5)*sh,camBase.y+Math.sin(G.t*0.55)*0.02+(Math.random()-0.5)*sh,camBase.z+u.z*G.push*0.8);
   cam.rotation.set(camPitch+(Math.random()-0.5)*sh*0.2,yaw+Math.sin(G.t*0.3)*0.006,0);
-  if(G.cine){const b=G.b,side=G.S.x>0?-1:1,k=Math.min(1,G.cineT/2.2);
-    cam.position.set(b.fx+side*(5.2-k*1.2),GH+0.7-k*0.25,5.6-k*1.4);cam.lookAt(b.fx+side*0.6,GH-0.05,0);cam.fov=42;cam.updateProjectionMatrix();G.cineFov=1;}
+  if(G.cine){// net cam: inside the goal, looking back down the ball's path at the bar
+    const b=G.b,u=G.u,px=u.z,pz=-u.x,k=Math.min(1,G.cineT/2.4),off=0.35*(G.S.x>0?1:-1);
+    cam.position.set(b.fx+u.x*(1.5-k*0.2)+px*off,GH-0.62+k*0.08,Math.max(-1.75,u.z*(1.5-k*0.2)+pz*off));
+    cam.lookAt(b.fx-u.x*9,GH+0.15,-u.z*9);cam.fov=cam.aspect<1?62:44;cam.updateProjectionMatrix();G.cineFov=1;}
   else if(G.cineFov){G.cineFov=0;placeCamera();}
   if(G.state==='title'){const a=G.t*0.08;cam.position.set(Math.sin(a)*22,6+Math.sin(a*0.7)*1.5,30+Math.cos(a)*10);cam.lookAt(0,2,0);}
   const b=G.b;ball.position.set(b.x,b.y,b.z);
@@ -751,10 +756,12 @@ function drawWind(x,y){
 const SAFE_T=()=>Math.max(12,parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sat'))||12);
 function hud(){
   hx.clearRect(0,0,W,H);
+  if(G.toastT>0){G.toastT-=1/60;}
   {const v=hx.createRadialGradient(W/2,H*0.5,Math.min(W,H)*0.35,W/2,H*0.5,Math.max(W,H)*0.78);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,2,10,.55)');hx.fillStyle=v;hx.fillRect(0,0,W,H);}
   if(G.flash>0){hx.fillStyle='rgba(255,236,170,'+(G.flash*0.22)+')';hx.fillRect(0,0,W,H);}
   if(G.cine){const k=Math.min(1,G.cineT*4),bh=H*0.11*k;hx.fillStyle='#000';hx.fillRect(0,0,W,bh);hx.fillRect(0,H-bh,W,bh);
     hx.globalAlpha=k*(0.6+0.4*Math.sin(G.t*6));txt('● SLOW-MO',18,bh/2,14,'#ff5a5f','left',800);hx.globalAlpha=1;}
+  if(G.toastT>0){hx.globalAlpha=Math.min(1,G.toastT*3);rr(W/2-150,H*0.86-22,300,44,22);hx.fillStyle='rgba(5,8,15,.9)';hx.fill();txt(G.toast,W/2,H*0.86,16,'#fff','center',700);hx.globalAlpha=1;}
   for(const p of G.pops){const k=p.t/1.4,y=p.y-80*k-20,sz=44+Math.sin(Math.min(1,p.t*5)*3.14)*14;hx.save();hx.globalAlpha=1-k*k;hx.shadowColor='rgba(0,0,0,.7)';hx.shadowBlur=14;txt(p.text,p.x,y,sz,Y,'center',900,true);hx.restore();}
   if(G.state==='title'){
     const g=hx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(3,5,12,.15)');g.addColorStop(0.55,'rgba(3,5,12,.35)');g.addColorStop(1,'rgba(3,5,12,.8)');hx.fillStyle=g;hx.fillRect(0,0,W,H);
@@ -775,7 +782,7 @@ function hud(){
   if(G.streak>0){const m=1+Math.min(G.streak,4)*0.5;rr(W-118,top+54,102,24,12);hx.fillStyle='#ff7a3d';hx.fill();txt('STREAK ×'+m,W-67,top+66.5,14,'#1a0800','center',900);}
   for(let i=0;i<3;i++){const x=W/2+(i-1)*24,y=top+20,on=i<G.shots;hx.fillStyle=on?'#fff':'rgba(255,255,255,.15)';hx.beginPath();hx.arc(x,y,8,0,7);hx.fill();if(on){hx.fillStyle='#1a2030';pent(x,y,3,-1.57);}}
   txt('SHOTS',W/2,top+42,12,'rgba(255,255,255,.55)','center',600);
-  if(G.level>=4)drawWind(W-44,H-(G.level>=8?190:160));
+  if(G.level>=4&&G.state!=='over')drawWind(W-44,H-(G.level>=8?190:160));
   txt((G.spot||'').toUpperCase()+(Math.abs(G.ang)>0.05?'  ·  '+Math.round(Math.abs(T.MathUtils.radToDeg(G.ang)))+'°':''),16,top+62,14,'#8fd3ff','left',700);
   }
   if(G.state==='aimX'||G.state==='aimY'){
@@ -788,8 +795,7 @@ function hud(){
     let ms=74;hx.font='italic 900 '+ms+'px '+FONT;ms=Math.min(ms,ms*W*0.9/hx.measureText(G.msg).width);
     txt(G.msg,0,0,ms,G.msgCol,'center',900,true);hx.restore();
     hx.save();hx.globalAlpha=k;hx.shadowColor='rgba(0,0,0,.8)';hx.shadowBlur=10;txt(G.sub,W/2,y+Math.min(46,W*0.1),Math.min(18,W/24),'rgba(255,255,255,.95)','center',600);hx.restore();
-    if(G.state==='result'&&G.rt>0.45){const nx=G.lastOutcome==='bar'?'TAP FOR NEXT LEVEL':G.shots>0?'TAP FOR NEXT SHOT':'TAP';
-      hx.globalAlpha=0.5+0.5*Math.sin(G.t*5);txt(nx,W/2,H-62,17,'#fff','center',700);hx.globalAlpha=1;}
+    if(G.b.age>0.2){hx.globalAlpha=0.55;txt('TAP TO SKIP',W/2,H-62,15,'#fff','center',700);hx.globalAlpha=1;}
   }
   if(G.banner>0&&!(G.msg&&G.b.phase===2)){
     const a=Math.min(1,G.banner*2,(2.6-G.banner)*5),y=insetOn()?Math.max(H*0.2,insetRect().y+insetRect().h+70):H*0.2;hx.globalAlpha=a;
@@ -846,6 +852,43 @@ $('lbPlay').addEventListener('click',()=>{closeLB();A();newGame();});
 $('lbBtn').addEventListener('click',e=>{e.stopPropagation();A();openLB(G.state==='over');});
 $('go').addEventListener('click',e=>{e.stopPropagation();A();if(G.state==='title'||G.state==='over')newGame();});
 
+/* ================= SHARE ================= */
+const SHARE_URL='https://www.game-buddy.co.uk/crossbar-challenge';
+function shareText(){
+  const pts=G.score.toLocaleString();
+  if(!G.score)return 'I took on the Crossbar Challenge and the bar won. Can you hit it?';
+  return (G.far?'I hit the crossbar from '+G.far.toFixed(1)+' m on Crossbar Challenge. '+pts+' points.':'I scored '+pts+' on Crossbar Challenge.')+' Can you beat it?';
+}
+function shareCard(){
+  const c=cvs(1080,1350),g=c.getContext('2d');
+  try{render();const iw=glc.width,ih=glc.height,k=Math.max(1080/iw,1350/ih);g.drawImage(glc,(1080-iw*k)/2,(1350-ih*k)/2,iw*k,ih*k);}catch(e){g.fillStyle='#0b1430';g.fillRect(0,0,1080,1350);}
+  let gr=g.createLinearGradient(0,0,0,1350);gr.addColorStop(0,'rgba(3,5,14,.82)');gr.addColorStop(0.45,'rgba(3,5,14,.35)');gr.addColorStop(1,'rgba(3,5,14,.92)');g.fillStyle=gr;g.fillRect(0,0,1080,1350);
+  g.textAlign='center';g.textBaseline='middle';
+  g.font='italic 900 120px '+FONT;g.fillStyle='#fff';g.fillText('CROSSBAR',540,150);g.fillStyle='#ffd23f';g.fillText('CHALLENGE',540,262);
+  g.fillStyle='#fff';g.fillRect(250,335,580,8);
+  g.font='700 56px '+FONT;g.fillStyle='rgba(255,255,255,.9)';g.fillText(G.far?'I hit the bar from':G.score?'I scored':'The bar won this time',540,560);
+  g.font='italic 900 '+(G.far?230:210)+'px '+FONT;g.fillStyle='#ffd23f';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=30;
+  g.fillText(G.far?G.far.toFixed(1)+' m':G.score?G.score.toLocaleString():'0 – 1',540,720);g.shadowBlur=0;
+  g.font='800 64px '+FONT;g.fillStyle='#fff';g.fillText(G.far?G.score.toLocaleString()+' POINTS  ·  LEVEL '+(G.level-1):G.score?'POINTS':'NEXT TIME, CROSSBAR',540,880);
+  g.fillStyle='#ffd23f';g.fillRect(0,1170,1080,180);
+  g.fillStyle='#141000';g.font='italic 900 70px '+FONT;g.fillText(G.score?'CAN YOU BEAT IT?':'CAN YOU HIT THE BAR?',540,1228);
+  g.font='800 44px '+FONT;g.fillText('game-buddy.co.uk/crossbar-challenge',540,1300);
+  return c;
+}
+function toast(t){G.toast=t;G.toastT=2.4;}
+$('shareBtn').addEventListener('click',async e=>{
+  e.stopPropagation();A();const text=shareText();
+  try{
+    const c=shareCard(),du=c.toDataURL('image/png'),bin=atob(du.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+    const blob=new Blob([u8],{type:'image/png'});
+    const file=blob&&new File([blob],'crossbar-challenge.png',{type:'image/png'});
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:text+' '+SHARE_URL});return;}
+    if(navigator.share){await navigator.share({title:'Crossbar Challenge',text,url:SHARE_URL});return;}
+  }catch(err){if(err&&err.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(text+' '+SHARE_URL);toast('Copied. Paste it anywhere.');}
+  catch(err){toast('Sharing is not available here.');}
+});
+
 /* ================= LOOP ================= */
 let last=performance.now();
 function frame(now){
@@ -854,7 +897,9 @@ function frame(now){
   try{update(dt);render();hud();
     const menu=!lbOpen&&(G.state==='title'||(G.state==='over'&&G.ot>0.9));
     $('lbBtn').style.display=$('go').style.display=menu?'block':'none';
-    const gl=G.state==='over'?'PLAY AGAIN':'START';if($('go').textContent!==gl)$('go').textContent=gl;
+    const sh=menu&&G.state==='over';$('shareBtn').style.display=sh?'block':'none';
+    $('lbBtn').style.top=sh?'calc(62% + 144px)':'';
+    const gl=G.state==='over'?'PLAY AGAIN':'START';if($('go').textContent!==gl){$('go').textContent=gl;$('go').style.fontSize=gl==='START'?'':'min(44px,10.5vw)';}
     const lbl=G.state==='over'&&G.score>0&&lbPending!==G.score?'SAVE SCORE':'LEADERBOARD';if($('lbBtn').textContent!==lbl)$('lbBtn').textContent=lbl;
   }catch(err){console.error(err);}
 }
@@ -869,7 +914,7 @@ if(hot){try{hot.snapshot(()=>({level:G.level,score:G.score,playing:!['title','ov
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>drawScreen());
 // test hook
-window.__xb={G,tap,startLevel,shoot,live:liveWind,step(sec){for(let i=0;i<sec*60;i++)update(1/60);}};
+window.__xb={G,tap,startLevel,shoot,live:liveWind,card:()=>shareCard().toDataURL("image/png"),step(sec){for(let i=0;i<sec*60;i++)update(1/60);}};
 }
 </script>
 </body>
