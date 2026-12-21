@@ -361,6 +361,43 @@ const litter=[];
   m.position.set((Math.random()-0.5)*24,0.03,-3+Math.random()*30);m.castShadow=true;scene.add(m);
   litter.push({m,vx:0,vz:0,vy:0,spin:new T.Vector3(Math.random(),Math.random(),Math.random()),lift:Math.random()*6.28});}}
 
+/* ---------- flags (roof + corner) that stream with the wind ---------- */
+const flags=[];
+function mkFlag(x,y,z,w,h,col,pole){
+  const g=new T.Group();g.position.set(x,y,z);scene.add(g);
+  if(pole){const pm=new T.Mesh(new T.CylinderGeometry(0.03,0.03,pole,8),new T.MeshStandardMaterial({color:0xdddddd,roughness:0.4,metalness:0.5}));pm.position.set(x,y-pole/2,z);scene.add(pm);}
+  const geo=new T.PlaneGeometry(w,h,14,6);geo.translate(w/2,-h/2,0);
+  const m=new T.Mesh(geo,new T.MeshStandardMaterial({color:col,roughness:0.7,side:T.DoubleSide,emissive:col,emissiveIntensity:0.12}));m.castShadow=true;g.add(m);
+  flags.push({g,geo,base:geo.attributes.position.array.slice(),w,ph:Math.random()*6});
+}
+{const top=FRONT+ROWS*RR+7.4;for(let i=0;i<7;i++)mkFlag(-36+i*12,top+3.4,-10,2.6,1.6,i%2?0x1f3fa8:0xffd23f,3.4);
+ mkFlag(-34,1.55,0,0.5,0.36,0xffd23f,1.55);mkFlag(34,1.55,0,0.5,0.36,0xffd23f,1.55);
+ mkFlag(-34,1.55,105,0.5,0.36,0xffd23f,1.55);mkFlag(34,1.55,105,0.5,0.36,0xffd23f,1.55);}
+function updateFlags(wx,wz){
+  const m=Math.hypot(wx,wz),lift=Math.min(1,0.25+m/2.2);
+  for(const f of flags){
+    f.g.rotation.set(0,-Math.atan2(wz,wx),0);f.g.rotateZ(-(1-lift)*1.15);
+    const a=f.geo.attributes.position.array,b=f.base;
+    for(let i=0;i<a.length;i+=3){const x=b[i],k=x/f.w;a[i+2]=Math.sin(x*4.2-G.t*(5+m*3)+f.ph)*(0.06+m*0.05)*f.w*k+Math.sin(x*9-G.t*9)*0.02*f.w*k;}
+    f.geo.attributes.position.needsUpdate=true;f.geo.computeVertexNormals();
+  }
+}
+/* ---------- rain (level 10+) ---------- */
+const RN=1600,rainPos=new Float32Array(RN*6),rainGeo=new T.BufferGeometry();
+rainGeo.setAttribute('position',new T.BufferAttribute(rainPos,3));
+const rainSeed=[];for(let i=0;i<RN;i++)rainSeed.push([(Math.random()-0.5)*44,Math.random()*18,(Math.random()-0.5)*50]);
+const rain=new T.LineSegments(rainGeo,new T.LineBasicMaterial({color:0xa9bde6,transparent:true,opacity:0.32,depthWrite:false}));
+rain.frustumCulled=false;rain.visible=false;scene.add(rain);
+function updateRain(dt,wx,wz){
+  if(!rain.visible)return;const cx=G.S.x*0.55,cz=G.S.z*0.55;
+  for(let i=0;i<RN;i++){const r=rainSeed[i];r[1]-=17*dt;r[0]+=wx*dt*1.4;r[2]+=wz*dt*1.4;
+    if(r[1]<0){r[1]+=18;r[0]=(Math.random()-0.5)*44;r[2]=(Math.random()-0.5)*50;}
+    if(r[0]>22)r[0]-=44;if(r[0]<-22)r[0]+=44;if(r[2]>25)r[2]-=50;if(r[2]<-25)r[2]+=50;
+    const x=cx+r[0],y=r[1],z=cz+r[2],j=i*6;
+    rainPos[j]=x;rainPos[j+1]=y;rainPos[j+2]=z;rainPos[j+3]=x-wx*0.05;rainPos[j+4]=y-0.55;rainPos[j+5]=z-wz*0.05;}
+  rainGeo.attributes.position.needsUpdate=true;
+}
+
 /* ---------- sparks ---------- */
 const SPN=90,spPos=new Float32Array(SPN*3),spVel=new Float32Array(SPN*3),spLife=new Float32Array(SPN);
 const spGeo=new T.BufferGeometry();spGeo.setAttribute('position',new T.BufferAttribute(spPos,3));
@@ -421,31 +458,52 @@ function loadBest(){try{return JSON.parse(localStorage.getItem('xb_best'))||{lev
 function saveBest(b){try{localStorage.setItem('xb_best',JSON.stringify(b))}catch(e){}}
 const G={state:'title',level:1,d:11,shots:3,score:0,best:loadBest(),t:0,ax:0,ay:0.1,dirX:1,dirY:1,lockX:0,lockY:0,
   wind:{x:0,z:0},b:{x:0,y:BR,z:0,phase:0,trail:[]},msg:'',sub:'',msgCol:'#fff',msgT:0,banner:0,bannerA:'',bannerB:'',bannerC:'',
-  flash:0,shake:0,slow:0,rt:0,ot:0,lastOutcome:'',inputLock:0,newBest:false,push:0};
+  flash:0,shake:0,slow:0,rt:0,ot:0,lastOutcome:'',inputLock:0,newBest:false,push:0,ang:0,gp:0,S:{x:0,z:11},u:{x:0,z:-1},rv:{x:1,z:0},lw:{x:0,z:0}};
 
-function resetBall(){G.b={x:0,y:BR,z:0,phase:0,trail:[]};netHit=null;buildNet();trail.visible=false;}
+// Shot geometry: from level 3 you shoot from an angle, alternating sides and widening.
+function angleFor(L){
+  if(L<3)return 0;
+  const deg=Math.min(10+(L-3)*5,42),d=dist(L),cap=T.MathUtils.radToDeg(Math.asin(Math.min(1,30/d)));
+  return T.MathUtils.degToRad(Math.min(deg,cap)+(Math.random()*4-2))*(L%2?-1:1);
+}
+// Wind is stored relative to the shot: x = across (+ to your right), z = along (+ at your back).
+// Gusts (L8+) make it breathe, swirl (L12+) turns it while you aim. The kick takes whatever is blowing at that moment.
+function liveWind(t){
+  const w=G.wind,L=G.level;let x=w.x,z=w.z;
+  if(L>=8){const g=1+0.55*Math.sin(t*1.7+G.gp)*Math.sin(t*0.63+G.gp*2);x*=g;z*=g;}
+  if(L>=12){const a=0.75*Math.sin(t*0.45+G.gp),c=Math.cos(a),sn=Math.sin(a);const nx=x*c-z*sn,nz=x*sn+z*c;x=nx;z=nz;}
+  return{x,z};
+}
+function worldWind(w){const f=G.u,r=G.rv;return{x:r.x*w.x+f.x*w.z,z:r.z*w.x+f.z*w.z};}
+function resetBall(){G.b={x:G.S.x,y:BR,z:G.S.z,phase:0};netHit=null;buildNet();trail.visible=false;}
 function setupShot(){G.state='aimX';G.ax=(Math.random()*2-1)*4;G.dirX=Math.random()<0.5?1:-1;resetBall();G.msg='';G.inputLock=0.25;}
+const TIPS={1:'Hit the bar.',3:'Now from an angle.',4:'Crosswind. Aim off.',7:'Head and tail winds. The ball rises or dips.',8:'Gusts. Kick in a lull.',10:'Rain. Same wind, worse view.',12:'Swirling wind. It turns while you aim.'};
 function startLevel(L){
-  G.level=L;G.d=dist(L);G.shots=3;G.wind=newWind(L);
-  G.banner=2.4;G.bannerA='LEVEL '+L;G.bannerB=G.d.toFixed(1)+' m out';
-  G.bannerC=L===1?'Hit the bar.':L===4?'Crosswind from here. Aim off to allow for it.':L===7?'Head and tail winds too. The ball rises or dips.':'';
-  if(windGain)windGain.gain.value=0.05+Math.hypot(G.wind.x,G.wind.z)*0.04;
+  G.level=L;G.d=dist(L);G.shots=3;G.wind=newWind(L);G.gp=Math.random()*6.28;
+  G.ang=angleFor(L);const sn=Math.sin(G.ang),cs=Math.cos(G.ang);
+  G.S={x:G.d*sn,z:G.d*cs};G.u={x:-sn,z:-cs};G.rv={x:cs,z:-sn};
+  G.banner=2.4;G.bannerA='LEVEL '+L;
+  G.bannerB=G.d.toFixed(1)+' m'+(G.ang?'  ·  '+Math.round(Math.abs(T.MathUtils.radToDeg(G.ang)))+'° '+(G.ang<0?'left':'right'):'');
+  G.bannerC=TIPS[L]||'';
+  rain.visible=L>=10;scene.fog.density=L>=10?0.009:0.0055;R.toneMappingExposure=L>=10?0.74:0.82;
   setupShot();placeCamera(true);aimShadow();drawScreen();
 }
 function shoot(){
-  const d=G.d,wo=G.wind.x*d/18,vo=G.wind.z*d/40;
-  const fx=G.lockX+wo,fy=Math.max(BR,G.lockY+vo);
+  const d=G.d,w=liveWind(G.t);G.kickWind=w;
+  const fx=G.lockX+w.x*d/18/Math.cos(G.ang),fy=Math.max(BR,G.lockY+w.z*d/40);
   const Tt=0.45+d*0.022,arc=0.5+d*0.045,ax=Math.abs(fx);let o;
   if(ax<=GW+PR&&Math.abs(fy-GH)<=BR+PR)o='bar';
   else if(fy<=GH+PR&&Math.abs(ax-GW)<=BR+PR)o='post';
   else if(ax<GW-BR&&fy<GH-BR)o='goal';
   else if(ax<=GW)o='over';else o='wide';
-  Object.assign(G.b,{phase:1,t:0,T:Tt,fx,fy,wo,arc,out:o,lx:G.lockX,trail:[]});
+  Object.assign(G.b,{phase:1,t:0,T:Tt,fx,fy,arc,out:o,ax:G.lockX,ay:G.lockY});
   G.shots--;G.state='flight';sfx.kick();buzz(15);
 }
 function impact(b){
-  const d=G.d;
-  b.vx=(b.lx+2*b.wo)/b.T;b.vy=((b.fy-BR)-4*b.arc)/b.T;b.vz=d/b.T;b.x=b.fx;b.y=b.fy;b.z=d;b.phase=2;b.age=0;
+  // velocity at the goal line from the curve S + (A-S)t + (F-A)t^2 + arc*4t(1-t)
+  const S=G.S;
+  b.vx=((b.ax-S.x)+2*(b.fx-b.ax))/b.T;b.vz=((0-S.z))/b.T;b.vy=((b.ay-BR)+2*(b.fy-b.ay)-4*b.arc)/b.T;
+  b.x=b.fx;b.y=b.fy;b.z=0;b.phase=2;b.age=0;
   const L=G.level,missCm=Math.max(1,Math.round((Math.abs(b.fy-GH)-(BR+PR))*100));
   G.msgT=0;G.lastOutcome=b.out;
   if(b.out==='bar'){
@@ -459,7 +517,7 @@ function impact(b){
     burst(b.fx,GH,0);hitLight.position.set(b.fx,GH,0.6);hitLight.intensity=6;drawScreen('CROSSBAR!');
   }else if(b.out==='post'){
     G.msg='POST!';G.msgCol='#fff';G.sub='Off the woodwork, but it has to be the bar';
-    b.vx=-Math.sign(b.fx)*(3+b.vz*0.15);b.vz=-b.vz*0.25;G.shake=0.5;sfx.post();buzz(25);
+    b.vx=-Math.sign(b.fx)*(3+Math.abs(b.vz)*0.15);b.vz=-b.vz*0.25;G.shake=0.5;sfx.post();buzz(25);
   }else if(b.out==='goal'){
     G.msg='GOAL…';G.msgCol='#fff';G.sub='Wrong target: '+missCm+' cm under the bar';
   }else if(b.out==='over'){
@@ -469,20 +527,22 @@ function impact(b){
   }
 }
 function stepBall(dt){
-  const b=G.b,d=G.d;
+  const b=G.b,S=G.S;
   if(b.phase===1){
     b.t+=dt/b.T;
     if(b.t>=1){impact(b);}
-    else{const t=b.t;b.x=b.lx*t+b.wo*t*t;b.y=BR+(b.fy-BR)*t+b.arc*4*t*(1-t);b.z=d*t;}
+    else{const t=b.t,t2=t*t;
+      b.x=S.x+(b.ax-S.x)*t+(b.fx-b.ax)*t2;b.z=S.z*(1-t);
+      b.y=BR+(b.ay-BR)*t+(b.fy-b.ay)*t2+b.arc*4*t*(1-t);}
   }else if(b.phase===2){
     b.age+=dt;b.vy-=9.8*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;
-    if(b.out==='goal'&&b.z>d+NET_D-0.2&&b.vz>0){b.z=d+NET_D-0.2;b.vz*=-0.1;b.vx*=0.3;b.vy*=0.3;netHit={x:b.x,y:b.y,t:0};sfx.swish();sfx.thud();}
+    if(b.out==='goal'&&b.z<-(NET_D-0.2)&&b.vz<0){b.z=-(NET_D-0.2);b.vz*=-0.1;b.vx*=0.3;b.vy*=0.3;netHit={x:b.x,y:b.y,t:0};sfx.swish();sfx.thud();}
     if(b.y<BR){b.y=BR;if(Math.abs(b.vy)>1.5)sfx.thud();b.vy=-b.vy*0.5;b.vz*=0.78;b.vx*=0.78;}
-    // keep it in front of the camera: no rolling back past the lens
-    if(b.z<-1.2&&b.vz<0){b.vz*=-0.3;}
+    // never roll back past the lens
+    const back=(b.x-S.x)*G.u.x+(b.z-S.z)*G.u.z,vb=b.vx*G.u.x+b.vz*G.u.z;
+    if(back<-1.2&&vb<0){b.vx-=2*vb*G.u.x*0.65;b.vz-=2*vb*G.u.z*0.65;}
     if(b.age>1.4&&G.state==='flight'){G.state='result';G.rt=0;}
   }
-  b.trail.push([b.x,b.y,b.z]);if(b.trail.length>TRN)b.trail.shift();
 }
 function advance(){
   if(G.lastOutcome==='bar'){startLevel(G.level+1);return;}
@@ -513,19 +573,18 @@ let camBase={x:0,y:1.6,z:14},camPitch=0;
 function placeCamera(){
   const d=G.state==='title'?24:G.d,portrait=cam.aspect<1;
   const back=portrait?3.4:4.6,cy=portrait?1.55:1.75,cz=d+back;
-  // look so both the ball at your feet and the bar fit, with room for HUD
   const down=Math.atan2(cy-BR,back),up=Math.atan2(GH+0.9-cy,cz);
   const need=(down+up)*1.8,hfovFor=2*Math.atan(Math.tan(0.42)/cam.aspect);
   const vf=Math.min(Math.max(need,hfovFor),1.4);
   cam.fov=T.MathUtils.radToDeg(vf);cam.updateProjectionMatrix();
-  // ball sits about 80% of the way down the screen
   camPitch=-down+0.6*vf/2;
-  camBase={x:0,y:cy,z:cz};
+  const S=G.S||{x:0,z:d},u=G.u||{x:0,z:-1};
+  camBase={x:S.x-u.x*back,y:cy,z:S.z-u.z*back,yaw:G.ang||0};
 }
 function aimShadow(){
-  const d=G.d,mid=d/2;key.position.set(-30,46,mid-34);key.target.position.set(0,0,mid);
-  const s=key.shadow.camera,e=Math.max(14,d*0.75);s.left=-e;s.right=e;s.top=e;s.bottom=-e;s.near=10;s.far=140;s.updateProjectionMatrix();
-  fill.position.set(0,26,d+60);fill.target.position.set(0,1,0);key2.target.position.set(0,0,mid);
+  const S=G.S,mx=S.x/2,mz=S.z/2;key.position.set(mx-30,46,mz-34);key.target.position.set(mx,0,mz);
+  const s=key.shadow.camera,e=Math.max(14,G.d*0.8);s.left=-e;s.right=e;s.top=e;s.bottom=-e;s.near=10;s.far=150;s.updateProjectionMatrix();
+  fill.position.set(S.x*1.5,26,S.z+60);fill.target.position.set(0,1,0);key2.target.position.set(mx,0,mz);
 }
 function drawScreen(flash){
   if(!screenCanvas)return;const c=screenCanvas,g=c.getContext('2d'),w=c.width,h=c.height;
@@ -560,7 +619,10 @@ function update(dt){
     spPos[i*3]+=spVel[i*3]*dt;spPos[i*3+1]+=spVel[i*3+1]*dt;spPos[i*3+2]+=spVel[i*3+2]*dt;if(spLife[i]<=0)spPos[i*3+1]=-50;}
   spGeo.attributes.position.needsUpdate=true;
   // wind-driven atmosphere (world z is flipped: wind toward goal = -z)
-  const wx=G.wind.x+0.25*Math.sin(G.t*0.13),wz=-(G.wind.z)-0.1;
+  const lw=G.S?liveWind(G.t):{x:0,z:0};G.lw=lw;
+  const ww=G.S?worldWind(lw):{x:0,z:0},wx=ww.x+0.25*Math.sin(G.t*0.13),wz=ww.z-0.1;
+  if(windGain)windGain.gain.value=0.04+Math.hypot(lw.x,lw.z)*0.05;
+  updateFlags(wx,wz);updateRain(dt,wx,wz);
   for(let i=0;i<MN;i++){mistPos[i*3]+=wx*dt*0.6;mistPos[i*3+2]+=wz*dt*0.6;if(mistPos[i*3]>45)mistPos[i*3]-=90;if(mistPos[i*3]<-45)mistPos[i*3]+=90;if(mistPos[i*3+2]<-25)mistPos[i*3+2]+=90;if(mistPos[i*3+2]>65)mistPos[i*3+2]-=90;}
   mistGeo.attributes.position.needsUpdate=true;
   for(let i=0;i<dustN;i++){dustPos[i*3]+=(wx*0.5+Math.sin(G.t+i)*0.05)*dt;dustPos[i*3+1]+=Math.cos(G.t*0.7+i)*0.04*dt;dustPos[i*3+2]+=wz*0.5*dt;
@@ -572,31 +634,26 @@ function update(dt){
     l.vx+=(wx*0.9-l.vx)*dt*1.5;l.vz+=(wz*0.9-l.vz)*dt*1.5;
     p.x+=l.vx*dt*(0.3+gust*0.4);p.z+=l.vz*dt*(0.3+gust*0.4);p.y=0.03+gust*0.25;
     l.m.rotation.x+=l.spin.x*dt*(0.4+gust*3);l.m.rotation.y+=l.spin.y*dt*(0.4+gust*3);l.m.rotation.z+=l.spin.z*dt*(0.4+gust);
-    const zMax=G.d+8;if(p.x>14)p.x=-14;if(p.x<-14)p.x=14;if(p.z<-3)p.z=zMax;if(p.z>zMax)p.z=-3;}
+    const cx=G.S?G.S.x*0.5:0,cz=G.S?G.S.z*0.5:8,R2=Math.max(14,G.d*0.6);
+    if(p.x>cx+R2)p.x=cx-R2;if(p.x<cx-R2)p.x=cx+R2;if(p.z>cz+R2)p.z=Math.max(-3,cz-R2);if(p.z<Math.max(-3,cz-R2))p.z=cz+R2;}
   for(const lb of ledBoards)lb.offset.x=(lb.offset.x+dt*0.02)%1;
   for(const f of flares){f.material.opacity=0.88+Math.sin(G.t*40+f.position.x)*0.02;}
 }
 
 /* ================= RENDER ================= */
-const W3=(x,y,gz)=>[x,y,G.d-gz];
 function render(){
-  // camera
-  const fl=G.state==='flight'?Math.min(1,G.b.t||1):0;G.push+=((G.state==='flight'||G.state==='result'?1:0)-G.push)*0.04;
-  const sh=G.shake*0.06;
-  cam.position.set(camBase.x+Math.sin(G.t*0.4)*0.04+(Math.random()-0.5)*sh,camBase.y+Math.sin(G.t*0.55)*0.02+(Math.random()-0.5)*sh,camBase.z-G.push*0.8);
-  cam.rotation.set(camPitch+(Math.random()-0.5)*sh*0.2,Math.sin(G.t*0.3)*0.006,0);
+  G.push+=((G.state==='flight'||G.state==='result'?1:0)-G.push)*0.04;
+  const sh=G.shake*0.06,u=G.u||{x:0,z:-1},yaw=camBase.yaw||0;
+  cam.position.set(camBase.x+u.x*G.push*0.8+Math.sin(G.t*0.4)*0.04+(Math.random()-0.5)*sh,camBase.y+Math.sin(G.t*0.55)*0.02+(Math.random()-0.5)*sh,camBase.z+u.z*G.push*0.8);
+  cam.rotation.set(camPitch+(Math.random()-0.5)*sh*0.2,yaw+Math.sin(G.t*0.3)*0.006,0);
   if(G.state==='title'){const a=G.t*0.08;cam.position.set(Math.sin(a)*22,6+Math.sin(a*0.7)*1.5,30+Math.cos(a)*10);cam.lookAt(0,2,0);}
-  // ball
-  const b=G.b,[bx,by,bz]=W3(b.x,b.y,b.z);ball.position.set(bx,by,bz);
-  if(b.phase){const v=(b.phase===1?1:0.5)*0.35;ball.rotateOnWorldAxis(ballSpinAxis,-v);}
+  const b=G.b;ball.position.set(b.x,b.y,b.z);
+  if(b.phase){const v=(b.phase===1?1:0.5)*0.35;ballSpinAxis.set(-u.z,0,u.x);ball.rotateOnWorldAxis(ballSpinAxis,-v);}
   ball.visible=G.state!=='title';
-  for(let i=0;i<TRN;i++){const t=b.trail[Math.max(0,b.trail.length-TRN+i)]||[b.x,b.y,b.z];const w=W3(t[0],t[1],t[2]);trailPos[i*3]=w[0];trailPos[i*3+1]=w[1];trailPos[i*3+2]=w[2];}
-  trailGeo.attributes.position.needsUpdate=true;
-  // reticle
   const sc=Math.max(1,(G.d+4)/15);
   beam.visible=G.state==='aimX';ring.visible=guide.visible=G.state==='aimY';
-  if(beam.visible){beam.position.set(G.ax,0,0.25);beam.scale.set(sc,1,1);}
-  if(ring.visible){ring.position.set(G.lockX,G.ay,0.25);ring.scale.setScalar(sc);guide.position.set(G.lockX,2.3,0.24);guide.scale.set(sc,1,1);}
+  if(beam.visible){beam.position.set(G.ax,0,0.25);beam.scale.set(sc,1,1);beam.rotation.y=yaw;}
+  if(ring.visible){ring.position.set(G.lockX,G.ay,0.25);ring.scale.setScalar(sc);ring.rotation.y=yaw;guide.position.set(G.lockX,2.3,0.24);guide.scale.set(sc,1,1);guide.rotation.y=yaw;}
   R.render(scene,cam);
 }
 
@@ -605,12 +662,15 @@ function rr(x,y,w,h,r){hx.beginPath();hx.moveTo(x+r,y);hx.arcTo(x+w,y,x+w,y+h,r)
 function txt(s,x,y,size,col,align='center',weight=800,italic=false){hx.font=(italic?'italic ':'')+weight+' '+size+'px '+FONT;hx.textAlign=align;hx.textBaseline='middle';hx.fillStyle=col;hx.fillText(s,x,y);}
 function pent(x,y,r,rot){hx.beginPath();for(let i=0;i<5;i++){const a=rot+i*1.2566;hx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);}hx.closePath();hx.fill();}
 function drawWind(x,y){
-  const w=G.wind,m=Math.hypot(w.x,w.z);
-  hx.fillStyle='rgba(5,8,15,.6)';hx.beginPath();hx.arc(x,y,24,0,7);hx.fill();hx.strokeStyle='rgba(255,255,255,.25)';hx.lineWidth=1;hx.stroke();
+  const w=G.lw||G.wind,m=Math.hypot(w.x,w.z),base=Math.hypot(G.wind.x,G.wind.z);
+  hx.fillStyle='rgba(5,8,15,.6)';hx.beginPath();hx.arc(x,y,26,0,7);hx.fill();hx.strokeStyle='rgba(255,255,255,.25)';hx.lineWidth=1;hx.stroke();
   if(m<0.05)txt('CALM',x,y+1,13,'rgba(255,255,255,.7)','center',600);
-  else{const ang=Math.atan2(-w.z,w.x),len=8+Math.min(m,3.2)*3;hx.save();hx.translate(x,y);hx.rotate(ang);hx.strokeStyle='#8fd3ff';hx.fillStyle='#8fd3ff';hx.lineWidth=3;hx.lineCap='round';
+  else{const ang=Math.atan2(-w.z,w.x),len=8+Math.min(m,4)*3,col=m>2.4?'#ff8a5c':m>1.4?'#ffd23f':'#8fd3ff';
+    hx.save();hx.translate(x,y);hx.rotate(ang);hx.strokeStyle=col;hx.fillStyle=col;hx.lineWidth=3;hx.lineCap='round';
     hx.beginPath();hx.moveTo(-len,0);hx.lineTo(len-4,0);hx.stroke();hx.beginPath();hx.moveTo(len+3,0);hx.lineTo(len-6,-6);hx.lineTo(len-6,6);hx.fill();hx.restore();}
-  txt(m<0.05?'WIND':'WIND '+m.toFixed(1),x,y+36,13,'rgba(255,255,255,.75)','center',600);
+  txt(m<0.05?'WIND':'WIND '+m.toFixed(1),x,y+38,13,'rgba(255,255,255,.8)','center',700);
+  if(G.level>=8&&base>0){const k=Math.min(1,m/(base*1.6));rr(x-24,y+50,48,6,3);hx.fillStyle='rgba(255,255,255,.15)';hx.fill();
+    rr(x-24,y+50,48*k,6,3);hx.fillStyle=k>0.7?'#ff8a5c':k>0.4?'#ffd23f':'#8fd3ff';hx.fill();txt('GUSTS',x,y+66,11,'rgba(255,255,255,.6)','center',600);}
 }
 const SAFE_T=()=>Math.max(12,parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sat'))||12);
 function hud(){
@@ -633,7 +693,8 @@ function hud(){
   txt(String(G.score),W-16,top+33,32,Y,'right',800,true);
   for(let i=0;i<3;i++){const x=W/2+(i-1)*24,y=top+20,on=i<G.shots;hx.fillStyle=on?'#fff':'rgba(255,255,255,.15)';hx.beginPath();hx.arc(x,y,8,0,7);hx.fill();if(on){hx.fillStyle='#1a2030';pent(x,y,3,-1.57);}}
   txt('SHOTS',W/2,top+42,12,'rgba(255,255,255,.55)','center',600);
-  if(G.level>=4)drawWind(W-40,top+96);
+  if(G.level>=4)drawWind(W-42,top+98);
+  if(G.ang)txt(Math.round(Math.abs(T.MathUtils.radToDeg(G.ang)))+'° '+(G.ang<0?'LEFT':'RIGHT'),16,top+62,14,'#8fd3ff','left',700);
   if(G.state==='aimX'||G.state==='aimY'){
     const s=G.state==='aimX',y=H-62;rr(W/2-128,y-21,256,42,21);hx.fillStyle='rgba(5,8,15,.7)';hx.fill();
     txt((s?'1/2  ':'2/2  ')+(s?'TAP TO LOCK DIRECTION':'TAP TO LOCK HEIGHT'),W/2,y+1,19,Y,'center',800);
@@ -725,7 +786,7 @@ if(hot){try{hot.snapshot(()=>({level:G.level,score:G.score,playing:!['title','ov
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>drawScreen());
 // test hook
-window.__xb={G,tap,startLevel,shoot,step(sec){for(let i=0;i<sec*60;i++)update(1/60);}};
+window.__xb={G,tap,startLevel,shoot,live:liveWind,step(sec){for(let i=0;i<sec*60;i++)update(1/60);}};
 }
 </script>
 </body>
