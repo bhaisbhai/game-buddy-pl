@@ -582,7 +582,7 @@ function stepBall(dt){
   const b=G.b,S=G.S;
   if(b.phase===1){
     b.t+=dt/b.T;
-    if(b.dramatic&&!G.cine&&b.t>0.7){G.cine=true;G.cineT=0;}
+    if(b.dramatic&&!G.cine&&b.t>0.8){G.cine=true;G.cineT=0;}
     if(b.t>=1){impact(b);}
     else{const t=b.t,t2=t*t;
       b.x=S.x+(b.ax-S.x)*t+(b.fx-b.ax)*t2;b.z=S.z*(1-t);
@@ -717,10 +717,10 @@ function render(){
   const sh=G.shake*0.06,u=G.u||{x:0,z:-1},yaw=camBase.yaw||0;
   cam.position.set(camBase.x+u.x*G.push*0.8+Math.sin(G.t*0.4)*0.04+(Math.random()-0.5)*sh,camBase.y+Math.sin(G.t*0.55)*0.02+(Math.random()-0.5)*sh,camBase.z+u.z*G.push*0.8);
   cam.rotation.set(camPitch+(Math.random()-0.5)*sh*0.2,yaw+Math.sin(G.t*0.3)*0.006,0);
-  if(G.cine){// net cam: inside the goal, looking back down the ball's path at the bar
-    const b=G.b,u=G.u,px=u.z,pz=-u.x,k=Math.min(1,G.cineT/2.4),off=0.35*(G.S.x>0?1:-1);
-    cam.position.set(b.fx+u.x*(1.5-k*0.2)+px*off,GH-0.62+k*0.08,Math.max(-1.75,u.z*(1.5-k*0.2)+pz*off));
-    cam.lookAt(b.fx-u.x*9,GH+0.15,-u.z*9);cam.fov=cam.aspect<1?62:44;cam.updateProjectionMatrix();G.cineFov=1;}
+  if(G.cine){// bar cam: outside the goal, off to the side of the ball's path, looking across at the bar
+    const b=G.b,u=G.u,side=G.S.x>0?1:-1,px=u.z*side,pz=-u.x*side,k=Math.min(1,G.cineT/2.4),back=5.5-k*0.8,lat=4.2-k*0.5;
+    cam.position.set(b.fx-u.x*back+px*lat,GH-0.3+k*0.1,Math.max(0.8,-u.z*back+pz*lat));
+    cam.lookAt(b.fx-u.x*0.8,GH-0.1,-u.z*0.8);cam.fov=cam.aspect<1?64:42;cam.updateProjectionMatrix();G.cineFov=1;}
   else if(G.cineFov){G.cineFov=0;placeCamera();}
   if(G.state==='title'){const a=G.t*0.08;cam.position.set(Math.sin(a)*22,6+Math.sin(a*0.7)*1.5,30+Math.cos(a)*10);cam.lookAt(0,2,0);}
   const b=G.b;ball.position.set(b.x,b.y,b.z);
@@ -914,7 +914,7 @@ if(hot){try{hot.snapshot(()=>({level:G.level,score:G.score,playing:!['title','ov
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>drawScreen());
 // test hook
-window.__xb={G,tap,startLevel,shoot,live:liveWind,card:()=>shareCard().toDataURL("image/png"),step(sec){for(let i=0;i<sec*60;i++)update(1/60);}};
+window.__xb={R,G,tap,startLevel,shoot,live:liveWind,card:()=>shareCard().toDataURL("image/png"),ballScreen:()=>ball.position.clone().project(cam),step(sec){for(let i=0;i<sec*60;i++)update(1/60);}};
 }
 </script>
 </body>
