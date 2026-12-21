@@ -76,14 +76,14 @@ test('a submitted score shows up on both All time and Today, ranked', async () =
 
 test('a name keeps only its best score', async () => {
   reset();
-  await post({ name: 'Raj', score: 50000 });
-  const lower = await post({ name: 'Raj', score: 900 });
-  assert.strictEqual(lower.json.best, 50000);
-  const higher = await post({ name: 'Raj', score: 80000 });
-  assert.strictEqual(higher.json.best, 80000);
+  await post({ name: 'Raj', score: 500 });
+  const lower = await post({ name: 'Raj', score: 9 });
+  assert.strictEqual(lower.json.best, 500);
+  const higher = await post({ name: 'Raj', score: 800 });
+  assert.strictEqual(higher.json.best, 800);
   const r = await get('all');
   assert.strictEqual(r.json.scores.length, 1);
-  assert.strictEqual(r.json.scores[0].score, 80000);
+  assert.strictEqual(r.json.scores[0].score, 800);
 });
 
 test('today board is a separate key that expires, all-time is not', async () => {
@@ -108,7 +108,7 @@ test('top 25 only', async () => {
 
 test('bad scores are refused and nothing is written', async () => {
   reset();
-  for (const score of [0, -5, 'abc', null, undefined, Infinity, 50000001]) {
+  for (const score of [0, -5, 'abc', null, undefined, Infinity, 500001]) {
     const r = await post({ name: 'Cheat', score });
     assert.strictEqual(r.status, 400, String(score));
   }

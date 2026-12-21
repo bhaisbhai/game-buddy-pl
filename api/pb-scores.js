@@ -10,7 +10,7 @@
 const { redisPipeline, redisConfigured, dayKey } = require('./_wfredis');
 
 const TOP = 25;
-const MAX_SCORE = 50000000;
+const MAX_SCORE = 500000;
 const BAD_ANY = ['fuck','fuk','fck','shit','cunt','bitch','bastard','pussy','penis','vagina','porn','slut','whore','nigg','faggot','retard','rapist','nazi','hitler','twat','wank','asshole','dildo','tranny','bollock','paedo','pedo','nonce','jizz','boobs','titties','motherf','blowjob','handjob','cocksuck','kys'];
 const BAD_WORD = ['fag','rape','kkk','tit','tits','cum','anal','sex','sexy','dick','cock','arse','ass','piss','prick','homo','paki','spic','chink','kike','coon','lesbo','kill','die','suicide','nude','naked'];
 
