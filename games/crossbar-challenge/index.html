@@ -856,6 +856,7 @@ $('go').addEventListener('click',e=>{e.stopPropagation();A();if(G.state==='title
 const SHARE_URL='https://www.game-buddy.co.uk/crossbar-challenge';
 function shareText(){
   const pts=G.score.toLocaleString();
+  if(!G.score)return 'I took on the Crossbar Challenge and the bar won. Can you hit it?';
   return (G.far?'I hit the crossbar from '+G.far.toFixed(1)+' m on Crossbar Challenge. '+pts+' points.':'I scored '+pts+' on Crossbar Challenge.')+' Can you beat it?';
 }
 function shareCard(){
@@ -865,12 +866,12 @@ function shareCard(){
   g.textAlign='center';g.textBaseline='middle';
   g.font='italic 900 120px '+FONT;g.fillStyle='#fff';g.fillText('CROSSBAR',540,150);g.fillStyle='#ffd23f';g.fillText('CHALLENGE',540,262);
   g.fillStyle='#fff';g.fillRect(250,335,580,8);
-  g.font='700 56px '+FONT;g.fillStyle='rgba(255,255,255,.9)';g.fillText(G.far?'I hit the bar from':'I scored',540,560);
+  g.font='700 56px '+FONT;g.fillStyle='rgba(255,255,255,.9)';g.fillText(G.far?'I hit the bar from':G.score?'I scored':'The bar won this time',540,560);
   g.font='italic 900 '+(G.far?230:210)+'px '+FONT;g.fillStyle='#ffd23f';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=30;
-  g.fillText(G.far?G.far.toFixed(1)+' m':G.score.toLocaleString(),540,720);g.shadowBlur=0;
-  g.font='800 64px '+FONT;g.fillStyle='#fff';g.fillText(G.far?G.score.toLocaleString()+' POINTS  ·  LEVEL '+(G.level-1):'POINTS',540,880);
+  g.fillText(G.far?G.far.toFixed(1)+' m':G.score?G.score.toLocaleString():'0 – 1',540,720);g.shadowBlur=0;
+  g.font='800 64px '+FONT;g.fillStyle='#fff';g.fillText(G.far?G.score.toLocaleString()+' POINTS  ·  LEVEL '+(G.level-1):G.score?'POINTS':'NEXT TIME, CROSSBAR',540,880);
   g.fillStyle='#ffd23f';g.fillRect(0,1170,1080,180);
-  g.fillStyle='#141000';g.font='italic 900 70px '+FONT;g.fillText('CAN YOU BEAT IT?',540,1228);
+  g.fillStyle='#141000';g.font='italic 900 70px '+FONT;g.fillText(G.score?'CAN YOU BEAT IT?':'CAN YOU HIT THE BAR?',540,1228);
   g.font='800 44px '+FONT;g.fillText('game-buddy.co.uk/crossbar-challenge',540,1300);
   return c;
 }
@@ -896,7 +897,7 @@ function frame(now){
   try{update(dt);render();hud();
     const menu=!lbOpen&&(G.state==='title'||(G.state==='over'&&G.ot>0.9));
     $('lbBtn').style.display=$('go').style.display=menu?'block':'none';
-    const sh=menu&&G.state==='over'&&G.score>0;$('shareBtn').style.display=sh?'block':'none';
+    const sh=menu&&G.state==='over';$('shareBtn').style.display=sh?'block':'none';
     $('lbBtn').style.top=sh?'calc(62% + 144px)':'';
     const gl=G.state==='over'?'PLAY AGAIN':'START';if($('go').textContent!==gl){$('go').textContent=gl;$('go').style.fontSize=gl==='START'?'':'min(44px,10.5vw)';}
     const lbl=G.state==='over'&&G.score>0&&lbPending!==G.score?'SAVE SCORE':'LEADERBOARD';if($('lbBtn').textContent!==lbl)$('lbBtn').textContent=lbl;
