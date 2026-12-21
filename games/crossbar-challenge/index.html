@@ -914,7 +914,7 @@ if(hot){try{hot.snapshot(()=>({level:G.level,score:G.score,playing:!['title','ov
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>drawScreen());
 // test hook
-window.__xb={G,tap,startLevel,shoot,live:liveWind,card:()=>shareCard().toDataURL("image/png"),step(sec){for(let i=0;i<sec*60;i++)update(1/60);}};
+window.__xb={R,G,tap,startLevel,shoot,live:liveWind,card:()=>shareCard().toDataURL("image/png"),ballScreen:()=>ball.position.clone().project(cam),step(sec){for(let i=0;i<sec*60;i++)update(1/60);}};
 }
 </script>
 </body>
