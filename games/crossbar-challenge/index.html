@@ -551,6 +551,7 @@ function shoot(){
   G.shots--;G.state='flight';sfx.kick();buzz(15);
 }
 function impact(b){
+  if(G.cine)G.cineHit=G.cineT;
   // velocity at the goal line from the curve S + (A-S)t + (F-A)t^2 + arc*4t(1-t)
   const S=G.S;
   b.vx=((b.ax-S.x)+2*(b.fx-b.ax))/b.T;b.vz=((0-S.z))/b.T;b.vy=((b.ay-BR)+2*(b.fy-b.ay)-4*b.arc)/b.T;
@@ -582,7 +583,7 @@ function stepBall(dt){
   const b=G.b,S=G.S;
   if(b.phase===1){
     b.t+=dt/b.T;
-    if(b.dramatic&&!G.cine&&b.t>0.8){G.cine=true;G.cineT=0;}
+    if(b.dramatic&&!G.cine&&(1-b.t)*G.d<8){G.cine=true;G.cineT=0;G.cineHit=null;}
     if(b.t>=1){impact(b);}
     else{const t=b.t,t2=t*t;
       b.x=S.x+(b.ax-S.x)*t+(b.fx-b.ax)*t2;b.z=S.z*(1-t);
@@ -594,7 +595,6 @@ function stepBall(dt){
     // never roll back past the lens
     const back=(b.x-S.x)*G.u.x+(b.z-S.z)*G.u.z,vb=b.vx*G.u.x+b.vz*G.u.z;
     if(back<-1.2&&vb<0){b.vx-=2*vb*G.u.x*0.65;b.vz-=2*vb*G.u.z*0.65;}
-    if(G.cine&&b.age>0.7)G.cine=false;
     if(b.age>0.9&&G.state==='flight'){G.state='result';G.rt=0;}
   }
 }
@@ -659,7 +659,9 @@ function drawScreen(flash){
 function update(dt){
   G.t+=dt;G.inputLock=Math.max(0,G.inputLock-dt);
   let gdt=dt;if(G.slow>0){G.slow-=dt;gdt=dt*0.3;}
-  if(G.cine){G.cineT+=dt;const b=G.b;const near=b.phase===1?b.t>0.9:b.age<0.3;gdt=dt*(near?0.25:0.6);}
+  if(G.cine){G.cineT+=dt;const b=G.b,v=G.d/b.T,s=Math.min(0.3,Math.max(0.05,3.2/v));
+    if(b.phase===1){const rem=(1-b.t)*G.d;gdt=dt*(rem<4.5?s:Math.max(s,0.45));}
+    else{const since=G.cineT-(G.cineHit==null?G.cineT:G.cineHit);gdt=dt*(since<0.75?Math.max(s,0.1):0.6);if(since>1.25)G.cine=false;}}
   G.lp=Math.max(0,G.lp-dt*4);G.wob=Math.max(0,G.wob-dt*0.9);
   bar.position.y=GH+Math.sin(G.t*58)*0.014*G.wob*G.wob;bar.rotation.x=Math.sin(G.t*47)*0.02*G.wob;
   G.disp+=(G.score-G.disp)*Math.min(1,dt*6);if(Math.abs(G.score-G.disp)<1)G.disp=G.score;
@@ -718,9 +720,9 @@ function render(){
   cam.position.set(camBase.x+u.x*G.push*0.8+Math.sin(G.t*0.4)*0.04+(Math.random()-0.5)*sh,camBase.y+Math.sin(G.t*0.55)*0.02+(Math.random()-0.5)*sh,camBase.z+u.z*G.push*0.8);
   cam.rotation.set(camPitch+(Math.random()-0.5)*sh*0.2,yaw+Math.sin(G.t*0.3)*0.006,0);
   if(G.cine){// bar cam: outside the goal, off to the side of the ball's path, looking across at the bar
-    const b=G.b,u=G.u,side=G.S.x>0?1:-1,px=u.z*side,pz=-u.x*side,k=Math.min(1,G.cineT/2.4),back=5.5-k*0.8,lat=4.2-k*0.5;
+    const b=G.b,u=G.u,side=G.S.x>0?1:-1,px=u.z*side,pz=-u.x*side,k=Math.min(1,G.cineT/2.6),back=6.8-k*0.8,lat=3.9-k*0.4;
     cam.position.set(b.fx-u.x*back+px*lat,GH-0.3+k*0.1,Math.max(0.8,-u.z*back+pz*lat));
-    cam.lookAt(b.fx-u.x*0.8,GH-0.1,-u.z*0.8);cam.fov=cam.aspect<1?64:42;cam.updateProjectionMatrix();G.cineFov=1;}
+    cam.lookAt(b.fx-u.x*1.5,GH-0.1,-u.z*1.5);cam.fov=cam.aspect<1?64:42;cam.updateProjectionMatrix();G.cineFov=1;}
   else if(G.cineFov){G.cineFov=0;placeCamera();}
   if(G.state==='title'){const a=G.t*0.08;cam.position.set(Math.sin(a)*22,6+Math.sin(a*0.7)*1.5,30+Math.cos(a)*10);cam.lookAt(0,2,0);}
   const b=G.b;ball.position.set(b.x,b.y,b.z);
@@ -914,7 +916,7 @@ if(hot){try{hot.snapshot(()=>({level:G.level,score:G.score,playing:!['title','ov
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>drawScreen());
 // test hook
-window.__xb={R,G,tap,startLevel,shoot,live:liveWind,card:()=>shareCard().toDataURL("image/png"),ballScreen:()=>ball.position.clone().project(cam),step(sec){for(let i=0;i<sec*60;i++)update(1/60);}};
+window.__xb={R,render,G,tap,startLevel,shoot,live:liveWind,card:()=>shareCard().toDataURL("image/png"),ballScreen:()=>ball.position.clone().project(cam),step(sec){for(let i=0;i<sec*60;i++)update(1/60);}};
 }
 </script>
 </body>
