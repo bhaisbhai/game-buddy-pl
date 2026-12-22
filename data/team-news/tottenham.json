@@ -1,13 +1,41 @@
 {
   "slug": "tottenham",
-  "updated": "2026-12-22T13:13:27.362Z",
+  "updated": "2026-12-22T22:40:18.444Z",
   "articles": [
     {
-      "title": "Tottenham agree to sell Richarlison to Trabzonspor",
+      "title": "Official Spurs Website",
+      "source": "Tottenham Hotspur",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPeDRNWFJXX2t1WS1aaG5oUWdYWmZtZUhqUW5McXNKT0k3cHpSWDJqc3cxdXRBQS1FQndKSXAzMVdwdUtUQVJCTjBiN2ExNFlvRzdKZG1pblpjc0EwMnVqX1E1dFVlcnFMQWxDeGJGSmlvQWhMOUR3bVY1SGZpM0ZtOUt4cEdXb2dlVkdWQjVaWjdsa3ZLOWdjQ0txbDJmZDgyTV9aUlo3UjQxTEZCWFlGNmVQM0VWTkZlakc1czJn?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 00:12:22 GMT",
+      "category": "general"
+    },
+    {
+      "title": "‘I prefer to lose than be dishonest’: De Zerbi claims Spurs will not play-act for penalties",
+      "source": "The Guardian",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSHBYNzJuT3gtX3llWFBBNlRYOE1QUGRkX2M4YmwzS2pPQVZOdU9HRnh6M2dIUHQzN0lmYnp5bjlxMnRZcmc4Rnk5N2hyZUZXdG5KeVZucmZGOVFZUzdzNHhpcUh4ZkRHcmpwM2dNdnpJWnZOenp1MzhIOHZTUmlkRkpHQVhGdW11LUVnazBEbHdVNjVVbW84cGhn?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 22:32:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Arteta sends scouts to monitor €30m defender as Man United and Tottenham join race",
+      "source": "CaughtOffside",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQdHdRQVV3ME5GRVZjRjhlZXgwM3l4YkRQNWtScjdFSVhqS3JpUkJIQWU4Nkk1cG1jOW1scVYwMkZhNnJDUVRsZDRSdkRKMVJ0TWJacGpzejRNMmROcldhWGhjNFpUVHZHdEFsR25qVGdnZEoybnF4VHFrM1ZrNnF4YkUyZGxHS3N2dElkNnBfZklHVmMtYkZsTzBaWmZ6d1dhZERUblNKS3dCQXd2Uk44MDdYTXdYZmlydnZmZmY2UWE0QdIBxwFBVV95cUxNeHB6YlBONzFvT0lXcWVlckx4OXhmUTB2VWtqUlIxeE50RWkzcGxzUk1vZU56WXB4RjhWLVhtQmp2ZDJDdVROUWRKVlNBb3VjcWo1Q2dpaS1jZ285M1FiYlhPZ1RRc1dDRGxzeU5YUVQ5MXI1WktlSnh4ZFdBVk9ueGRORlZ0a2RwZjhQUTBURWV3T0h0NkN2ZGl3ZzNsYjBUcmZMUlBEUzBEb1oyV3gwdjdTblBrNUs5Tkt1Nk5aa0VVSldXbUh3?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 19:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Roberto De Zerbi confirms Luca Williams-Barnett boost in six-player Spurs update for Bournemouth",
+      "source": "Football London",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVmNNczNWNHRNcVNZVW5TWkI0b1dpVnRycUhIRUc4cnl3ZXI3WVlob2ZCMmJYcWJrai1UbFRoUTlNaFUyS1BENUE4SU5FaVJjc3J4UjRZcU9FN2o2QkhEMzhnMUFxdHJVcVdta0lBeWRTR2lmQlU3bFpPQzJKZFZNX0d5Uk12ekhpS0ZaQUktU3N5ZlBGODlOWE41TmpaQk55?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 19:14:28 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Richarlison transfer news: Brazil striker agrees to join Trabzonspor from Tottenham",
       "source": "BBC",
       "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE93TDB4RlBTaDRTV1dqU05hY0RRYXEzd3FpSkxlMGdEZGdrU09XVkltNG1tUTR0QVZYMEJVckJ1c2wwcVhvdXp4a2swRmJUeU1ieHE0YmJjWUN3ZE1xWm1wRjF2ek9EVG80?oc=5",
       "pubDate": "Mon, 21 Dec 2026 10:44:59 GMT",
-      "category": "general"
+      "category": "transfer"
     },
     {
       "title": "Tottenham: Fabrizio Romano confirms TWO Spurs transfers worth £70m – ‘Here we go’",
@@ -17,67 +45,32 @@
       "category": "general"
     },
     {
-      "title": "Tottenham agree €10m deal with Trabzonspor for sale of Richarlison",
-      "source": "The Guardian",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOREhmTDYzYzk3bFN4c1ZjclJnTWhZV0RldzVRNmJXR1hpNzE0TzdzVGdyQ3JHajBFcGJRRER2VzB5bDY5YndRQnZmMmdkZ1JvUUJSN0pXck1mUXFOSTdIZ1VRRWNzcFgxcEd4ZTRpbDgwY2s3eFBsREFKeld6cXYtaEJxbmx2a3ZyaW42SmFxZWNyUjBSOTI1UA?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 02:30:00 GMT",
+      "title": "Spurs agree £10m Richarlison sale with Trabzonspor",
+      "source": "The Telegraph",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQQnZGWTNiSDZYa0JUenROWkRMTzJXZHVVX2J1c0RyMThlUzNmYVhpUXpyY1hOUWJlOUJrb1RSMmpHSGtGZ2xtYlRRU1FXOUczZzJCdF9aaWxSdWhaXy1aNUVJWS13b2JLUG9ER0hjN21WazBjOTRaLXhMdjUzSFBiTkVxclB6X25ITGE1VXdGcEpZOUxKT3RXb2NYWTFZellISHhIaGhWVUZBV0E?oc=5",
+      "pubDate": "Mon, 21 Dec 2026 10:46:00 GMT",
       "category": "general"
     },
     {
-      "title": "Spurs fans fume after Arsenal star avoids punishment in Man Utd win",
+      "title": "Spurs get fresh penalty verdict after Udogie controversy at Liverpool",
       "source": "London Evening Standard",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTXJvUXpyUDlEUmtSTld5TlRrTkcyaDg2c3hGdFBWNFZIZ2pLWldfblBONFdrSlFYZkxMR1lzb2prYlp1eDBDU21zVkdmZ2lMNnh2akQxVl8yWE5jc2NaNW1OZzFTNzV3c1dCVTFlZ3Y4cjNWNGt1eWRyQzlpU0lOOHNXdzg1T3RtTTFBQmZRTjdUTFdpRnZj?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 03:23:15 GMT",
-      "category": "match"
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNY3ZkWjhTTkdpZU5SZzdUak00OTZtOTdzWXUyZ1JfY2k3cTNFMDRNbmVpSU9yVFBFcXpGbnBaVmdmRU9hQi1COFFZRjZuYW9NNFBQbG05dE5EQ1llcWFjWFNkOTgydldna2xpZ3NPSUdtOUxGMDNvclljYW9GVUp2NE1yMXNIZHQxNlJWTEVMb2J4emRRRk1hY0Uwc081MHpiSElB?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 13:54:23 GMT",
+      "category": "general"
     },
     {
-      "title": "Report Ausilio snubs Man United and is ready for Tottenham",
-      "source": "Football Italia",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE53R3VJQlJGZlVzeW9jUlRPY28wV1UzNHd0aFBFVHFOTTdsUkxWMHFvMzlQLUtHSkdMQVVHdzFobksyUGVESnROLThYeU0xVHBpTDBTRGZjOFRIZGJXcktLY1o5VnhBV1MzWENVeFBRaklCbXFqcEMzdXVPWUdQZw?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 12:11:15 GMT",
-      "category": "match"
-    },
-    {
-      "title": "First win over United extends unbeaten WSL run",
-      "source": "Tottenham Hotspur",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPUEtqQWI2N3RfRWRyaExtZW4zS1ltbGRKczJqZldfeW9vVEMyOXRQSmI1TDM5Mzl2dXdJUWVrLTBrcE5ZdWhOc1k4d0pQLXcwYkt4cmUzYmhZV20wTTR4ci13Z09HZ2VkbnptcXEtZG1pRHpiTE1wOUlHLXhaWjNJeVpQeXJZcjF5ZXlVX2E1QXRSNFNyTEFmUFlVRS1Gc3ZiUWVTd3B3TQ?oc=5",
-      "pubDate": "Sun, 20 Dec 2026 16:30:00 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Liverpool 2-1 Tottenham Hotspur: Watch free highlights",
+      "title": "Why Milos Kerkez was left feeling 'proud' after Liverpool's win over Spurs",
       "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNTlZhS2NhVnl5X09wTUwzelFJYWJIbXdXTW5VR1hzYzgyWTBmNHN5SkpleWNUV1FHSjZSWERaWjFMTTdQbDB1OXpKRHczV1ZCZWJRc092TmZ1MjZVaWMwWkJ1T3Y0VThCWS1GZEVuU2NkUjltemVCek9GVzRCNzJRSG91bW1CTllJZXc?oc=5",
-      "pubDate": "Sat, 19 Dec 2026 21:34:12 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Liverpool 2-1 Spurs | Roberto's verdict",
-      "source": "Tottenham Hotspur",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQYUlLMHBVcmViZXdLQjlWY1NOWEd4cXJOd0pUd2l3RkdlT0gwa292VDI5SXRxNmZaN0VWZUVQT3dLRFJ1OXJGQ1FUWngxOFRlY2lwY1A2ZnlNdi1CMmZYMXFLMHlLZjZ4dWFyNlc1WV9mR0dZZTVPSEhZcnhtd0VpQzV1TkxhcXg3RXc?oc=5",
-      "pubDate": "Sat, 19 Dec 2026 22:00:32 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Ref Watch: Should Tottenham Hotspur have had a penalty for Destiny Udogie trip against Liverpool?",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOaEdZTTF6M1J1TXA3X2duQXZKWFRDNlRYV09Jc3FGUXUxS085LXdCaGx4Mm15T1VGZlFkdWVJU0VpVHU3TUktZTBzS3NCb0xzZnJBc3FMa2pUNmtfc3JwSTJ6R1N4ejlNNTY4WHlvb09BTVdCY0Q2RVlCSFh0YUNZVncyZHA0OXd2Q3pTT1BqVGFfSGZ6UTFnWkkxdGRCR2ZOSjJfREFwQXZ4aDYyaHlVSEVhTlFZN1ZFQWs4S0FoUWV3dnQyM19tejhnWDgzMkpCLWlfcHlfMkZxQ2oxU0E?oc=5",
-      "pubDate": "Mon, 21 Dec 2026 11:27:32 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Manchester United 0-1 Tottenham Hotspur: Spurs boost European hopes",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1kVzVNOTBuVkhyOW5WbG5wcENDcjNkVTZLNkMxNnpuQVhHTHNVbnZXZjllMkUyQjA0aVlZY1NzTGtpdEhXbVR2WXFQVEV5bFlpelpYUG5WOW1iOWU0eXVLQTJ0TQ?oc=5",
-      "pubDate": "Sun, 20 Dec 2026 08:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Liverpool player ratings vs Tottenham: 9/10 duo dominate as new undroppable found",
-      "source": "Daily Express",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPX3FTRENRY3ppWjhsbXFmZjFTalg4X2k2cHRCZkI2Ui1xZUQ1R0I2bHJIX2gtNUNCVlJxOUNIaVRXV2lSOFc3bklibUwwZnZ4N0xVZUVxX0VwZ3NPNGhFa3BMN2R0akNxUXlWNW91TTVieldSbmU5dy1uYUdXY2FiQkZUVFN1S1lxOUlZbGdxT3I1N29VTkFoM3hVMNIBoAFBVV95cUxNODNLc1pBcVZGWEc4RDkwSE5YTXFNbUI4R1FIWWtxUW0zSlIwYVNsRkkxUDlHbDUzUnQ4ZEExRFdJWXR3cXZ3Q2hiYVlmbUFFYzdhZXZERWxzWFdsMVdSM0RQRXZ1d1BXTHBkdDhaMEJxLUhGbHRTbGE0SkxYOVRjalV0Q3h3M2dXV1pxeXRYTnVEUHh0MEI0WHFfeGZSNHBo?oc=5",
-      "pubDate": "Sat, 19 Dec 2026 19:23:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOVURQWUo4WHl1bFVSclZtVGxSWnF4VEZlVHdpVFZ3bVRyUGg2anJ5bmFFMzk1ZEgwNnZhOS1iNkg0NWxYOFlNNEpfdTI4NEVOeU5hYTVGTl9VUTN3SUJhbUU2VV9mM2d3b2JPSGJZdk1tS01XLXFYZ1RKM3dTQXg0LVlkaUhsUVdSSms1R0x1UldzOC10NFlYZU41bTZCSW5BNUhpN0d3?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 21:56:40 GMT",
       "category": "match"
+    },
+    {
+      "title": "Liverpool games at Arsenal and Tottenham Hotspur moved after Premier League decision",
+      "source": "Liverpool Echo",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdGh2ZEdOcEdiUFptN0hYS3otMmM0emtlRkw5LXFJTWNGdzkxcXVaUkxyTmZsX1E4U0Z1WXBFSm9xM0pXZnNvVzR5Y0EtRElTUTRjTXZPNHdIcE5XTmpMTFBMUkJXSHdJOXB2MXR2aFF6UGthNnBYMm1EU3gtb3FsV1ZlamFwQWVtWnBUZHRKMnZmek9vQ3U4SGdSQ3dnb1dJR1FwS1o4bHl4U2R1RV96ZNIBtgFBVV95cUxPenpaVkVvZktwcG5tZDM3R0V4Z2NYam5nYUd3Wk9aZkhCNXRmeTZWSzdodTdJQ1VrQ1VQTExqVEhuYWk1bXItcTBTZmY4NkJIQ0NqZFI4RjJhaDdjcFdIZExHZE5YRjU5S1RFRW5vWFBVSnByeGlWRk1nWDVydGNCTENYQlFDU3owVUJERlltMlYybXJkVS1WODhiXy1pNUp6d3NET0x4VmRLcVdHREg1Z0NYZExyZw?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 16:06:00 GMT",
+      "category": "general"
     },
     {
       "title": "Tottenham have been given four transfer green lights worth £152m",
@@ -87,25 +80,32 @@
       "category": "transfer"
     },
     {
-      "title": "Tottenham Hotspur 1-1 Arsenal: Gabriel levels a stunning Mohammed Kudus opener",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9ubERrTjBqUER2dmJ2Z0NFSFlCcXUzU3U1T2xXRjRRUWp0U1FiY0FCRHdCTXRUWF9XLXNNUjMxX2t5aWFtZGM0ZXA3WHpfY3B0a2dMT0wwdXBSejlKaFdOYnR4Nzhodw?oc=5",
-      "pubDate": "Sun, 06 Dec 2026 08:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "The Hoddle of Coffee: Tottenham Hotspur News and Links for Tuesday, December 22",
+      "title": "REPORT: Piero Ausilio reaches verbal agreement to be next Tottenham Director of Football",
       "source": "Cartilage Free Captain",
-      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNY01Cbm9fcFhqWjFBbFRxaHVpMmNjSkNORXFsWUplLWR4V3l0U1V0R1hGT3RaRWdfeVdyUU5JOS03ckZiTl9DRENCZVBxbnpsc0R3S3lGcXhPNnF6OWRsUGRObUpTaTdBajlvSXZvU2xtSW5YYlhoTm1VUXJhNnVfSjZETnlXSEVJdVBJVlMxU1k1Um80elNQU1A5dWx0elhyZ0JlTjJPUC1ocGpUNkt4dXZBczFuWl9BRFRENWExVHVUall3S0xrLXdhZW9sZDZPcG5uUF80aTFBdw?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 07:30:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOTUp4OWNkLUV1N0dQcXVPNEtWNjFKZmdRazdhbFFmdTMzdGRBWHhva1MtQnFVc0dnM3ZzRXdEVTJwYmNOMm95VG1ZWmUxanVSaHZkcXZGeHA1R3J4N3lHLWVvY0VrN25SalJETFlFN2lPQW8ydDh5dnBCdlVWUi1QZlFPb05jd3lmV213MU5QVnZUWU9Kc3VRV3JRVXBvSW4wRG5FNy1tOE1BT0RtakM3UnF2d2VTR0dxY0JrZTFIbHMxNFlWVnJEVGh0b253M0tRQXRFUURCZ2FlbzA5WTU1UkZ2dTFhMS0tX0FDN0dRcU44cHB0Ui1xbmNmRXloUE9PUFZtVQ?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 15:03:29 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Inside Anfield: The best views and unseen footage from Liverpool 2-1 Tottenham",
+      "source": "Liverpool FC",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNUzN5cGI2ZWVOZDBmSFBNd0tsdG1MWmZPRklyZHpKLWFCVzJtOU83SExZM2pIM3EzbkFvT2VTaDFBRTczMXBPSE4xM1VvTTk1bnlnZXJxc0xrTHB0MUZmd0Y3TXVTNUdab0hqb1RUMXdHaXJ5NndwUnFXWXpfa0JCNnBSNUdldVpXdUFOaENKNWZuS0J1WnV3Y0licGEwVUxjRVNHZWpMMVNJWXFNWHZN?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 09:22:18 GMT",
       "category": "general"
     },
     {
-      "title": "Watch: How Roberto De Zerbi is evolving his tactics",
+      "title": "Ticket information for trip to Tottenham Hotspur",
+      "source": "Leeds United | Official Website",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQMElMSVg2WF9IMm5lM3JvZFUySmdFU1R6dGdJcnlaRmRzS2JkNDhjTms3N2lpblYtVHVIc3hCd0xtY3BvQXE3R09iRDliVUxaYnBGUmpYaUNBTnR4c1Q1aFM1UzlEd3BPS3htRldXWHFyZ0NpVHlLbG1ocGNOSGdpMmQxbHJOVXpoV2diQg?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 15:44:24 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Tottenham complete signing of Scotland forward Lauren Davidson - The Athletic",
       "source": "The New York Times",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQallFVjhVM09wZEZsSDlpQS1iaElKMmJZSVVuVTFnbjQwa1Nid0tfZTlYQmhrM09xMVBKTElCM1ZEeEh3azJDaVotMGxHSG5vYkp0WlBtQWRfem5JeVVjSzFZZHZPcWlBMVFpdmllSDlzSU53RkNQeU5FT2s1bF83M3owV2ZSVzBKcTNQLW9WVnA0LXd3Z0pidUVXZFotMWthRDF2SFdnNA?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 05:15:00 GMT",
-      "category": "manager"
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNcUNqMU43Z3ZpT2tsR1NLWTJBSkVsZWdtb0dKQ3BlZnV0QTRYZW8wamFVek1JeC02MjFUTklJSmM1eTh1NUJwNlRLRXFWVDAwbnctWThEYjNuWklPR2d4X3lNQXFVT3YtQnVGc0hudVktZUJ5OXlYcWlvVnpkRjJzbVFIeTlreldFdUlaOFdJMFBPaS1DSmJuOEV3?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 14:09:08 GMT",
+      "category": "transfer"
     }
   ],
   "reddit": []

@@ -1,55 +1,34 @@
 {
   "slug": "west-ham",
-  "updated": "2026-12-22T13:13:27.362Z",
+  "updated": "2026-12-22T22:40:18.444Z",
   "articles": [
     {
-      "title": "Four things we loved about West Ham United's win at Birmingham City",
-      "source": "West Ham United",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNamxTTUo3YjM3OUtzdGN2ZnF3YWtBWTVWbllpckU1bnM1MHlBVHc3MVl6X2dQaUxvbFBkWlpXelBnM05iWEJ6cWlxNHJLWnh1ZUJXeUF6WlJ6M3NMbnZUbHM1eGtFZk5UWnZHamhjb0EyS290dDVjcFluVG41X2piaGR0Z0MyUHNkcmhhcGlUSWVJalB1LTdHNGJaQVI?oc=5",
-      "pubDate": "Sun, 20 Dec 2026 11:01:02 GMT",
+      "title": "Birmingham City 0-2 West Ham: Error-strewn Blues beaten at home",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5PMkhCeGVGRFprR280bzItbThaR09FTTFmTWZaaDVGLXZCNlhmRnkxb1E1YTNaMWIzOWhxX3VSNHhYdkU3bnhTZzdZaWZxMi1xZU94U2t5UlIxcXJDaW5ZdU0xbw?oc=5",
+      "pubDate": "Fri, 18 Dec 2026 14:34:19 GMT",
+      "category": "general"
+    },
+    {
+      "title": "How are West Ham ever supposed to move on from David Sullivan?",
+      "source": "The New York Times",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOQ3FrUUZRNHNXM3dkUzZTWWEzRWpneHR3RjJzeGNiNlRCUXRpYXhYd04zMVJ5OE1laC1mc0V1eWZIU0YwVG9IVm4xdE45U19HZ0lTWVJNQ3JYSk1EakZVdGx6VGJjQ01SaEY3NXlZVmRJLUtXR3d4TjcwZWZoQ2dvNkpR?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 10:21:13 GMT",
+      "category": "general"
+    },
+    {
+      "title": "West Ham’s Returning Defender Won’t Find It Easy To Win Back His Shirt",
+      "source": "Claret & Hugh",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQR2JGdV9nVU5QWG02aDU2MVN6dmV2VmowSDJKYVRlVGdSQUY4dXZkQWg3bGFhclZmYlRablBNOGd5STNxeFRfNVFyVWotMU9xY1RDNTI5WkdKNmZPUkczeW1BYzRrUE5XNzVqM1BPdG5mYWVXQlRSdTNCVjI5ZHhvZlhXXzVmeEY2M2RKclY4STQwTl9INHdkeTJGcUhBQmp0Znc?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 19:50:14 GMT",
       "category": "match"
     },
     {
-      "title": "Scott Parker handed timely West Ham injury boost as potential Boxing Day return date emerges – report",
-      "source": "West Ham World",
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOdENfYTlCNTdjS3NnUG1lTjg1cnlyOUJCSkRyc29zcWstRXFoLXVtbmRMcHQ2eFd6NTJCSmplTUU1ZW1pZXVyRzhTSXdNVHYwcGk0em53dm5Wb2NGcHlpR25uYm1xZEJQVmJycXBvcWE3VkctdWd4My1aTVBhdnFvQXFHZl8zeXBpYUVzV1dPSWI2SmtvcVdRN3FYM0g4TGVvOWNEWnMxb2ktY2hmR0kxZHJ5SUJKT29nT2dhcnQ4YS1QS1lsOWxTOEt4d1A3eDlSUlZscw?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 07:20:00 GMT",
-      "category": "fitness"
-    },
-    {
-      "title": "West Ham eye Ellis Simms bargain but promotion rivals Wolves could ruin plans",
-      "source": "Hammers News",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNSjNEOGhHNTZocVlybUxCdWJ4MHQ5bVNSQ1d2d2hkUnIxQ3ZmVENaYXNsb0VsZVpjM0hfeTlldVNvRW4yM1o0VjBEUVBtTHg4UEs1Rm1MMkNzODlIcVJsaVlwdkVWTkJfTkZob1k4YW94LWdzMEMxVHV1ZzdGT05yeEFRcEZfV0R2blh6VTdlUi1tWmxoX3RUblpnc0stQnVDN1B0M2lEVXZCQnRELTFVNFZXZE1iZmZm?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 07:54:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "West Ham or Wolves can help unearth Poland's next Robert Lewandowski",
-      "source": "Football League World",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMkhtUXlkeDZOaXBSZ2Z4YnZNSDlSS1pOZC1OUnRTc24tY3F5NUJGTWZLOUZiTTFaM2JDSE1kRkZVcFhVTmRSc1NDdjBGdDNOYnJnOGpOLVRjaWtkZk5lQWUwWThYSzJqRkQ1ZW5PbFFCeFhid28zUkhBd0dHbk1QVTlheFhWRHZoTEVBb0NBbE50VmttejZ4WXZPejVRaGNiNVBybHc4X0Q?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 08:41:11 GMT",
-      "category": "general"
-    },
-    {
-      "title": "West Ham join Wolves in race to sign out-of-favour Premier League striker",
-      "source": "The72",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPczlidVQ2SkVBX2JmeEVBejBZdXRFbmJZTE5kbmJLOUV6OU1NaE5xanNRdXB0dlZfWWlOWXQ3d1FNalpXdlJIS2prZ0FUV1Vka3dUcDJ1d1EwS0RGSHVfcVgydWs5anVoWGtpZGlpckZIWU1kVm4tT1U0YVlKVWxUdlFvNVJ5dHVxc0FfeFN1QlE2dw?oc=5",
-      "pubDate": "Mon, 21 Dec 2026 09:00:00 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Ex-West Ham hero Vladimir Coufal does it again with mind-bending free-kick",
-      "source": "Hammers News",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORnZ5NURlazgwd2paazd4cUJuUHlmTnFnNEJRbHA0dUlQRkZyWkpnejZMZVFPVkVXMEpqREdxR095Z1cwOXpKNVZoOUU1MFlVT0hpbG5ZMy10SFY5ZHY1WVBYM3F2XzJhX3BOQUhqOU41Q2JFRmhPcjdpRDFYY0NNMTBCdVJBeDFvZ29yU3hhN3V5MlpuRHFzaWdQOVlQSUplRG41QjhYcVk?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 09:20:59 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Highlights | West Ham United U18s 1-6 Brighton & Hove Albion U18s",
+      "title": "Preview | U21s complete Premier League Cup campaign with Millwall tie",
       "source": "West Ham United",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE84eHVPQ1NSNW53RHhESjUxVkVnYmJRU3Z6T1dRZXNDa1J0dXhxMWdHNFJWUFA0N2wwNllMM1NRbDdDNDRueE5EeldDOHRpN25EbmdrdjR4VzEtUEoySWpqTHR2UktuNmU0VVJiQngzYk0xNkJWdlFR?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 08:29:17 GMT",
-      "category": "general"
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZkNSTVNkX0xVYWxjNUZ3dXhGZW90Rm9yNnRvNjZmZWtMeVloWUVjSzY1YVF5dUxldnNLNmNDb2F3bU12ZjMyM2xGdFA3cWVsOENVLTR4WmF2ODM2VjRwUEpHNURhVHZ2ZlQwZnlPZk1rVkM3N0YtUC1UdERQSEdHMkNWa0tlNlJLbUViTlNsZ3l3ZHBrbVpONVBFOXA5VEJVRFE?oc=5",
+      "pubDate": "Mon, 21 Dec 2026 18:52:57 GMT",
+      "category": "match"
     },
     {
       "title": "Championship table predicted with Sheffield United, Middlesbrough & West Ham verdicts",
@@ -59,24 +38,24 @@
       "category": "general"
     },
     {
-      "title": "Preview | West Ham United v Millwall Under 21s",
-      "source": "Millwall Football Club",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPckx5eHBpOWhFZ1pPektaQUZjRWR0UDc5TUcxZDZTcnBiUFg1NVFUNlNfRjBKNEN2VThtMzFDNy1adjQwLWpUSkVidWI1UlQzLUlXMWE1eTJ5aWUyZndCS1RmNlZsT3JNV1dVZlIwYWpvR3V4dmU5dmtJaVQ1NktTNXdOUTFud3hmUnIxQXZIdldJVGRLNEtRVDByVDFpaFE?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 03:44:20 GMT",
+      "title": "Ticket information | Spurs vs West Ham, Players Cup quarter-final",
+      "source": "Tottenham Hotspur",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQzJfU1pDZ3drZXBJNFZuOV9VNU82Z1lNUU1ramo5c3NMbXBRTkZQbWUyeThSSk9VSzhGU3BCY1B5WXRzRElhZW0yRDh6QVR3bXIxN1NZa2pTd0llTG50cDRxekNfRWUyVUF6Q0dzVEJ3Y3RpWDQtQkRWelgwSC1KZWpiTEtPb01FYUVjMncteERTOWo4TG5TQjBobC1PbmZ0TWNMMDZ6X2Zad2Js?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 11:54:29 GMT",
       "category": "match"
     },
     {
-      "title": "It has not worked out for Aaron Wan-Bissaka at Aston Villa",
-      "source": "Green Street Hammers",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPN29UUm5ReUVFYVBja1MydkVTdkhCekRZVVI2ZlhKbTNEa2JQdHhTUTR3VzVFR2hyY2t2aVpPSUQ2Ty1nYlU0TGRTWEF5d1BCdnZlc1dja2NVa1NYVG0wWjBpeHl0b1V1N19QWkNFOU5aN1NmRS02ZXBXTjF5R3dtTG5NYzlXQUppZ2Y4N0FMc0w5TDhyeTBRUjBVem1PTE9vdVd3eQ?oc=5",
-      "pubDate": "Mon, 21 Dec 2026 15:56:53 GMT",
-      "category": "fitness"
+      "title": "West Ham interested in Championship title winner who has just spoken out on his future – report",
+      "source": "West Ham World",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOam5QRnlBZk5uWVlSd2g5bFpkZnJHQmZaRkRweUIwSERjRUIwUFY5MnJwUWZkTFVkUEIwZUhKMnhURmEzaHd3ZnhlcUJmWk1VWWdob3ZZUXdpMFNRbEMwOGFobnpFZGIyVF9DWDRRNDB3ZlUtZkZKeU5LTlltVDg4eFZtcTJJNVNoOG1LXzdWRlp6Y0hEQ2Y3WFFB?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 17:16:00 GMT",
+      "category": "rumour"
     },
     {
-      "title": "He's electric: Parker has finally discovered West Ham's real Bowen successor",
-      "source": "Football FanCast",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNnk2d1FUTk9WU040RHZ5OEtwVk9EUUlJUzJBdHE4N2ZkcHRVZ3JJYXVMM3pvNENHVHZJbW1FSkhOU251NHVwN0ZzSFNnb0JfOTlIZHp4bkZlTXB3LXc4bUdONXAwNHpMSEg3ZXhUcFNmdDFGRG1pTmxkTnVUQnhBbFF2YTBBbUR0aG5HckExYjRrRmpSQ1Jz?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 08:10:12 GMT",
+      "title": "The five contracts West Ham must sort out next with 11 deals expiring in 2027 and 2028",
+      "source": "Hammers News",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdWpieVRIc1EzQWZpck9Mb3VIaVNlOXdKNk5QQ0twODNXMWZtOGt0WFYzOFBWenZhX1dVbTJlXzlobUh5aEg4eXlVRDR4UkdGVXFKdFd2TzJOTXNSU1NBZFdBZG1HS19pR2I2dFJIemtWdk9PMEZWdzR5MVg1ZkVROUphY290c0FmeWVDQUp1SHVRaWRJVDM2dVJtM0s5Zlo2UFEtaTRqS041b3FuZ3hWMlBTbHZCNVJtRWFfQlQtRQ?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 14:53:01 GMT",
       "category": "general"
     },
     {
@@ -87,24 +66,45 @@
       "category": "general"
     },
     {
+      "title": "Birmingham City, West Ham must sign Man United star Alan Shearer called 'a real handful'",
+      "source": "Football League World",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOdk9Sb0xOVFZQR2lseUlxS2stR2F2aVJWY0xGMWZ1U0hHbkNPTlI5cW9CUjRlWmg4aFdoSHNpMXUwejhGTVpNNjRZZkxXb09xcGp0T0hYRnZSM1VVWU00UFRqY2VlYlBDZzBCQ1Jmb20yekxfTWtWVC1KOWh0U1p6dTlFSm11SFN6a25pYmo0YWhpVVNEcGtWanFjTmQ2bUUwNzAxRGg1TkV1N0dmQ21nUFF3MDBQTlVWS0xuMg?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 08:46:13 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Match Officials confirmed for Boxing Day fixture",
+      "source": "West Ham United",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNU185bHJ1bkpNRG5DZk44V3UtM2VWUlRyUm1UMG5PMVFNem9ySkVRT005VU42MzZOS1RVNU1iVjVPc0V6ODhkdFpXQl85T3Yycnd4WjNPMWhQR1dIeGZMemlDZXRKa2ktd2daeGJ4VW1vZE9aVjhzWHhSZ1lZNEVCeXZxcXVhUnRrX0cyWnd6V1I?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 17:00:40 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Goals | Birmingham City 0-2 West Ham United",
+      "source": "West Ham United",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DRDRucVRxc2kzVFFCRHhNbXJodVZXdkp5bHJTTEhvbm8xTGNKTnNOc2hUa1VfX2lYdU5qRWZwUDJGVFZVSEdXQjNOTXJFd2ctQkMxZlNidXBiZnNIWUg2cEZIS2w5RGNvaUl1VG1ESlIyamIybUJBNmx2ZXM0aEE?oc=5",
+      "pubDate": "Sat, 19 Dec 2026 15:41:08 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Match Report | Mavropanos and Ajala on target in win at Birmingham",
+      "source": "West Ham United",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPaHFnQVZoOGU4TV84QVpKMEFraHFXYzU1d05TVHBNZXRzeWNnMEhyZ1hGazN4MWpwQzB5VktUdFRxZEF6VWMyTGU3clJXOTZLNlVNdHpfMUhNOVE4RGk1ZlE5RV9BSEZtakJiQW56Y2NPMUZualRKZkNQbTU1RVZYQ08ycEtGNjk0d2c?oc=5",
+      "pubDate": "Sat, 19 Dec 2026 23:06:17 GMT",
+      "category": "rumour"
+    },
+    {
+      "title": "Rita Guarino reflects on the season so far and her first year at West Ham",
+      "source": "West Ham United",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRzVQTGdsd0gyekZZVjdtMDhpbFdXaE9DZzZVRm1fdDJGanB3VVNaMkNKS29Tc0VBOVI4MDBQQU5LdmxkaGtxSXNqWThXQ0NoUmp6c2wxYlZVZ0dweGNZQnVJOGYzUmFMOVNzaUdBSFh2MU5ENlRHM0dvU3NSTEdsZlpJVXYwVnhfdGE4d1hqNnZwOU9aWXN0emg2N3QxaE1JMy1JclBR?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 17:05:15 GMT",
+      "category": "general"
+    },
+    {
       "title": "On This Day | Parker delivers last-minute present at Boro",
       "source": "West Ham United",
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTHB0VUtWMTI5T0l6VHlaRjFZVW9aZTRNM1FBTnNCSnpvSEtmTHFwQ1dGZ1JOdmxQSnY1NGxRZUY3YlRObnlYNmN5LVM0Qm1TZVphVlRnLUxsb0MyRUgxSndoQXNBb3N4TFZZckJWNjI4VElEOFBXTXZGODZZeDlSMVlWVENXUmpfUXFDalpXN2ZudTRfOG5LZQ?oc=5",
       "pubDate": "Tue, 22 Dec 2026 09:03:59 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Don't miss this week's Advent Calendar prizes!",
-      "source": "West Ham United",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9pWU4xdDRFRjRRUWc2TTFjdGluVTVGeGI0d2M0SkJCTVJQalpPVUdDM2REelQ3X205aHVuRGdVSHZsUVNpc3dyNW1VczBVM0dxMGRmY3BTeXduZE9XaEZnbHJ5ckpOOTlEdXNvQ3pqTy1oSkFjWE56MzZUSXVSZw?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 08:04:16 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Hermansen | We still have a lot of ground to make up",
-      "source": "West Ham United",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQY2wwc1dsaWdYR21OUDRGaGhZY092NnczZWUzNGxJSUJ5T2FhV1lmY1MyWnd6OXh5NGx2TUdSOTExZ29MX0JpWG1SSGUydGF5UG5nVlEzcGNxTGRxN3F3MnEtUHpjS1YwdWlYcXZGYTlKUVpFbVIwbXRPczFWQk1FODhzS1JNVjV1dWhv?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 08:38:58 GMT",
       "category": "general"
     }
   ],
