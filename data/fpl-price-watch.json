@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T10:10:26.341Z",
+  "updated": "2026-12-22T09:52:57.584Z",
   "snapshot": {
     "1": 62,
     "2": 49,
@@ -8,7 +8,7 @@
     "5": 65,
     "6": 59,
     "7": 52,
-    "8": 56,
+    "8": 55,
     "9": 52,
     "10": 52,
     "11": 50,
@@ -47,7 +47,7 @@
     "44": 54,
     "45": 53,
     "46": 48,
-    "47": 50,
+    "47": 49,
     "48": 49,
     "49": 50,
     "50": 43,
@@ -68,7 +68,7 @@
     "65": 44,
     "66": 40,
     "67": 63,
-    "68": 69,
+    "68": 68,
     "69": 59,
     "70": 59,
     "71": 48,
@@ -109,7 +109,7 @@
     "106": 78,
     "107": 44,
     "108": 53,
-    "109": 49,
+    "109": 50,
     "110": 44,
     "111": 38,
     "112": 52,
@@ -605,7 +605,7 @@
     "602": 45,
     "603": 40,
     "604": 44,
-    "605": 43,
+    "605": 42,
     "606": 40,
     "607": 45,
     "608": 49,
@@ -690,100 +690,44 @@
   },
   "changes": [
     {
-      "id": 15,
-      "web_name": "Ødegaard",
+      "id": 8,
+      "web_name": "Calafiori",
       "team_name": "Arsenal",
-      "direction": "rise",
-      "old_price": 67,
-      "new_price": 68
-    },
-    {
-      "id": 156,
-      "web_name": "Neto",
-      "team_name": "Chelsea",
-      "direction": "rise",
-      "old_price": 65,
-      "new_price": 66
-    },
-    {
-      "id": 654,
-      "web_name": "Graham",
-      "team_name": "Everton",
-      "direction": "fall",
-      "old_price": 44,
-      "new_price": 43
-    },
-    {
-      "id": 295,
-      "web_name": "McBurnie",
-      "team_name": "Hull City",
       "direction": "fall",
       "old_price": 56,
       "new_price": 55
     },
     {
-      "id": 576,
-      "web_name": "Stroud",
-      "team_name": "Hull City",
-      "direction": "fall",
-      "old_price": 49,
-      "new_price": 48
-    },
-    {
-      "id": 619,
-      "web_name": "Palacios",
-      "team_name": "Ipswich Town",
+      "id": 47,
+      "web_name": "Kamara",
+      "team_name": "Aston Villa",
       "direction": "fall",
       "old_price": 50,
       "new_price": 49
     },
     {
-      "id": 346,
-      "web_name": "Calvert-Lewin",
-      "team_name": "Leeds",
+      "id": 68,
+      "web_name": "Tavernier",
+      "team_name": "Bournemouth",
+      "direction": "fall",
+      "old_price": 69,
+      "new_price": 68
+    },
+    {
+      "id": 109,
+      "web_name": "Verbruggen",
+      "team_name": "Brighton",
       "direction": "rise",
-      "old_price": 64,
-      "new_price": 65
-    },
-    {
-      "id": 390,
-      "web_name": "Rúben",
-      "team_name": "Man City",
-      "direction": "fall",
-      "old_price": 55,
-      "new_price": 54
-    },
-    {
-      "id": 398,
-      "web_name": "Foden",
-      "team_name": "Man City",
-      "direction": "fall",
-      "old_price": 68,
-      "new_price": 67
-    },
-    {
-      "id": 399,
-      "web_name": "Cherki",
-      "team_name": "Man City",
-      "direction": "fall",
-      "old_price": 75,
-      "new_price": 74
-    },
-    {
-      "id": 427,
-      "web_name": "Mbeumo",
-      "team_name": "Man Utd",
-      "direction": "fall",
-      "old_price": 76,
-      "new_price": 75
-    },
-    {
-      "id": 522,
-      "web_name": "Gray",
-      "team_name": "Spurs",
-      "direction": "fall",
       "old_price": 49,
-      "new_price": 48
+      "new_price": 50
+    },
+    {
+      "id": 605,
+      "web_name": "Yalcouyé",
+      "team_name": "Brighton",
+      "direction": "fall",
+      "old_price": 43,
+      "new_price": 42
     }
   ]
 }
