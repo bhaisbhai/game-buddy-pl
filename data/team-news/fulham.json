@@ -1,26 +1,12 @@
 {
   "slug": "fulham",
-  "updated": "2026-12-22T22:40:18.444Z",
+  "updated": "2026-12-23T12:54:15.826Z",
   "articles": [
     {
       "title": "Leeds 3-0 Fulham: Calvert-Lewin hands Leeds win over Fulham",
       "source": "BBC",
       "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE84YnNLbF85NEkwRklIWXNjZ3hhTHhwTDRyTE9NN3NjMEYtRkRTRTBOZHpBd1pZM1pBRW1MNml5Zk5VTjd0VlRyd1F0a3lHM0JpdVl0Mm9OLXNfeFZXSnpWTXVlUDFVZw?oc=5",
       "pubDate": "Sat, 19 Dec 2026 15:39:08 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Fulham 0-2 Brentford: Bees breeze back into Premier League top four",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE51WGJtRHIyNFNxYjlNYkxlcm1obTJKbkRYR0xaSGo0bkNab3JaY0dRemlFOEFEU2FiOWJtbFI0XzlQaFFueTNkVDBONXZVYlFNUTZMYlJtSUVyWVdXbG5Mc2czOA?oc=5",
-      "pubDate": "Sat, 12 Dec 2026 08:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Graham Smyth shares what Alex Iwobi and Calvin Bassey did after controversial Leeds vs Fulham moment",
-      "source": "MOT Leeds News",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbnpkZFFVb1ZLZGx0VnZubldLcmMxcU81d3ItZ1d2emg2dzBFUmpUcG9mQ1V1ZHVJM0doZU9KZzU5VUpORUtoTjZFQzVXSHdzRVhHR1RDWmpVeXJXdDQ2OVlvd1p5X0plZlVCYjlPYXQ5VXdsOUN6T3dadTcycGwxVHY2UF9rei1tTWF0YklsWEJKNHZUNlZsMkFpTWlXaTBIUjdFYktlRV9qanQ2WjlwcQ?oc=5",
-      "pubDate": "Mon, 21 Dec 2026 08:30:00 GMT",
       "category": "match"
     },
     {
@@ -31,13 +17,6 @@
       "category": "match"
     },
     {
-      "title": "Tottenham 1-1 Fulham: Premier League – as it happened",
-      "source": "The Guardian",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOUpCcU5IaHlsVHdKLW9vOWpVSlpvWENGckdtNXVLdm5QUjlZOXBySDduMWFNUUlfRmJqRE1PeFNnY0FFc1Q4Um5TN2VvYU1qdWdnM1F4dHNjOW5DS3RVZmczWm1reGxDa3hfOURuSUJYZjRiM1otdlhUYTJoZVdtV1MzZjl3MkRrSE5NdzZpOTZUWVU1dW9sMTYzd1FNdWN4ZkRKSlZaLU5DYWNDUXNxV1dLTm4?oc=5",
-      "pubDate": "Thu, 03 Dec 2026 08:00:00 GMT",
-      "category": "general"
-    },
-    {
       "title": "Leeds United vs Fulham highlights as hosts end 2026 at home with win",
       "source": "Leeds Live",
       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOa3NqcnlWSmM0eWVMelZRUDVXdUxRcTBHbEtIbWVwWThLWEFHekRGR0NDendGckdMbG1FaHZzNlRONDVzZ1FuNDQ1cjJwR1FaRk8yd21aZ01ZWWFfWldkUldTRDJWNnVlSTBLbW5mV1Jyd1BuNl9LOFVtZTdDMUlpRWprbzM0OVNqVjFXYg?oc=5",
@@ -45,10 +24,17 @@
       "category": "match"
     },
     {
-      "title": "\"Something special is happening\" James reflects on Fulham win",
-      "source": "Leeds United | Official Website",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSXJrZFZSTHpRaS1RUTlad0Vsa1kyb3FjcDR3ZHNfTmlTeFNYWE5OV3JHeU1tTlAzS2RHbVl2c1JmVmdpdl9HeGJhaVBKZ1lsV0NKSTJ4NXJ2REN6NjJ2RWJObGxXT2VKU1NEUm5JMW9CZkJiSE51WEZ6bEdjSlloSzJSeVpCSmdhcjFRMk83YXYzdUVJd1RDcWFKU0h0TnZtT1AyMWdzS3FpZVlUS0c0?oc=5",
-      "pubDate": "Sun, 20 Dec 2026 01:44:20 GMT",
+      "title": "Tottenham 1-1 Fulham: Premier League – as it happened",
+      "source": "The Guardian",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOUpCcU5IaHlsVHdKLW9vOWpVSlpvWENGckdtNXVLdm5QUjlZOXBySDduMWFNUUlfRmJqRE1PeFNnY0FFc1Q4Um5TN2VvYU1qdWdnM1F4dHNjOW5DS3RVZmczWm1reGxDa3hfOURuSUJYZjRiM1otdlhUYTJoZVdtV1MzZjl3MkRrSE5NdzZpOTZUWVU1dW9sMTYzd1FNdWN4ZkRKSlZaLU5DYWNDUXNxV1dLTm4?oc=5",
+      "pubDate": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Graham Smyth shares what Alex Iwobi and Calvin Bassey did after controversial Leeds vs Fulham moment",
+      "source": "MOT Leeds News",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbnpkZFFVb1ZLZGx0VnZubldLcmMxcU81d3ItZ1d2emg2dzBFUmpUcG9mQ1V1ZHVJM0doZU9KZzU5VUpORUtoTjZFQzVXSHdzRVhHR1RDWmpVeXJXdDQ2OVlvd1p5X0plZlVCYjlPYXQ5VXdsOUN6T3dadTcycGwxVHY2UF9rei1tTWF0YklsWEJKNHZUNlZsMkFpTWlXaTBIUjdFYktlRV9qanQ2WjlwcQ?oc=5",
+      "pubDate": "Mon, 21 Dec 2026 08:30:00 GMT",
       "category": "match"
     },
     {
@@ -59,13 +45,6 @@
       "category": "rumour"
     },
     {
-      "title": "Leeds 3-0 Fulham: Dominic Calvert-Lewin scores twice as Daniel Farke's Whites climb to fourth in the Premier League",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5MQ3Bwel9HbHF5UDYtOXBuTlRTd01ueUJMSXR3ZDMtT1VtbEJWZGRkQk1jUFBrZWIzSURHV2xfdWtOZm5DVEdaekUzM3Y3WDFtQmNWb091aDFWUFF0WlBfNnF5dzJqVkN5RlhOY3JBejgtQQ?oc=5",
-      "pubDate": "Sat, 19 Dec 2026 20:45:21 GMT",
-      "category": "general"
-    },
-    {
       "title": "Sunderland U21 vs Fulham U21: Premier League 2 stats & head-to-head",
       "source": "BBC",
       "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1lTmVvY2oyT3ZVbHdaOE9vZDctZGFEaV9BREhZMHpvOF91WlZtLXNXUW5RZXRQSXNNd1hLWXl2UDZjY2NvcVU0a0dpdGlmdnVHOHJoeEJtRjNsSmEwV1VkODlXWQ?oc=5",
@@ -73,15 +52,50 @@
       "category": "match"
     },
     {
-      "title": "Official Club Website",
+      "title": "Fulham 0-2 Brentford: Bees breeze back into Premier League top four",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4wODJTVnFlOFg0R2Zkam1Nc0xKYnMwc0o0VUNZem9ySlEwZHZaWlZZOVZSY1VkWU4yZGdYZ0JEajRGeWJTbjNyalU3Vzh6cHNOdlhLR3NJMWVYU29zYzZrUWd3QVFHZw?oc=5",
+      "pubDate": "Sat, 12 Dec 2026 08:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Everton 2-2 Fulham: Kenny Tete earns Cottagers point in Premier League",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9TdGlpMTE5VV84VVpCWmVVWkxWZ2FwVVZVekE3cmYxYl9ZSDBTX0lVc1U4VGlfWnJWck1keGdNUzdjcmJVZjZXck8ybEwxZFJiVkxJZXNTbWdUd0xkczBRX2JmaEJLQQ?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 08:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Tottenham 1-1 Fulham: Spurs come from behind to draw at home",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE94bmFqcFpWQW9uOWljNFlQMW40b0hpNFpiQXc2eFo4N2tHM0lSakZhaWlUaTV6b1VGeVdydnUyMXo1VGFLWEd6NVhpdUxNbFg4T01YeERIWDlzU0hQWkxrVlVWSzlnZw?oc=5",
+      "pubDate": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Aston Villa (H) tickets",
       "source": "Fulham FC",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBJR0hScEQxbVBfbERLRzkzN1RKb1NjOWw3S1RuWm9Vem1sVmZzUVVBQVJGRFRiT0lfbWlEY0R5UEhzQUl0N2tLN241RDl2S01QbG5IZlFTUllSVEwwTXB1WnJaei1mUDNINDNPSWxtb25jbnFKbVE?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 04:45:45 GMT",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1Vd1lIdm5KNE9Ndl9kQUFfdUU1ek5Gb2VfekYxTmh6ZzZOOW16RC1PbHNfWGx1MGplVUw0X3hrTmx5WG0xeDdnaHRZenpGdnpDQWF0enZtWGl4cjAzQ0pvLUdxWDlKYVlqekpOV190MWc2OXNqQmc?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 23:01:53 GMT",
+      "category": "general"
+    },
+    {
+      "title": "February Broadcast Selections",
+      "source": "Fulham FC",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOa3dDdllyZ2FydlBsMElyeXRpLTVnLVo3dHM2aHF2X2xzaDVYd3NmcXpoQVpDeUZtbV92aS01emlhZ3RDcVpjaXNqd3NKcEhOZEs0MGx5UHhZaVllYWU1YU85U093RXdDUWc0eURaMU9jN01yMnd2MUhlZ3kwdnRjeVg0bw?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 22:51:49 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Fulham FC - Brighton & Hove Albion prediction & tips 26.12.2026",
+      "source": "Transfermarkt",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOR1NaUzB1aUhMS2JteDVwdXdKUVEzX1BmblgyR0hINHFld1E4em90Z3hIUzRQQXN1WEtFVGpiSlBHTDAtWVhhb3JaOUhqSGtHQUJ0ZVA5d3hVeWZtSUlld3dicUVkd2YwekVia1FjcEQtbUt3elU0N0Zkc0lkbERCV2xvYzlRclRXd0VCb1ZZWGt0Z1h4M2ZsSkMxU2hmNmpyb3ByNlZfd2I5cUU?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 08:26:48 GMT",
       "category": "general"
     },
     {
       "title": "Full-time report as Leeds United ease clear of 10-man Fulham in Elland Road rout",
-      "source": "Leeds United",
+      "source": "Leeds United | Official Website",
       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbzdaN0QwVjNRQVdTZU16TVJtUjVjMmdCRzVQRnpGZzFnSTVBUnktcmN6VE82TndSR0Rmd1FSVUxIRlNEZXlDMWZIVXpYYXlwclVIU19oOENfWXc1dUJWVTBkMWU4bEE2Mm5qb2lMbzlJamJaYkJZNFNRQlZ0R1FWcEd5RkJLLW5ROW56NkRxdnk1akgxVTM2Wjk3WDZmSEhZZEQ0cl9rYjJEQ3NJQ1gwcHhvU0pJRVE?oc=5",
       "pubDate": "Sat, 19 Dec 2026 17:15:16 GMT",
       "category": "match"
@@ -92,20 +106,6 @@
       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQYjB4UjBLV3JDSnpOOTRRQ2tfSnRpQVVtNlRGZEZxc2ROQUlSbjY4NUJhOXRNcEhGUkNpTVhTbTVJU1B2Tk0teGtRM2hjNG10bVFZQ2UtMUlTbkpGV3pYdFQ0T243MVA5b0IxZkV3bko0ajVKelNKY28xam0yb1RzV3B2TmpfVFptX1pVQ2pHdVBsRDY3anFka3VfZkQ5X2t1cnJJeTh0VFY3SWtGNWhVY2N2LXdMVEdVQWc?oc=5",
       "pubDate": "Sat, 19 Dec 2026 12:58:22 GMT",
       "category": "match"
-    },
-    {
-      "title": "Pre-Leeds Press Conference",
-      "source": "Fulham FC",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5UMU9GWHlGTUtJWVNIeWx5WTJReEFUQUJhbS1pekJWbWlLWXhOczdWdXpIQ2xsLVhXbDJCU2JaX1lMSURaQ2dIZ3lLVXlqZ3pMLTFMVU93Z0QxTmxjUDFXbjJSMDhCZzFaendvb0xnUEhOakY5MkRqdWE1eTlmb00?oc=5",
-      "pubDate": "Thu, 17 Dec 2026 16:38:40 GMT",
-      "category": "manager"
-    },
-    {
-      "title": "Fulham FC U21",
-      "source": "www.transfermarkt.us",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOX09zalRHYmhQb1lSX2hjMkpIbTdCZDJDN09KOHJPZG9Zc2RnX2VkWURwdHFIendrbXhqZmlSWThrejczdE02MHMwZlpCZW1EY3Z1a0VJNWRVbFpFdS1HWnpWenVQQnNKMTNwTjdhazBLaDBkTXJzal9IT1R3Tlltci1OaThrOHdEWjYwQmM0MHhYZXdUWHpLU01jekN4QWEwR3BydkpYeG9uWlZUUEtqX0ZQQ1hUSHZITDNRM3hpT0pMRHc?oc=5",
-      "pubDate": "Sun, 20 Dec 2026 19:57:28 GMT",
-      "category": "general"
     }
   ],
   "reddit": []
