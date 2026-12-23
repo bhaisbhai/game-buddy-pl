@@ -1,28 +1,7 @@
 {
   "slug": "everton",
-  "updated": "2026-12-23T12:54:15.826Z",
+  "updated": "2026-12-23T22:28:08.714Z",
   "articles": [
-    {
-      "title": "Cup Semi-Final Dates Confirmed & Two Fixtures Moved For TV Broadcast",
-      "source": "Everton FC",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPaWc3SWZ0My1fV2pXaWtrQ2RLZU9kbGlxaFNTSVRhM01EZWlyRjEtNmtGVFRjVGplWEVWdUdDTWwzWUdKNS1yNmlRWUJsZl9nXzgxMWJ3b2w1emdPanp1Sm9vMWJmaE5Wb2tmdTdiNWNnc1ZrWmFnSHFsWEM1YjRxM0NBb0RNQjBXWFFYd3oxM3V0RG9ySE5wWGhzaUpzallYcnlYQjZMM2YzWXBFNGhPUWR0QnlpeWlN?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 10:03:24 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Two Everton games moved after Premier League decision as Man City semi-final dates confirmed",
-      "source": "Liverpool Echo",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNVVIwVVZhTVhYRU44enZEVnVXc3ktdklsQWhsMFNGT00wd0RxQU5zRVE5X285NHMwSm5FbHcyRGc1Z1FET0RvR1VoZ3FoeVVUNERuaThuZ1FPT21ZVEdieFlwcG8ydHdkYWUwOWg0NlR4T0p6VExTSkd1NHVsVmxmSzdzaXRvMkFBd0Zjdy1KbVY3TGlmWkt3LXZnemVfQlRr0gGmAUFVX3lxTE02OGhYTjY4c2p4NW9UVmlkcFFIZmc3dzhOaGNCaXloaXh3T1lwZHJ1N0hiRmd2QWVGMGlfUmRHLUlzLXVsQTNKd3VXQ0xvbDVSeGFQYnhkRGw4N0RqZ0xxa3N1cFc5VEt3V2FrZmVMV1pOckREdGxwbFc4Y1dQNHZwVFNmNHJOWG56bTloV0FXQVZFZlZfU1JHQ2Vtczc5LTY1cXg1UVE?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 16:20:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Crystal Palace targeting Everton defender Michael Keane in January transfer window",
-      "source": "The New York Times",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQQjBhZGtVd1FZX3hzQ1VQSzkwZFV2RU9zdXRFc1J3Mzd0SmVDLVFsNEdlbW1mWl9IbDBveEZXV2VwRGZrUDM2Q2xVbS1MV2U3SlA0SExyQTQ1ZElLdU1iQVNIdjJDajc0djM2emVjYi1GcHk5NHdPVG9CdW9KRjY5LVZxaEhVU205YzFWQ1h2ZWZyVU1JSFN1dEtTNGdjZVJQd2VnWmNxaG8?oc=5",
-      "pubDate": "Wed, 23 Dec 2026 10:46:02 GMT",
-      "category": "transfer"
-    },
     {
       "title": "Ex-Everton star picks transfer decision that has hurt David Moyes - 'Stupid to even question it'",
       "source": "Liverpool Echo",
@@ -31,10 +10,52 @@
       "category": "transfer"
     },
     {
-      "title": "Everton transfer stance on Michael Keane amid Crystal Palace interest as contract ticks down",
-      "source": "Liverpool Echo",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOa01yWTN4emQzb094MXFkanJCUVdrRUNzM2V6R2xtYlVVaDYxeWtQMmIwVUNvQnNQa1hsblNteWZrMXpRQUlST21YS24wakJOZ1hYbHpfVXF3VG9OLVFGTzNyUzFxZXFsZlJDcVVhNHdVbkN6Mlc0eFVSWkZMTVBGSXFlVm1JYkZHTmU0QkNLQUYyVUlQOXZKaGNDQmxHcVhFYzVlLVpGUW5vVjA?oc=5",
-      "pubDate": "Wed, 23 Dec 2026 12:37:00 GMT",
+      "title": "Man Utd rival Everton for £40m-rated forward as Premier League return beckons",
+      "source": "CaughtOffside",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNGN4ZmNtV053SF9hSFpMdy0ySmIwenlCR3NoU092OE1tLW9lczBON0llZU1FaWgwUUpFTXp3OWlzSlRlZEFIWVlSSzdaR0VzTlFLYjFjODNpVHpGMFByWkxYeG1Vd0MxR0lMa2lET1QxUEJKVXdlb3pyV2U4SXktNWFwc2E1ZTVoZjlrdEdVd19KWmQtQjRROGlNMkJWZXRneU9oUk9UM0JpWFNoRWlWSk9NdVVVRGFZNUHSAb8BQVVfeXFMT3FRMTVjNWQ1UU1nSFFYczN5Tm51emk5VTNSTkstY3BVQjY4MGQ3ajcwUU0teU1Sa0NRY0kyQVBxSGltT3ZYUDlPbVMzNmhsckNjWng2X2dvaGZHUjMtc1kwMXVsM3h0Rkw5QzN2MEJyVUZQeDIxS2hXRkZwc0dBbERIcEtwMmxUS2FxRUZ0SXNadUR0YXdvTlJ5Mm1XNkRnNFlNazVzRjFlejRVLVFTZnFhalQ3d1Z4dkZ3VllrY2s?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 16:30:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Premier League giants set to send rising young Northern Ireland star out on loan in January",
+      "source": "Belfast Telegraph",
+      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPZkhEREFNRS1GOXZpVk9RSVFwNUZrdDFWZXNxOXI0VHN3b0lELWJKeTdfYzBnMkM2SnI0NmVWWWtfZEN0U0pvZEtCTm0zZHRYOEduNU1INlFvOERzcEZvMms1QVBuSllBVk5pU0FLakdzV2JzMktwdFVXVkV1R1U2eWRsOVE1SWJqZlA1dWc3Nnc1clI4RnVDNjluWFR2VnVSNzdrcTBXZHV0Qk5sdTZpNzlycXF0MHVfRFZtU2luYU5JTUhvenF2QnhDeEJZZ3BacF84dVhldTZyVHdYd1cwQ2N2ZTBxblFpM0VWS1MyYllKRjBVZFQxanhkQVVvZVd2YUVj?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 19:39:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Everton issue labelled ‘chronic’ already with January transfer rumours swirling",
+      "source": "Goodison News",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWlRWZFlRNXVYS3JaVlB2UGpSdXRGaExKNlA1NTl4TzJZV0xBSm5BMkVqc1hISVNoeERtc3dobENSX2lWcmw2N0ppVGJDd2xIOXozZVRoSGNQcElvNXJsVFZXVlF1aUNrMWhPZVlUcC1ZTTFlZlNJM2VmTEUtOV8xTHdtOXZDTnlsMWxvWGR6eTRWMW51T3VneVg5R2FXZVMyazNZWE0zMmE4RDQ4aExRUnhraG9Ec0k?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 21:00:00 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Iconic Premier League stadium to host major final two years after top flight club left 39,000-capacity ground",
+      "source": "The Sun",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOc09BdnRaazVmbV9GZk5INlJYUU1aLVVNY2tDWTNYTTNrbFVTalpaS2xpOUJIcHlvREZPa2hKT0pXeGJCanZPRWRabFNSdHk4ZzBlZWtvUC1MYmtVQmgwMXZvSlJoYjFNUzZfOGxmTF93S2ZMb29JMkZZTmJNSzFpcHFCeTBoeVlZUFJMNWI0UUJHQ1N2aDhLbGJTQ2FmczdKZFFoMXlR?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 13:02:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "'Superhero' George Set For Treat As Everton & Sunderland Unite For Bradley Lowery Foundation",
+      "source": "Everton FC",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB3QkFmQzVTX2lHdlNyNTVwd2hCd1hkWGdZa2pMVHZCX1FoU3F1MEtIZUlZWjhXUzNKUWZVR2FvdTZ1bFBFVmFyWjZZZHl2Q1k4NkRPcHNXaG5nVzlmUjJ6bzNLcE1BcFlXVHR1dGFuM29GX0J2WXkw?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 14:31:05 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Everton fans are losing hope in David Moyes and I don’t blame them",
+      "source": "The i Paper",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOSjk0bFoxNGxsMGJGdDQ3eHlTU1JFYUZKTzd5NUtRQlY2Wjc1NTlaQ3ZiLTRUS0k1MXZEak56SFBoQ1pya25EODNMejZwWk9fc3ppY0N5c3dsZ0JReGF0Z2JkbUxVQVJkTVJCTG9qT0xsVzhXSExtZ2Z5YlFtTElrWlc1empURUU?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 11:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Wednesday’s Everton News: Keane transfer rumours, goalscoring help incoming?",
+      "source": "Royal Blue Mersey",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRHZfaUZCbEZUalM2M3E5LXNOUWR2M19qdkZCcjE0SUM4d1dHQTY1TUwzQUZYY0RYN2FFN0hoU0hQS0hCb1ZQY2ZnYW5ucHJpR0JielJ0ZmkwSmktaUZvTVozeWhMQ2t1dEN6aDNRWjdMOVJobWlJU195QzhxZHBGV2hNcURvRHhvRTZVOUtXbWNuRC15dTRGY3hxSWxJRkgyZjRUQXViMWhqWXB0dkhMS1lmWkk?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 07:00:00 GMT",
       "category": "transfer"
     },
     {
@@ -45,53 +66,32 @@
       "category": "general"
     },
     {
-      "title": "Everton & Leeds (H) fixtures: Ticket details revealed",
-      "source": "Coventry City Football Club",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPdnRjSXAtOXA0TllWZE5fQ0x3TElKS1JRcDdFWERYTHRVdEpDeTdrbi1ZU1FlSDlIalpyMDcydUxQMzdBTUg4eHVtdjJQdVRBbnlzTHlhMUVTaXNrbjczZlhVd3ZtNzV2dmtwRmR2eE5hbHJCVER5emZodWxldFRyUXFsY0VNVm1sLVVQZ2lNamNyTERndjRBWA?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 15:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Everton have upgraded on Iliman Ndiaye, 20-yr-old is an elite ball-carrier",
-      "source": "Football Insider",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNeFlySHFWT2hETFAyOWtGTzV1dW9mdE0zQkNfYlNYVzE1QTRzRExDSGlPMGhnQ1BLNF8yYmtfc3BGTkY5WG0tb1hDdlRPTVpJQXFGcVg5WmJXYnE4bTIwSjhMbTEtd05VZ0d3QVRQNFAzV2tOblFhQkVKak5yVVR4Tmt2RjU1aklNOUhZNFhmVWF1TlVxcEdaOThkeU11Ym1UZXpTVTVmVnhzc0xnQzJNa1dCUjJHdTA?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 17:15:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Experienced Everton Under-21 side thump West Brom",
-      "source": "Royal Blue Mersey",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNOE5FbTI1RnItOVFGejV2MmZHWWhlNDFySkdiVVIwUGgyRlRVYUpuRjVyQ3FXdVhyUEJPWC1ta29qSmJlZGtfbUFPS2R3NHU2d0w1Yl9xT3ZhVGV5TEhvakNZTHdubWVOYUFDcnRxbXpXb3dZcXdQSE9XTEpmRl8zQ3JvQ3FxdzZjSTVnUEZwR3VuMUlvdUctY1NodUc1bGVMcTNLMFpycFNJNlpCakE?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 11:44:46 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Everton must sign German goal machine to save their season",
-      "source": "Read Everton",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5KNTRMOVhfVzUwX00ybExKYmwzMmZpMHU0ZGM3djNtNTU3dUN6QnVXQ2FTRDRPbVlNb0htOWJmcXFHZE5tVGZGTXI3bWxMcjA1cGIyUU5xT2NPVG1tN0g1SzRrRWpTRVA3UU5wQWJfSDhmdTIxa0ZJR2FkaGZNc2M?oc=5",
-      "pubDate": "Wed, 23 Dec 2026 07:09:31 GMT",
+      "title": "Crystal Palace targeting Everton defender Michael Keane in January transfer window - The Athletic",
+      "source": "The New York Times",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQQjBhZGtVd1FZX3hzQ1VQSzkwZFV2RU9zdXRFc1J3Mzd0SmVDLVFsNEdlbW1mWl9IbDBveEZXV2VwRGZrUDM2Q2xVbS1MV2U3SlA0SExyQTQ1ZElLdU1iQVNIdjJDajc0djM2emVjYi1GcHk5NHdPVG9CdW9KRjY5LVZxaEhVU205YzFWQ1h2ZWZyVU1JSFN1dEtTNGdjZVJQd2VnWmNxaG8?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 10:58:54 GMT",
       "category": "transfer"
+    },
+    {
+      "title": "Cup Semi-Final Dates Confirmed & Two Fixtures Moved For TV Broadcast",
+      "source": "Everton FC",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPaWc3SWZ0My1fV2pXaWtrQ2RLZU9kbGlxaFNTSVRhM01EZWlyRjEtNmtGVFRjVGplWEVWdUdDTWwzWUdKNS1yNmlRWUJsZl9nXzgxMWJ3b2w1emdPanp1Sm9vMWJmaE5Wb2tmdTdiNWNnc1ZrWmFnSHFsWEM1YjRxM0NBb0RNQjBXWFFYd3oxM3V0RG9ySE5wWGhzaUpzallYcnlYQjZMM2YzWXBFNGhPUWR0QnlpeWlN?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 18:03:24 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Everton Celebrates Five Years Of Her Game Too Partnership",
+      "source": "Everton FC",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSFV0OXJDWHpOZHV4MkxOc0plSTlxTEFuMUZFVTNMME9mRVUwN2U0MVM0SUZCX3FZV2VuUW52ODQ1QWg4WGRNRXVUZ1U0OG9NcEJpX2hmQ19NSDBwOG5ncm9lQkt1NUhpTnpNNmQxcEN4YVBTUU04RTRIVXZyRjVzdkdqUlM0cHJtWUltMjAtX2NCTmYtc2FCRGpRcU45NEtVS2d6WWd6QXdCQQ?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 21:03:24 GMT",
+      "category": "general"
     },
     {
       "title": "Mo Marley's Loyalty Recognised By Prestigious Award",
       "source": "Everton FC",
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdFRsWHBkWmdpU2ZrLXVxdEhEZXZjRU1BVEk2YjNqRHRaOHlXYVY4SmJBUV9JVGFzWXZYQl9UNnp2YWdkTERYelVVZUdEVWNySDRkaHhxcEU5N2w4RzZoTllHdmFNUVdUa2JOeXVUUk84S2VhTkNjQmZPLXBDWFZVcnhoTEphTFlPOFpyb1pPSkFDZ1h5OGdZeldUTVdlTXBnNnc?oc=5",
-      "pubDate": "Wed, 23 Dec 2026 01:03:24 GMT",
+      "pubDate": "Tue, 22 Dec 2026 11:03:24 GMT",
       "category": "general"
-    },
-    {
-      "title": "Crystal Palace target Everton defender in bid to beat relegation",
-      "source": "The Independent",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZWg1Xy1CSTdlQkV1OVNCTHRyYkxaUE55N2dQNXZVZEl3d2FBX2pHWmdIM2FmWENVd3VabTdkS2tvazBaR1RyUHpDLW5WQnlHS3pkRlUyN3FEdGVFQXJZVTJNUHIxWnZYRWU1X0JyVkhTYWtMVGZLVXRRTmZ0NHFjMXhqY2tGbFNDNS1tZE9pWm9wZHBLdVNIQ3lGTXVvMVo0SUVWem8yNE0zNy1VcVE?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 22:18:00 GMT",
-      "category": "rumour"
-    },
-    {
-      "title": "Armstrong On First Goal & Key Trait Everton Must Rediscover",
-      "source": "Everton FC",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUi1lcDQ4UFZpTENVWFJaQ05RWUZNZi1nVWtoVDBTYWwxa0dBSFExU2JNc3VmTW5QSW10M1c3eUVGRmE5RlpIcXljcVhnU0hsX0d6SC1ZUjRCdGdHRTlrRlRGWG85OFphd2RJZXp3SkR3cUhQX1M3cEtNdUVudkt0cl94N0Yyb0pfMDExbHZBVzg5RFJ5Tjg0OF9KZ0NMd0hCMDV4SnRWYWpyVjg?oc=5",
-      "pubDate": "Mon, 21 Dec 2026 02:03:24 GMT",
-      "category": "match"
     },
     {
       "title": "Away Fan Guide: Nottingham Forest",
@@ -101,11 +101,11 @@
       "category": "general"
     },
     {
-      "title": "Everton FC - Sunderland AFC prediction & tips 26.12.2026",
-      "source": "Transfermarkt",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQUEoyWVNvUXFXQTBHeEhfdFVLc1hTNjRuWXE0ejEta0ZkbnRrMkFiOWlsNHNrVXlhRVd4MFdtWEFrbnlBd2ZnbmtWM0szSGRieHotU0hrY2ktY0djNnNIU2FvSDZRZVE0ZTNyWXRWWWxobkZTQ2NubERBQ0pZZ1FBY3ZGZm12bmhEM3BYZ2NlWnZtS0VtLVhvX09PMGxYNU1VTTNtag?oc=5",
-      "pubDate": "Wed, 23 Dec 2026 08:26:47 GMT",
-      "category": "general"
+      "title": "Crystal Palace target Everton defender in bid to beat relegation",
+      "source": "The Independent",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZWg1Xy1CSTdlQkV1OVNCTHRyYkxaUE55N2dQNXZVZEl3d2FBX2pHWmdIM2FmWENVd3VabTdkS2tvazBaR1RyUHpDLW5WQnlHS3pkRlUyN3FEdGVFQXJZVTJNUHIxWnZYRWU1X0JyVkhTYWtMVGZLVXRRTmZ0NHFjMXhqY2tGbFNDNS1tZE9pWm9wZHBLdVNIQ3lGTXVvMVo0SUVWem8yNE0zNy1VcVE?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 22:18:00 GMT",
+      "category": "rumour"
     }
   ],
   "reddit": []

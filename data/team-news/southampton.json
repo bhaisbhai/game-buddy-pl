@@ -1,6 +1,6 @@
 {
   "slug": "southampton",
-  "updated": "2026-12-23T12:54:15.826Z",
+  "updated": "2026-12-23T22:28:08.714Z",
   "articles": [
     {
       "title": "Southampton and Middlesbrough fined after brawl in Championship match",
@@ -10,10 +10,24 @@
       "category": "match"
     },
     {
-      "title": "Saints have the best goalkeeper in the Championship - here's why",
+      "title": "Southampton FC: Welington to miss four weeks with injury",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1wOEkwUHRTNjVMMC00dEw2U2pWM2xkUVpBM1oyZTZ4M2t4X0U1ODBiZG03X3JLRF9DM3lqd0pQRjd5d25vcXdSRi01VWVHNkRTQVVyQzFQVkdkYk1HNkNhb2tuTW1EeFg3dzNz?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 16:20:09 GMT",
+      "category": "fitness"
+    },
+    {
+      "title": "Saints must take inspiration from past January loan successes",
       "source": "Daily Echo",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNOVYtM0ZvdDVaRTdzbG5GZUJuV3ZiUnUyR0JwRTRBWm8xWTVnODJacnFOQ1dsamdWYjN0a0Y1cFJuc2lHN3lHWTZzMmpqYzJKU3hMMFdqUE04UUgxV3pQRmZVdTJHYWI4TUJxRG5ENWE4NFJpSE1rSE0zWEFneHUzdnN3dTlLb1ExaXBqcWJsSU5JMW0tdUpOOG5zY2lqR0gw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQeUJldDNkQm1kTGVnRnU1RWJDcHIxbjdMdXJJY3dTbTBVTVBUNGtKZmVvZFN3QlFsQnUwdW5TckhUaVRCS3d4Q0JwUDc4cC1BWjY4aXlsMjZZanhacnRhSzRrcnl1aWc1Ti1UX2pneXJsckxKT0RUUnhBcl9HUXpmQ2tvM29VSUVnZjhmSFJWNFlIc1dWaFZfV01TaXNTZVdNODBlbFk4QmotOVFPQUdUOQ?oc=5",
       "pubDate": "Wed, 23 Dec 2026 03:30:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Ticket Information: Southampton v Arsenal Women",
+      "source": "Arsenal.com",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQNWlucXdwNWZ1SmxFNi1tSFBYbjJ3NzJfOVdjcVNfREtHcGEwclpRa0NSNS16a2k1WUc5a21uUTJmWWwzNGhkcG5fRXp5S0pRVEM2NVh5WGp6R3BDVkszS2NwLS1uRjFxbXgxaHpfMFZvb3ZFTGtHaE1aZkcxX0pwUTdlWHRMeHhnc3pIdkdmMHBwMkoxcno1QS1qck9UUXRnTVdlTA?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 21:55:40 GMT",
       "category": "general"
     },
     {
@@ -31,13 +45,6 @@
       "category": "general"
     },
     {
-      "title": "Southampton 'inflamed Spygate tensions with aggravating video'",
-      "source": "Daily Mail",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOVEx6V25peVRsYzJISmpiaHlkNEROeFlPNFRHSm5kcEZwdUNYZWlWRUZtaHNmdldhRUVqRjlvbU9fSjE1SnVIa1ByU1ROU2JSam50ZVo3ZFlIZnhyNVFxelFQTEhTVUdhM2FKb0ZDVlViR2MzRU11dmtUWW5VRDRGb1V5TGVJZmNrYzN6MlBaZWVzQlJsaXpldFdQcDJybFV5R2Y1a1B1Zw?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 13:37:31 GMT",
-      "category": "general"
-    },
-    {
       "title": "U18s: Southampton 1-8 Aston Villa",
       "source": "Aston Villa",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQbnNrT09xeUF5blVnWnBWdWNlTGVtbmtDWkhhSWJaQ0M2eER0c19idkhyUTQwZlZDRnMxTUtqR0tpMHU0N1c4QjdGdHJHNFA5NDZMRHlSVlZBVW9OcnJwN0wxZTUxX0ZiMk1RcjdqSnRaaU5IZDFOTzN3eVBvUGh1X2VKZFFpMDI5YTBuemlR?oc=5",
@@ -45,31 +52,45 @@
       "category": "general"
     },
     {
-      "title": "Southampton need to join Sheffield United in pursuit of Coventry City man following recent injury blow: Opinion",
-      "source": "The72",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQejA0ZElhcmhXMFZ0U3JFYmdyN1NyVnZJRmZpMjNHdnVhZU11U3ItUlRHUW5JeEQ5V2RWeGljZDl3V2RORVBmVEtJZFdUVFBPRXRydkJsdDBzVnVIRVV5WDdRY1RaUXFrdm1ISElVU205d2Y2VkZWS19EYndoSkhSXzFiSkZXUkt5Q0xENzhMbU5fRU9tbHRiSmlSc2E?oc=5",
-      "pubDate": "Mon, 21 Dec 2026 09:03:00 GMT",
-      "category": "fitness"
+      "title": "Southampton 'inflamed Spygate tensions with aggravating video'",
+      "source": "Daily Mail",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOVEx6V25peVRsYzJISmpiaHlkNEROeFlPNFRHSm5kcEZwdUNYZWlWRUZtaHNmdldhRUVqRjlvbU9fSjE1SnVIa1ByU1ROU2JSam50ZVo3ZFlIZnhyNVFxelFQTEhTVUdhM2FKb0ZDVlViR2MzRU11dmtUWW5VRDRGb1V5TGVJZmNrYzN6MlBaZWVzQlJsaXpldFdQcDJybFV5R2Y1a1B1Zw?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 13:37:31 GMT",
+      "category": "general"
     },
     {
-      "title": "Southampton could boast the best in the league in a position and it’s not up front",
+      "title": "Southampton's Christmas report card: Who's been naughty and nice before Charlton?",
       "source": "Saints Marching",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSGdiNUplWWljdjFUNjh3dDVSR0ZuVlI4bXNzODBWTFdwaENRaElyTldqNHh1ckdJVGJEdTB6NHIyN1I5V19nNlFmSll0eXZTMTRGMERoakJlczhYajFTQzZ1SHQ4UE1NLTFlZU9sQjVkeUFZc2VLU1A2NVVkeEVBRWlaOENXanI1X1VaMUVPN3l0UmxkZHJUaFlZd3JHWlN2ckJ0Z0ozRUhqeGFITnc?oc=5",
-      "pubDate": "Mon, 21 Dec 2026 18:15:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZGJiMDY1VUg0VG9zUjMtcDlRa0RYS3ZrWkhBNmtsb0NEVWpoWURMNWt3b05La3l1LTRCUzE5Uno1N2sxUzdYcjREbURwZUpLemF5by11R2k4ZV9rd1lLN3JYVXFoR3FIWEdvdzRlaUQ0a21mNnNCYzBJb0RRaXcydTJvM09IR3hmUU5aaE1YdUVDSEVRYXdOdWlTMHJsaE5VVVRQSFIzUlBaZw?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 07:00:00 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Celtic stance on Southampton striker transfer target outlined ahead of January",
+      "source": "The72",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNanJiQkZWM1puWkE4X0lBWlFaekRMSFUtWTVuaDd0UV9ocmk5bTlhSEZzMnd6VzF4Ujc3bnM5OGhJQ2hsNmNGZ0ZjNWhyOEhNbzRINkJ2eWdLQ0pNTnZjR2tMd1V0WHZiRm4zUVBtYmZ1XzEwVmFwcmpNME5FcE9oUEFMUQ?oc=5",
+      "pubDate": "Tue, 22 Dec 2026 11:09:00 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Welington set for four weeks out",
+      "source": "Southampton FC Official Site",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPMHcwZGQxdlNzREhFMHlZYS0tTjE4UkFQcTkzOUJFaUhMX1JkOXFndEhlb0NCQUxsak54UE1TMzdjbnFSQ1ltNUJ3N1Vack90Tk5HNzlFM2FBSWdJVElLNDlQVGdUZWozLTM3RmhKMHcxOHJscnJRODlVeHZ5SWpxS3FfZlU?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 15:00:00 GMT",
       "category": "general"
     },
     {
-      "title": "Southampton 2-0 Middlesbrough: Finn Azaz taunts Boro fans after scoring",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8teVVZN18weDlHWEVmcU9fSDROczdjZUt1S1VQV2RZY3ZlQUF3TGhma3FMNlFjY2JoZjR6S0swNEZ2ajVnTDNIVUZHYmQxSWJfYmVjRll5SHpTU2JjS21GNnVxdGlvZw?oc=5",
-      "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT",
-      "category": "general"
+      "title": "January Pre-Match Skills on sale now",
+      "source": "Southampton FC Official Site",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOMnJ6QUdwOWttOFpLT3dPaGVsLWUzMUlJcV9KTWw3ZUI4ZndaODBWVF9ILWZHam85UzZXX0ZHemdBYTVqR2FoRXpxYnR3WVB3QUVRU3BEV3h5ZXVPX2dETVNTa0EtLUtEWTZmQkVlZlcxeEJqd1FSa29VenlUcWt3clBQUjdQVVljWFE?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 13:51:00 GMT",
+      "category": "match"
     },
     {
-      "title": "Southampton fined after taunting Middlesbrough over Spygate",
-      "source": "The Independent",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNRHg1X0o1S1hvVHZtVGNYQ1FWVFB2UnFqU3g5Z1NhQ1QzbWdnZ1dNbGhFOEpWb3R2aml6TlhYbndqNDg3MkpjNGttQmROSmt3VU9uUlc0WDNsRHg3QlNfYmR0aklkZXdnUzAtNC0zdHllT1lCVTc0UVlXS05YR2VRNXZzTzJTellBVXBSVHpxbEJjd1libk1aQWlHejFIWHU4eWt2SkllYjNWSVNYcWIwcQ?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 14:22:00 GMT",
+      "title": "Inside Staplewood: Countdown to Charlton",
+      "source": "Southampton FC Official Site",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOR040eGdhNXFCWGRZTEtRaXZaWG9CUGRhNzExR0xPN05sYktublF0MDVJU0YtWFdGTVZXOTFqOFZTUGw5MnBqS2NoMTdKX01kUDBGNFg3T0lodTFlR3NBSElqOVNZQXJOT2YyZl8yT1kyb0dJNFVjb1hwb1dKWkpmWmR3Wng?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 17:26:40 GMT",
       "category": "general"
     },
     {
@@ -80,31 +101,10 @@
       "category": "general"
     },
     {
-      "title": "Southampton FC and Middlesbrough FC update",
-      "source": "TheFA.com",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNd0lvRlRyU2EwSG81ZS16VUdYSVZpYnhidVNyb08wSlJhOGx1UmpYWTR3YnZpejF2eHpWR2RFaEZJaklXNmVidnRQT0JnOERid1ZtVFZQUVI3MVRfVDVnUUEtMVZ0QVE4SEhvSF9BNVRrUGt5QW5ZeURzMTBxMTBGX3RZZk9yWGR3Nmc?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 13:02:01 GMT",
-      "category": "general"
-    },
-    {
       "title": "Stephens 250: Captain Jack meets The Wall",
       "source": "Southampton FC Official Site",
       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPOGJ6TE5pWDZWVTB3eWl3cjFjQUZwZkw2bGtTNUNzUmFaV0xPc3lDOXhNWjVGLXF6RlZJV0dEdmR2dGJPWmJMLTVwLXJtUFowaVFmdUJBclU3YzhXczVzcWFUZkIyZWxnS2NOS3JQX3FieGJFeE0xSDRRdEFnWUVhN214VENPUQ?oc=5",
       "pubDate": "Wed, 23 Dec 2026 09:40:56 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Eckert: Matsuki can hit double figures this season",
-      "source": "Southampton FC Official Site",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdXQ1MjJobWFFcmdHRG1YWVFIM1BaRWw5bWNrc0ZPYThEeXhHS3FPNlVfcGQ5VXF5Q1VmYk5JS2N3RS01UVZWSWVsMGVUOEJUVmE5NTI0bFhzZGpPUk5PSUVkMG1ES2g1VmppZjQ3azBGRl8wRl9sZFUyUDdjY3ZQSUJ4djdaaTMtTHl6NkNWYkxaVFdhcko5UTRGWQ?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 16:46:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Southampton v Blackburn Rovers",
-      "source": "Southampton FC Official Site",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPeGhBb0R6ZWxOdHJkSWFvSk5XZkh6SXBaU1M4UVlLNmdMdEcwckRKOTd4NWRrSUs1UlplYUVVaHVzYktNaEZiTVN2SmJDMWV4cXR1alFoUlNmZnhTdEZvTDlhRXN2RTRRMzljMk5rc3pQb3h0R0djdWNFajFtOFhjUDFkdS1BYVk4VTdUT3YxV1R5bmpMbDZDRVVRams3eG1nTzdZMzhkbU1KYmlkZVc5Yi1pTVNmcTRhUUE4?oc=5",
-      "pubDate": "Sat, 19 Dec 2026 22:00:00 GMT",
       "category": "general"
     }
   ],
