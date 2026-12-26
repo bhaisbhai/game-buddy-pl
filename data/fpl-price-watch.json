@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T09:56:55.503Z",
+  "updated": "2026-12-26T09:28:57.983Z",
   "snapshot": {
     "1": 62,
     "2": 49,
@@ -41,7 +41,7 @@
     "38": 40,
     "39": 40,
     "40": 80,
-    "41": 57,
+    "41": 56,
     "42": 53,
     "43": 55,
     "44": 54,
@@ -94,7 +94,7 @@
     "91": 45,
     "92": 44,
     "93": 43,
-    "94": 58,
+    "94": 57,
     "95": 64,
     "96": 52,
     "97": 54,
@@ -388,7 +388,7 @@
     "385": 52,
     "386": 44,
     "387": 61,
-    "388": 59,
+    "388": 58,
     "389": 59,
     "390": 54,
     "391": 55,
@@ -454,7 +454,7 @@
     "451": 40,
     "452": 67,
     "453": 66,
-    "454": 60,
+    "454": 59,
     "455": 51,
     "456": 48,
     "457": 59,
@@ -492,7 +492,7 @@
     "489": 43,
     "490": 56,
     "491": 56,
-    "492": 54,
+    "492": 53,
     "493": 53,
     "494": 45,
     "495": 40,
@@ -690,28 +690,44 @@
   },
   "changes": [
     {
-      "id": 31,
-      "web_name": "Konsa",
-      "team_name": "Arsenal",
+      "id": 41,
+      "web_name": "Buendía",
+      "team_name": "Aston Villa",
       "direction": "fall",
-      "old_price": 46,
-      "new_price": 45
+      "old_price": 57,
+      "new_price": 56
     },
     {
-      "id": 288,
-      "web_name": "Dowell",
-      "team_name": "Hull City",
+      "id": 94,
+      "web_name": "Schade",
+      "team_name": "Brentford",
       "direction": "fall",
-      "old_price": 43,
-      "new_price": 42
+      "old_price": 58,
+      "new_price": 57
     },
     {
-      "id": 455,
-      "web_name": "Tonali",
-      "team_name": "Spurs",
+      "id": 492,
+      "web_name": "Awoniyi",
+      "team_name": "Coventry City",
       "direction": "fall",
-      "old_price": 52,
-      "new_price": 51
+      "old_price": 54,
+      "new_price": 53
+    },
+    {
+      "id": 388,
+      "web_name": "Guéhi",
+      "team_name": "Man City",
+      "direction": "fall",
+      "old_price": 59,
+      "new_price": 58
+    },
+    {
+      "id": 454,
+      "web_name": "Elanga",
+      "team_name": "Newcastle",
+      "direction": "fall",
+      "old_price": 60,
+      "new_price": 59
     }
   ]
 }
