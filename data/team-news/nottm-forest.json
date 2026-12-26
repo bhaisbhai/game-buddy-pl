@@ -1,82 +1,40 @@
 {
   "slug": "nottm-forest",
-  "updated": "2026-12-26T12:09:38.358Z",
+  "updated": "2026-12-26T21:15:52.367Z",
   "articles": [
     {
-      "title": "Murillo is Nottingham Forest's next big-money sale, the evidence is clear",
-      "source": "Football Insider",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTjVfSDBVQ3RGNTNBS0ZMWlVzbjQ4NDlzeXQ5S0hWcjhsZG9xOWNRUU1mUjBSSFRaWVpDR2pzdzc1cVM2MV9JSXZuSTIzU090Y0FMMGRFLWEwYmJvVmxIOFk3cjJrOFhZUEVEZGtKV1RTeDdGdDRhcVRIQzZBcC01SElmTWpwUkY1TS1WM0dBT1pONFNOS1BUN0JmSVR2bDhjeWpMTDdRaHd6YlZfVmFETmQxXzVXRTAzQlBkRGRvMUFFdw?oc=5",
-      "pubDate": "Thu, 24 Dec 2026 10:57:58 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Spotted: Man Utd handed major new injury boost after surprise Arsenal scare",
-      "source": "London Evening Standard",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQWjBOZWtlOTNzT0EzTmEzWWFLRzlFM3NadHBUNDA0cGlZUDlmTEJXOEYyMUF2QzVQcXpaOHFvM05iZXFucVZtTVUxUFE5R1BmNWo2ZjhidTdYbVd1elFha3R3c3Z5cG55aVhuMUc1UU1LN3N0bnZyNUZBdVRZQ19Va2JfUE91eDlwM2ZzWXI4YWdmems?oc=5",
-      "pubDate": "Sat, 26 Dec 2026 11:17:20 GMT",
+      "title": "Manchester United suffer double injury blow as Mauricio Pochettino rules two stars out of Nottingham Forest clash",
+      "source": "CaughtOffside",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNXVXRHV4cEVUNDRVYVdORFpCeTVqLUVhOThEZi1wMXhEZGhxbTgxNHNyZ2M1dnpOQ3czQ0h5a19VMFRVYWl5OFh5NUpPRGRpX0Jxb1lrVkNVZ3o4XzRIRHl1dVVIeGxEclVudFY4d1pRN0d1ZnRPYTN4UnNtZldrVGZrMWE0TU9SNmN0alBpV2NMU08xNTZUNHNFZzNhU2RKRVRzOFhiN2dTQl9vdnNyOXVHMW1Dc2ZEVlFobU5ISjM0dXVLd0xYRmVqSdIB0AFBVV95cUxNTVpSVXZMcXE3YllXWG5JUzlCZlFFUmRyNlFqRG01SWo0ck5vQjVPV0RVNENrLXg0N0cyYTdGRUY2bHlGSjcxdUVqZ1N2SlJydndPQVRVOEhQMHFiTzhKN1FHb19vdXgyMng0LVkzUG1waE9MdTI1RUhXejVMenpaNGxDczdlbVBKb3JNZlhOYzNjUUpDQnN4eTA3WlFFd0NCb1hqTGhfeUFRenhrRWxMLXYwVldmZG5XVmplMHpLOTVVX1V3UEZXRm9aY0s5YzRi?oc=5",
+      "pubDate": "Sat, 26 Dec 2026 15:51:07 GMT",
       "category": "fitness"
     },
     {
-      "title": "Manchester United could add three players to their strongest team vs Nottingham Forest",
-      "source": "Manchester Evening News",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQOGxnMGR3aTRiV2ZhanFTUVdEMDlMV1BiZHVtS1d0a3kyekk1RFd2cGZFOHB2TkV4TkQ2eENwcHc4NzV3eVFqWHBDYzNTR1c0ZlhTY0lhMjRCdFNoN2xBQnFUd0FPbHhpUDhNazktbW1qVEk2YTJLOWkyT1paOGZRN0h3ZjVtNDdheTNGOG94SW1PUGFZa3FQamIzajVJUdIBowFBVV95cUxPczh1X2xOc0RxSzZGTFNaa2tCTUJlb2g3WXF5NjJSZEV4OHF2UXBCX1ZLNm03MVpfT1RUSnFKWkFibF9iTV9iMW5hWUYwa0JsXzBIOEo5aDg3NnZ1YXMtNjRBUWVHQUNCSl90NlVFdngxeW9ReHZ2eGFlZUwtSlQwS1dIWTdZM3VQRHF2UjRXZmlEM3kxUElEMzZaUEp5bmVVUUZV?oc=5",
-      "pubDate": "Sat, 26 Dec 2026 04:00:00 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Ibrahim Sangare has given Glasner a midfield dilemma against Man Utd",
-      "source": "Nottingham Forest News",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQWnpCT1loWnk4QW9yc2ZwZmRtOEUxVnVEa01WcVJpVFRpcFhITFZGUTkxbDVnNFMxR1k0Qkg3TVo1d1FDM2JrS1AwY1kxVmJZYkdGMXlxclowTk9yc21fZ2lUQ1EtUThkRzhiRFR5RlZPRklRV0U5TjNHb3VudmM4Q2JybnRVWUwwbzJxVzBRdU83TU8zWkx3NzJ4MExEVGtJQW9mSzdvZzdjYnd5UlNvQThlV3g?oc=5",
-      "pubDate": "Thu, 24 Dec 2026 18:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Matthijs de Ligt fitness leaves Mauricio Pochettino with defining Man United call vs Nottingham Forest",
-      "source": "The Peoples Person",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQM1FTZkJhdGgtQV84TGdqQ09HYnpiZ1JBa1FoT1dHX0RWNVVTRHVKczFsUFFlSGVuUExlSlJpR3ExTUNjUHZ1TGNsU0hkZjVyRm1JRTRTbFNpUm1CaTdLUFg5NWtTTTNpMmdiTzdBdDJHVUdZVXJTbDVXcXNQQklNNXZqQXNUWkZSOUVLa05FdzZIMEdmemI2alBKeUZyRkpGVERqQW01aUN1MFk?oc=5",
-      "pubDate": "Sat, 26 Dec 2026 11:01:48 GMT",
-      "category": "fitness"
-    },
-    {
-      "title": "Nottingham Forest guaranteed to be without two players vs Man Utd",
-      "source": "Nottingham Post",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQOEtlSHJWTGlLTVAtRUpvUmJDRjI0NjFFTmN2X0Q2RVkzUUFXeDVJSjRTbVhMWjQzQU5NdEJtWnJCSHRLWEFfWjFpbkpicEJpUFlTdFEteTBLSUhQeHFJdmI0UHBrcGsxckhPQTVQZjMzY1VFU1RDRGczXzVpUkx4VHRfS3VJeGJXR0p5MEY5cE1rbjVvT05FMGNHOEZXVDRYLUlWaGR3?oc=5",
-      "pubDate": "Thu, 24 Dec 2026 06:02:08 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Manchester United dodged a transfer bullet - but it could still come back to haunt them",
-      "source": "Manchester Evening News",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOX1Q0R3duSkp2UThPbnlzRlhFVXIxaU83NTdybzdTUzk3U3Y1WHM2UUFJeWt0WGpiN0VwTHpzMENDdmlrNWdpYzQzMmsxQXZKSEtSTlZ5OFRxc0tGdVJtTm5STHVRUUxvSXRhQjJVelltRXJPNnMydmxVWnBxNTZ2dmtXdWZjM2poRTE5QkxkQzcta1ZUVy1rTUs0dmJfZ2xkVXlGR1g4c9IBrAFBVV95cUxOM3RFaGwxT0lDaGhYRFBGSHlFTWpXeHF3OGFnM0daUXpUQXBHc00wdllBZVZhTkJVUnM0bUhuMWR1ZHZEZTJEMVV6R0hkcDkxUi1ycFZKRG04aHlHQ25WcmJDeUhsYTZJOVpNOTNxN3ltQWctNVdaRXJFT09qMjNfaE1nUXFfUU9pQW9lc3BhR25ZQ2tITUptZ0ZER0t1b0VDbkNDMDlzNEZpc0ph?oc=5",
-      "pubDate": "Sat, 26 Dec 2026 06:00:00 GMT",
+      "title": "Man Utd dealt four huge transfer blows 24 hours before Nottingham Forest clash",
+      "source": "Daily Express",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZFI0eHNYWTkxRXZCWkZkZFBNb0s2QkU0U0NCVHZKQ24tUWRMN2w4X0JubG9wZEg0WkRLa2tOZUFWaHV6aUIyeEhkYld4VFJrcGEyVUlTa0pVWkhtQWFTMlplZmxPMXhKOE5OZWdQb0poa0RyYnUyckFwSmJyNXEzcGNtWm85VWp3TFNHLTZn0gGTAUFVX3lxTE9KR1hub0pWdklOaHJ0MXIzRU14YTZidzVvSU5BX2ZpTWJITkFKajEzcHhpZUFDb0tWYnExTVVSMGdWcEJ6R1RHZS1Na253blhnY1ZWVHlCOF9ITk5jSi1LUFFJVGtIbjB1WllOOUttWnZweldBaU14RV9NT3RqY2Q5MlQzRTJDLUQ5c0pGckVvQlpqZw?oc=5",
+      "pubDate": "Sat, 26 Dec 2026 13:23:00 GMT",
       "category": "transfer"
+    },
+    {
+      "title": "Sunderland 2-2 Nottingham Forest: Luke O'Nien equaliser rescues point for Black Cats",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBoSnR6RkxBUHA1RnJZQllOaFJrR1R4QmM0RUQwVlVza1FtWTFnbjZMa0xWa2U0TUxuZHlOUjQzY1J5aEIyamUwYVdXdUJXZ1ZfYkpXYUhDZ2xsMk1LY0JHRHFGdFRvUQ?oc=5",
+      "pubDate": "Sun, 13 Dec 2026 08:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Man Utd protests: Police confirm extra measures for Nottingham Forest clash",
+      "source": "The Mirror",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPWi1FTlNLR04yWUxfUkJtSFBiS0o0OEx0WVhzSVMxdmlBRzdfVmlENUhiMm5zanBjVVlXaEhuSk1tTm5jSmZMVlFaWDJYd3ZhOVpQV2NSWmhyU3ZpS3hJbmx0UkUydE45M2ZnakNrZmNRRXFOMHRHQjNkMXZwZVpSTVFJNS15VWRBclk4ODZmdHdKa1N3UTcycXJuRHpvbXfSAaQBQVVfeXFMUHk4SkM5U2dQY2ZyLVV1Y2hLSmVOemlhQ0wtMmVfY0hqeTBVNnVNcDBPY2xsR0h3RUF0QTdGUzJFUHpsNnduUGpYakt4VWs5X0ViSEphZDBYekYzN19rQ3hKOHRFaVZHbDh5c2pNTUZxQUhTVnU0QzFUbFRpSEFlVGtGZUgwY2FDOUlrTUVySGtLbzlDWFBYak5QRV9lYnVDSGNQV3o?oc=5",
+      "pubDate": "Sat, 26 Dec 2026 14:17:03 GMT",
+      "category": "general"
     },
     {
       "title": "Forest fans should appreciate these three players more",
       "source": "Nottingham Forest News",
       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSXZzNGF1eU5MWWRyOEMyM0xvdkJrZDRaSjdUSXYzMnFmVHpBcGtTb0plNXg2TVNTOC1EQ2VRYXUwWC1JTDVTYzRVZDhyVklqMFhtY3R4Nlp4ZExPUXBxcUR4X1p3UVdIN0ZHa3pIbXBmbnBmc3U5NFlzSEJGQWpIVVpUTUtaRHBGNkF1VXVjX19HN2c2V21QNUhZekcyMmgtQWZtTTAzRlM?oc=5",
       "pubDate": "Fri, 25 Dec 2026 13:00:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Man United predicted lineup vs Nottingham Forest: Matheus Cunha, Patrick Dorgu decisions amid Bryan Mbeumo fitness concern",
-      "source": "Sports Mole",
-      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQVUowM01pWjVKanhpQUdRVlM0YXNmYTBRYU5SZ1EzV1MwUV9NWVo4b0VWc1IyMDlMbVdBS1lWN3lTbFlJMFczc3ZfOV9kQm5nVWZWZTY3bG1ZMkNCa0FMd2lsR2toNWNMam9sWlNsRU1tZ2d6SDl2Wm80ZTdsSzRpdi1oXzBWclVRdlJ3eDdDVTdCSmhRWFUxZEt1TWh4bmVpcGFSUEEtejhWekUyTGZNZ3ZjQjZMX1dBaXYzV3pZMHBhLTJ4aE1LSlp5WTlvWXhNY1VyOXRDRmlCMEFwaU9xZ040aU1ZdkJfY054YQ?oc=5",
-      "pubDate": "Fri, 25 Dec 2026 23:47:00 GMT",
-      "category": "fitness"
-    },
-    {
-      "title": "Manchester United vs Nottingham Forest: Premier League – teams, prediction",
-      "source": "Al Jazeera",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObF95M0NILUN5eXExelo5SlZuUTFFTE8wYm9rekpsNG1FVnNwSXJxOVQycFBhdlVVUDNWUHZCTzBPbTVQZjFlaGlqTkZzZzhYZG1zUW0wU0M2Nk9TbHIxcngteVlUU2VONXhsMW1DVTRPLWZHdVlqdFlqc2xjVFcza1ZOMGRYUDJrZ2d0RlJ1OXZnZjFabkxnUlpJU2o1empfVFpPTmtPdFllekFOWHd1MzlIY3rSAboBQVVfeXFMUEhHM2ZnbkIyOEpSazh4WjN0Tm1xTGFaczMwdVZxLUNHWmFPNUNyVjczeVVEWFBMNHdFdXpZUTdRV010RkZpRVRvVnYwOFVrQ1lLY3BzRmFxYUtqT0hWeUFjLUJmMXEtcHg5SkRwQ3M4Q3c1WUVqZjFTNXUyVDRFNFJpazhLN2lnRW5Hc3VnSHM5ekoyLWEyek5UNkZjbW5kZHhLYVJuU0xWdzRuZVlwWG1xcDlLUHI2R1JB?oc=5",
-      "pubDate": "Sat, 26 Dec 2026 06:46:56 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Premier League matchday 17 odds: Man Utd v Nottingham Forest, Newcastle v Man City, Palace v Arsenal and more",
-      "source": "The Independent",
-      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQQm5uUHJWZUhBNTZocmZfSGhuQ19xTUxRcXhRWmxMWmpaMUd5RENyelNPQUFXYmZSbDF5Q2Uyb09jZUx0NzNZZVVtZkxXLUdGQ2lxaDU2MHdaWm5qdnRkTzVDM29WOEgxMWxfbHM3UFhvc21yWTlCMnNseGFuenNkbnlKWnZvd1ZTUG9uYUNMbHdoc2ZrWkxOc1U4UXBrdndmTy1JUWFkc3ViSlFiUlNQMDEwZjZSa05hdE55Sno3eXp5VzhjNGgzUXRhRk9GWkJQdk83MUh2R1dDdkhlc1k2MUt1WjU?oc=5",
-      "pubDate": "Sat, 26 Dec 2026 06:01:00 GMT",
       "category": "general"
     },
     {
@@ -87,13 +45,6 @@
       "category": "general"
     },
     {
-      "title": "How Man Utd’s false ‘9-9-9’ tactic can exploit Nottingham Forest",
-      "source": "The Sun",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQU0NQRTNTX2FMQm9BaUFOYU1abUtTVEh5ZXdUYmJQVjJzeThnLUdsdkJfZFg5aVE3UFdUcHFGNVlTRzh6SHNSRElueGpLaUZ0YTRWclhCNDFiNjJqVTJBZmlVRER4NDFIc2FLdHpIUjlvb2hMTTZhQ3FQcmR0NkNuSVRaVWFVZnN0VlE?oc=5",
-      "pubDate": "Wed, 23 Dec 2026 20:05:00 GMT",
-      "category": "general"
-    },
-    {
       "title": "Nottingham Forest beat chaotic Chelsea to pile pressure on Alonso",
       "source": "The Telegraph",
       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONkxBdW8xTGZXZmlVOGswOU5oSWRYWlI5S2VtbmZNbW1ZS3p4M0FQd05zRkdpUVhST3hOcTJvajJVOWtIMEE4SEVoTXgxemhCWE9tODRielhHTThrTGRhWDRrdWVRRkpDR1BtSG9qbzdfX3hsTVdMRUV6N2xzbTBHdnJ2d0NaS3ZhVGMzcE5QVkNwVUFfMlMya01ibEtVeGVndjJ5QjBzYnB0Y1B1?oc=5",
@@ -101,10 +52,59 @@
       "category": "general"
     },
     {
-      "title": "Alan Shearer's Premier League predictions including Man Utd vs Nottingham Forest",
-      "source": "Metro.co.uk",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPWkFlNTRYallIN0dOdmFRdklfTmMxam5ZcUpTb0RfNEJMdW5IdEVMSlFVUWVXeHcxeDZaWG5sVC0wS1FBNENKU1F2bkx3Rm1pdnlraGRLejhmSXg4THdYdU9LakpqU3RfMWlwQmtPc3hXclNWYXRTbUdFMDN5R25DSHRiUjFRaGtiWFVkYU5US1d2STNPOVVWbEphUjdlREp1TFU0eGtpM1A4Y0Z2c0YtU291SVhSSV9sRE5Mc9IBwgFBVV95cUxQSG9mSFFPWVdXN251OXVUd0tpWkZOYzlHalZFRzBiVGNGMUhucm1YbEowUW51NW1XLVQ3UlpHNHFyQ0dqamxYd1ViN2JGdFlub2t4RVhpMTc5c3QwSV9MRGl5LU42U0FmOWNLX09xTU5QRkVtek16NEVMSk9IR2tYd1pOUTVYUGZKdDVndnNLRE5RU1F4UWw5ODN5YU5CMG84c2lnclgzZHc5RVRsYkphcHBFLVV3bnBDcmRYZXpzY3JQdw?oc=5",
-      "pubDate": "Thu, 24 Dec 2026 10:19:00 GMT",
+      "title": "Murillo is Nottingham Forest's next big-money sale, the evidence is clear",
+      "source": "Football Insider",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTjVfSDBVQ3RGNTNBS0ZMWlVzbjQ4NDlzeXQ5S0hWcjhsZG9xOWNRUU1mUjBSSFRaWVpDR2pzdzc1cVM2MV9JSXZuSTIzU090Y0FMMGRFLWEwYmJvVmxIOFk3cjJrOFhZUEVEZGtKV1RTeDdGdDRhcVRIQzZBcC01SElmTWpwUkY1TS1WM0dBT1pONFNOS1BUN0JmSVR2bDhjeWpMTDdRaHd6YlZfVmFETmQxXzVXRTAzQlBkRGRvMUFFdw?oc=5",
+      "pubDate": "Thu, 24 Dec 2026 10:57:58 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Premier League ticket news: Nottingham Forest at home | News | Official Site",
+      "source": "Chelsea Football Club",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPWmRydUNEeHpTa19kOG9EcWo2cUwtOGdWY3hmYm5QaFFPMzU3UEdtYVdfNllDZ3RSSEd1NTBMOF9YUDRXRlhobDhlOUJ1UmN0NTBXNE9HVHd3WkU5M0JzdWMwa201N0trejBpNFFWNUtCdTIzRHgtb1prbXMyNmZfalRad1BILWJ3TXZvTmswSnotdnBrSUpDVWhGY2xIaXByOXJxag?oc=5",
+      "pubDate": "Thu, 24 Dec 2026 11:30:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Nottingham Forest vs Everton LIVE - latest score and commentary stream",
+      "source": "Liverpool Echo",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPcGl5QVlZUmEwZjgtaTlGNHJzelRMUHVtQkx1WTRodGo5bk9EVlN0VkUwVDFZdWwycThnd2RXd3RrNlhwV3BwOEVCNGxIamVSZFBwQmx1dG5IOTJ2T2Rkb2dTbjYxWDlRVnI1STMwZWtvN3hrSkJmNWY3cGNqY0dCUmJfVHBybE50OWV3TEt6OTg0ZVJrT3h4OEtmcGdwM3Y4QVJ6WQ?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 16:08:06 GMT",
+      "category": "match"
+    },
+    {
+      "title": "WHY FOREST WILL WEAR A NEW LOOK AT OLD TRAFFORD",
+      "source": "Nottingham Forest FC",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSkwzb1ZwN3lRWlM5MklFRkFPVS1lU0tzd2JHSks2Y0hXXzBQMzEyNE5NdjlPdUVPbkpKQXJhMzNIcWNzMFNhTGdaVnRvYmlrQS0tT2Z5Q0JvLUhGc1phYmsxb003LTc5NUxIMFczck5qWVRTS3lFMWt1RjBiSVY3aEFvYjE4aTVhcl9NUDVFMUp1U0xlS0drOWVrVVZMa0NqSzg2UVRTbmE?oc=5",
+      "pubDate": "Thu, 24 Dec 2026 08:44:33 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Man Utd vs. Nottingham Forest Predicted Lineups: Cunha Returns for Old Trafford Clash",
+      "source": "Sports Illustrated",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNNnZpbkJpLWNKVGN5dHFzVzFqaDE0S3ZzTDh0bW92UHBjR3hrVjVIOHE4YWJCZzVOT0xRTnM2NzEzSko2YWtMZ0Fob1Y2YTlPWFg4bFNMLWF1dUVxMU1KaU1VMjFUVVE0NnJPU0ZxbGJTSWp3Szd4aXdjaWNYZkhnS29MWGlOZ0pkbW9YdlBNcHdEMlNMcGxZcWV0dlo?oc=5",
+      "pubDate": "Sat, 26 Dec 2026 12:30:00 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Nottingham Forest guaranteed to be without two players vs Man Utd",
+      "source": "Nottingham Post",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQOEtlSHJWTGlLTVAtRUpvUmJDRjI0NjFFTmN2X0Q2RVkzUUFXeDVJSjRTbVhMWjQzQU5NdEJtWnJCSHRLWEFfWjFpbkpicEJpUFlTdFEteTBLSUhQeHFJdmI0UHBrcGsxckhPQTVQZjMzY1VFU1RDRGczXzVpUkx4VHRfS3VJeGJXR0p5MEY5cE1rbjVvT05FMGNHOEZXVDRYLUlWaGR3?oc=5",
+      "pubDate": "Thu, 24 Dec 2026 06:02:08 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Manchester United vs. Nottingham Forest: Prediction, date, venue, and how to watch Premier League match",
+      "source": "DAZN",
+      "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPRndlX3paYkpLMFdQUUg4enJjTXZ4R1BjVUptcmV5cHpMMGg2WjRXWm9xYi1zWlgzbF9rYnQ5R0YyNDVNbEdlcy1jbVJRamJ6ZjNDNHNuYS1kbm9CM182NzZiWXBlOTZqRElGekdkZTYxdUhKQ2Z3VExkWG94d2d3VzRZMWJkVFVlRU83YmtGc1VxN1RZQXRqQ0l6YXVCVWt2S1B0UjhGaWUwaUY4bHVDT0JETnBxSl9fdEJ0UEhkZFNTVlFUZ3hJNzRJM2gxTFdHOGs4VEhOUnFGMHoySjRia0RURjBQdXAyU3YyM01BdUltQjhLM0w2aQ?oc=5",
+      "pubDate": "Sat, 26 Dec 2026 16:30:00 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Premier League predictions & Jones Knows' best bets: Manchester United vs Nottingham Forest, Crystal Palace vs Arsenal and more!",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPZWtuazVVMHhxMlF0R01mSDJ1T1M3NlYybVpGcG9hTWIwd2Ixb3dkdEFzNEQyckNJTTVNRnY5NTdSaHFaOW8xVEVfOVVvNGF3QkRfR3JrS3RlS2cwWVBqMW9FdVhTRVZfaklyZmRwcEMtdTY3ZFlCZVY4VFE4dHYtUFNKTUZFTmotZjhNZXRsTUNyUk4wZFI5bERSWFR5M3lSWVJlcGF0VU9acEIteDhNcHFtZDF0OUdNM0s4OGk4eU5SS1BVb0VVX3pkd09mT05ydDA4dFBtSjZMSnhtRWNKeXlIRld5cFlkbThHUUplcnNPV29kS0lITW1vTlhoVW9JS1drak1n?oc=5",
+      "pubDate": "Sat, 26 Dec 2026 20:36:06 GMT",
       "category": "match"
     }
   ],
