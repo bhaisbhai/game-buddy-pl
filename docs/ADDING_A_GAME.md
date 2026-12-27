@@ -1,6 +1,6 @@
 # Adding a new game to Game Buddy
 
-This is a checklist for any AI assistant or developer adding a game to this repo. It's written from how **Wheelie Fun** and **Streatham Fighter** were added.
+This is a checklist for any AI assistant or developer adding a game to this repo. It's written from how **Wheelie Fun**, **Crossbar Challenge** and **Pinning Ballz** were added.
 
 ## How the site works (read first)
 
@@ -9,7 +9,7 @@ This is a checklist for any AI assistant or developer adding a game to this repo
 - **`vercel.json` has an explicit `builds` list.** Only files matched by a `builds` glob get published.
   - `games/**/*.html` is already covered, so a **single self-contained HTML file just works**.
   - Anything else (`.png`, `.js`, `.json`, `.webmanifest`, `.mp3`) **silently 404s in production** until you add a `builds` entry for it. Wheelie Fun needed separate entries for its icons, manifest and service worker.
-- **Short links** come from `routes` in `vercel.json`, e.g. `{ "src": "/streatham-fighter/?", "dest": "/games/streatham-fighter/index.html" }`. Routes run top to bottom, and the last one (`"/(.*)"`) is the catch-all, so new routes go **above** it.
+- **Short links** come from `routes` in `vercel.json`, e.g. `{ "src": "/crossbar-challenge/?", "dest": "/games/crossbar-challenge/index.html" }`. Routes run top to bottom, and the last one (`"/(.*)"`) is the catch-all, so new routes go **above** it.
 - **The game menu** is `launcher.html`: one `<div class="card ready">` per game.
 - **www.game-buddy.co.uk is the separate `bhaisbhai/worldcup2026` repo** (the football site), not this one. A game appears there only when that repo's `vercel.json` routes it, above its `{ "handle": "filesystem" }` line. Anything unrouted falls back to the football site's home page. Two patterns exist there:
   - **Game hosted in this repo:** proxy it, like Wheelie Fun and Crossbar Challenge: `{ "src": "/<slug>/?", "dest": "https://game-buddy-pl.vercel.app/games/<slug>/index.html" }`. Add a `"/<slug>/(.+)"` line too if the game has extra files.
