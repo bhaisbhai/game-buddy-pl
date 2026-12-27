@@ -15,7 +15,11 @@ This is a checklist for any AI assistant or developer adding a game to this repo
   - **Game hosted in this repo:** proxy it, like Wheelie Fun and Crossbar Challenge: `{ "src": "/<slug>/?", "dest": "https://game-buddy-pl.vercel.app/games/<slug>/index.html" }`. Add a `"/<slug>/(.+)"` line too if the game has extra files.
   - **Game hosted elsewhere (Railway):** redirect it, like Arms House and Football Madness: `{ "src": "/<slug>(?:/(.*))?", "status": 308, "headers": { "Location": "https://<app>.up.railway.app/$1" } }`.
 
-  So adding a game usually means **two commits**: one here, and one routing line in worldcup2026.
+  So adding a game usually means **two commits**: one here, and one in worldcup2026.
+- **The games launcher at www.game-buddy.co.uk/games** is `games.html` in worldcup2026. To add a tile:
+  - Add one entry to the `GAMES` list at the bottom of that file (`id`, `name`, `href`, `blurb` and `chips`).
+  - Save a 640×360 JPG screenshot of the game's opening screen as `public/assets/games/<id>.jpg`.
+  - Keep the blurb to one line, with no other companies' brand names.
 
 ## Steps
 
