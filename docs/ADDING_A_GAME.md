@@ -16,7 +16,7 @@ This is a checklist for any AI assistant or developer adding a game to this repo
   - **Game hosted elsewhere (Railway):** redirect it, like Arms House and Football Madness: `{ "src": "/<slug>(?:/(.*))?", "status": 308, "headers": { "Location": "https://<app>.up.railway.app/$1" } }`.
 
   So adding a game usually means **two commits**: one here, and one in worldcup2026.
-- **The games launcher at www.game-buddy.co.uk/games** is `games.html` in worldcup2026. To add a tile:
+- **The games launcher is the home page of www.game-buddy.co.uk** (also at `/games`). It is `games.html` in worldcup2026. The old football site now lives at `/football`. To add a tile:
   - Add one entry to the `GAMES` list at the bottom of that file (`id`, `name`, `href`, `blurb` and `chips`).
   - Save a 640×360 JPG screenshot of the game's opening screen as `public/assets/games/<id>.jpg`.
   - Keep the blurb to one line, with no other companies' brand names.
