@@ -11,7 +11,11 @@ This is a checklist for any AI assistant or developer adding a game to this repo
   - Anything else (`.png`, `.js`, `.json`, `.webmanifest`, `.mp3`) **silently 404s in production** until you add a `builds` entry for it. Wheelie Fun needed separate entries for its icons, manifest and service worker.
 - **Short links** come from `routes` in `vercel.json`, e.g. `{ "src": "/streatham-fighter/?", "dest": "/games/streatham-fighter/index.html" }`. Routes run top to bottom, and the last one (`"/(.*)"`) is the catch-all, so new routes go **above** it.
 - **The game menu** is `launcher.html`: one `<div class="card ready">` per game.
-- **www.game-buddy.co.uk is a separate Vercel project**, the main football site, and isn't in this repo. Only Wheelie Fun is wired up there (`/wheelie-fun/`). Any other path on that domain falls back to the football site's home page. A new game appears on game-buddy-pl.vercel.app automatically, but **putting it on game-buddy.co.uk needs a route added in that other project**. Tell Raj rather than assuming it worked.
+- **www.game-buddy.co.uk is the separate `bhaisbhai/worldcup2026` repo** (the football site), not this one. A game appears there only when that repo's `vercel.json` routes it, above its `{ "handle": "filesystem" }` line. Anything unrouted falls back to the football site's home page. Two patterns exist there:
+  - **Game hosted in this repo:** proxy it, like Wheelie Fun and Crossbar Challenge: `{ "src": "/<slug>/?", "dest": "https://game-buddy-pl.vercel.app/games/<slug>/index.html" }`. Add a `"/<slug>/(.+)"` line too if the game has extra files.
+  - **Game hosted elsewhere (Railway):** redirect it, like Arms House and Football Madness: `{ "src": "/<slug>(?:/(.*))?", "status": 308, "headers": { "Location": "https://<app>.up.railway.app/$1" } }`.
+
+  So adding a game usually means **two commits**: one here, and one routing line in worldcup2026.
 
 ## Steps
 
