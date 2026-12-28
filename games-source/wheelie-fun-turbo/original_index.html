@@ -589,6 +589,19 @@ and slim the Start button so the whole title screen fits. */
 .trophy{width:84px;height:84px;float:right;margin:-6px -4px 0 10px}
 .shelf{font-size:13px;color:var(--muted);font-weight:600}
 .shelf b{color:var(--ember)}
+/* Kids Mode */
+#kidsBtn.on{background:#ff3b3b;color:#fff;border-color:#ff3b3b}
+.kidsNote{color:var(--muted);font-size:12px;margin:6px 0 0}
+.kidFire{display:none}
+body.wfKids #ctrlTip{display:none!important}
+.touch.kids .tBtn,.touch.kids .tSpec{display:none!important}
+.touch.kids .kidFire{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:absolute;pointer-events:auto;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);width:min(46vw,46vh,230px);height:min(46vw,46vh,230px);border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff8a8a,#ff2424 55%,#b30000);box-shadow:0 10px 0 #7a0000,0 14px 30px rgba(0,0,0,.45);color:#fff;font:800 clamp(24px,7vmin,40px)/1 Bungee,sans-serif;letter-spacing:.04em;touch-action:none;-webkit-user-select:none;user-select:none;opacity:.6;transition:opacity .15s}
+.touch.kids .kidFire small{font:700 clamp(11px,3.2vmin,16px)/1.1 Fredoka,sans-serif;letter-spacing:0;max-width:80%;text-align:center}
+.touch.kids .kidFire.ready{opacity:1;animation:kidPulse .7s ease-in-out infinite alternate}
+.touch.kids .kidFire.down{transform:translateX(-50%) translateY(6px);box-shadow:0 4px 0 #7a0000}
+@keyframes kidPulse{to{box-shadow:0 10px 0 #7a0000,0 0 34px #ff4040}}
+@media (orientation:landscape){.touch.kids .kidFire{left:auto;right:calc(env(safe-area-inset-right,0px) + 24px);transform:none;bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}.touch.kids .kidFire.down{transform:translateY(6px)}}
+
 #loading[hidden]{display:none}
 </style>
 
@@ -646,6 +659,8 @@ and slim the Start button so the whole title screen fits. */
       <button class="btn ghost" data-act="diff" id="diffBtn">Difficulty: Normal</button>
       <button class="btn ghost" data-act="gfx" id="gfxBtn">Graphics: Ultra</button>
     </div>
+    <div class="btns" style="margin-top:10px"><button class="btn ghost" id="kidsBtn" aria-pressed="false">Kids Mode: Off</button></div>
+    <p class="kidsNote" id="kidsNote">The kart steers itself. Kids just fire the specials.</p>
     <div class="btns" style="margin-top:14px"><button class="btn" data-act="back">Done</button></div>
     <p class="wfFootLinks"><a href="https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/support.html" target="_blank" rel="noopener">Support</a></p>
   </div>
@@ -808,6 +823,7 @@ and slim the Start button so the whole title screen fits. */
   <div class="simpleZone" id="simpleZone"></div>
   <div class="tBtn l" id="tbL" aria-label="Steer left"><svg viewBox="0 0 100 100"><path d="M62 18 L28 50 L62 82" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tBtn r" id="tbR" aria-label="Steer right"><svg viewBox="0 0 100 100"><path d="M38 18 L72 50 L38 82" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="tSpec" id="tbSpec" aria-label="Use special" hidden></div>
+  <button class="kidFire" id="tbKid" aria-label="Fire"><span>FIRE</span><small id="tbKidName"></small></button>
 </div>
 <button class="pauseBtn" id="pauseBtn" aria-label="Pause">❚❚</button>
 <div class="ctrlTip" id="ctrlTip" hidden>
@@ -1334,12 +1350,12 @@ function phoneConnect(){if(PL.ws||location.protocol==='https:')return;let ws;try
     else if(m.t==='in'){const ph=PHONES.get('ph'+m.id);if(!ph)return;const P=ph.pad;for(let i=0;i<17;i++){const on=!!(m.b&(1<<i));P.buttons[i].pressed=on;P.buttons[i].value=on?1:0;}P.axes[0]=clamp(+m.x||0,-1,1);P.auto=m.auto!==0;}};}
 // tell a phone who it is and what to show (menu d-pad vs race controls)
 function phoneSync(id){const pi=G.bind?G.bind.findIndex(b=>b.id===id):-1;const racing=['race','countdown'].includes(G.state);
-  const k=pi>=0&&G.humans_k?G.humans_k.find(q=>q.pi===pi):null;phoneTo(id,{t:'you',slot:pi>=0?pi+1:0,col:PCOL[pi]||'#7a5aa0',racer:k?k.ch.name:'',mode:racing?'race':'menu'});}
+  const k=pi>=0&&G.humans_k?G.humans_k.find(q=>q.pi===pi):null;phoneTo(id,{t:'you',slot:pi>=0?pi+1:0,col:PCOL[pi]||'#7a5aa0',racer:k?k.ch.name:'',mode:racing?'race':'menu',kids:kidsOn()?1:0});}
 const PCOL=['#ff5b1f','#26b8d0','#ff4fd8','#58c23a'];
 // every ~0.4 s: position / lap / item to each phone player; also switches phones between menu and race layouts
 function phoneTick(){if(!PL.up)return;const now=performance.now();if(now-PL.lastStat<400)return;PL.lastStat=now;
   for(const ph of PHONES.values()){if(!ph.on)continue;const pi=G.bind?G.bind.findIndex(b=>b.id===ph.id):-1;const racing=['race','countdown'].includes(G.state);const k=pi>=0&&racing&&G.humans_k?G.humans_k.find(q=>q.pi===pi):null;
-    const m={t:'stat',mode:racing?'race':'menu',slot:pi>=0?pi+1:0,col:PCOL[pi]||'#7a5aa0'};
+    const m={t:'stat',mode:racing?'race':'menu',slot:pi>=0?pi+1:0,col:PCOL[pi]||'#7a5aa0',kids:kidsOn()?1:0};
     if(k){m.racer=k.ch.name;m.pos=ord(k.rank+1);m.hype=Math.round((k.hype||0)*100);m.lap=G.battle?(k.out?'OUT':'●'.repeat(k.balloons)):Math.min(G.laps,Math.max(1,k.lap))+'/'+G.laps;m.item=k.item?ITEMS[k.item].name+(k.item==='bag'?' ×'+k.itemN:''):k.goldT>0?'Golden Chili':k.fireT>0?'Fireballs':'';m.next=k.item2?ITEMS[k.item2].name:'';}
     phoneTo(ph.id,m);}}
 function localBuzz(ms){if(touch.on&&navigator.vibrate){try{navigator.vibrate(ms);}catch(e){}}}
@@ -5275,7 +5291,7 @@ function updateRace(dt){
   G.raceT+=dt;
   rankKarts();
   rubber();
-  slowTick(dt);for(const k of G.karts){if(k.out)continue;let inp;if(k.human&&!k.finished&&!G.auto&&!(k.rocketT>0)){inp=readInput(k.pi);if(inp.pause&&!k.prev.pause){pauseGame();return;}}else inp=aiInput(k,dt);updateKart(k,inp,slowDt(k,dt));}
+  slowTick(dt);for(const k of G.karts){if(k.out)continue;let inp;if(k.human&&!k.finished&&!G.auto&&!(k.rocketT>0)){inp=kidDrive(k,readInput(k.pi),dt);if(inp.pause&&!k.prev.pause){pauseGame();return;}}else inp=aiInput(k,dt);updateKart(k,inp,slowDt(k,dt));}
   afterKarts(dt);}
 function rankKarts(){if(G.battle){battleRank();return;}if(G.death){deathRank();return;}
   const sorted=G.karts.slice().sort((a,b)=>{if(a.finished&&b.finished)return a.finishTime-b.finishTime;if(a.finished)return-1;if(b.finished)return 1;return b.progress-a.progress;});
@@ -7512,11 +7528,33 @@ function renameLbName(newRaw){
   }).catch(()=>{});
   return newName;
 }
-function submitLapTime(trackId,finishTimeSec){
+
+// ===== Kids Mode: the game steers, accelerates and drifts for the player; they only fire specials =====
+// On for everyone when set in Settings; a phone controller can also switch it on just for itself.
+function kidsOn(){try{return store.get('wheeliefun.kids')==='1';}catch(e){return false;}}
+function kidFor(k){if(!k||!k.human)return false;if(kidsOn())return true;const B=G.bind&&G.bind[k.pi];if(B&&/^ph/.test(B.id)){const ph=PHONES.get(B.id);return !!(ph&&ph.pad.kid);}return false;}
+function kidDrive(k,h,dt){if(!kidFor(k))return h;
+  if(k.laneBase==null)k.laneBase=0;if(k.seed==null)k.seed=k.pi*1.7+.3;if(k.skill==null)k.skill=.85;
+  k.aiItemT=99;const a=aiInput(k,dt); // the coach drives; it never uses items itself
+  a.item=h.item?1:0;a.hype=h.hype?1:0;a.pause=h.pause;a.swap=0;
+  if(G.state!=='race'){a.gas=h.gas;} // the countdown keeps its normal rocket-start feel
+  return a;}
+function kidsLabel(){const on=kidsOn(),b=document.getElementById('kidsBtn');if(b){b.textContent='Kids Mode: '+(on?'On 🧒':'Off');b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on);}}
+{const b=document.getElementById('kidsBtn');if(b)b.addEventListener('click',()=>{audioInit();store.set('wheeliefun.kids',kidsOn()?'0':'1');kidsLabel();try{SFX.box();}catch(e){}});kidsLabel();}
+// on-phone: one big red button. It fires the special you're holding; with no special but a full hype bar it fires the hype
+{const kb=document.getElementById('tbKid'),kn=document.getElementById('tbKidName'),tc=document.getElementById('touch');
+  if(kb){const fire=e=>{e.preventDefault();e.stopPropagation();audioInit();const me=G.humans_k&&G.humans_k[0];if(!me)return;
+      const has=me.item&&!(me.rollT>0)||me.goldT>0||me.fireT>0;const k=has||!(me.hype>=1)?'item':'hype';touch[k]=1;setTimeout(()=>touch[k]=0,150);
+      try{localBuzz(30);}catch(err){}kb.classList.add('down');setTimeout(()=>kb.classList.remove('down'),140);};
+    kb.addEventListener('pointerdown',fire);let last='';
+    requestAnimationFrame(function kidTick(){requestAnimationFrame(kidTick);if(typeof G==='undefined')return;const on=touch.on&&kidsOn();tc.classList.toggle('kids',on);document.body.classList.toggle('wfKids',on);if(!on)return;
+      const me=G.humans_k&&G.humans_k[0];const it=!me?'':me.goldT>0?'Golden Chili':me.fireT>0?'Fireballs':me.item&&!(me.rollT>0)?ITEMS[me.item].name:me.hype>=1?'HYPE!':'';
+      if(it!==last){last=it;kn.textContent=it||'grab a 🎁';kb.classList.toggle('ready',!!it);}});}}
+function submitLapTime(trackId,finishTimeSec){if(kidsOn())return;
   if(!trackId||!isFinite(finishTimeSec))return;
   fetch(WFT_API+'?board=laptime',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({track:trackId,timeMs:Math.round(finishTimeSec*1000),name:lbName()})}).catch(()=>{});
 }
-function submitCupPoints(points){
+function submitCupPoints(points){if(kidsOn())return;
   if(!points)return;
   fetch(WFT_API+'?board=cup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({points,name:lbName()})}).catch(()=>{});
 }

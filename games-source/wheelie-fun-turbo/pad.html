@@ -27,6 +27,14 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 .b.down{transform:translateY(4px);filter:brightness(1.2)}
 /* race layout: hold left / right on the two sides, the special in the middle */
 .race{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
+.kidBtn{display:none}
+body.kids .portraitHint{display:none!important}
+.race.kids>.fire,.race.kids>.row{display:none!important}
+.race.kids>.kidBtn{display:flex;flex:1;flex-direction:column;gap:8px;align-items:center;justify-content:center;border-radius:28px;background:radial-gradient(circle at 35% 30%,#ff8a8a,#ff2424 55%,#b30000);box-shadow:0 10px 0 #7a0000;color:#fff;font-family:Bungee,sans-serif;font-size:clamp(40px,16vmin,96px);opacity:.65}
+.race.kids>.kidBtn small{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(16px,5vmin,26px)}
+.race.kids>.kidBtn.ready{opacity:1;animation:kidPulse .7s ease-in-out infinite alternate}
+.race.kids>.kidBtn.down{transform:translateY(6px);box-shadow:0 4px 0 #7a0000}
+@keyframes kidPulse{to{box-shadow:0 10px 0 #7a0000,0 0 40px #ff4040}}
 .fire{flex:0 0 30%;min-height:0;background:linear-gradient(180deg,#ff7ae6,var(--pink));color:#fff;box-shadow:0 6px 0 #7a1868;font-size:clamp(20px,7.5vh,38px);flex-direction:row;gap:12px;letter-spacing:.06em}
 .fire .fn{font-family:Fredoka,sans-serif;font-size:.45em;font-weight:700;letter-spacing:0;opacity:.9}
 .fire.empty{background:rgba(255,79,216,.22);box-shadow:0 6px 0 rgba(122,24,104,.5);color:rgba(255,255,255,.75)}
@@ -86,6 +94,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
     </div>
   </div>
   <div class="race" id="race" hidden>
+    <button class="b kidBtn" id="kidBtn"><span>FIRE</span><small id="kidName">grab a 🎁 box</small></button>
     <button class="b fire empty" data-bit="4" id="fireBtn">FIRE <span class="fn" id="fireName">grab a 🎁 box</span></button>
     <div class="row">
       <button class="b steer" id="leftBtn">◀<small>HOLD</small></button>
@@ -105,6 +114,9 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
       <div class="note" id="steerNote">Buttons are easiest. Hold them gently: the turn builds up the longer you hold.</div></div>
     <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">Accelerate</div>
       <div class="opts" id="gasOpts"><button data-g="1">Automatic</button><button data-g="0">I'll do it</button></div></div>
+    <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">Kids mode</div>
+      <div class="opts" id="kidOpts"><button data-k="0">Off</button><button data-k="1">On 🧒</button></div>
+      <div class="note">The kart steers itself. Just press the big red button to fire.</div></div>
     <button class="done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -123,6 +135,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 
   const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
   let steerMode=LS.get('wf.pad2.steer','buttons'),autoGas=LS.get('wf.pad2.gas','1')==='1';
+  let kidLocal=LS.get('wf.pad2.kid','0')==='1',kidHost=false,hasItem=false,hypeReady=false;const kidOn=()=>kidLocal||kidHost;
   $('nameIn').value=LS.get('wf.padName','')||'Racer';
 
   let conn=null,peer=null,bits=0,joined=false,mode='menu',slot=0,raceSince=0,racesSeen=+LS.get('wf.pad2.races','0');
@@ -135,7 +148,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
     if(steerMode==='tilt'){if(!tiltOK)return 0;let d=tiltRaw-(tiltZero??tiltRaw);const s=Math.sign(d);d=Math.max(0,Math.abs(d)-TILT.dead);const t=Math.min(1,d/(TILT.range-TILT.dead))*s;tiltSm+=(t-tiltSm)*.35;return Math.abs(tiltSm)<.03?0:tiltSm;}
     const f=t=>t?Math.min(1,RAMP.start+(1-RAMP.start)*Math.min(1,(now-t)/1000/RAMP.full)):0;
     if(holdL&&holdR)return 0;return holdL?-f(holdL):holdR?f(holdR):0;}
-  function send(){if(conn&&conn.open){steer=mode==='race'?steerNow():0;conn.send({t:'in',b:bits,x:+steer.toFixed(3),auto:autoGas?1:0});}}
+  function send(){if(conn&&conn.open){steer=mode==='race'?steerNow():0;conn.send({t:'in',b:bits,x:kidOn()?0:+steer.toFixed(3),auto:autoGas||kidOn()?1:0,kid:kidOn()?1:0});}}
   setInterval(()=>{if(holdL||holdR||steerMode==='tilt')send();},33);setInterval(send,150);
 
   function holdBtn(el,on,off){el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId);}catch(x){}el.classList.add('down');on();send();buzz(12);});
@@ -143,6 +156,8 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
   holdBtn($('leftBtn'),()=>{holdL=performance.now();},()=>{holdL=0;});
   holdBtn($('rightBtn'),()=>{holdR=performance.now();},()=>{holdR=0;});
   document.querySelectorAll('[data-bit]').forEach(btn=>holdBtn(btn,()=>{bits|=1<<+btn.dataset.bit;},()=>{bits&=~(1<<+btn.dataset.bit);}));
+  {let kb=0;holdBtn($('kidBtn'),()=>{kb=hasItem||!hypeReady?16:8;bits|=kb;buzz(30);},()=>{bits&=~kb;});}
+  function kidPaint(){const name=hasItem?$('fireName').textContent:hypeReady?'HYPE!':'grab a 🎁 box';$('kidName').textContent=name;$('kidBtn').classList.toggle('ready',hasItem||hypeReady);}
   function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}}
 
   // tilt: read the phone's lean; needs permission on iPhone
@@ -151,12 +166,13 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
   async function askTilt(){try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();return r==='granted';}}catch(e){return false;}return true;}
 
   // ---- what to show, and what to tell the player ----
-  function layout(){menu.hidden=mode==='race';race.hidden=mode!=='race';$('brakeBtn').innerHTML=autoGas?'BRAKE<small>hold</small>':'GAS<small>hold</small>';$('brakeBtn').dataset.bit=autoGas?'2':'0';
+  function layout(){menu.hidden=mode==='race';race.hidden=mode!=='race';race.classList.toggle('kids',kidOn());document.body.classList.toggle('kids',kidOn());$('brakeBtn').innerHTML=autoGas?'BRAKE<small>hold</small>':'GAS<small>hold</small>';$('brakeBtn').dataset.bit=autoGas?'2':'0';
     $('leftBtn').hidden=$('rightBtn').hidden=false;if(steerMode==='tilt'){$('leftBtn').innerHTML='📱<small>TILT LEFT</small>';$('rightBtn').innerHTML='📱<small>TILT RIGHT</small>';}else{$('leftBtn').innerHTML='◀<small>HOLD</small>';$('rightBtn').innerHTML='▶<small>HOLD</small>';}}
   function say(html,quiet){coach.innerHTML=html;coach.classList.toggle('quiet',!!quiet);}
   function coachTick(){
     if(!joined)return;
     if(mode==='menu'){say(slot?`You're <b>P${slot}</b>! Use the arrows and <b>OK</b> to pick, watching the big screen.`:'Connected! Waiting for the game to add you…');return;}
+    if(kidOn()){say('The kart drives itself. Press the <b>big red button</b> to fire!',true);return;}
     const t=(performance.now()-raceSince)/1000,first=racesSeen<2;
     if(t<6)say(autoGas?'The kart drives itself forward. <b>Hold ◀ or ▶ to steer</b>: small taps for small turns.':'<b>Hold GAS</b> to go. <b>Hold ◀ or ▶ to steer</b>.');
     else if(t<12||first&&t<20)say('Grab a <b>🎁 box</b>, then tap <b>FIRE</b> along the top to use it.');
@@ -165,11 +181,13 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 
   // ---- settings sheet ----
   function paintOpts(){document.querySelectorAll('#steerOpts button').forEach(b=>b.classList.toggle('on',b.dataset.m===steerMode));
+    document.querySelectorAll('#kidOpts button').forEach(b=>b.classList.toggle('on',(b.dataset.k==='1')===kidLocal));
     document.querySelectorAll('#gasOpts button').forEach(b=>b.classList.toggle('on',(b.dataset.g==='1')===autoGas));
     $('steerNote').textContent=steerMode==='tilt'?'Hold the phone sideways like a steering wheel. Tap ⚙️ any time to switch back.':'Buttons are easiest. Hold them gently: the turn builds up the longer you hold.';}
   $('setBtn').addEventListener('click',()=>{paintOpts();$('sheet').hidden=false;});
   $('sheetDone').addEventListener('click',()=>{$('sheet').hidden=true;const n=$('nameIn').value.trim()||'Racer';LS.set('wf.padName',n);if(conn&&conn.open)conn.send({t:'name',name:n});tiltZero=null;layout();});
   $('steerOpts').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m==='tilt'&&!(await askTilt())){$('steerNote').textContent='Tilt is blocked on this phone. Buttons it is!';return;}steerMode=b.dataset.m;LS.set('wf.pad2.steer',steerMode);tiltZero=null;paintOpts();});
+  $('kidOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kidLocal=b.dataset.k==='1';LS.set('wf.pad2.kid',kidLocal?'1':'0');paintOpts();layout();send();});
   $('gasOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;autoGas=b.dataset.g==='1';LS.set('wf.pad2.gas',autoGas?'1':'0');paintOpts();send();});
   layout();
 
@@ -204,7 +222,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
           setMode(m.mode==='race'?'race':'menu');
           const parts=[];if(m.racer)parts.push('<b>'+m.racer+'</b>');if(m.pos)parts.push('<b>'+m.pos+'</b>');if(m.lap)parts.push('Lap <b>'+m.lap+'</b>');
           statTxt.innerHTML=parts.length?parts.map(p=>'<span>'+p+'</span>').join(''):'<span>Connected</span>';
-          $('fireBtn').classList.toggle('empty',!m.item);$('fireName').textContent=m.item?m.item:'grab a 🎁 box';
+          $('fireBtn').classList.toggle('empty',!m.item);$('fireName').textContent=m.item?m.item:'grab a 🎁 box';hasItem=!!m.item;if(m.hype!=null)hypeReady=(+m.hype||0)>=100;if(m.kids!=null&&!!m.kids!==kidHost){kidHost=!!m.kids;layout();}kidPaint();
           if(m.hype!=null){const h=Math.max(0,Math.min(100,+m.hype||0));$('hypeBtn').style.setProperty('--h',h+'%');$('hypePct').textContent=h>=100?'READY!':h+'%';$('hypeBtn').classList.toggle('ready',h>=100);}}
         else if(m.t==='buzz')buzz(m.ms||120);});
       const lost=()=>{if(!live())return;gen++;drop('Lost the game. Reconnecting…');statTxt.innerHTML='<span>Reconnecting…</span>';retry(1500);};
