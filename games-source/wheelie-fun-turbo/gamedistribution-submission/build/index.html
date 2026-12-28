@@ -7931,13 +7931,18 @@ function itemRoll0(k){if(G.battle){const t=[['goo',6],['bee',5],['chili',5],['tr
 
 // ================= phone controllers: link to wheelie_phones.py on the laptop =================
 // The laptop runs a tiny server (port 8777). This page connects as the "game"; phones open http://<laptop>:8777 and send button states.
-const PHONE_PORT=8777;const PAD_VERSION=2;/* bump when pad.html changes, so cached copies on phones/CDNs don't linger */
+const PHONE_PORT=8777;const PAD_VERSION=3;/* bump when pad.html changes, so cached copies on phones/CDNs don't linger */
 const PL={ws:null,peer:null,url:'',up:false,mode:'lan',retry:0,lastStat:0};
 function phoneMsg(m){if(PL.ws&&PL.ws.readyState===1)PL.ws.send(JSON.stringify(m));}
 function phoneTo(id,m){const ph=PHONES.get(id);if(ph&&ph.conn&&ph.conn.open){ph.conn.send(m);return;}phoneMsg({t:'to',id:id.replace(/^ph/,''),m});}
-function phonePadJoin(id,name,conn){let ph=PHONES.get(id);if(!ph){ph={id,name:name||'Phone',on:true,conn:conn||null,pad:{phone:true,id,index:-1,connected:true,auto:true,buttons:Array.from({length:17},()=>({pressed:false,value:0})),axes:[0,0,0,0]}};PHONES.set(id,ph);}
+function phonePadJoin(id,name,conn){let ph=PHONES.get(id);if(ph&&ph.dropT){clearTimeout(ph.dropT);ph.dropT=0;}if(ph&&conn&&ph.conn&&ph.conn!==conn){const o=ph.conn;ph.conn=conn;try{o.close();}catch(e){}}if(!ph){ph={id,name:name||'Phone',on:true,conn:conn||null,pad:{phone:true,id,index:-1,connected:true,auto:true,buttons:Array.from({length:17},()=>({pressed:false,value:0})),axes:[0,0,0,0]}};PHONES.set(id,ph);}
   ph.on=true;ph.name=name||ph.name;if(conn)ph.conn=conn;if(G.state==='party')partyJoin({kind:'pad',id,label:'Phone: '+ph.name});partyRefresh();phoneSync(id);updatePadInfo&&updatePadInfo();}
-function phonePadLeave(id){const ph=PHONES.get(id);if(ph){ph.on=false;ph.conn=null;for(const b of ph.pad.buttons){b.pressed=false;b.value=0;}ph.pad.axes[0]=0;}if(G.state==='party')partyLeave(id);partyRefresh();}
+// a phone that drops keeps its seat for 15 s (long enough to reconnect); mid-race the race pauses
+function phonePadLeave(id){const ph=PHONES.get(id);if(ph){ph.on=false;ph.conn=null;for(const b of ph.pad.buttons){b.pressed=false;b.value=0;}ph.pad.axes[0]=0;
+    const bound=G.bind&&G.bind.some(b=>b.id===id);
+    if(bound&&(G.state==='race'||G.state==='countdown')){try{pauseGame();}catch(e){}}
+    if(bound&&G.state==='party'){clearTimeout(ph.dropT);ph.dropT=setTimeout(()=>{ph.dropT=0;if(!ph.on&&G.state==='party')partyLeave(id);partyRefresh();},15000);partyRefresh();return;}}
+  if(G.state==='party')partyLeave(id);partyRefresh();}
 function phonePadInput(id,m){const ph=PHONES.get(id);if(!ph)return;const P=ph.pad;for(let i=0;i<17;i++){const on=!!(m.b&(1<<i));P.buttons[i].pressed=on;P.buttons[i].value=on?1:0;}P.axes[0]=clamp(+m.x||0,-1,1);P.auto=m.auto!==0;}
 function loadPhonePeerJs(){if(window.Peer)return Promise.resolve(window.Peer);return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';s.onload=()=>resolve(window.Peer);s.onerror=()=>{const s2=document.createElement('script');s2.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s2.onload=()=>resolve(window.Peer);s2.onerror=()=>reject(new Error('offline'));document.head.appendChild(s2);};document.head.appendChild(s);});}
 function phonePadCode(){const L='ABCDEFGHJKLMNPQRSTUVWXYZ',A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';for(let i=0;i<4;i++)o+=L[Math.floor(Math.random()*L.length)];for(let i=0;i<2;i++)o+=A[Math.floor(Math.random()*A.length)];return o;}
@@ -7956,13 +7961,16 @@ async function startPhonePadHost(){PL.mode='p2p';PL.up=false;
   const code=phonePadCode();let peer;try{peer=new PeerCtor('wfpad-'+code,PHONE_PEER_ICE_CONFIG);}catch(e){setTimeout(startPhonePadHost,8000);return;}
   PL.peer=peer;let nextId=1;
   peer.on('open',()=>{PL.up=true;PL.url=phonePadHome()+'?v='+PAD_VERSION+'&room='+code;partyRefresh();});
-  peer.on('connection',(conn)=>{const id='ph'+(nextId++);
+  // each phone sends a lasting id (cid) when it joins, so a phone that reconnects after a blip gets its
+  // own player slot back instead of turning up as a new player; only the phone's latest link counts
+  peer.on('connection',(conn)=>{let id='ph'+(nextId++);
     conn.on('data',(m)=>{if(!m||typeof m!=='object')return;
-      if(m.t==='join'){phonePadJoin(id,m.name,conn);}
+      if(m.t==='join'){if(m.cid&&/^[a-z0-9]{4,16}$/i.test(m.cid))id='phc'+m.cid;phonePadJoin(id,m.name,conn);}
       else if(m.t==='name'){const ph=PHONES.get(id);if(ph)ph.name=m.name||ph.name;}
-      else if(m.t==='in')phonePadInput(id,m);});
-    conn.on('close',()=>phonePadLeave(id));
-    conn.on('error',()=>phonePadLeave(id));});
+      else if(m.t==='ping'){try{conn.send({t:'pong'});}catch(e){}}
+      else if(m.t==='in'){const ph=PHONES.get(id);if(ph&&ph.conn===conn)phonePadInput(id,m);}});
+    const gone=()=>{const ph=PHONES.get(id);if(ph&&ph.conn&&ph.conn!==conn)return;phonePadLeave(id);};
+    conn.on('close',gone);conn.on('error',gone);});
   peer.on('error',()=>{PL.up=false;PL.peer=null;partyRefresh();setTimeout(startPhonePadHost,6000);});
   // A brief signal drop (switching WiFi<->cellular, a backgrounded tab) only kills the signaling
   // socket, not phones already connected -- reconnect it quietly instead of treating the whole

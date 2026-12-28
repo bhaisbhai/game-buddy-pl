@@ -182,12 +182,24 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
     {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
     {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}]}};
   function setMode(m){if(m===mode)return;mode=m;if(m==='race'){raceSince=performance.now();racesSeen++;LS.set('wf.pad2.races',String(racesSeen));buzz(60);}holdL=holdR=0;bits=0;document.querySelectorAll('.down').forEach(e=>e.classList.remove('down'));layout();coachTick();send();}
-  async function connect(){statTxt.innerHTML='<span>Connecting…</span>';say('Connecting to the game…');let P;
-    try{P=await loadPeerJs();}catch(e){statTxt.innerHTML='<span>No connection. Retrying…</span>';setTimeout(connect,4000);return;}
-    peer=new P(undefined,ICE);
-    peer.on('open',()=>{conn=peer.connect('wfpad-'+room.toUpperCase(),{reliable:true});
-      conn.on('open',()=>{joined=true;conn.send({t:'join',name:$('nameIn').value.trim()||'Racer'});statTxt.innerHTML='<span>Connected</span>';coachTick();send();});
-      conn.on('data',m=>{if(!m||typeof m!=='object')return;
+  // one lasting id per phone, so the game hands back the same player slot after a reconnect
+  const CID=(()=>{let c=LS.get('wf.pad.cid','');if(!/^[a-z0-9]{8}$/.test(c)){c=Math.random().toString(36).slice(2,10).padEnd(8,'0');LS.set('wf.pad.cid',c);}return c;})();
+  let gen=0,retryT=0,lastHeard=0;
+  function retry(ms){clearTimeout(retryT);retryT=setTimeout(connect,ms);}
+  function drop(msg){joined=false;if(msg)say(msg);const c=conn,p=peer;conn=null;peer=null;try{c&&c.close();}catch(e){}try{p&&p.destroy();}catch(e){}}
+  // no word from the game for 5 s means the link is dead even if WebRTC hasn't noticed yet
+  setInterval(()=>{if(conn&&conn.open){try{conn.send({t:'ping'});}catch(e){}if(lastHeard&&performance.now()-lastHeard>5000){lastHeard=0;drop('Lost the game. Reconnecting…');statTxt.innerHTML='<span>Reconnecting…</span>';retry(500);}}},1000);
+  // keep the screen awake while playing; a sleeping phone drops its link
+  let wake=null;async function keepAwake(){try{if(navigator.wakeLock&&!wake&&document.visibilityState==='visible'){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null;});}}catch(e){}}
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){keepAwake();if(!conn||!conn.open){statTxt.innerHTML='<span>Reconnecting…</span>';retry(200);}}});
+  addEventListener('pointerdown',keepAwake,{passive:true});
+  async function connect(){clearTimeout(retryT);const my=++gen;drop();statTxt.innerHTML='<span>Connecting…</span>';say('Connecting to the game…');let P;
+    try{P=await loadPeerJs();}catch(e){statTxt.innerHTML='<span>No connection. Retrying…</span>';retry(4000);return;}
+    if(my!==gen)return;
+    const pr=new P(undefined,ICE);peer=pr;const live=()=>my===gen;
+    pr.on('open',()=>{if(!live())return;const c=pr.connect('wfpad-'+room.toUpperCase(),{reliable:true});conn=c;
+      c.on('open',()=>{if(!live())return;joined=true;lastHeard=performance.now();c.send({t:'join',name:$('nameIn').value.trim()||'Racer',cid:CID});statTxt.innerHTML='<span>Connected</span>';keepAwake();coachTick();send();});
+      c.on('data',m=>{if(!live())return;lastHeard=performance.now();if(!m||typeof m!=='object')return;
         if(m.t==='you'||m.t==='stat'){if(m.slot){slot=m.slot;slotBadge.textContent='P'+m.slot;slotBadge.style.background=m.col||'#5a4677';}
           setMode(m.mode==='race'?'race':'menu');
           const parts=[];if(m.racer)parts.push('<b>'+m.racer+'</b>');if(m.pos)parts.push('<b>'+m.pos+'</b>');if(m.lap)parts.push('Lap <b>'+m.lap+'</b>');
@@ -195,10 +207,10 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
           $('fireBtn').classList.toggle('empty',!m.item);$('fireName').textContent=m.item?m.item:'grab a 🎁 box';
           if(m.hype!=null){const h=Math.max(0,Math.min(100,+m.hype||0));$('hypeBtn').style.setProperty('--h',h+'%');$('hypePct').textContent=h>=100?'READY!':h+'%';$('hypeBtn').classList.toggle('ready',h>=100);}}
         else if(m.t==='buzz')buzz(m.ms||120);});
-      conn.on('close',()=>{joined=false;say('Lost the game. Reconnecting…');setTimeout(connect,2000);});
-      conn.on('error',()=>{joined=false;setTimeout(connect,2000);});});
-    peer.on('error',err=>{say(err&&err.type==='peer-unavailable'?'Can\'t find the game. Is the "Who\'s playing?" screen open?':'Connection problem. Retrying…');setTimeout(connect,3000);});
-    peer.on('disconnected',()=>{if(!joined)setTimeout(connect,3000);});}
+      const lost=()=>{if(!live())return;gen++;drop('Lost the game. Reconnecting…');statTxt.innerHTML='<span>Reconnecting…</span>';retry(1500);};
+      c.on('close',lost);c.on('error',lost);});
+    pr.on('error',err=>{if(!live())return;gen++;const unav=err&&err.type==='peer-unavailable';drop(unav?'Can\'t find the game. Is the "Who\'s playing?" screen open?':'Connection problem. Retrying…');retry(3000);});
+    pr.on('disconnected',()=>{if(!live())return;if(!joined){gen++;drop();retry(3000);}else{try{pr.reconnect();}catch(e){}}});}
   connect();
 })();
 </script>
