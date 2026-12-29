@@ -30,7 +30,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 .kidBtn{display:none}
 body.kids .portraitHint{display:none!important}
 .race.kids>.fire,.race.kids>.row{display:none!important}
-.race.kids>.kidBtn{display:flex;flex:1;flex-direction:column;gap:8px;align-items:center;justify-content:center;border-radius:28px;background:radial-gradient(circle at 35% 30%,#ff8a8a,#ff2424 55%,#b30000);box-shadow:0 10px 0 #7a0000;color:#fff;font-family:Bungee,sans-serif;font-size:clamp(40px,16vmin,96px);opacity:.92}
+.race.kids>.kidBtn{display:flex;flex:1;flex-direction:column;gap:8px;align-items:center;justify-content:center;border-radius:28px;background:radial-gradient(circle at 35% 30%,#ff8a8a,#ff2424 55%,#b30000);box-shadow:0 10px 0 #7a0000;color:#fff;font-family:Bungee,sans-serif;font-size:clamp(40px,16vmin,96px);opacity:.65}
 .race.kids>.kidBtn small{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(16px,5vmin,26px)}
 .race.kids>.kidBtn.ready{opacity:1;animation:kidPulse .7s ease-in-out infinite alternate}
 .race.kids>.kidBtn.down{transform:translateY(6px);box-shadow:0 4px 0 #7a0000}
@@ -94,7 +94,7 @@ body.kids .portraitHint{display:none!important}
     </div>
   </div>
   <div class="race" id="race" hidden>
-    <button class="b kidBtn" id="kidBtn"><span>HOP</span><small id="kidName"></small></button>
+    <button class="b kidBtn" id="kidBtn"><span>FIRE</span><small id="kidName">grab a 🎁 box</small></button>
     <button class="b fire empty" data-bit="4" id="fireBtn">FIRE <span class="fn" id="fireName">grab a 🎁 box</span></button>
     <div class="row">
       <button class="b steer" id="leftBtn">◀<small>HOLD</small></button>
@@ -116,7 +116,7 @@ body.kids .portraitHint{display:none!important}
       <div class="opts" id="gasOpts"><button data-g="1">Automatic</button><button data-g="0">I'll do it</button></div></div>
     <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">Kids mode</div>
       <div class="opts" id="kidOpts"><button data-k="0">Off</button><button data-k="1">On 🧒</button></div>
-      <div class="note">The kart drives itself. Just press the big red button to hop.</div></div>
+      <div class="note">The kart steers itself. Just press the big red button to fire.</div></div>
     <button class="done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -156,8 +156,8 @@ body.kids .portraitHint{display:none!important}
   holdBtn($('leftBtn'),()=>{holdL=performance.now();},()=>{holdL=0;});
   holdBtn($('rightBtn'),()=>{holdR=performance.now();},()=>{holdR=0;});
   document.querySelectorAll('[data-bit]').forEach(btn=>holdBtn(btn,()=>{bits|=1<<+btn.dataset.bit;},()=>{bits&=~(1<<+btn.dataset.bit);}));
-  holdBtn($('kidBtn'),()=>{bits|=16;buzz(30);},()=>{bits&=~16;});
-  function kidPaint(){const name=hasItem?'+ '+$('fireName').textContent:hypeReady?'+ MOON!':'';$('kidName').textContent=name;$('kidBtn').classList.toggle('ready',hasItem||hypeReady);}
+  {let kb=0;holdBtn($('kidBtn'),()=>{kb=hasItem||!hypeReady?16:8;bits|=kb;buzz(30);},()=>{bits&=~kb;});}
+  function kidPaint(){const name=hasItem?$('fireName').textContent:hypeReady?'HYPE!':'grab a 🎁 box';$('kidName').textContent=name;$('kidBtn').classList.toggle('ready',hasItem||hypeReady);}
   function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}}
 
   // tilt: read the phone's lean; needs permission on iPhone
@@ -172,7 +172,7 @@ body.kids .portraitHint{display:none!important}
   function coachTick(){
     if(!joined)return;
     if(mode==='menu'){say(slot?`You're <b>P${slot}</b>! Use the arrows and <b>OK</b> to pick, watching the big screen.`:'Connected! Waiting for the game to add you…');return;}
-    if(kidOn()){say('The kart drives itself. Press the <b>big red button</b> to hop! ⭐',true);return;}
+    if(kidOn()){say('The kart drives itself. Press the <b>big red button</b> to fire!',true);return;}
     const t=(performance.now()-raceSince)/1000,first=racesSeen<2;
     if(t<6)say(autoGas?'The kart drives itself forward. <b>Hold ◀ or ▶ to steer</b>: small taps for small turns.':'<b>Hold GAS</b> to go. <b>Hold ◀ or ▶ to steer</b>.');
     else if(t<12||first&&t<20)say('Grab a <b>🎁 box</b>, then tap <b>FIRE</b> along the top to use it.');

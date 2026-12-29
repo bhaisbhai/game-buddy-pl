@@ -639,7 +639,7 @@ and slim the Start button so the whole title screen fits. */
 .kidFire{display:none}
 body.wfKids #ctrlTip{display:none!important}
 .touch.kids .tBtn,.touch.kids .tSpec{display:none!important}
-.touch.kids .kidFire{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:absolute;pointer-events:auto;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);width:min(46vw,46vh,230px);height:min(46vw,46vh,230px);border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff8a8a,#ff2424 55%,#b30000);box-shadow:0 10px 0 #7a0000,0 14px 30px rgba(0,0,0,.45);color:#fff;font:800 clamp(24px,7vmin,40px)/1 Bungee,sans-serif;letter-spacing:.04em;touch-action:none;-webkit-user-select:none;user-select:none;opacity:.92;transition:opacity .15s}
+.touch.kids .kidFire{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:absolute;pointer-events:auto;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);width:min(46vw,46vh,230px);height:min(46vw,46vh,230px);border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff8a8a,#ff2424 55%,#b30000);box-shadow:0 10px 0 #7a0000,0 14px 30px rgba(0,0,0,.45);color:#fff;font:800 clamp(24px,7vmin,40px)/1 Bungee,sans-serif;letter-spacing:.04em;touch-action:none;-webkit-user-select:none;user-select:none;opacity:.6;transition:opacity .15s}
 .touch.kids .kidFire small{font:700 clamp(11px,3.2vmin,16px)/1.1 Fredoka,sans-serif;letter-spacing:0;max-width:80%;text-align:center}
 .touch.kids .kidFire.ready{opacity:1;animation:kidPulse .7s ease-in-out infinite alternate}
 .touch.kids .kidFire.down{transform:translateX(-50%) translateY(6px);box-shadow:0 4px 0 #7a0000}
@@ -800,7 +800,7 @@ characters before browsing freely. */
       <button class="btn ghost" data-act="gfx" id="gfxBtn">Graphics: Ultra</button>
     </div>
     <div class="btns" style="margin-top:10px"><button class="btn ghost" id="kidsBtn" aria-pressed="false">Kids Mode: Off</button></div>
-    <p class="kidsNote" id="kidsNote">The kart drives itself. Kids press one big button to hop.</p>
+    <p class="kidsNote" id="kidsNote">The kart steers itself. Kids just fire the specials.</p>
     <div class="btns" style="margin-top:14px"><button class="btn" data-act="back">Done</button></div>
     <p class="wfFootLinks"><a href="https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/support.html" target="_blank" rel="noopener">Support</a></p>
   </div>
@@ -987,7 +987,7 @@ characters before browsing freely. */
   <div class="simpleZone" id="simpleZone"></div>
   <div class="tBtn l" id="tbL" aria-label="Steer left"><svg viewBox="0 0 100 100"><path d="M62 18 L28 50 L62 82" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tBtn r" id="tbR" aria-label="Steer right"><svg viewBox="0 0 100 100"><path d="M38 18 L72 50 L38 82" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="tSpec" id="tbSpec" aria-label="Use special" hidden></div>
-  <button class="kidFire" id="tbKid" aria-label="Hop"><span>HOP</span><small id="tbKidName"></small></button>
+  <button class="kidFire" id="tbKid" aria-label="Fire"><span>FIRE</span><small id="tbKidName"></small></button>
 </div>
 <button class="pauseBtn" id="pauseBtn" aria-label="Pause">❚❚</button>
 <div class="ctrlTip" id="ctrlTip" hidden>
@@ -14302,78 +14302,23 @@ function renameLbName(newRaw){
 // On for everyone when set in Settings; a phone controller can also switch it on just for itself.
 function kidsOn(){try{return store.get('wheeliefun.kids')==='1';}catch(e){return false;}}
 function kidFor(k){if(!k||!k.human)return false;if(kidsOn())return true;const B=G.bind&&G.bind[k.pi];if(B&&/^ph/.test(B.id)){const ph=PHONES.get(B.id);return !!(ph&&ph.pad.kid);}return false;}
-// Kids Mode verb: the one button HOPS. The coach still steers and accelerates.
-//  - stars float in arcs over the road: hop through them and each one plays the next note up the scale
-//  - land on another kart to flatten it (and take its special if your hands are empty); chained bounces go higher
-//  - holding a special: the hop fires it too. Hype full and nothing held: a MOON hop
-// Everything below runs only for karts in Kids Mode; normal races never touch it.
-const KID={hop:17,bounce:19,chainUp:3,moon:27,moonLift:.5,buffer:.15,starR:4,starDy:1.2,notes:[523,587,659,698,784,880,988,1047,1175,1319]};
-let kidG=null,kidStars=[];
-function kidClear(){if(kidG){scene.remove(kidG);kidG.traverse(o=>{if(o.geometry)o.geometry.dispose();});}kidG=null;kidStars=[];}
-function kidStarGeo(){const sh=new THREE.Shape();for(let n=0;n<10;n++){const r=n%2?.5:1.15,a=n/10*Math.PI*2-Math.PI/2;const x=Math.cos(a)*r,y=-Math.sin(a)*r;n?sh.lineTo(x,y):sh.moveTo(x,y);}
-  const g=new THREE.ExtrudeGeometry(sh,{depth:.32,bevelEnabled:true,bevelThickness:.08,bevelSize:.08,bevelSegments:1});g.center();g.scale(1.5,1.5,1.5);return g;}
-function kidSetup(){kidClear();if(G.battle||!G.karts.some(k=>kidFor(k)))return;
-  kidG=new THREE.Group();scene.add(kidG);const geo=kidStarGeo(),mat=new THREE.MeshStandardMaterial({color:0xffd23a,emissive:0xffa800,emissiveIntensity:.55,roughness:.35,metalness:.2});
-  const step=Math.max(1,Math.round(6/SP)),span=step*4,gap=Math.round(N/9);
-  for(let a=0;a<9;a++){let i0=wrapI(Math.round(N*.14)+a*gap),tries=0,ok=false;
-    // a calm, flat, solid stretch: no gaps or jumps, gentle curve, little slope
-    while(tries++<gap*.6){ok=true;for(let d=-step;d<=span+step;d++){const i=wrapI(i0+d);if(GAP[i]||Math.abs(CURV[i])>.35||Math.abs(H[wrapI(i+1)]-H[i])>.6*SP){ok=false;break;}}if(ok)break;i0=wrapI(i0+step);}
-    if(!ok)continue;
-    for(let n=0;n<5;n++){const i=wrapI(i0+n*step),u=n/4,h=3.2+1.1*4*u*(1-u);const m=new THREE.Mesh(geo,mat);m.position.set(TP[i].x,H[i]+h,TP[i].z);m.rotation.y=TA[i];kidG.add(m);kidStars.push({m,i,base:H[i]+h,t:0,ph:n*.6});}}}
-function kidStarsTick(){if(!kidG)return;const t=G.time;for(const s of kidStars){if(s.t>0&&G.raceT>=s.t){s.t=0;s.m.visible=true;s.m.scale.setScalar(.01);}
-  if(s.m.visible){s.m.rotation.y+=.05;s.m.position.y=s.base+Math.sin(t*3+s.ph)*.15;const sc=s.m.scale.x;if(sc<1)s.m.scale.setScalar(Math.min(1,sc+.08));}}}
-function kidHop(k,v){k.vy=v;k.onGround=false;k.kidAir=true;k.hopping=false;try{SFX.bump&&tone(330,.12,'sine',.14,1.4);}catch(e){}
-  try{burst(SMOKE,k.x,k.y+.4,k.z,10,6,.5,1.4,.9,.85,.8,0,3);}catch(e){}}
 function kidDrive(k,h,dt){if(!kidFor(k))return h;
   if(k.laneBase==null)k.laneBase=0;if(k.seed==null)k.seed=k.pi*1.7+.3;if(k.skill==null)k.skill=.85;
   k.aiItemT=99;const a=aiInput(k,dt); // the coach drives; it never uses items itself
-  a.item=0;a.hype=0;a.pause=h.pause;a.swap=0;a.drift=0;
-  if(G.state!=='race'){a.gas=h.gas;k.kidHeld=!!h.item;return a;}
-  if(G.kidFrame!==G.time){G.kidFrame=G.time;kidStarsTick();}
-  // the hop button: the item button (phone, touch, keyboard, controller); on a controller or keyboard the gas button too
-  const B=G.bind&&G.bind[k.pi],phone=!!(B&&/^ph/.test(B.id)),gasHop=!phone&&!(k.pi===0&&touch.on);
-  const btn=!!(h.item||(gasHop&&h.gas));if(btn&&!k.kidHeld)k.kidBuf=KID.buffer;k.kidHeld=btn;
-  if(k.kidBuf>0)k.kidBuf-=dt;
-  const free=k.respawnT<=0&&!k.cannon&&!k.slide&&!k.slideL&&!(k.spinT>0)&&!k.finished;
-  if(k.kidBuf>0&&k.onGround&&free){k.kidBuf=0;k.kidChain=0;k.kidNote=0;
-    const has=k.item&&!(k.rollT>0)||k.goldT>0||k.fireT>0;
-    if(has){a.item=1;kidHop(k,KID.hop);}
-    else if(k.hype>=1){a.hype=1;kidHop(k,KID.moon);k.kidMoonT=1.4;try{tone(392,.5,'triangle',.16,2.5);cams[k.pi].shake=.25;}catch(e){}}
-    else kidHop(k,KID.hop);}
-  // the coach lines up with a star arc coming up, so a hop can reach it
-  {let best=null,bd=1e9;for(const s of kidStars){if(!s.m.visible)continue;const ahead=wrapI(s.i-k.idx);if(ahead>0&&ahead<Math.round(70/SP)&&ahead<bd){bd=ahead;best=s;}}
-    if(best&&!k.inSplit){const want=Math.atan2(best.m.position.x-k.x,best.m.position.z-k.z);a.steer=clamp(-adiff(k.heading,want)*2.4,-1,1);}}
-  // moon hop floats: gravity eased while it lasts
-  if(k.kidMoonT>0){k.kidMoonT-=dt;if(!k.onGround)k.vy+=55*KID.moonLift*dt;}
-  if(k.onGround&&k.kidAir){k.kidAir=false;k.kidChain=0;k.kidNote=0;k.kidMoonT=0;}
-  if(!k.onGround&&k.kidAir){
-    // stars: the next note up the scale for every star in one hop
-    for(const s of kidStars){if(!s.m.visible)continue;const dx=s.m.position.x-k.x,dz=s.m.position.z-k.z;if(dx*dx+dz*dz>KID.starR*KID.starR)continue;if(Math.abs(s.m.position.y-(k.y+1.2))>KID.starDy)continue;
-      s.m.visible=false;s.t=G.raceT+7;const f=KID.notes[Math.min(KID.notes.length-1,k.kidNote||0)];k.kidNote=(k.kidNote||0)+1;k.kidStars=(k.kidStars||0)+1;
-      try{tone(f,.22,'triangle',.16,0);tone(f*2,.12,'sine',.05,0,.03);burst(FX,s.m.position.x,s.m.position.y,s.m.position.z,14,10,.35,.8,1,.85,.25,3,3);localBuzz(10);}catch(e){}
-      if(k.kidNote>=5){k.boostT=Math.max(k.boostT,.7);try{SFX.boost();}catch(e){}}}
-    // land on another kart: flatten it, bounce higher each time
-    if(k.vy<0)for(const q of G.karts){if(q===k||q.respawnT>0||q.out)continue;const dx=q.x-k.x,dz=q.z-k.z,dy=k.y-q.y;
-      if(dx*dx+dz*dz<9.5&&dy>.7&&dy<4.2&&!(q.kidStompCD>0)){q.kidStompCD=.6;
-        if(flatten(q,k)){q.flatT=1.1;if(q.item&&!k.item&&!(k.rollT>0)){k.item=q.item;k.itemN=q.itemN;q.item=q.item2||null;q.itemN=q.item2N||0;q.item2=null;q.item2N=0;}}
-        k.kidChain=(k.kidChain||0)+1;k.kidStomps=(k.kidStomps||0)+1;kidHop(k,KID.bounce+KID.chainUp*Math.min(3,k.kidChain-1));
-        const f=KID.notes[Math.min(KID.notes.length-1,2+k.kidChain*2)];try{tone(f,.25,'square',.12,0);tone(f*1.5,.25,'triangle',.08,0,.06);cams[k.pi].shake=.2;}catch(e){}break;}}}
-  for(const q of G.karts)if(q.kidStompCD>0)q.kidStompCD-=dt;
+  a.item=h.item?1:0;a.hype=h.hype?1:0;a.pause=h.pause;a.swap=0;
+  if(G.state!=='race'){a.gas=h.gas;} // the countdown keeps its normal rocket-start feel
   return a;}
-{const _srKid=setupRace;setupRace=function(){const r=_srKid.apply(this,arguments);try{kidSetup();}catch(e){console.warn('kids setup',e);}return r;};}
-{const _quitKid=quit;quit=function(){try{kidClear();}catch(e){}return _quitKid.apply(this,arguments);};}
-setInterval(()=>{if(kidG&&['title','select','tracks','party','arenas'].includes(G.state))kidClear();},500);
 function kidsLabel(){const on=kidsOn(),b=document.getElementById('kidsBtn');if(b){b.textContent='Kids Mode: '+(on?'On 🧒':'Off');b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on);}}
 {const b=document.getElementById('kidsBtn');if(b)b.addEventListener('click',()=>{audioInit();store.set('wheeliefun.kids',kidsOn()?'0':'1');kidsLabel();try{SFX.box();}catch(e){}});kidsLabel();}
 // on-phone: one big red button. It fires the special you're holding; with no special but a full hype bar it fires the hype
 {const kb=document.getElementById('tbKid'),kn=document.getElementById('tbKidName'),tc=document.getElementById('touch');
   if(kb){const fire=e=>{e.preventDefault();e.stopPropagation();audioInit();const me=G.humans_k&&G.humans_k[0];if(!me)return;
-      touch.item=1;setTimeout(()=>touch.item=0,150);
+      const has=me.item&&!(me.rollT>0)||me.goldT>0||me.fireT>0;const k=has||!(me.hype>=1)?'item':'hype';touch[k]=1;setTimeout(()=>touch[k]=0,150);
       try{localBuzz(30);}catch(err){}kb.classList.add('down');setTimeout(()=>kb.classList.remove('down'),140);};
     kb.addEventListener('pointerdown',fire);let last='';
     requestAnimationFrame(function kidTick(){requestAnimationFrame(kidTick);if(typeof G==='undefined')return;const on=touch.on&&kidsOn();tc.classList.toggle('kids',on);document.body.classList.toggle('wfKids',on);if(!on)return;
-      const me=G.humans_k&&G.humans_k[0];const it=!me?'':me.goldT>0?'Golden Chili':me.fireT>0?'Fireballs':me.item&&!(me.rollT>0)?ITEMS[me.item].name:me.hype>=1?'MOON!':'';
-      if(it!==last){last=it;kn.textContent=it?'+ '+it:'';kb.classList.toggle('ready',!!it);}});}}
+      const me=G.humans_k&&G.humans_k[0];const it=!me?'':me.goldT>0?'Golden Chili':me.fireT>0?'Fireballs':me.item&&!(me.rollT>0)?ITEMS[me.item].name:me.hype>=1?'HYPE!':'';
+      if(it!==last){last=it;kn.textContent=it||'grab a 🎁';kb.classList.toggle('ready',!!it);}});}}
 
 // ===== full screen button on the home screen (hidden where the browser can't do it: iPhone Safari, the iOS app) =====
 {const el=document.documentElement,fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
