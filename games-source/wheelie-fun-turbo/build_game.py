@@ -152,6 +152,10 @@ characters before browsing freely. */
         <span class="iconCircle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 0 1-8 0V4z"/><path d="M8 5H5a2 2 0 0 0 2 4M16 5h3a2 2 0 0 1-2 4"/><path d="M12 12v4M9 20h6M10 16h4l1 4H9l1-4z"/></svg><i class="trophyCount" id="trophyCount"></i></span>
         <span class="iconLabel">Trophies</span>
       </button>
+      <button class="btn iconBtn" id="fsBtn" aria-label="Full screen" hidden>
+        <span class="iconCircle"><svg class="fsIn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fsOut" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></span>
+        <span class="iconLabel">Full Screen</span>
+      </button>
     </div>"""
     html = must_replace(html, old_title_btns, new_title_btns, "title_btns")
 

@@ -607,6 +607,7 @@ body.wfKids #ctrlTip{display:none!important}
 @keyframes kidPulse{to{box-shadow:0 10px 0 #7a0000,0 0 34px #ff4040}}
 @media (orientation:landscape){.touch.kids .kidFire{left:auto;right:calc(env(safe-area-inset-right,0px) + 24px);transform:none;bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}.touch.kids .kidFire.down{transform:translateY(6px)}}
 
+#fsBtn .fsOut{display:none}#fsBtn.fsOn .fsOut{display:block}#fsBtn.fsOn .fsIn{display:none}
 
 /* ===== Kart Upgrade Styles: Toast Ticker, Wrong-Way, Track Atlas & Online Button ===== */
 .btn.online{background:linear-gradient(180deg,#26d3d0,#2a6fdb);color:#fff;box-shadow:0 6px 0 #143a78,0 10px 18px rgba(0,0,0,.35)}
@@ -713,6 +714,10 @@ characters before browsing freely. */
       <button class="btn iconBtn" data-act="trophies" id="trophyBtn" aria-label="Trophies">
         <span class="iconCircle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 0 1-8 0V4z"/><path d="M8 5H5a2 2 0 0 0 2 4M16 5h3a2 2 0 0 1-2 4"/><path d="M12 12v4M9 20h6M10 16h4l1 4H9l1-4z"/></svg><i class="trophyCount" id="trophyCount"></i></span>
         <span class="iconLabel">Trophies</span>
+      </button>
+      <button class="btn iconBtn" id="fsBtn" aria-label="Full screen" hidden>
+        <span class="iconCircle"><svg class="fsIn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fsOut" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></span>
+        <span class="iconLabel">Full Screen</span>
       </button>
     </div>
     <div class="pads" id="padInfo"><span class="dot" id="d1"></span><span class="dot" id="d2"></span><span id="padTxt">Press any button on a controller to connect it</span></div>
@@ -7887,6 +7892,15 @@ function kidsLabel(){const on=kidsOn(),b=document.getElementById('kidsBtn');if(b
     requestAnimationFrame(function kidTick(){requestAnimationFrame(kidTick);if(typeof G==='undefined')return;const on=touch.on&&kidsOn();tc.classList.toggle('kids',on);document.body.classList.toggle('wfKids',on);if(!on)return;
       const me=G.humans_k&&G.humans_k[0];const it=!me?'':me.goldT>0?'Golden Chili':me.fireT>0?'Fireballs':me.item&&!(me.rollT>0)?ITEMS[me.item].name:me.hype>=1?'HYPE!':'';
       if(it!==last){last=it;kn.textContent=it||'grab a 🎁';kb.classList.toggle('ready',!!it);}});}}
+
+// ===== full screen button on the home screen (hidden where the browser can't do it: iPhone Safari, the iOS app) =====
+{const el=document.documentElement,fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  const can=!!(el.requestFullscreen||el.webkitRequestFullscreen)&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+  const paint=()=>{const b=document.getElementById('fsBtn');if(!b)return;b.hidden=!can;const on=!!fsEl();b.classList.toggle('fsOn',on);b.setAttribute('aria-label',on?'Exit full screen':'Full screen');const l=b.querySelector('.iconLabel');if(l)l.textContent=on?'Exit Full Screen':'Full Screen';};
+  const toggle=()=>{try{if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);}
+      else{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'});if(r&&r.then)r.then(()=>{try{screen.orientation&&screen.orientation.lock&&matchMedia('(pointer:coarse)').matches&&screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}).catch(()=>{});}}catch(e){}};
+  const b=document.getElementById('fsBtn');if(b)b.addEventListener('click',e=>{e.preventDefault();audioInit();toggle();});
+  document.addEventListener('fullscreenchange',paint);document.addEventListener('webkitfullscreenchange',paint);paint();}
 function submitLapTime(trackId,finishTimeSec){if(kidsOn())return;
   if(!trackId||!isFinite(finishTimeSec))return;
   fetch(WFT_API+'?board=laptime',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({track:trackId,timeMs:Math.round(finishTimeSec*1000),name:lbName()})}).catch(()=>{});

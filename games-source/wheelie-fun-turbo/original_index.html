@@ -602,6 +602,7 @@ body.wfKids #ctrlTip{display:none!important}
 @keyframes kidPulse{to{box-shadow:0 10px 0 #7a0000,0 0 34px #ff4040}}
 @media (orientation:landscape){.touch.kids .kidFire{left:auto;right:calc(env(safe-area-inset-right,0px) + 24px);transform:none;bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}.touch.kids .kidFire.down{transform:translateY(6px)}}
 
+#fsBtn .fsOut{display:none}#fsBtn.fsOn .fsOut{display:block}#fsBtn.fsOn .fsIn{display:none}
 #loading[hidden]{display:none}
 </style>
 
@@ -7550,6 +7551,15 @@ function kidsLabel(){const on=kidsOn(),b=document.getElementById('kidsBtn');if(b
     requestAnimationFrame(function kidTick(){requestAnimationFrame(kidTick);if(typeof G==='undefined')return;const on=touch.on&&kidsOn();tc.classList.toggle('kids',on);document.body.classList.toggle('wfKids',on);if(!on)return;
       const me=G.humans_k&&G.humans_k[0];const it=!me?'':me.goldT>0?'Golden Chili':me.fireT>0?'Fireballs':me.item&&!(me.rollT>0)?ITEMS[me.item].name:me.hype>=1?'HYPE!':'';
       if(it!==last){last=it;kn.textContent=it||'grab a 🎁';kb.classList.toggle('ready',!!it);}});}}
+
+// ===== full screen button on the home screen (hidden where the browser can't do it: iPhone Safari, the iOS app) =====
+{const el=document.documentElement,fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  const can=!!(el.requestFullscreen||el.webkitRequestFullscreen)&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+  const paint=()=>{const b=document.getElementById('fsBtn');if(!b)return;b.hidden=!can;const on=!!fsEl();b.classList.toggle('fsOn',on);b.setAttribute('aria-label',on?'Exit full screen':'Full screen');const l=b.querySelector('.iconLabel');if(l)l.textContent=on?'Exit Full Screen':'Full Screen';};
+  const toggle=()=>{try{if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);}
+      else{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'});if(r&&r.then)r.then(()=>{try{screen.orientation&&screen.orientation.lock&&matchMedia('(pointer:coarse)').matches&&screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}).catch(()=>{});}}catch(e){}};
+  const b=document.getElementById('fsBtn');if(b)b.addEventListener('click',e=>{e.preventDefault();audioInit();toggle();});
+  document.addEventListener('fullscreenchange',paint);document.addEventListener('webkitfullscreenchange',paint);paint();}
 function submitLapTime(trackId,finishTimeSec){if(kidsOn())return;
   if(!trackId||!isFinite(finishTimeSec))return;
   fetch(WFT_API+'?board=laptime',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({track:trackId,timeMs:Math.round(finishTimeSec*1000),name:lbName()})}).catch(()=>{});
