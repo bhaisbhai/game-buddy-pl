@@ -1,69 +1,62 @@
 {
   "slug": "liverpool",
-  "updated": "2026-12-29T01:24:12.788Z",
+  "updated": "2026-12-29T14:16:11.035Z",
   "articles": [
     {
-      "title": "Cup-winning Arsenal legend admits: ‘I should have joined Liverpool’",
+      "title": "Andoni Iraola press conference: Fitness update and requirements at Aston Villa",
+      "source": "Liverpool FC",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQb1VPMm1yWFVpY1YwNWNhUWc3WEhUNnJCOXMtaktseW16WTZoQkd3czkwbjRfQ28wWm9yalF1OGVydE1kWHZKSV9VNk5XRGdONVVOaUZ6eE56TWllc29iNGFmaUZGbkpjTUtJLVZCc1BpeUl5OU1DcU5OMG81bUdoWG45cWJCU3NpMnVNMmNBUmpTOU5oRW1KeUZoOUdSZjc4SzJNMEJPaTF1Vmp1cXdF?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 13:38:04 GMT",
+      "category": "fitness"
+    },
+    {
+      "title": "Liverpool told to save money on Lamine Camara deal by signing Premier League unsung hero",
+      "source": "Daily Express",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQjlkakIxMmE2Z3kyS0xHQ0xJc3RneDZEeTc3Tkg1ZUV3LTNicE90c3RaNzhaZkRFWFAyS3ZYWkEzY2gwWTR6VmczMG9qakdnYjRINzliSUVJdE0tY0pRcmtqM01VTmowN1NScU96ZkEwTW51TVNGU2VCLVZDYjFyM2RCY3FxUnIwcmdV0gGQAUFVX3lxTE8xTjFzdjBRWDlsX2xQSDRnR0wtQnFpT2FVTGFBZWdCdmFpb0ZpaHRONlR5U3hGc00zQ1cxejVCTVFBQkcwMm5PN25iMklhaWI1d3hyYllEb2NnaTdUa096YTVNU1BpMHc3QWVFOC1XOExOUk5OUzhVZ3NXWEdUUWkxaHFqZ1p0MlhUaHdkS1lIcQ?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 12:42:00 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Ibrahima Konate makes Liverpool exit claim as he sends message to supporters - 'What I can say'",
+      "source": "Liverpool Echo",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQMzlVNXVBbjFUNWpOYWdOd1VjR01rY1FzdjdnUVFzZWI1bGJTZWpUejJ0NW9sZmNNRFp4c2xUa1cxNWQ2T0hKQWhfSjRDLXlwSTlXYUw5TXFzUl9XMXJ2Q0VUZlRwazhrTzFGN0pxbjdiM0JXNUpGQ1N4dGFrNXZseGlfRTBGS1FqUEZaWVhMRHZoenljS1VyRHVVSGY4THFYQ1k2Z3l1Q2RUZ9IBrwFBVV95cUxPX3M3N21NNXB5WWRUbXcxdXo0dlpfd3pUbnBaVHZOZTdNRG40QXllbDdFaWNyMkhZU29UcGlEb2I3SlRWQkU0T01wdVVWNmZ5ck5kQm5PNHZXZm43ZU1tcDQ1cVg2TjI0UmtKNFRPTnhVY2RfRmZFTERubVlfbFdwLWk2T2NfVEFwbXVwZ0JGTzVMYzk2N2lHcnp3endmZmw4QVFFV3IxelF4dWlSWGJR?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 11:15:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Liverpool finalizing first January arrival as striker already agreed transfer",
+      "source": "Liverpool.com",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdTJqSXZ2U0djOTVVci04N1RRV0Jxbzd6bl9jOTRpSDJiVVpGQkVtM3lINXhva1M4bDY1bDJtakktR29aX3hqVi1CdzI3SnVfczRlRXFDYkR0QU9YNkpCTkF0a2llalpkSlR2dDdmR21XOE9HYXlxbGVoa1RQd0xCZkpwbG5Xc3IzQlgyUVdjNVVZeDVUOGw2aEs1bG5mYkZ3MG9UY0ln0gGrAUFVX3lxTE84bmNoZENHT1BnSk5oeTZnYzAwYjEtRVduM0NWeTM0S2lvSi1sRm83WFBCY0JhUmZyTGRoTXA3TFJWcmI5aUVlS1BrMUtjM3BxRzdEenBPeHNTMFVBR0V3bWw1Y3g3dE14TWhhUWlRY2xkRkJ6ZjdURzFzamVyZkN3NHQyRmp6MXowUEc2d0dGTG5TNjItMzF0TTAxRnJtekNNUkdydG5IWnhYNA?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 11:32:38 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Liverpool players permitted to speak to rival clubs this week amid January transfer window",
+      "source": "Liverpool Echo",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTVpDQzY4dW9wd2d0SmRIWnRwRWdqcnVjSVhyOEFGMG1Jb2lqSFN5TFk4TUdtYVctRXV0VEZPV0J0aFNMb2xEVWRNbloxZzhhYUlnakk2MENfWWJUc2hvRk90YkRhVjFsdGhUZUJDcEU0SlpsUURIOVRqcU1MSzBNNFVrLWoyNUhLX2Q1WHYzSVVPTGZnVFg5S2R2TdIBoAFBVV95cUxNYUREN2FvLTdsd3IwZEttR1ZtZVYyNmt0VFBiMXhab0gxa214UnVVczlNd2FFZlJmaXY2MExha1h4dzczYzBYTno5aDZlMWdZZ2t0Z1NkNWlkVWRwVkROSEo0d08xMTBiLURUck9oWlhYQm9yWTk1TTV1bGJvNHl2NTRydTBLUUFKVXpkR29aQTF3cTdrVTVsME5qZUUwOVZq?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 07:00:00 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "January transfer window 2027: Opening and closing dates",
       "source": "This Is Anfield",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSFNxMFBFcGhxSjJhRjgtaDFKam1SWGpPMDktXy1OVV9EUGd0MmtWS1pDMHV5WTBQVGJhTTYwR0ZYT25pZ1BSbVhfcXFyeVdyN0RvMWtKWFRpNFFjZWNWRkVJT1VGNG9wbEdNdE41N0V6V21kQTFFYWNQTVROM3hqOTRuNnhrdFdXdmlqSlNDOGNMeU9lRnRJ?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 11:50:15 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Referee and match officials for Aston Villa v Liverpool",
-      "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMHN6LUJZbzVOdFo4V1hIV01Xd1lUb3pIeEJydC1oS2J5RFBCRWNQRk1wS2dhMllSZFZuZkYxa1dJcVZSZmNIaTFwT0RmQ3BkZ2tuakxPQVJmcEpZTkpVNXlIbkpmTTdaTDZRRGhlaTNBOHhSSmtnc0c0b2t2a2NmRmUtZTYzNHZRUGFEdEpwSEh3dw?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 15:11:25 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Premier League predictions & Jones Knows' best bets: Manchester United vs Sunderland, Aston Villa vs Liverpool and more!",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPdlV6Tmt2a2I1MDJLMWJIU1lnN09OdndtNlF6NWhVTEw2eUlkcGhHQkIzZnNEcUQ5V3gyVEtYcV9SUUdhWDhPalpGa21GY1VSa0FfdENYOXdZREp1bTNjUmVoRXZMX1lQV2RZdG5hZFBqUnluQlhNeUs5b1FGOUpzQVBXQmZKdDlJWHZnLWF6Zm4yMWdJdW1YUzhiTjdtMl9oU3NYMU9DajJMWFlMajFSWThDYUpnZjNuU25pbVZ1R0hXRjdvUVZpUGRjY0xOUDZjcml6TmZMYXZ4QXBXOUowZjMxZXFuUEpVX1FKOE4zRU1XQlJCblAyTnpCaw?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 21:56:09 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Trey Nyoni on Hull frustration, what to learn from and his run of Liverpool starts",
-      "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZFNkYXkwQzFHcEstVHJzakFHNWNTeEZ5dThNUlhzTG5sRHk0MkpSUEJ0QmxscGl3WW8wckhZRUo2SDd0ZWxEZ3lYcUVuOVZydm9aUUFXT2lCQTl3RkdEaGs4TmtqMDRJZ25FV0I5aHdUalBJY3Q3VDlnTGxDTW93NXhJakl4LTA1VUh2WkM3UEhqY3FQNExCN1NDOURKa2hLMUV3ZzQ1UEJWYkZCckZESWJKQWM?oc=5",
-      "pubDate": "Sun, 27 Dec 2026 12:45:47 GMT",
-      "category": "general"
-    },
-    {
-      "title": "‘100%’: Liverpool get double referee verdict over Gomez incident",
-      "source": "London Evening Standard",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOVGdaUUpZUnhNTGJFTVo5Z0VlTG1RY3N1QVRXOGJ0b1dPUmpXTE1rT21oSEhvRWVZSm44eDlXOHZQRXVrOGtUXzVNb2c1d2tXLU1xNTJoSlNOYWI2bUtlM2ZjZE04NUZaOFlCTG1DSkxfaDc4ME94UUU3SDc5LS1zZDVTSWc3Vk9NVWI2R1VuNHluNjRCUXRWS0JsZ21pSzd0SGc?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 10:32:45 GMT",
-      "category": "general"
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNc2EzVHhTRE9fckNhQWJYazFSNk5GUHh5dUltWVA0WGJqTTlKcTkyRUl5djc2NHh3dGswVzB0aTdJLWppRGF0cmF0RV96WTZOQ0ZSLU51Qk0yM1ZNRENkV3VmUlJtOTlzR0FrMWItN0xmZzJSNFJnekVuYzZ4QnlsSVlOQllmdEktWk9nZ3VGYi1VTEk?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 08:34:07 GMT",
+      "category": "transfer"
     },
     {
       "title": "Liverpool get review of Hull controversy as Iraola and Gomez slammed",
       "source": "London Evening Standard",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOd0xzQ1lIdkxrblkyX1VkSER0WmVIZEwxYWdMeUxmaWppVHJZZ3U2QlFRbXM1LWhkNzhOejFYQjJZTTBUd0EtZUNxbG9MR2hjMFFBYmFBUnJxbUNWSnFLRktCcmQxRjhNWTN1N0JoOGxjUE53dV9BZnZVTUpMZGpQaGdLMTNSMEtCOEd2Wkx3TERfZ29waUE?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 21:12:30 GMT",
+      "pubDate": "Tue, 29 Dec 2026 09:13:23 GMT",
       "category": "general"
     },
     {
-      "title": "Winger wants to join Liverpool and play with Florian Wirtz as Jurgen Klopp gets involved",
-      "source": "TEAMtalk",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5LYUFXZDF6SkFQeV9zY2pZVm1yeGl1dnhQT3k2U2JZLUUxeVd5WUxtZ1AtYWM5WXJ6Ty1nMUlDOXJxMTRXUWhFZ2hMeThFNHZmOGl6WFZiY1J2MElubzlLSWFleE5XTDNCdXJNYnFKblZKRS1EZ1ZmbUJLUQ?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 21:52:51 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Liverpool strike agreement for potential second January signing in huge blow for Man Utd",
-      "source": "Football365",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQUkFNMnZhRlEtcFliQWc0emE2b29ETnYxZFZEZWFJUXA1WFJSSk9iWndVQnRQc0RNaTFRUjc5R0NBbjhrVk5CT0hhakZVYU4xdUdMdUIyUXB0YUZLNTUtek9EbmRRUVozVEdqNGNQOWRqcGo3dm9MYUMzS2ZqMEJCVVpBQlhRUWJTSFN6Z05vbTNudGhUZHV2eTZITVBxZWpzNUE?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 08:16:23 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Liverpool receive major boost as Alejandro Balde prefers Anfield over Manchester United",
-      "source": "Liverpool FC",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOT3NaM1h4cFJETHBlelNlRWU2dUVvNHhXSVlMQ2VHYWJXa3lOZ2FBZmI1UlQyc0dxcjZOOHQzbUJ5cHdrWWFPaFpHNENrbll3VUxEcjYzTmhzYXg4R0hXaWp2T3FtcGoxLVBTV2prNThYanl4ZXhfNEpJQUQwOEZ0TDdxQ3dJMnl4aFFpNmt4NmxGWXNCM3E0d2MyNDgxTU4tSEdZN3YwMUVGcUNWcTc3Z0xJWjFaV0hGcFlYdQ?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 15:03:50 GMT",
-      "category": "general"
+      "title": "Conor Bradley return date plan revealed: Right-back to play for U21s",
+      "source": "This Is Anfield",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPN2VqalFhaV9tSWtYZmZRZU5MVUV1czZKMWhNRWI2NF90c0tXTndhU1BuTkZRTTJBekh5ZEY2VHZMRTBXLUhDZFIwOWJ3RVNDZ3ZzTUJUWTRXa1BNUTVnWjlMbDl4c1NSeURvRGxOSVFlalVXTDFJVzFIV3pDLWg2VUNPbm52aU05UGFkV2VnOHh2VUJSMXJmX3hOVnk2WjVwcFE1ekJTMFRGZw?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 12:19:52 GMT",
+      "category": "fitness"
     },
     {
       "title": "Alejandro Balde transfer to Liverpool ruled out by agent after key meeting",
@@ -73,39 +66,46 @@
       "category": "transfer"
     },
     {
-      "title": "Andoni Iraola faces difficult Dominik Szoboszlai decision as Liverpool given new headache",
-      "source": "Liverpool Echo",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNenNSdWxXSmFXMTN2ZkNhd19KaFctaFhWRHpndjJGRTU5U2g3ejl3YVdSQ1k1bmpVem5nQ1JmenZLXzlkNU1qdlpCdEQzbURMNmNnTDE1X3pkbVNsclFTSVN0SWRnZG5ndm03cmtpUzFzUHl0SVFRcUdxcEJmZGhhRmRaZ255TzNXb04xNWF5T2RJcDJqdXFzXzlvRzZNdUVZSkkyNWFQVHNMaVnSAbABQVVfeXFMTlgzMUFpMWRybTAwU2hNNGxCOE40X1BhYzlHemR0OEhpMXgxX2ZzWVpqbDI2NjRsSkE2NWVwUjVwcHNjRWQ3RldKd096aWdFWFM4ZUloeHNJUnRTcFQ0OEZRb0pka2dHRmVVQ1R3eVNOd1hwa2RuZWpSTE9GdkpkbzBvYnBUX0gwZVl1M19jU254eklSNjFTcE0ydVBaR2t4MlV1aHgwdS16WGNSMU9wOFg?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 05:00:00 GMT",
+      "title": "Liverpool receive major boost as Alejandro Balde prefers Anfield over Manchester United",
+      "source": "Liverpool FC",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOT3NaM1h4cFJETHBlelNlRWU2dUVvNHhXSVlMQ2VHYWJXa3lOZ2FBZmI1UlQyc0dxcjZOOHQzbUJ5cHdrWWFPaFpHNENrbll3VUxEcjYzTmhzYXg4R0hXaWp2T3FtcGoxLVBTV2prNThYanl4ZXhfNEpJQUQwOEZ0TDdxQ3dJMnl4aFFpNmt4NmxGWXNCM3E0d2MyNDgxTU4tSEdZN3YwMUVGcUNWcTc3Z0xJWjFaV0hGcFlYdQ?oc=5",
+      "pubDate": "Mon, 28 Dec 2026 22:49:45 GMT",
       "category": "general"
     },
     {
-      "title": "Liverpool handed Conor Bradley injury boost as return plan emerges",
-      "source": "Liverpool.com",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQRWlCMVU0M29CM2ZRZ1BBeDhGQ2ROQXVhS29hbzhFWVhhMGo4UVE2OW1VejR5N0pKcV9ZTG9VSUlVUmJ2eWh1czIwUmg3TGlRODYyNlI2TEZyZTR2cHdUbnlWUW5JcS02dWFuQVNiV3NPRkhiNTdsdzFISUVWVVRFejhDNXZpOTFCbVA2ZWZPblYtcm5qN0dXS9IBngFBVV95cUxNRnRJM1pieklyLWlLS1BiUHhRSjhCM243djF5MzZ5VHYzVmZRdFJpMGlMV3lDX3ppd2NMYmNaNWFndVdGNV9oM3poMnpVek05cHFBbEtUWm1lWThUTGVvbUh4WnNTdUFRdENhbnVTa3FGYm1jblRFZkNBekp0dEQxNm5QQmY2SFduS3Y2VHA0aDhsc0FXb2k2VkxTbE1YZw?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 20:27:52 GMT",
-      "category": "fitness"
+      "title": "Liverpool transfer in tatters as agent rules out January move after Romano update",
+      "source": "Football365",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNZzJEenp2ZEdqZE1OYjNEVnV4bXl4Q0w4U0tJNnoxa1NRckNETFFWNE91RVN5WndBVzhlaUg3YUhMbGxGWERKMGg4ZFpsQWtRcUwySVVuX1NnMFZ3UWJLUjA2N2Q4N0l1anpzcnZ5MENqX09qNW82eUZLNEJsN1FLckpNR1k0NmhDQ2hCTnhFNGw?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 12:28:10 GMT",
+      "category": "transfer"
     },
     {
-      "title": "Liverpool 0-0 Leeds United: Goalless at Anfield after entertaining draw",
+      "title": "Ibrahima Konate on Liverpool exit and becoming best world's best centre-back",
       "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBlYzJ4cUh2SFRxRmk2VEl2UENfMmY3OFF4NFJ2eGVlRUJTdkhYT0NkRFc1S3hPcHllYmtzYmVJUmVodHhDaUhWZjhrZFpfTzJTTUxheTgtTHJzQ0c1aXM2RzhlNXdDZw?oc=5",
-      "pubDate": "Sat, 12 Dec 2026 08:00:00 GMT",
-      "category": "match"
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9NNGRVZWl0UzJickdLeW5FZk5IdnNOOWhOUUI2dUFCd3JMa21JVnh6YmZuX3lmU21VU2JuWFluU1IzbFVNWjVVbXcyaVYyX2JXMFJVa3l4ZG80TW9yREgwVVgyMWdBRkFlN2tN?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 10:11:39 GMT",
+      "category": "general"
     },
     {
-      "title": "Liverpool to receive monster €120m offer, Julian Ward will decide",
+      "title": "This will be legendary, Julian Ward lining up sensational Liverpool double deal",
       "source": "Anfield Watch",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSkw5QUgxUngtVzFSdXlDRXdXWWtLS0p2ZGFIQjlua1hqM2w1WDVORnhJaGdmNVg2YTBiN0hxZ09FQWJWMUlZeEFrNXlfdUxmSmlucThhbV9TOHg4VWNENllxSUUyYzVFdTBPeFBLNFkzVlJUcG1mZjdVYWJRdlhYY2ZPcjFBbmNRY01mR21ZT25renFEcUgxQ3dxdERpRUlBSnhXRlVSZF9Yb243Sks2SHpSR1RuX0E?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 18:30:55 GMT",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQRkdyNXYwVVkxRHlUNS1jRHJpQjFIWTZWVjEzclF5SWQ1bUt6ZEdSX0Jwd2Y5QTJDX1VCdE5tX0tVRGhsc2h2YTdSa2k4YkJhQkI1U29JNUdoWjdSWGJGUWtYYU9DejBKRm96QnIzdFRpQU03NUdqZzcyODZHMVFpUm9LMkxfLVg0eUpwZzdWbVhERGJRNm9GTkt0T1RldGJYRzZEbGYxWmJhb3lJZk1ncGo2X1JGcmczY3NDRjlwQ0pEZEVPSkVV?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 08:00:35 GMT",
       "category": "general"
     },
     {
-      "title": "Liverpool: Barcelona star seeks assurances after picking Reds over Man Utd",
-      "source": "TEAMtalk",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNS1E3M1I2NEx3aGlfaHQwSllGT1FVOFVZU1BEZTZFNFlLU2ZRUmhNQ1B6NVNyT3VxWGpyRkVCV3JFV0wzc0VlWUJENzBMVVZmV0N6ZGZTNHBzN01McUd0bkRlcmtxbURyS0gtYndWWG5zTll3UUMydUNINDhvQmNnSU9VbkFqOFRNWmRxZ0JuNmI2UEdpS3NkMDZvb2dmZ3dYZXRrV1g0dk5LWXRoTHZiam1YQUFKamd0?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 11:58:51 GMT",
+      "title": "Ex-refs chief blasts 'cheating' Jeremie Frimpong as Liverpool footage re-analysed",
+      "source": "Football Insider",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQTC1Pel9aU0tyaXNGc3JlbXVEaVRKVVkxdmZjd0lHc0ZlRlN3c1JJbWF5THBkQjZTOFB4eDZMb2gyckJIX01aR1I5N04wQU9mVjZXVDl3MFpPYjNDZDRmdi0xNV9TWWdfeHp0SERfYV9pWEU0WUtfTExwNWNDX1J4RlJrNy02ZjlUdGd4Q2plVnptUHVLMFM3QUgzUklXNFM1LVNVVnlNSDZIQldvYTFrZlRNdV80YW84X1g1cUs3UnJrdw?oc=5",
+      "pubDate": "Mon, 28 Dec 2026 13:24:08 GMT",
       "category": "general"
+    },
+    {
+      "title": "Referee and match officials for Aston Villa v Liverpool",
+      "source": "Liverpool FC",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMHN6LUJZbzVOdFo4V1hIV01Xd1lUb3pIeEJydC1oS2J5RFBCRWNQRk1wS2dhMllSZFZuZkYxa1dJcVZSZmNIaTFwT0RmQ3BkZ2tuakxPQVJmcEpZTkpVNXlIbkpmTTdaTDZRRGhlaTNBOHhSSmtnc0c0b2t2a2NmRmUtZTYzNHZRUGFEdEpwSEh3dw?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 09:14:55 GMT",
+      "category": "match"
     }
   ],
   "reddit": []
