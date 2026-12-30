@@ -597,15 +597,18 @@ and slim the Start button so the whole title screen fits. */
 /* Kids Mode */
 #kidsBtn.on{background:#ff3b3b;color:#fff;border-color:#ff3b3b}
 .kidsNote{color:var(--muted);font-size:12px;margin:6px 0 0}
-.kidFire{display:none}
+.kidFire{display:none}.kidJump{display:none}
+.touch.kids .kidJump{display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;pointer-events:auto;left:calc(env(safe-area-inset-left,0px) + 24px);bottom:calc(env(safe-area-inset-bottom,0px) + 84px);width:min(40vw,40vh,200px);height:min(40vw,40vh,200px);border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#9af0ff,#26b8e8 55%,#0a6a9a);box-shadow:0 10px 0 #064a6a,0 14px 30px rgba(0,0,0,.45);color:#fff;font:800 clamp(22px,6.5vmin,38px)/1 Bungee,sans-serif;letter-spacing:.04em;touch-action:none;-webkit-user-select:none;user-select:none}
+.touch.kids .kidJump.down{transform:translateY(6px);box-shadow:0 4px 0 #064a6a}
+.touch.kids .kidJump.kjHint{animation:kidJumpHint .45s ease-in-out infinite alternate}
+@keyframes kidJumpHint{to{box-shadow:0 10px 0 #064a6a,0 0 38px #6ae8ff;filter:brightness(1.2)}}
 body.wfKids #ctrlTip{display:none!important}
 .touch.kids .tBtn,.touch.kids .tSpec{display:none!important}
-.touch.kids .kidFire{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:absolute;pointer-events:auto;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);width:min(46vw,46vh,230px);height:min(46vw,46vh,230px);border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff8a8a,#ff2424 55%,#b30000);box-shadow:0 10px 0 #7a0000,0 14px 30px rgba(0,0,0,.45);color:#fff;font:800 clamp(24px,7vmin,40px)/1 Bungee,sans-serif;letter-spacing:.04em;touch-action:none;-webkit-user-select:none;user-select:none;opacity:.6;transition:opacity .15s}
+.touch.kids .kidFire{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:absolute;pointer-events:auto;left:auto;right:calc(env(safe-area-inset-right,0px) + 24px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:none;width:min(40vw,40vh,200px);height:min(40vw,40vh,200px);border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff8a8a,#ff2424 55%,#b30000);box-shadow:0 10px 0 #7a0000,0 14px 30px rgba(0,0,0,.45);color:#fff;font:800 clamp(24px,7vmin,40px)/1 Bungee,sans-serif;letter-spacing:.04em;touch-action:none;-webkit-user-select:none;user-select:none;opacity:.6;transition:opacity .15s}
 .touch.kids .kidFire small{font:700 clamp(11px,3.2vmin,16px)/1.1 Fredoka,sans-serif;letter-spacing:0;max-width:80%;text-align:center}
 .touch.kids .kidFire.ready{opacity:1;animation:kidPulse .7s ease-in-out infinite alternate}
-.touch.kids .kidFire.down{transform:translateX(-50%) translateY(6px);box-shadow:0 4px 0 #7a0000}
+.touch.kids .kidFire.down{transform:translateY(6px);box-shadow:0 4px 0 #7a0000}
 @keyframes kidPulse{to{box-shadow:0 10px 0 #7a0000,0 0 34px #ff4040}}
-@media (orientation:landscape){.touch.kids .kidFire{left:auto;right:calc(env(safe-area-inset-right,0px) + 24px);transform:none;bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}.touch.kids .kidFire.down{transform:translateY(6px)}}
 
 #fsBtn .fsOut{display:none}#fsBtn.fsOn .fsOut{display:block}#fsBtn.fsOn .fsIn{display:none}
 
@@ -761,7 +764,7 @@ characters before browsing freely. */
       <button class="btn ghost" data-act="gfx" id="gfxBtn">Graphics: Ultra</button>
     </div>
     <div class="btns" style="margin-top:10px"><button class="btn ghost" id="kidsBtn" aria-pressed="false">Kids Mode: Off</button></div>
-    <p class="kidsNote" id="kidsNote">The kart steers itself. Kids just fire the specials.</p>
+    <p class="kidsNote" id="kidsNote">The kart drives itself. Kids just JUMP and BOOST.</p>
     <div class="btns" style="margin-top:14px"><button class="btn" data-act="back">Done</button></div>
     <p class="wfFootLinks"><a href="https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/support.html" target="_blank" rel="noopener">Support</a></p>
   </div>
@@ -948,7 +951,8 @@ characters before browsing freely. */
   <div class="simpleZone" id="simpleZone"></div>
   <div class="tBtn l" id="tbL" aria-label="Steer left"><svg viewBox="0 0 100 100"><path d="M62 18 L28 50 L62 82" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tBtn r" id="tbR" aria-label="Steer right"><svg viewBox="0 0 100 100"><path d="M38 18 L72 50 L38 82" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="tSpec" id="tbSpec" aria-label="Use special" hidden></div>
-  <button class="kidFire" id="tbKid" aria-label="Fire"><span>FIRE</span><small id="tbKidName"></small></button>
+  <button class="kidJump" id="tbJump" aria-label="Jump"><span>JUMP</span></button>
+  <button class="kidFire" id="tbKid" aria-label="Boost"><span>BOOST</span><small id="tbKidName"></small></button>
 </div>
 <button class="pauseBtn" id="pauseBtn" aria-label="Pause">❚❚</button>
 <div class="ctrlTip" id="ctrlTip" hidden>
@@ -1525,7 +1529,7 @@ function itemRoll0(k){if(G.battle){const t=[['goo',6],['bee',5],['chili',5],['tr
 
 // ================= phone controllers: link to wheelie_phones.py on the laptop =================
 // The laptop runs a tiny server (port 8777). This page connects as the "game"; phones open http://<laptop>:8777 and send button states.
-const PHONE_PORT=8777;const PAD_VERSION=4;/* bump when pad.html changes, so cached copies on phones/CDNs don't linger */
+const PHONE_PORT=8777;const PAD_VERSION=5;/* bump when pad.html changes, so cached copies on phones/CDNs don't linger */
 const PL={ws:null,peer:null,url:'',up:false,mode:'lan',retry:0,lastStat:0};
 function phoneMsg(m){if(PL.ws&&PL.ws.readyState===1)PL.ws.send(JSON.stringify(m));}
 function phoneTo(id,m){const ph=PHONES.get(id);if(ph&&ph.conn&&ph.conn.open){ph.conn.send(m);return;}phoneMsg({t:'to',id:id.replace(/^ph/,''),m});}
@@ -1537,7 +1541,11 @@ function phonePadLeave(id){const ph=PHONES.get(id);if(ph){ph.on=false;ph.conn=nu
     if(bound&&(G.state==='race'||G.state==='countdown')){try{pauseGame();}catch(e){}}
     if(bound&&G.state==='party'){clearTimeout(ph.dropT);ph.dropT=setTimeout(()=>{ph.dropT=0;if(!ph.on&&G.state==='party')partyLeave(id);partyRefresh();},15000);partyRefresh();return;}}
   if(G.state==='party')partyLeave(id);partyRefresh();}
-function phonePadInput(id,m){const ph=PHONES.get(id);if(!ph)return;const P=ph.pad;for(let i=0;i<17;i++){const on=!!(m.b&(1<<i));P.buttons[i].pressed=on;P.buttons[i].value=on?1:0;}P.axes[0]=clamp(+m.x||0,-1,1);P.auto=m.auto!==0;P.kid=m.kid===1;}
+// a phone press stays pressed for at least 100 ms of the game's own time: over Wi-Fi a quick tap's press and
+// release can arrive together, between two frames, and the game would never see it
+function phonePadInput(id,m){const ph=PHONES.get(id);if(!ph)return;const P=ph.pad;const now=performance.now();P.downAt=P.downAt||[];P.relT=P.relT||[];
+  for(let i=0;i<17;i++){const on=!!(m.b&(1<<i)),b=P.buttons[i];if(on){if(!b.pressed)P.downAt[i]=now;clearTimeout(P.relT[i]);P.relT[i]=0;b.pressed=true;b.value=1;}
+    else if(b.pressed&&!P.relT[i]){const w=100-(now-(P.downAt[i]||0));if(w>0){P.relT[i]=setTimeout(()=>{P.relT[i]=0;b.pressed=false;b.value=0;},w);}else{b.pressed=false;b.value=0;}}}P.axes[0]=clamp(+m.x||0,-1,1);P.auto=m.auto!==0;P.kid=m.kid===1;}
 function loadPhonePeerJs(){if(window.Peer)return Promise.resolve(window.Peer);return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';s.onload=()=>resolve(window.Peer);s.onerror=()=>{const s2=document.createElement('script');s2.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s2.onload=()=>resolve(window.Peer);s2.onerror=()=>reject(new Error('offline'));document.head.appendChild(s2);};document.head.appendChild(s);});}
 function phonePadCode(){const L='ABCDEFGHJKLMNPQRSTUVWXYZ',A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';for(let i=0;i<4;i++)o+=L[Math.floor(Math.random()*L.length)];for(let i=0;i<2;i++)o+=A[Math.floor(Math.random()*A.length)];return o;}
 // PeerJS defaults to STUN only, which can't traverse the carrier-grade NAT that's near-universal
@@ -1593,7 +1601,7 @@ const PCOL=['#ff5b1f','#26b8d0','#ff4fd8','#58c23a'];
 // every ~0.4 s: position / lap / item to each phone player; also switches phones between menu and race layouts
 function phoneTick(){if(!PL.up)return;const now=performance.now();if(now-PL.lastStat<400)return;PL.lastStat=now;
   for(const ph of PHONES.values()){if(!ph.on)continue;const pi=G.bind?G.bind.findIndex(b=>b.id===ph.id):-1;const racing=['race','countdown'].includes(G.state);const k=pi>=0&&racing&&G.humans_k?G.humans_k.find(q=>q.pi===pi):null;
-    const m={t:'stat',mode:racing?'race':'menu',slot:pi>=0?pi+1:0,col:PCOL[pi]||'#7a5aa0',kids:kidsOn()?1:0};
+    const m={t:'stat',mode:racing?'race':'menu',slot:pi>=0?pi+1:0,col:PCOL[pi]||'#7a5aa0',kids:kidsOn()?1:0};if(k&&kidHintFor(k))m.jh=1;
     if(k){m.racer=k.ch.name;m.pos=ord(k.rank+1);m.hype=Math.round((k.hype||0)*100);m.lap=G.battle?(k.out?'OUT':'●'.repeat(k.balloons)):Math.min(G.laps,Math.max(1,k.lap))+'/'+G.laps;m.item=k.item?ITEMS[k.item].name+(k.item==='bag'?' ×'+k.itemN:''):k.goldT>0?'Golden Chili':k.fireT>0?'Fireballs':'';m.next=k.item2?ITEMS[k.item2].name:'';}
     phoneTo(ph.id,m);}}
 function localBuzz(ms){if(touch.on&&navigator.vibrate){try{navigator.vibrate(ms);}catch(e){}}}
@@ -7878,20 +7886,33 @@ function kidFor(k){if(!k||!k.human)return false;if(kidsOn())return true;const B=
 function kidDrive(k,h,dt){if(!kidFor(k))return h;
   if(k.laneBase==null)k.laneBase=0;if(k.seed==null)k.seed=k.pi*1.7+.3;if(k.skill==null)k.skill=.85;
   k.aiItemT=99;const a=aiInput(k,dt); // the coach drives; it never uses items itself
-  a.item=h.item?1:0;a.hype=h.hype?1:0;a.pause=h.pause;a.swap=0;
-  if(G.state!=='race'){a.gas=h.gas;} // the countdown keeps its normal rocket-start feel
+  a.item=0;a.hype=0;a.drift=0;a.pause=h.pause;a.swap=0;
+  // two buttons. JUMP: the phone's JUMP, the on-screen JUMP, or a controller's A / RB, keyboard W / Space / Up.
+  // BOOST: fires the special you hold, or the hype when there's no special and the bar is full.
+  const B=G.bind&&G.bind[k.pi],phone=!!(B&&/^ph/.test(B.id)),onTouch=k.pi===0&&touch.on&&!B;
+  const jumpBtn=onTouch?!!touch.kjump:!!(h.drift||(!phone&&h.gas)),boostBtn=!!(h.item||h.hype);
+  if(G.state!=='race'){a.gas=h.gas;k.kidJ=jumpBtn;k.kidB=boostBtn;k.kidPend=null;return a;} // the countdown keeps its normal rocket-start feel
+  if(boostBtn&&!k.kidB){const has=k.item&&!(k.rollT>0)||k.goldT>0||k.fireT>0;if(has)a.item=1;else if(k.hype>=1)a.hype=1;}
+  k.kidB=boostBtn;
+  // the jump magnet: on a kids track, a press in the second before a hurdle waits and takes off at the perfect moment
+  if(jumpBtn&&!k.kidJ){k.kidPend=null;if(typeof kidTrackOn==='function'&&kidTrackOn()){let best=null,bd=1e9;for(const q of KH){if(!q.on())continue;const d=kidAhead(k,q);if(d>kidTakeoff(k)*.55&&d<Math.max(k.speed,20)*1.1+8&&d<bd){bd=d;best=q;}}k.kidPend=best;}
+    if(!k.kidPend)kidJump(k);}
+  k.kidJ=jumpBtn;
+  if(k.kidPend){const d=kidAhead(k,k.kidPend);if(d<0)k.kidPend=null;else if(d<=kidTakeoff(k)&&kidJump(k))k.kidPend=null;}
   return a;}
+function kidHintFor(k){if(typeof kidTrackOn!=='function'||!kidTrackOn()||!k)return false;for(const q of KH){if(!q.on())continue;const d=kidAhead(k,q);if(d>0&&d<Math.max(k.speed,20)*1.25)return true;}return false;}
 function kidsLabel(){const on=kidsOn(),b=document.getElementById('kidsBtn');if(b){b.textContent='Kids Mode: '+(on?'On 🧒':'Off');b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on);}}
-{const b=document.getElementById('kidsBtn');if(b)b.addEventListener('click',()=>{audioInit();store.set('wheeliefun.kids',kidsOn()?'0':'1');kidsLabel();try{SFX.box();}catch(e){}});kidsLabel();}
+{const b=document.getElementById('kidsBtn');if(b)b.addEventListener('click',()=>{audioInit();store.set('wheeliefun.kids',kidsOn()?'0':'1');kidsLabel();try{kidsCupSync();updateShelf();}catch(e){}try{SFX.box();}catch(e){}});kidsLabel();}
 // on-phone: one big red button. It fires the special you're holding; with no special but a full hype bar it fires the hype
 {const kb=document.getElementById('tbKid'),kn=document.getElementById('tbKidName'),tc=document.getElementById('touch');
-  if(kb){const fire=e=>{e.preventDefault();e.stopPropagation();audioInit();const me=G.humans_k&&G.humans_k[0];if(!me)return;
-      const has=me.item&&!(me.rollT>0)||me.goldT>0||me.fireT>0;const k=has||!(me.hype>=1)?'item':'hype';touch[k]=1;setTimeout(()=>touch[k]=0,150);
+  if(kb){const fire=e=>{e.preventDefault();e.stopPropagation();audioInit();touch.item=1;setTimeout(()=>touch.item=0,150);
       try{localBuzz(30);}catch(err){}kb.classList.add('down');setTimeout(()=>kb.classList.remove('down'),140);};
-    kb.addEventListener('pointerdown',fire);let last='';
+    kb.addEventListener('pointerdown',fire);let last='';const kj=document.getElementById('tbJump');
+    if(kj)kj.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audioInit();touch.kjump=1;setTimeout(()=>touch.kjump=0,150);try{localBuzz(20);}catch(err){}kj.classList.add('down');setTimeout(()=>kj.classList.remove('down'),140);});
     requestAnimationFrame(function kidTick(){requestAnimationFrame(kidTick);if(typeof G==='undefined')return;const on=touch.on&&kidsOn();tc.classList.toggle('kids',on);document.body.classList.toggle('wfKids',on);if(!on)return;
       const me=G.humans_k&&G.humans_k[0];const it=!me?'':me.goldT>0?'Golden Chili':me.fireT>0?'Fireballs':me.item&&!(me.rollT>0)?ITEMS[me.item].name:me.hype>=1?'HYPE!':'';
-      if(it!==last){last=it;kn.textContent=it||'grab a 🎁';kb.classList.toggle('ready',!!it);}});}}
+      if(it!==last){last=it;kn.textContent=it||'';kb.classList.toggle('ready',!!it);}
+      if(kj)kj.classList.toggle('kjHint',kidHintFor(me));});}}
 
 // ===== full screen button on the home screen (hidden where the browser can't do it: iPhone Safari, the iOS app) =====
 {const el=document.documentElement,fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
@@ -7901,6 +7922,182 @@ function kidsLabel(){const on=kidsOn(),b=document.getElementById('kidsBtn');if(b
       else{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'});if(r&&r.then)r.then(()=>{try{screen.orientation&&screen.orientation.lock&&matchMedia('(pointer:coarse)').matches&&screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}).catch(()=>{});}}catch(e){}};
   const b=document.getElementById('fsBtn');if(b)b.addEventListener('click',e=>{e.preventDefault();audioInit();toggle();});
   document.addEventListener('fullscreenchange',paint);document.addEventListener('webkitfullscreenchange',paint);paint();}
+
+// ===================== KIDS TRACKS (only listed while Kids Mode is on) =====================
+// Five gentle tracks built around one verb: JUMP. Hurdles lie right across the road (the coach can't steer
+// round them), so the kid's JUMP button is what matters. Design rules:
+//  - forgiving: press JUMP any time in the second before a hurdle and the kart takes off at the right moment
+//  - rewarding: a clean jump chimes, sparkles and gives a little boost; a miss is a soft bonk, never a spin
+//  - readable without words: bright hurdles, yellow chevrons painted on the road where you'd take off
+//  - rhythm: hurdles come in ones, then twos, then threes, with calm stretches between
+//  - one twist per track (puddles, jelly bounce pads, rolling snowballs, a dino tail, low-gravity star rings)
+const KJ={vy:18,hh:1.35,bonkSlow:.5,clearBoost:.6,aiJump:.72};
+let KH=[]; // hurdles on the current track: {id,i,x,z,y,along,h,m,sq,kind,on()}
+function kidTrackOn(){return !!(LV&&LV.kids);}
+function kidApex(){return KJ.vy/(GRAV*((LV&&LV.grav)||1));}
+function kidTakeoff(k){return Math.max(4,Math.max(k.speed,20)*kidApex()*.82);}
+function kidAhead(k,h){const d=wrapI(h.i-k.idx);return d<N/2?d*SP:-1;}
+function kidJump(k){if(!k.onGround||k.respawnT>0||k.cannon||k.slide||k.slideL)return false;k.vy=KJ.vy;k.onGround=false;k.hopping=false;k.kidAir=true;
+  if(k.human){try{tone(300,.12,'sine',.12,1.6);}catch(e){}}try{burst(SMOKE,k.x,k.y+.4,k.z,8,6,.5,1.4,.9,.85,.8,0,3);}catch(e){}return true;}
+// hurdle placement: walk the lap, drop groups of 1, 2, 3 hurdles on calm stretches, clear of the start line and gaps
+function kidHurdleSpots(n0){const out=[],gapU=Math.round(55/Math.min(1,(LV&&LV.grav)||1)/SP),start=Math.round(90/SP),endPad=Math.round(70/SP);const pattern=[1,2,1,3,2,3,1,2,3,2];let i=start,g=0;
+  while(i<N-endPad&&out.length<n0){const cnt=pattern[g%pattern.length];let ok=true;
+    for(let d=-Math.round(20/SP);d<=cnt*gapU+Math.round(20/SP);d++){const q=wrapI(i+d);if(GAP[q]||Math.abs(CURV[q])>.42||GAPS.some(g=>wrapI(q-g.s+Math.round(130/SP))<=wrapI(g.e-g.s)+Math.round(180/SP))){ok=false;break;}}
+    if(ok&&i+cnt*gapU<N-endPad){for(let c=0;c<cnt;c++)out.push(wrapI(i+c*gapU));i+=cnt*gapU+Math.round(150/SP);g++;}else i+=Math.round(10/SP);}
+  return out;}
+function kidChevronTex(){return ltex(64,64,(x,w,h)=>{x.clearRect(0,0,w,h);x.strokeStyle='rgba(255,226,60,.95)';x.lineWidth=9;x.lineCap='round';x.lineJoin='round';for(const y of[40,18]){x.beginPath();x.moveTo(10,y+14);x.lineTo(32,y-2);x.lineTo(54,y+14);x.stroke();}});}
+function kidHurdlesPart(L,cfg){KH=[];const spots=kidHurdleSpots(cfg.count||16);const W=2*LIM+2;const chev=new THREE.MeshBasicMaterial({map:kidChevronTex(),transparent:true,depthWrite:false});
+  const chevG=new THREE.PlaneGeometry(10,6).rotateX(-Math.PI/2);
+  spots.forEach((i,n)=>{const kind=cfg.kinds[n%cfg.kinds.length];const p=edge(i,0,0);const m=addL(new THREE.Mesh(kind.geo(W),kind.mat||vcPhong));m.position.set(p[0],p[1],p[2]);m.rotation.y=TA[i];m.castShadow=true;
+    // chevrons painted where a perfect jump takes off
+    const ci=wrapI(i-Math.round(16/SP)),cp=edge(ci,0,.06);const cm=addL(new THREE.Mesh(chevG,chev));cm.position.set(cp[0],cp[1],cp[2]);cm.rotation.y=TA[ci];
+    KH.push({id:n,i,x:p[0],y:p[1],z:p[2],along:kind.along||1.2,h:kind.h||KJ.hh,m,cm,sq:0,kind:kind.name,on:()=>true});});
+  return{hazard(dt){kidHurdleTick(dt);},update(dt,t){for(const h of KH){if(h.sq>0){h.sq=Math.max(0,h.sq-dt*3);const s=1-.35*Math.sin(h.sq*Math.PI);h.m.scale.set(1,s,1+(1-s));}if(h.tick)h.tick(dt,t);}},
+    minimap(ctx,mx,mz){ctx.fillStyle=cfg.mapCol||'#ffd23f';for(const h of KH){ctx.beginPath();ctx.arc(mx(h.x),mz(h.z),2.6,0,7);ctx.fill();}}};}
+function kidHurdleTick(dt){for(const k of G.karts){if(k.respawnT>0||k.out)continue;if(k.kidBonkCD>0)k.kidBonkCD-=dt;
+  for(const h of KH){if(!h.on())continue;const dx=k.x-h.x,dz=k.z-h.z,al=dx*TT[h.i].x+dz*TT[h.i].z;
+    // computer karts (and anyone not in Kids Mode) decide once per hurdle whether to jump it; kids press JUMP themselves
+    if(!kidFor(k)){const d=kidAhead(k,h);if(d>0&&d<=kidTakeoff(k)+1&&k.kidAIH!==h.id+'/'+k.lap){k.kidAIH=h.id+'/'+k.lap;if(R()<(k.human?1:KJ.aiJump*(.85+.15*(k.skill||1))))kidJump(k);}}
+    if(Math.abs(al)>h.along+1.1)continue;const lat=dx*TR[h.i].x+dz*TR[h.i].z;if(Math.abs(lat)>LIM+2)continue;
+    const up=k.y-h.y;
+    if(up<h.h){if(!(k.kidBonkCD>0)){k.kidBonkCD=.9;k.speed*=KJ.bonkSlow;if(k.onGround){k.vy=4.5;k.onGround=false;}h.sq=1;k.kidBonks=(k.kidBonks||0)+1;
+        if(k.human){try{tone(150,.2,'square',.14,-.4);noise(.15,400,.25);cams[k.pi].shake=.22;}catch(e){}}}}
+    else if(k.kidClr!==h.id+'/'+k.lap){k.kidClr=h.id+'/'+k.lap;k.kidClears=(k.kidClears||0)+1;k.boostT=Math.max(k.boostT,KJ.clearBoost);h.sq=.6;
+      if(k.human){try{tone(784,.12,'triangle',.14,0);tone(1175,.16,'triangle',.12,0,.07);burst(FX,k.x,k.y+1.5,k.z,16,10,.4,.8,1,.85,.25,3,3);}catch(e){}}}}}}
+// ---- props: small kits of chunky low-poly toys, scattered off the road ----
+function kidScatter(ctr,geo,mat,count,rmin,rmax,clear,y,sc){const im=addL(new THREE.InstancedMesh(geo,mat||vcPhong,count));im.castShadow=true;let n=0;
+  for(let t=0;t<count*30&&n<count;t++){const p=placeNear(ctr,rmin,rmax,clear,1);if(!p)continue;im.setMatrixAt(n++,M(p[0],y,p[1],0,R()*6.28,0,rr(sc[0],sc[1])));}im.count=n;return im;}
+function kidGround(ctr,col,spots){const t=ltex(256,256,(x,w,h)=>{x.fillStyle=col;x.fillRect(0,0,w,h);const r2=rng(5);for(let k=0;k<2200;k++){x.fillStyle=spots[k%spots.length];x.beginPath();x.arc(r2()*w,r2()*h,1+r2()*2.5,0,7);x.fill();}},true);t.repeat.set(50,50);
+  const g=addL(new THREE.Mesh(new THREE.PlaneGeometry(6000,6000).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:t})));g.position.set(ctr.x,-1.2,ctr.y);g.receiveShadow=true;}
+// hurdle shapes, each built lying across the road along local X (width W), sitting on the road
+const KHG={
+  log:W=>build([[new THREE.CylinderGeometry(.78,.78,W,14),0x9a6a3a,M(0,.78,0,0,0,Math.PI/2)],...[-1,1].map(s=>[new THREE.CylinderGeometry(.62,.62,.05,14),0xe8c48a,M(s*W/2,.78,0,0,0,Math.PI/2)]),...[-.3,0,.3].map(f=>[SPH(.32,8,6),0x5aa83a,M(f*W,1.5,.1)])],.06),
+  puddle:W=>build([[new THREE.CylinderGeometry(1,1,.12,24),0x5a8ac8,M(0,.07,0,0,0,0,W*.5,1,3.6)],[new THREE.CylinderGeometry(1,1,.1,24),0x8ab8e8,M(0,.12,0,0,0,0,W*.38,1,2.6)]]),
+  cane:W=>build([[new THREE.BoxGeometry(W,.7,.7),0xffffff,M(0,1.05,0)],...Array.from({length:Math.ceil(W/2.2)},(_,q)=>[new THREE.BoxGeometry(1,.74,.74),0xe8202a,M(-W/2+1.1+q*2.2,1.05,0,0,0,.5)]),...[-1,1].map(s=>[new THREE.CylinderGeometry(.35,.35,1.4,10),0xff8ad8,M(s*(W/2-.6),.7,0)])]),
+  drift:W=>build([[new THREE.CylinderGeometry(1.15,1.15,W,14,1,false,0,Math.PI),0xf4f8ff,M(0,0,0,0,0,Math.PI/2)],...[-.35,-.1,.2,.4].map(f=>[SPH(.55,8,6),0xffffff,M(f*W,1.05,0)])],.04,true),
+  bone:W=>build([[new THREE.CylinderGeometry(.55,.55,W-3,12),0xf4ead4,M(0,.85,0,0,0,Math.PI/2)],...[-1,1].flatMap(s=>[[SPH(.85,10,8),0xf4ead4,M(s*(W/2-1.2),.85,.55)],[SPH(.85,10,8),0xf4ead4,M(s*(W/2-1.2),.85,-.55)]])],.03,true),
+  rock:W=>build(Array.from({length:Math.ceil(W/2.6)},(_,q)=>[jitterGeo(new THREE.DodecahedronGeometry(1.05,0),.25),[0x9a9aa8,0x8a8a98,0xb0b0c0][q%3],M(-W/2+1.3+q*2.6,.75,0,R(),R(),R())]),.06),
+};
+function kidKinds(names){return names.map(n=>({name:n,geo:KHG[n],along:n==='puddle'?3.2:n==='drift'?1.1:1.0,h:n==='puddle'?.6:KJ.hh}));}
+function kidArch(text,bg,fg,edgeC,post,stripe,cap){return{bg,fg,edge:edgeC,text,post,stripe,cap};}
+function kidTheme(o){return{roadBase:o.road,speck:spk(o.sp[0],o.sp[1],o.sp[2]),edgeLine:o.edge||'#ffffff',centre:o.centre,roadAlt:o.roadAlt||0xf4ecdc,curb:o.curb,
+  shoulder:i=>Math.floor(i/7)%2?C(o.sh[0]):C(o.sh[1]),skirt:{bottom:()=>-1.2,color:i=>Math.floor(i/5)%2?C(o.curb[0]):C(o.curb[1])},fence:{h:1.2,color:i=>Math.floor(i/3)%2?C(o.curb[0]):C(o.curb[1])},gapFace:o.sh[1],arch:o.arch};}
+function kidLRBase(L,dust){const ctr=trackCentre();LR.center=ctr;LR.orbitR=520;LR.titleH=150;LR.look=new THREE.Vector3(ctr.x,0,ctr.y);LR.sunAt=new THREE.Vector3(ctr.x,0,ctr.y);LR.dust=()=>dust;return ctr;}
+// ---------- 1. Puddle Park: logs and muddy puddles in a sunny park ----------
+function buildKPark(L){const ctr=kidLRBase(L,[.6,.75,.4]);kidGround(ctr,'#7bc84a',['rgba(90,170,60,.6)','rgba(150,220,90,.5)','rgba(255,255,255,.25)']);
+  const tree=build([[new THREE.CylinderGeometry(1.4,1.9,10,8),0x8a5a30,M(0,5,0)],[SPH(7,10,8),0x4ab83a,M(0,15,0)],[SPH(5,10,8),0x5ac84a,M(3,19,2)],[SPH(4.5,10,8),0x3aa82a,M(-3,18,-2)]],.08);
+  kidScatter(ctr,tree,null,90,60,800,30,-1.2,[1,1.7]);
+  const flower=build([[new THREE.CylinderGeometry(.15,.15,2,5),0x3a8a2a,M(0,1,0)],[SPH(.9,8,6),0xffd23f,M(0,2.2,0)],...[0,1,2,3,4].map(q=>[SPH(.7,6,5),[0xff6ad8,0xffffff,0xff8a3a][q%3],M(Math.cos(q*1.26)*.9,2.2,Math.sin(q*1.26)*.9)])]);
+  kidScatter(ctr,flower,null,220,40,600,26,-1.2,[1.4,2.4]);
+  // the duck pond in the middle, with ducks paddling round
+  let pr=110;while(pr>40&&nearTrack(ctr.x,ctr.y,pr+30))pr-=10;const pond=addL(new THREE.Mesh(new THREE.CircleGeometry(pr,40).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x4aa8e8,roughness:.15,metalness:.2,envMap})));pond.position.set(ctr.x,-1.1,ctr.y);
+  const duckG=build([[SPH(1.6,10,8),0xffd23f,M(0,1,0,0,0,0,1,.8,1.3)],[SPH(1,10,8),0xffd23f,M(0,2.2,1.4)],[new THREE.ConeGeometry(.4,1,6),0xff8a1a,M(0,2.1,2.5,Math.PI/2)]],0,true);
+  const ducks=Array.from({length:6},(_,n)=>{const m=addL(new THREE.Mesh(duckG,vcPhong));m.scale.setScalar(2);return{m,a:n,r:pr*rr(.3,.8),v:rr(.15,.3)};});
+  const life={update(dt,t){for(const d of ducks){d.a+=d.v*dt;d.m.position.set(ctr.x+Math.cos(d.a)*d.r,-1+Math.sin(t*3+d.a)*.2,ctr.y+Math.sin(d.a)*d.r);d.m.rotation.y=-d.a;}}};
+  // balloons drifting overhead
+  const bal=Array.from({length:10},(_,n)=>{const m=addL(new THREE.Mesh(SPH(4,12,10),glossy([0xff4fd8,0xffd23f,0x26d3d0,0xe8202a][n%4])));return{m,x:ctr.x+rr(-500,500),z:ctr.y+rr(-400,400),h:rr(60,120),p:R()*6};});
+  const balLife={update(dt,t){for(const b of bal)b.m.position.set(b.x+Math.sin(t*.2+b.p)*20,b.h+Math.sin(t*.6+b.p)*6,b.z);}};
+  mergeLR([kidHurdlesPart(L,{count:18,kinds:kidKinds(['log','log','puddle']),mapCol:'#9a6a3a'}),life,balLife]);}
+// ---------- 2. Candy Hills: candy-cane hurdles and wobbly jelly bounce pads ----------
+function buildKCandy(L){const ctr=kidLRBase(L,[1,.8,.9]);kidGround(ctr,'#ffc8e8',['rgba(255,255,255,.5)','rgba(255,150,210,.5)','rgba(160,220,255,.4)']);
+  const lolly=build([[new THREE.CylinderGeometry(.5,.5,14,6),0xffffff,M(0,7,0)],[new THREE.CylinderGeometry(5,5,1.4,24),0xff4fd8,M(0,16,0,Math.PI/2)],[new THREE.CylinderGeometry(3.2,3.2,1.5,24),0xffd23f,M(0,16,0,Math.PI/2)],[new THREE.CylinderGeometry(1.4,1.4,1.6,16),0x26d3d0,M(0,16,0,Math.PI/2)]]);
+  kidScatter(ctr,lolly,null,80,60,800,30,-1.2,[1,1.8]);
+  const gum=build([[SPH(4,12,8),0xe8202a,M(0,2,0,0,0,0,1,.8,1)]],0,true);const gm=kidScatter(ctr,gum,glossy(0xffffff),70,40,700,24,-1.2,[.8,1.6]);
+  {const cols=[0xe8202a,0x2ac85a,0xffd23f,0x9f3dff,0xff8a1a];for(let n=0;n<gm.count;n++)gm.setColorAt(n,C(cols[n%5]));if(gm.instanceColor)gm.instanceColor.needsUpdate=true;}
+  // a giant cupcake in the middle
+  {let r=70;while(r>30&&nearTrack(ctr.x,ctr.y,r+30))r-=5;const cup=addL(new THREE.Mesh(build([[new THREE.CylinderGeometry(r,r*.8,r*.8,24),0xff8ad8,M(0,r*.4,0)],[SPH(r*1.05,24,16),0xfff4fa,M(0,r*.8,0,0,0,0,1,.6,1)],[SPH(r*.18,12,10),0xe8202a,M(0,r*1.45,0)]],0,true),vcPhong));cup.position.set(ctr.x,-1.2,ctr.y);}
+  // jelly pads: drive over one and BOING
+  const jellyG=build([[SPH(2.4,14,10),0x26d3d0,M(0,.2,0,0,0,0,1.3,.45,1.3)]],0,true);const jellyM=new THREE.MeshStandardMaterial({color:0x7ae8ff,transparent:true,opacity:.85,roughness:.1,metalness:.1,envMap});
+  const hurdles=kidHurdlesPart(L,{count:16,kinds:kidKinds(['cane']),mapCol:'#e8202a'});
+  const list=[];for(let f=.04;f<.98&&list.length<6;f+=.01){const i=Math.floor(f*N);if(GAP[i]||GAPS.some(g=>wrapI(i-g.s+Math.round(130/SP))<=wrapI(g.e-g.s)+Math.round(180/SP)))continue;
+    if(KH.some(h=>{const d=wrapI(h.i-i);return d*SP<80||(N-d)*SP<40;}))continue;if(list.length&&(f-list[list.length-1][0])*N*SP<180)continue;list.push([f,[-6,0,6][list.length%3]]);}
+  const jelly=roadBumps(L,list,{geo:jellyG,mat:jellyM,key:'jellied',r:3.2,ground:true,noAvoid:true,mapCol:'#26d3d0',effect:(k,b)=>{k.vy=16;k.onGround=false;k.boostT=Math.max(k.boostT,.7);b.sq=1;if(k.human){try{tone(260,.3,'sine',.16,2.4);}catch(e){}}}});
+  const wob={update(dt,t){for(const b of jelly.B){b.sq=Math.max(0,(b.sq||0)-dt*2.5);const s=1+Math.sin(t*6+b.i)*.06+(b.sq||0)*.5;b.m.scale.set(1/Math.sqrt(s),s,1/Math.sqrt(s));}}};
+  mergeLR([hurdles,jelly,wob]);}
+// ---------- 3. Snowball Slope: snow drifts and big snowballs rolling across ----------
+function buildKSnow(L){const ctr=kidLRBase(L,[.95,.97,1]);kidGround(ctr,'#e8f0fa',['rgba(200,215,235,.6)','rgba(255,255,255,.7)']);
+  const pine=build([[new THREE.CylinderGeometry(.9,1.2,4,6),0x6a4a2a,M(0,2,0)],[new THREE.ConeGeometry(6,9,8),0x2a6a4a,M(0,7,0)],[new THREE.ConeGeometry(4.6,7,8),0x3a7a5a,M(0,11.5,0)],[new THREE.ConeGeometry(2.4,4,8),0xf4f8ff,M(0,15.6,0)]],.06);
+  kidScatter(ctr,pine,null,120,60,850,30,-1.2,[1,1.8]);
+  const snowman=build([[SPH(3,12,10),0xffffff,M(0,3,0)],[SPH(2.2,12,10),0xffffff,M(0,7.4,0)],[SPH(1.5,12,10),0xffffff,M(0,10.6,0)],[new THREE.ConeGeometry(.3,1.6,6),0xff8a1a,M(0,10.6,1.9,Math.PI/2)],[new THREE.CylinderGeometry(1.2,1.2,1.6,10),0x2a2a3a,M(0,12.4,0)],[new THREE.TorusGeometry(1.6,.35,6,14),0xe8202a,M(0,9,0,Math.PI/2)]],0,true);
+  kidScatter(ctr,snowman,null,24,40,500,24,-1.2,[1,1.4]);
+  makeWeather('snow',Q.ultra?1600:900,170);
+  // rolling snowballs: every few seconds one rolls right across the road. Jump it!
+  const ballG=SPH(1.4,14,10),ballM=new THREE.MeshLambertMaterial({color:0xffffff});const rollers=[.2,.47,.72].map((f,n)=>{const i=wrapI(Math.floor(f*N));const m=addL(new THREE.Mesh(ballG,ballM));m.castShadow=true;return{i,m,ph:n*2.1,lat:0};});
+  const roll={update(dt,t){for(const r of rollers){const cyc=6.5,p=(((t+r.ph)%cyc)+cyc)%cyc;r.act=p<3.2;r.lat=lerp(-LIM-6,LIM+6,p/3.2);const q=edge(r.i,r.act?r.lat:-LIM-12,1.4);r.m.position.set(q[0],q[1],q[2]);r.m.rotation.x+=dt*3;r.m.visible=r.act;}},
+    hazard(dt){for(const r of rollers){if(!r.act)continue;for(const k of G.karts){if(k.respawnT>0)continue;const dx=k.x-r.m.position.x,dz=k.z-r.m.position.z;if(dx*dx+dz*dz>3.2*3.2)continue;
+      if(k.y-H[r.i]<1.5){if(!(k.kidBonkCD>0)){k.kidBonkCD=.9;k.speed*=KJ.bonkSlow;if(k.onGround){k.vy=4.5;k.onGround=false;}if(k.human){try{noise(.3,500,.3);cams[k.pi].shake=.25;}catch(e){}}}}
+      else if(k.kidClrR!==r.i+'/'+Math.floor(G.raceT/6)){k.kidClrR=r.i+'/'+Math.floor(G.raceT/6);k.boostT=Math.max(k.boostT,KJ.clearBoost);if(k.human){try{tone(880,.14,'triangle',.14,0);burst(FX,k.x,k.y+1.5,k.z,14,10,.4,.8,1,1,1,3,3);}catch(e){}}}}}},
+    minimap(ctx,mx,mz){ctx.fillStyle='#ffffff';for(const r of rollers){const p=TP[r.i];ctx.beginPath();ctx.arc(mx(p.x),mz(p.z),3,0,7);ctx.fill();}}};
+  mergeLR([kidHurdlesPart(L,{count:15,kinds:kidKinds(['drift']),mapCol:'#bfe8ff'}),roll]);}
+// ---------- 4. Dino Valley: bone hurdles and a dino tail that swings down across the road ----------
+function buildKDino(L){const ctr=kidLRBase(L,[.75,.6,.4]);kidGround(ctr,'#c8a868',['rgba(150,120,70,.5)','rgba(120,170,80,.4)','rgba(230,200,150,.4)']);
+  const fern=build([...Array.from({length:7},(_,q)=>[leafGeo(rr(6,9)),[0x3a8a2a,0x4a9a3a][q%2],new THREE.Matrix4().makeRotationY(q/7*6.28).multiply(new THREE.Matrix4().makeRotationX(-.6)).setPosition(0,1,0)])],.06,true);
+  kidScatter(ctr,fern,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),140,40,800,26,-1.2,[1.2,2.2]);
+  const rockG=build([[jitterGeo(new THREE.DodecahedronGeometry(6,0),.35),0xb08a5a]],.08);kidScatter(ctr,rockG,null,40,60,800,34,-2,[.8,2]);
+  // a friendly volcano puffing smoke in the distance
+  const vol=addL(new THREE.Mesh(build([[new THREE.ConeGeometry(180,220,12,1,true),0x8a5a3a,M(0,110,0)],[new THREE.CylinderGeometry(40,40,6,12),0xff6a1a,M(0,218,0)]],.05),vcPhong));vol.position.set(ctr.x+700,-1.2,ctr.y-500);
+  // the long-neck dino at the roadside: its tail drops across the road, then lifts up again
+  const ti=wrapI(Math.floor(.62*N));const W=2*LIM+2;const tailG=build([[new THREE.CylinderGeometry(.7,1.4,W,12),0x5ab84a,M(0,0,0,0,0,Math.PI/2)],...Array.from({length:6},(_,q)=>[new THREE.ConeGeometry(.5,1.2,6),0xffd23f,M(-W/2+3+q*(W-6)/5,1.1,0)])],0,true);
+  const tail=addL(new THREE.Mesh(tailG,vcPhong));tail.castShadow=true;const tp=edge(ti,0,0);tail.rotation.y=TA[ti];
+  const body=addL(new THREE.Mesh(build([[SPH(9,16,12),0x5ab84a,M(0,9,0,0,0,0,1.4,1,1)],[new THREE.CylinderGeometry(2.2,3.2,24,12),0x5ab84a,M(6,24,0,0,0,-.5)],[SPH(3.4,12,10),0x5ab84a,M(12,35,0)],[SPH(.7,8,6),0xffffff,M(13.6,36,2.4)],[SPH(.7,8,6),0xffffff,M(13.6,36,-2.4)],...[-1,1].flatMap(s=>[[new THREE.CylinderGeometry(1.8,2,8,10),0x4aa83a,M(-4,3,s*4)],[new THREE.CylinderGeometry(1.8,2,8,10),0x4aa83a,M(4,3,s*4)]])],0,true),vcPhong));
+  {const bp=edge(ti,LIM+22,0);body.position.set(bp[0],bp[1]-1.2,bp[2]);body.rotation.y=TA[ti]+Math.PI/2;}
+  const tailH={id:999,i:ti,x:tp[0],y:tp[1],z:tp[2],along:1.4,h:KJ.hh,m:tail,sq:0,kind:'tail',down:true,on:()=>tailH.down};
+  const tailLife={update(dt,t){const cyc=7,p=((G.state==='race'?G.raceT:t)%cyc+cyc)%cyc;const lift=p<3.5?0:Math.min(1,(p-3.5)/.5)*(p<6.5?1:Math.max(0,1-(p-6.5)/.5));tailH.down=lift<.15;tail.position.set(tp[0],tp[1]+1+lift*7,tp[2]);tail.rotation.z=Math.sin(t*2)*.03;}};
+  const part=kidHurdlesPart(L,{count:14,kinds:kidKinds(['bone']),mapCol:'#f4ead4'});KH=KH.filter(h=>{const keep=Math.abs(wrapI(h.i-ti+N/2)-N/2)*SP>45;if(!keep){h.m.visible=false;if(h.cm)h.cm.visible=false;}return keep;});KH.push(tailH);
+  mergeLR([part,tailLife]);}
+// ---------- 5. Moon Hop: low gravity, moon rocks, and star rings floating above some hurdles ----------
+function buildKMoon(L){const ctr=kidLRBase(L,[.8,.8,.85]);kidGround(ctr,'#9a9aa8',['rgba(120,120,135,.6)','rgba(190,190,205,.5)']);
+  const crater=build([[new THREE.TorusGeometry(6,1.6,6,16),0x8a8a98,M(0,0,0,Math.PI/2)],[new THREE.CircleGeometry(6,16),0x6a6a78,M(0,.1,0,-Math.PI/2)]],.06);kidScatter(ctr,crater,null,70,40,800,26,-1.1,[1,2.6]);
+  const rocket=build([[new THREE.CylinderGeometry(3,3,18,12),0xffffff,M(0,11,0)],[new THREE.ConeGeometry(3,7,12),0xe8202a,M(0,23.5,0)],...[0,1,2].map(q=>[new THREE.BoxGeometry(.6,6,5),0xe8202a,M(Math.cos(q*2.09)*3,4,Math.sin(q*2.09)*3,0,-q*2.09,0)]),[new THREE.CylinderGeometry(1.4,1.4,.4,12),0x26d3ff,M(0,14,3,Math.PI/2)]],0,true);
+  kidScatter(ctr,rocket,null,8,120,700,40,-1.2,[1.2,1.8]);
+  {const e=addL(new THREE.Mesh(SPH(140,32,24),new THREE.MeshLambertMaterial({color:0x3a8ae8,emissive:0x1a3a7a})));e.position.set(ctr.x-900,420,ctr.y-1200);}
+  const part=kidHurdlesPart(L,{count:16,kinds:kidKinds(['rock']),mapCol:'#c0c0d0'});
+  // star rings hover over every third hurdle: jump through for an extra big boost
+  const ringM=new THREE.MeshBasicMaterial({color:HDR(2.2,1.9,.5)});const rings=KH.filter((h,n)=>n%3===1).map(h=>{const m=addL(new THREE.Mesh(new THREE.TorusGeometry(3.2,.35,8,28),ringM));m.position.set(h.x,h.y+4.6,h.z);m.rotation.y=TA[h.i];return{h,m};});
+  const ringLife={update(dt,t){for(const r of rings)r.m.rotation.z=t*1.5;},hazard(dt){for(const r of rings)for(const k of G.karts){if(k.respawnT>0)continue;const dx=k.x-r.m.position.x,dz=k.z-r.m.position.z,dy=k.y+1.2-r.m.position.y;
+      if(dx*dx+dz*dz<9&&Math.abs(dy)<2.6&&k.kidRing!==r.h.id+'/'+k.lap){k.kidRing=r.h.id+'/'+k.lap;k.boostT=Math.max(k.boostT,1.4);k.kidRings=(k.kidRings||0)+1;if(k.human){try{SFX.boost();tone(1047,.2,'triangle',.14,0);tone(1568,.25,'triangle',.1,0,.08);burst(FX,k.x,k.y+2,k.z,26,14,.5,1,1,.9,.3,2,4);}catch(e){}}}}}};
+  mergeLR([part,ringLife]);}
+const KIDS_TRACKS=[
+ {id:'kpark',kids:true,name:'Puddle Park',tag:'A sunny park with a duck pond. Jump the logs and leap over the muddy puddles!',mech:'Jump logs + puddles',champ:'Puddle Jumper!',fallMsg:'SPLASH!',fall:'street',S:1,
+  RAW:[[-240,-150,4],[-160,-150,4],[-80,-150,4],[0,-150,4],[80,-150,4],[160,-150,4],[240,-150,4],[282,-142,4],[318,-118,4],[342,-82,4],[350,-40,4],[350,-13,4],[350,13,4],[350,40,4],[342,82,4],[318,118,4],[282,142,4],[240,150,4],[160,150,4],[80,150,4],[0,150,4],[-80,150,4],[-160,150,4],[-240,150,4],[-282,142,4],[-318,118,4],[-342,82,4],[-350,40,4],[-350,13,4],[-350,-13,4],[-350,-40,4],[-342,-82,4],[-318,-118,4],[-282,-142,4]],
+  gaps(){return[fgap(.6,24,{rampH:3.6})];},boxF:[.08,.3,.55,.8],pads:[[.2,0],[.7,0]],build:buildKPark,music:'country',ui:['#4ab83a','#ffd23f','#ff4fd8'],
+  atmo:{bg:0x9ad8ff,fog:[0xbfe8ff,600,2600],sky:[0x3a9ae8,0x9ad8ff,0xf0fff0],sunCol:[1,.97,.88],sun:[.4,.8,.35],stars:0,hemi:[0xf4fff0,0x5aa83a,.85],light:[0xfff8e8,1],fill:[0x9ad8ff,.3],env:{top:'#3a9ae8',mid:'#9ad8ff',hor:'#f0fff0',ground:'#7bc84a'}},
+  theme:kidTheme({road:'#8a8478',sp:[110,150,[0,0,-6]],centre:'#ffd23f',curb:[0x4ab83a,0xffffff],sh:[0x7bc84a,0x6ab83a],arch:kidArch('PUDDLE PARK','#4ab83a','#ffffff','#ffd23f',0x8a5a30,0xffd23f,0xff4fd8)})},
+ {id:'kcandy',kids:true,name:'Candy Hills',tag:'Rolling hills of pink icing. Jump the candy canes and BOING off the wobbly jelly pads!',mech:'Jump candy canes + jelly bounce pads',champ:'Sweet Champion!',fallMsg:'STUCK IN THE ICING!',fall:'street',S:1,
+  RAW:[[360,0,5.0],[364,132,7.6],[287,241,8.9],[169,292,8.5],[52,296,6.4],[-49,278,3.6],[-140,242,1.5],[-220,185,1.1],[-284,103,2.4],[-325,0,5.0],[-334,-121,7.6],[-289,-242,8.9],[-186,-322,8.5],[-58,-328,6.4],[49,-276,3.6],[123,-213,1.5],[196,-164,1.1],[286,-104,2.4]],
+  gaps(){return[fgap(.5,24,{rampH:3.6})];},boxF:[.06,.32,.56,.82],pads:[[.25,0],[.75,0]],build:buildKCandy,music:'cookie',ui:['#ff4fd8','#26d3d0','#ffd23f'],
+  atmo:{bg:0xffd8f0,fog:[0xffe4f4,600,2500],sky:[0xff8ad8,0xffc8ec,0xfff4fa],sunCol:[1,.95,.96],sun:[.4,.8,.35],stars:0,hemi:[0xfff4fa,0xd88ab8,.9],light:[0xffffff,1],fill:[0xff9fe8,.35],env:{top:'#ff8ad8',mid:'#ffc8ec',hor:'#fff4fa',ground:'#ffc8e8'}},
+  theme:kidTheme({road:'#8a5a7a',sp:[120,160,[20,0,10]],centre:'#ffffff',roadAlt:0xffe8f4,curb:[0xe8202a,0xffffff],sh:[0xffc8e8,0xffb8e0],arch:kidArch('CANDY HILLS','#ff4fd8','#ffffff','#26d3d0',0xffffff,0xe8202a,0xffd23f)})},
+ {id:'ksnow',kids:true,name:'Snowball Slope',tag:'A snowy hill with snowmen watching. Jump the snow drifts and the giant snowballs rolling across!',mech:'Jump snow drifts + rolling snowballs',champ:'Snow Superstar!',fallMsg:'IN THE SNOWDRIFT!',fall:'snow',S:1,
+  RAW:[[-260,-130,8.2],[-173,-130,8.2],[-87,-130,8.1],[0,-130,7.9],[87,-130,7.6],[173,-130,7.3],[260,-130,7.0],[306,-121,6.6],[345,-95,6.2],[371,-56,5.8],[380,-10,5.4],[380,-3,5.0],[380,3,4.7],[380,10,4.4],[371,56,4.1],[345,95,3.9],[306,121,3.8],[260,130,3.8],[173,130,3.8],[87,130,3.9],[0,130,4.1],[-87,130,4.4],[-173,130,4.7],[-260,130,5.0],[-306,121,5.4],[-345,95,5.8],[-371,56,6.2],[-380,10,6.6],[-380,3,7.0],[-380,-3,7.3],[-380,-10,7.6],[-371,-56,7.9],[-345,-95,8.1],[-306,-121,8.2]],
+  gaps(){return[fgap(.6,24,{rampH:3.6})];},boxF:[.1,.36,.6,.86],pads:[[.3,0],[.8,0]],build:buildKSnow,music:'winter',ui:['#26b8ff','#ffffff','#e8202a'],
+  atmo:{bg:0xcfe4f8,fog:[0xdfeefa,500,2300],sky:[0x6aaae8,0xbfdcf6,0xf4f8ff],sunCol:[1,.98,.95],sun:[.4,.75,.35],stars:0,hemi:[0xf4f8ff,0x9ab0c8,.9],light:[0xffffff,.95],fill:[0xbfe0ff,.35],env:{top:'#6aaae8',mid:'#bfdcf6',hor:'#f4f8ff',ground:'#e8f0fa'}},
+  theme:kidTheme({road:'#6a7a8a',sp:[100,140,[0,6,16]],centre:'#ffffff',roadAlt:0xeef4fa,curb:[0xe8202a,0xffffff],sh:[0xe8f0fa,0xdce6f2],arch:kidArch('SNOWBALL SLOPE','#26b8ff','#ffffff','#e8202a',0x6a4a2a,0xe8202a,0xffffff)})},
+ {id:'kdino',kids:true,name:'Dino Valley',tag:'Friendly dinosaurs everywhere! Jump the giant bones, and watch out for the long-neck\'s swishy tail.',mech:'Jump bones + a swinging dino tail',champ:'Dino-mite!',fallMsg:'IN THE TAR PIT!',fall:'street',S:1,
+  RAW:[[344,0,4],[352,128,4],[277,232,4],[158,274,4],[49,281,4],[-52,294,4],[-172,298,4],[-287,241,4],[-340,124,4],[-316,0,4],[-268,-97,4],[-229,-192,4],[-172,-298,4],[-65,-369,4],[63,-356,4],[158,-274,4],[218,-183,4],[281,-102,4]],
+  gaps(){return[fgap(.42,24,{rampH:3.6})];},boxF:[.08,.34,.58,.84],pads:[[.22,0],[.76,0]],build:buildKDino,music:'dino',ui:['#5ab84a','#ffd23f','#ff6a1a'],
+  atmo:{bg:0xf0d8a8,fog:[0xf4e0b8,600,2600],sky:[0x5aa8e8,0xa8d8f0,0xfff0d0],sunCol:[1,.94,.8],sun:[.45,.75,.4],stars:0,hemi:[0xfff0d0,0x8a7a4a,.85],light:[0xfff0d8,1],fill:[0xffc88a,.3],env:{top:'#5aa8e8',mid:'#a8d8f0',hor:'#fff0d0',ground:'#c8a868'}},
+  theme:kidTheme({road:'#7a6a58',sp:[110,150,[10,4,-8]],centre:'#ffd23f',curb:[0x5ab84a,0xffd23f],sh:[0xc8a868,0xb8985a],arch:kidArch('DINO VALLEY','#5ab84a','#ffd23f','#ff6a1a',0x8a5a3a,0xffd23f,0xff6a1a)})},
+ {id:'kmoon',kids:true,name:'Moon Hop',tag:'Low gravity on the Moon! Every jump floats. Hop the moon rocks and fly through the star rings.',mech:'Low gravity + moon rocks + star rings',champ:'Moon Hopper!',fallMsg:'LOST IN SPACE!',fall:'cloud',S:1,grav:.62,
+  RAW:[[345,0,4.0],[331,121,4.7],[267,224,5.3],[172,298,5.7],[59,335,6.0],[-58,327,6.0],[-158,274,5.7],[-229,192,5.3],[-278,101,4.7],[-315,0,4.0],[-329,-120,3.3],[-288,-242,2.7],[-187,-324,2.3],[-60,-338,2.0],[53,-301,2.0],[143,-248,2.3],[227,-190,2.7],[303,-110,3.3]],
+  gaps(){return[fgap(.5,24,{rampH:3.6})];},boxF:[.1,.35,.6,.85],pads:[[.28,0],[.78,0]],build:buildKMoon,music:'space',ui:['#9f3dff','#26d3ff','#ffd23f'],
+  atmo:{bg:0x0a0a1e,fog:[0x141428,600,2600],sky:[0x02020a,0x141432,0x2a2a5a],sunCol:[.95,.95,1],sun:[.3,.75,.4],stars:1,hemi:[0xc0c8ff,0x3a3a50,.85],light:[0xffffff,.85],fill:[0x9f3dff,.3],env:{top:'#05050f',mid:'#1a1a3a',hor:'#5a4a8a',ground:'#6a6a78'}},
+  theme:kidTheme({road:'#4a4a5a',sp:[70,100,[0,0,14]],edge:'#26d3ff',centre:'#ffd23f',roadAlt:0xd8d8e8,curb:[0x9f3dff,0xffffff],sh:[0x9a9aa8,0x8a8a98],arch:kidArch('MOON HOP','#1a1a3a','#ffd23f','#26d3ff',0x4a4a5a,0x9f3dff,0xffd23f)})}];
+WF_LATE_TRACKS.push(...KIDS_TRACKS);
+{const _blK=buildLevel;buildLevel=function(){KH=[];return _blK.apply(this,arguments);};}
+// the Kids Cup sits at the end of the cup list, and only while Kids Mode is on, so normal cups keep their order, locks and trophies
+const KIDS_CUP={id:'kids',name:'Kids Cup',ids:KIDS_TRACKS.map(t=>t.id),col:'#ff4fd8',kids:true};
+function kidsCupSync(){const i=CUPS.indexOf(KIDS_CUP);if(kidsOn()){if(i<0)CUPS.push(KIDS_CUP);}else if(i>=0)CUPS.splice(i,1);}
+function kidsHidden(L){return !!(L&&L.kids)&&!kidsOn();}
+{const _cl=cupLocked;cupLocked=function(ci){if(CUPS[ci]&&CUPS[ci].kids)return false;return _cl(ci);};}
+{const _cu=cupUnlocks;cupUnlocks=function(ci){if(CUPS[ci]&&CUPS[ci].kids)return{racers:[],cup:null};return _cu(ci);};}
+{const _uu=unlockCupsUpTo;unlockCupsUpTo=function(n){if(G.cup&&CUPS[G.cup.ci]&&CUPS[G.cup.ci].kids)return;return _uu(n);};}
+{const _sv=saveCupRun;saveCupRun=function(r){if(G.cup&&CUPS[G.cup.ci]&&CUPS[G.cup.ci].kids)return;return _sv(r);};}
+{const _cc=clearCupRun;clearCupRun=function(){if(G.cup&&CUPS[G.cup.ci]&&CUPS[G.cup.ci].kids)return;return _cc();};}
+{const _lr=loadCupRun;loadCupRun=function(){if(kidsOn())return null;return _lr();};}
+{const _fc=frontierCup;frontierCup=function(){kidsCupSync();if(kidsOn()){const i=CUPS.indexOf(KIDS_CUP);if(i>=0)return i;}return _fc();};}
+setTimeout(()=>{try{kidsCupSync();for(const t of KIDS_TRACKS)TRACK_META[t.id]=Object.assign({cat:'kids',diff:1,tags:['Kids','Jumps']},TRACK_META[t.id]||{});}catch(e){console.warn('kids tracks',e);}},0);
+
 function submitLapTime(trackId,finishTimeSec){if(kidsOn())return;
   if(!trackId||!isFinite(finishTimeSec))return;
   fetch(WFT_API+'?board=laptime',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({track:trackId,timeMs:Math.round(finishTimeSec*1000),name:lbName()})}).catch(()=>{});
@@ -7935,7 +8132,7 @@ function openLeaderboards(){
   G.state='lb';show('lb');
   const sel=$('#lbTrackSel');
   // Rebuilt every open (not cached) since which tracks are unlocked can change mid-session.
-  sel.innerHTML=LEVELS.filter(l=>!l.random&&!trackLocked(l)).map(l=>`<option value="${l.id}">${escLbName(l.name)}</option>`).join('');
+  sel.innerHTML=LEVELS.filter(l=>!l.random&&!l.kids&&!trackLocked(l)).map(l=>`<option value="${l.id}">${escLbName(l.name)}</option>`).join('');
   if(!lbTrack)lbTrack=sel.value;else sel.value=lbTrack;
   sel.hidden=lbBoard!=='laptime';
   document.querySelectorAll('[data-lb]').forEach(b=>b.classList.toggle('on',b.dataset.lb===lbBoard));
@@ -8278,21 +8475,21 @@ function inferMeta(L){
   return{cat,diff,tags:tags.slice(0,3),isNew:!!L.isNew};
 }
 
-function renderTrackAtlas(){
+function renderTrackAtlas(){try{kidsCupSync();}catch(e){}
   const catsEl=$('#atlasCats');
   if(catsEl){
     catsEl.innerHTML=TRACK_CATS.map(c=>`<button class="chipBtn alt${ATLAS.cat===c.id?' on':''}" data-acat="${c.id}">${c.name}</button>`).join('');
   }
   document.querySelectorAll('[data-av]').forEach(b=>b.classList.toggle('on',b.dataset.av===ATLAS.view));
   const mb=$('#atlasTabsMobile');if(mb)mb.style.display=(G.deathNext||G.timeTrial)?'none':'';
-  const sub=$('#atlasSub');if(sub)sub.textContent=`${CUPS.length} Grand Prix Cups · ${LEVELS.length} Tracks · ${G.timeTrial?'⏱ Time Trials (Solo + Staff Ghost)':G.deathNext?'Death Race (3 Balloons)':'Pick a 4-Race Cup or Single Track'}`;
+  const sub=$('#atlasSub');if(sub)sub.textContent=`${CUPS.length} Grand Prix Cups · ${LEVELS.filter(L=>!(typeof kidsHidden==='function'&&kidsHidden(L))).length} Tracks · ${G.timeTrial?'⏱ Time Trials (Solo + Staff Ghost)':G.deathNext?'Death Race (3 Balloons)':'Pick a 4-Race Cup or Single Track'}`;
   const g=$('#trkGrid');if(!g)return;
   const q=ATLAS.q.trim().toLowerCase();
   let html='';
   const showCups=!G.deathNext&&!G.timeTrial&&(ATLAS.view==='all'||ATLAS.view==='cups')&&ATLAS.cat==='all'&&!ATLAS.diff&&!q;
   g.classList.toggle('cupsView',ATLAS.view==='cups');
   if(showCups){
-    CUPS.map((c,ci)=>ci).sort((a,b)=>(cupLocked(a)?1:0)-(cupLocked(b)?1:0)).forEach(ci=>{
+    CUPS.map((c,ci)=>ci).sort((a,b)=>(CUPS[b].kids?1:0)-(CUPS[a].kids?1:0)||(cupLocked(a)?1:0)-(cupLocked(b)?1:0)).forEach(ci=>{
       const c=CUPS[ci];
       const locked=cupLocked(ci);
       const t=trophyOf(c.id);const ordIdx=cupOrder(c);if(!ordIdx.length)return;
@@ -8307,8 +8504,8 @@ function renderTrackAtlas(){
   }
   let hiddenLocked=0;
   if(ATLAS.view==='all'||ATLAS.view==='tracks'||G.timeTrial||q||ATLAS.cat!=='all'||ATLAS.diff){
-    LEVELS.map((L,i)=>i).sort((a,b)=>(trackLocked(LEVELS[a])?1:0)-(trackLocked(LEVELS[b])?1:0)).forEach(i=>{
-      const L=LEVELS[i];
+    LEVELS.map((L,i)=>i).sort((a,b)=>(trackLocked(LEVELS[a])?1:0)-(trackLocked(LEVELS[b])?1:0)||(LEVELS[b].kids?1:0)-(LEVELS[a].kids?1:0)).forEach(i=>{
+      const L=LEVELS[i];if(typeof kidsHidden==='function'&&kidsHidden(L))return;
       const m=inferMeta(L);
       if(ATLAS.cat==='new'&&!m.isNew)return;
       if(ATLAS.cat!=='all'&&ATLAS.cat!=='new'&&m.cat!==ATLAS.cat)return;

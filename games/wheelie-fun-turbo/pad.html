@@ -27,13 +27,19 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 .b.down{transform:translateY(4px);filter:brightness(1.2)}
 /* race layout: hold left / right on the two sides, the special in the middle */
 .race{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
-.kidBtn{display:none}
+.kidBtn{display:none}.kidPair{display:none}
+.race.kids>.kidPair{display:flex;flex:1;gap:14px;min-height:0}
+.race.kids>.kidPair>.kidBtn{display:flex}
 body.kids .portraitHint{display:none!important}
 .race.kids>.fire,.race.kids>.row{display:none!important}
-.race.kids>.kidBtn{display:flex;flex:1;flex-direction:column;gap:8px;align-items:center;justify-content:center;border-radius:28px;background:radial-gradient(circle at 35% 30%,#ff8a8a,#ff2424 55%,#b30000);box-shadow:0 10px 0 #7a0000;color:#fff;font-family:Bungee,sans-serif;font-size:clamp(40px,16vmin,96px);opacity:.65}
-.race.kids>.kidBtn small{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(16px,5vmin,26px)}
-.race.kids>.kidBtn.ready{opacity:1;animation:kidPulse .7s ease-in-out infinite alternate}
-.race.kids>.kidBtn.down{transform:translateY(6px);box-shadow:0 4px 0 #7a0000}
+.race.kids .kidBtn{flex:1;flex-direction:column;gap:8px;align-items:center;justify-content:center;border-radius:28px;background:radial-gradient(circle at 35% 30%,#ff8a8a,#ff2424 55%,#b30000);box-shadow:0 10px 0 #7a0000;color:#fff;font-family:Bungee,sans-serif;font-size:clamp(34px,12vmin,80px);opacity:.65}
+.race.kids .kidBtn.jump{background:radial-gradient(circle at 35% 30%,#9af0ff,#26b8e8 55%,#0a6a9a);box-shadow:0 10px 0 #064a6a;opacity:1}
+.race.kids .kidBtn.jump.down{box-shadow:0 4px 0 #064a6a}
+.race.kids .kidBtn.jump.kjHint{animation:jumpHint .45s ease-in-out infinite alternate}
+@keyframes jumpHint{to{box-shadow:0 10px 0 #064a6a,0 0 44px #6ae8ff;filter:brightness(1.2)}}
+.race.kids .kidBtn small{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(16px,5vmin,26px)}
+.race.kids .kidBtn.ready{opacity:1;animation:kidPulse .7s ease-in-out infinite alternate}
+.race.kids .kidBtn.down{transform:translateY(6px);box-shadow:0 4px 0 #7a0000}
 @keyframes kidPulse{to{box-shadow:0 10px 0 #7a0000,0 0 40px #ff4040}}
 .fire{flex:0 0 30%;min-height:0;background:linear-gradient(180deg,#ff7ae6,var(--pink));color:#fff;box-shadow:0 6px 0 #7a1868;font-size:clamp(20px,7.5vh,38px);flex-direction:row;gap:12px;letter-spacing:.06em}
 .fire .fn{font-family:Fredoka,sans-serif;font-size:.45em;font-weight:700;letter-spacing:0;opacity:.9}
@@ -94,7 +100,7 @@ body.kids .portraitHint{display:none!important}
     </div>
   </div>
   <div class="race" id="race" hidden>
-    <button class="b kidBtn" id="kidBtn"><span>FIRE</span><small id="kidName">grab a 🎁 box</small></button>
+    <div class="kidPair"><button class="b kidBtn jump" id="kidJump"><span>JUMP</span><small>⬆</small></button><button class="b kidBtn" id="kidBtn"><span>BOOST</span><small id="kidName"></small></button></div>
     <button class="b fire empty" data-bit="4" id="fireBtn">FIRE <span class="fn" id="fireName">grab a 🎁 box</span></button>
     <div class="row">
       <button class="b steer" id="leftBtn">◀<small>HOLD</small></button>
@@ -116,7 +122,7 @@ body.kids .portraitHint{display:none!important}
       <div class="opts" id="gasOpts"><button data-g="1">Automatic</button><button data-g="0">I'll do it</button></div></div>
     <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">Kids mode</div>
       <div class="opts" id="kidOpts"><button data-k="0">Off</button><button data-k="1">On 🧒</button></div>
-      <div class="note">The kart steers itself. Just press the big red button to fire.</div></div>
+      <div class="note">The kart drives itself. Just JUMP and BOOST.</div></div>
     <button class="done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -156,8 +162,10 @@ body.kids .portraitHint{display:none!important}
   holdBtn($('leftBtn'),()=>{holdL=performance.now();},()=>{holdL=0;});
   holdBtn($('rightBtn'),()=>{holdR=performance.now();},()=>{holdR=0;});
   document.querySelectorAll('[data-bit]').forEach(btn=>holdBtn(btn,()=>{bits|=1<<+btn.dataset.bit;},()=>{bits&=~(1<<+btn.dataset.bit);}));
-  {let kb=0;holdBtn($('kidBtn'),()=>{kb=hasItem||!hypeReady?16:8;bits|=kb;buzz(30);},()=>{bits&=~kb;});}
-  function kidPaint(){const name=hasItem?$('fireName').textContent:hypeReady?'HYPE!':'grab a 🎁 box';$('kidName').textContent=name;$('kidBtn').classList.toggle('ready',hasItem||hypeReady);}
+  // a quick tap still counts: each press is held for at least 120 ms so the game can't miss it between frames
+  {const t0={16:0,32:0};const dn=b=>()=>{t0[b]=performance.now();bits|=b;buzz(b===16?30:20);},up=b=>()=>{const w=Math.max(0,120-(performance.now()-t0[b]));setTimeout(()=>{bits&=~b;send();},w);};
+  holdBtn($('kidBtn'),dn(16),up(16));holdBtn($('kidJump'),dn(32),up(32));}
+  function kidPaint(){const name=hasItem?$('fireName').textContent:hypeReady?'HYPE!':'';$('kidName').textContent=name;$('kidBtn').classList.toggle('ready',hasItem||hypeReady);}
   function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}}
 
   // tilt: read the phone's lean; needs permission on iPhone
@@ -172,7 +180,7 @@ body.kids .portraitHint{display:none!important}
   function coachTick(){
     if(!joined)return;
     if(mode==='menu'){say(slot?`You're <b>P${slot}</b>! Use the arrows and <b>OK</b> to pick, watching the big screen.`:'Connected! Waiting for the game to add you…');return;}
-    if(kidOn()){say('The kart drives itself. Press the <b>big red button</b> to fire!',true);return;}
+    if(kidOn()){say('The kart drives itself. <b>JUMP</b> over things, <b>BOOST</b> to use your special!',true);return;}
     const t=(performance.now()-raceSince)/1000,first=racesSeen<2;
     if(t<6)say(autoGas?'The kart drives itself forward. <b>Hold ◀ or ▶ to steer</b>: small taps for small turns.':'<b>Hold GAS</b> to go. <b>Hold ◀ or ▶ to steer</b>.');
     else if(t<12||first&&t<20)say('Grab a <b>🎁 box</b>, then tap <b>FIRE</b> along the top to use it.');
@@ -222,7 +230,7 @@ body.kids .portraitHint{display:none!important}
           setMode(m.mode==='race'?'race':'menu');
           const parts=[];if(m.racer)parts.push('<b>'+m.racer+'</b>');if(m.pos)parts.push('<b>'+m.pos+'</b>');if(m.lap)parts.push('Lap <b>'+m.lap+'</b>');
           statTxt.innerHTML=parts.length?parts.map(p=>'<span>'+p+'</span>').join(''):'<span>Connected</span>';
-          $('fireBtn').classList.toggle('empty',!m.item);$('fireName').textContent=m.item?m.item:'grab a 🎁 box';hasItem=!!m.item;if(m.hype!=null)hypeReady=(+m.hype||0)>=100;if(m.kids!=null&&!!m.kids!==kidHost){kidHost=!!m.kids;layout();}kidPaint();
+          $('fireBtn').classList.toggle('empty',!m.item);$('fireName').textContent=m.item?m.item:'grab a 🎁 box';hasItem=!!m.item;if(m.hype!=null)hypeReady=(+m.hype||0)>=100;if(m.kids!=null&&!!m.kids!==kidHost){kidHost=!!m.kids;layout();}kidPaint();$('kidJump').classList.toggle('kjHint',!!m.jh);
           if(m.hype!=null){const h=Math.max(0,Math.min(100,+m.hype||0));$('hypeBtn').style.setProperty('--h',h+'%');$('hypePct').textContent=h>=100?'READY!':h+'%';$('hypeBtn').classList.toggle('ready',h>=100);}}
         else if(m.t==='buzz')buzz(m.ms||120);});
       const lost=()=>{if(!live())return;gen++;drop('Lost the game. Reconnecting…');statTxt.innerHTML='<span>Reconnecting…</span>';retry(1500);};

@@ -739,12 +739,13 @@
 
   function getLevels() {
     const a = getApi();
-    return (a && a.LEVELS) || FALLBACK_TRACK_IDS.map((id) => ({ id, name: id.toUpperCase() }));
+    // kid tracks (Kids Mode only) sit at the end of the list and aren't on the online server, so they're left out here
+    return (a && a.LEVELS && a.LEVELS.filter((L) => !L.kids)) || FALLBACK_TRACK_IDS.map((id) => ({ id, name: id.toUpperCase() }));
   }
 
   function getCups() {
     const a = getApi();
-    return (a && a.CUPS) || FALLBACK_CUPS;
+    return (a && a.CUPS && a.CUPS.filter((c) => !c.kids)) || FALLBACK_CUPS;
   }
 
   function getTrackIdxForCup(cupIdx, raceIdx) {

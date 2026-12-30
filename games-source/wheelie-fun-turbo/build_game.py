@@ -652,7 +652,7 @@ function phoneConnect(){if(PL.ws||location.protocol==='https:')return;let ws;try
       ph.on=true;ph.name=m.name||ph.name;if(G.state==='party')partyJoin({kind:'pad',id,label:'Phone: '+ph.name});partyRefresh();phoneSync(id);updatePadInfo&&updatePadInfo();}
     else if(m.t==='leave'){const ph=PHONES.get('ph'+m.id);if(ph){ph.on=false;for(const b of ph.pad.buttons){b.pressed=false;b.value=0;}ph.pad.axes[0]=0;}if(G.state==='party')partyLeave('ph'+m.id);partyRefresh();}
     else if(m.t==='in'){const ph=PHONES.get('ph'+m.id);if(!ph)return;const P=ph.pad;for(let i=0;i<17;i++){const on=!!(m.b&(1<<i));P.buttons[i].pressed=on;P.buttons[i].value=on?1:0;}P.axes[0]=clamp(+m.x||0,-1,1);P.auto=m.auto!==0;}};}"""
-    new_phone_connect = """const PHONE_PORT=8777;const PAD_VERSION=4;/* bump when pad.html changes, so cached copies on phones/CDNs don't linger */
+    new_phone_connect = """const PHONE_PORT=8777;const PAD_VERSION=5;/* bump when pad.html changes, so cached copies on phones/CDNs don't linger */
 const PL={ws:null,peer:null,url:'',up:false,mode:'lan',retry:0,lastStat:0};
 function phoneMsg(m){if(PL.ws&&PL.ws.readyState===1)PL.ws.send(JSON.stringify(m));}
 function phoneTo(id,m){const ph=PHONES.get(id);if(ph&&ph.conn&&ph.conn.open){ph.conn.send(m);return;}phoneMsg({t:'to',id:id.replace(/^ph/,''),m});}
@@ -664,7 +664,11 @@ function phonePadLeave(id){const ph=PHONES.get(id);if(ph){ph.on=false;ph.conn=nu
     if(bound&&(G.state==='race'||G.state==='countdown')){try{pauseGame();}catch(e){}}
     if(bound&&G.state==='party'){clearTimeout(ph.dropT);ph.dropT=setTimeout(()=>{ph.dropT=0;if(!ph.on&&G.state==='party')partyLeave(id);partyRefresh();},15000);partyRefresh();return;}}
   if(G.state==='party')partyLeave(id);partyRefresh();}
-function phonePadInput(id,m){const ph=PHONES.get(id);if(!ph)return;const P=ph.pad;for(let i=0;i<17;i++){const on=!!(m.b&(1<<i));P.buttons[i].pressed=on;P.buttons[i].value=on?1:0;}P.axes[0]=clamp(+m.x||0,-1,1);P.auto=m.auto!==0;P.kid=m.kid===1;}
+// a phone press stays pressed for at least 100 ms of the game's own time: over Wi-Fi a quick tap's press and
+// release can arrive together, between two frames, and the game would never see it
+function phonePadInput(id,m){const ph=PHONES.get(id);if(!ph)return;const P=ph.pad;const now=performance.now();P.downAt=P.downAt||[];P.relT=P.relT||[];
+  for(let i=0;i<17;i++){const on=!!(m.b&(1<<i)),b=P.buttons[i];if(on){if(!b.pressed)P.downAt[i]=now;clearTimeout(P.relT[i]);P.relT[i]=0;b.pressed=true;b.value=1;}
+    else if(b.pressed&&!P.relT[i]){const w=100-(now-(P.downAt[i]||0));if(w>0){P.relT[i]=setTimeout(()=>{P.relT[i]=0;b.pressed=false;b.value=0;},w);}else{b.pressed=false;b.value=0;}}}P.axes[0]=clamp(+m.x||0,-1,1);P.auto=m.auto!==0;P.kid=m.kid===1;}
 function loadPhonePeerJs(){if(window.Peer)return Promise.resolve(window.Peer);return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';s.onload=()=>resolve(window.Peer);s.onerror=()=>{const s2=document.createElement('script');s2.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s2.onload=()=>resolve(window.Peer);s2.onerror=()=>reject(new Error('offline'));document.head.appendChild(s2);};document.head.appendChild(s);});}
 function phonePadCode(){const L='ABCDEFGHJKLMNPQRSTUVWXYZ',A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';for(let i=0;i<4;i++)o+=L[Math.floor(Math.random()*L.length)];for(let i=0;i<2;i++)o+=A[Math.floor(Math.random()*A.length)];return o;}
 // PeerJS defaults to STUN only, which can't traverse the carrier-grade NAT that's near-universal
@@ -1536,21 +1540,21 @@ function inferMeta(L){
   return{cat,diff,tags:tags.slice(0,3),isNew:!!L.isNew};
 }
 
-function renderTrackAtlas(){
+function renderTrackAtlas(){try{kidsCupSync();}catch(e){}
   const catsEl=$('#atlasCats');
   if(catsEl){
     catsEl.innerHTML=TRACK_CATS.map(c=>`<button class="chipBtn alt${ATLAS.cat===c.id?' on':''}" data-acat="${c.id}">${c.name}</button>`).join('');
   }
   document.querySelectorAll('[data-av]').forEach(b=>b.classList.toggle('on',b.dataset.av===ATLAS.view));
   const mb=$('#atlasTabsMobile');if(mb)mb.style.display=(G.deathNext||G.timeTrial)?'none':'';
-  const sub=$('#atlasSub');if(sub)sub.textContent=`${CUPS.length} Grand Prix Cups · ${LEVELS.length} Tracks · ${G.timeTrial?'⏱ Time Trials (Solo + Staff Ghost)':G.deathNext?'Death Race (3 Balloons)':'Pick a 4-Race Cup or Single Track'}`;
+  const sub=$('#atlasSub');if(sub)sub.textContent=`${CUPS.length} Grand Prix Cups · ${LEVELS.filter(L=>!(typeof kidsHidden==='function'&&kidsHidden(L))).length} Tracks · ${G.timeTrial?'⏱ Time Trials (Solo + Staff Ghost)':G.deathNext?'Death Race (3 Balloons)':'Pick a 4-Race Cup or Single Track'}`;
   const g=$('#trkGrid');if(!g)return;
   const q=ATLAS.q.trim().toLowerCase();
   let html='';
   const showCups=!G.deathNext&&!G.timeTrial&&(ATLAS.view==='all'||ATLAS.view==='cups')&&ATLAS.cat==='all'&&!ATLAS.diff&&!q;
   g.classList.toggle('cupsView',ATLAS.view==='cups');
   if(showCups){
-    CUPS.map((c,ci)=>ci).sort((a,b)=>(cupLocked(a)?1:0)-(cupLocked(b)?1:0)).forEach(ci=>{
+    CUPS.map((c,ci)=>ci).sort((a,b)=>(CUPS[b].kids?1:0)-(CUPS[a].kids?1:0)||(cupLocked(a)?1:0)-(cupLocked(b)?1:0)).forEach(ci=>{
       const c=CUPS[ci];
       const locked=cupLocked(ci);
       const t=trophyOf(c.id);const ordIdx=cupOrder(c);if(!ordIdx.length)return;
@@ -1565,8 +1569,8 @@ function renderTrackAtlas(){
   }
   let hiddenLocked=0;
   if(ATLAS.view==='all'||ATLAS.view==='tracks'||G.timeTrial||q||ATLAS.cat!=='all'||ATLAS.diff){
-    LEVELS.map((L,i)=>i).sort((a,b)=>(trackLocked(LEVELS[a])?1:0)-(trackLocked(LEVELS[b])?1:0)).forEach(i=>{
-      const L=LEVELS[i];
+    LEVELS.map((L,i)=>i).sort((a,b)=>(trackLocked(LEVELS[a])?1:0)-(trackLocked(LEVELS[b])?1:0)||(LEVELS[b].kids?1:0)-(LEVELS[a].kids?1:0)).forEach(i=>{
+      const L=LEVELS[i];if(typeof kidsHidden==='function'&&kidsHidden(L))return;
       const m=inferMeta(L);
       if(ATLAS.cat==='new'&&!m.isNew)return;
       if(ATLAS.cat!=='all'&&ATLAS.cat!=='new'&&m.cat!==ATLAS.cat)return;

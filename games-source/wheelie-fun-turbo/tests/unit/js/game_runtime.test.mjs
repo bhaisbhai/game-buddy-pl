@@ -92,8 +92,11 @@ live('boots without uncaught errors', async () => {
 });
 
 live('track order matches the online server (otherwise players load different tracks)', async () => {
-  const ids = await evaluate('__tiki.ev("LEVELS.map(l => l.id)")');
+  const ids = await evaluate('__tiki.ev("LEVELS.filter(l => !l.kids).map(l => l.id)")');
   assert.deepEqual(ids, serverData().tracks);
+  // Kids Mode tracks are offline-only and must come after every online track, so online track numbers never shift
+  const firstKid = await evaluate('__tiki.ev("LEVELS.findIndex(l => l.kids)")');
+  assert.equal(firstKid, serverData().tracks.length);
 });
 
 live('cups match the online server', async () => {
@@ -112,6 +115,6 @@ live('every track has a name and a valid lap count (missing = default 3)', async
 });
 
 live('online client sees the game data, not its fallbacks', async () => {
-  const n = await evaluate('__tiki.ev("LEVELS.length")');
+  const n = await evaluate('__tiki.ev("LEVELS.filter(l => !l.kids).length")');
   assert.equal(n, serverData().tracks.length);
 });
