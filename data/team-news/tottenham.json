@@ -1,21 +1,7 @@
 {
   "slug": "tottenham",
-  "updated": "2026-12-30T13:26:20.397Z",
+  "updated": "2026-12-30T23:09:40.045Z",
   "articles": [
-    {
-      "title": "Marmoush strikes but Brighton fightback denies Spurs",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBVWTNVUEpUZDF4MEdvVDQzbFpSX3M5a1pYSUF6WnVQUFI1WjN3ajNMb0U4ZXl6Tjh0WXRJQldoVUJqWWlYbF90SWk3ZlM3Z1liU3E4WDJ6TGs1bEhJN2N1NU8tNA?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 03:08:27 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Sheffield Wednesday link to Tottenham Hotspur’s Alfie Dorrington addressed by Dave Challinor",
-      "source": "Yorkshire Post",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQd3lmaXZUSlhtdHpIT3RVbXVNOWlIT0M0WFJGRlFLYlMwTG5PdWY3c0dvUnFDOXNXX3ZkQW84THBJaEJhM1lJQm5tQUw0UTM5XzVrOEhocDVSR2ZEdnllOTZOX09fQmJrTkt5QTFrM1AyaGVxMEVXckFrRWJ4NDhtRGZndU1uRmktR2ZzeEhBd2gyd042aHpzd0p5aTQ3T3VoTWpUS1ZlTC1Tc0h3OVhfUEJ1aFNHT3E4NE93MzhyeTV0dw?oc=5",
-      "pubDate": "Wed, 30 Dec 2026 12:03:00 GMT",
-      "category": "general"
-    },
     {
       "title": "What Piero Ausilio will give Tottenham and what it means for De Zerbi and Lange in the transfer window",
       "source": "Football London",
@@ -24,25 +10,39 @@
       "category": "transfer"
     },
     {
-      "title": "Who is Piero Ausilio? Sporting director in talks with Tottenham",
-      "source": "Yahoo",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxObWNrRzBRcmZaTldEY25Bb1FEVWc3bERNNEdud0J4MkdXWEk2YzBsWHhpRE1MeWtUQVF0cE1RZGYtenJEQllMRjc0LURJRE9VMjMxQzBQUXNWQkVJNktYOHhWbnNPSDZGMHJleTJHVWM2M2JtY0YyOGNrVmtOc2p2MWRWXzRvajd0aVV0dXJYTEs?oc=5",
-      "pubDate": "Wed, 30 Dec 2026 09:24:39 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Women's First Team",
-      "source": "Tottenham Hotspur",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5oS1lhdzBGelJ4OVZJR2VPbTVObnZsZDZQSUpaamVKTFFhUFBnX3dwd21sOHoxczRmeGxyR0thYi1qWTBpbTRYOWtraDFlZTFfUFRxQ0NVRHY?oc=5",
-      "pubDate": "Thu, 24 Dec 2026 12:24:37 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Spurs vs Brighton: Charalampos Kostoulas levels for the Seagulls!",
+      "title": "Spurs vs Brighton: Omar Marmoush hits the crossbar for Tottenham",
       "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZUsybV9kT1dFMk9zamh4d2kycEhyTnNncjhvWWNTdDJveEtWMEFuS0dXSE1rbmhjVkpVRE8tb05kNjhuZDN2Z3RUa3RxNjFMWWlMUk1GQ3pJV3ltY09VRW5EQVZfN2hHUlpXS3VkeTFWU3RUb2hSaDdBWFk3NnFQV3ZnY1BXU0tpZUotNWkzQll0bkgwczM5Y1dzTE5GQlpBc3c?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 20:15:35 GMT",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOZkZTOUpIRXVhR21mSGxxRUhsNXkxNjhiZlZDQVJ5eHpTVGxFSjRSd2ZVc011VThEZEpNdHI3S1FqS2gzLWV6dnVaejl4U241WGhuMmw1aFlJT2p5YVJpVmdEZG0zNXpGN3lZZTdwOGx0VmFFODBFWWRzUmtzMGI1WEp3SnJneGFjajQ2SjBBR0lJeDJEWVRzdnZxbnRybHZi?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 20:55:00 GMT",
       "category": "match"
+    },
+    {
+      "title": "Manchester United join Barcelona and Tottenham in race for €78m-rated La Liga ace",
+      "source": "CaughtOffside",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOYklYT1ppb2RrZDhGaEZuMEZOTndDbkJlZkF3ZnhmODJlLUJvYlZCR1RKMm9wNVREOVhSWktXX3piYi1yeWhiUHhUNHRwS2VuQVFHQkk3XzZIaWVkbVhLTW1MX2hIekJtU2Z2ZXRYZ2J3RGNVbGRUcnBMN1ZidEZ5TDlIRWkwLVU5V3BoSjZVVnluSnQ2RExEM0V0dFByMVUtRDJOMWhGX2lDZDhMTy1FcU1QWDBPbkVKMWdDMGdoalXSAcYBQVVfeXFMUE5wVUtlZ1BXUTB0QXhKMzBSX2hYT0wyQWpuNjJrQ01QRkNrei1RWmdTdE1JNDJkMzEzWEZEQnZmYWhoZFNScF9NSHRGTFZxZjQyaEQ0dGkzaTFHTlpidGFiVGZTY2xOdGNMYXM5R2xodExvRDI0UGJQU3R5dnNHcjlnQnFqSWZFRVFlWS1Ed0phY3FCNzRhYWVfQ3Y1d0dETDRwWVhnLXVKcDIyZ04yemRZZmYzcWUxYnVYMnFoeFhJQ0tFTTRn?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 22:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Tottenham Hotspur open talks to sign Monza striker Gustavo Varela",
+      "source": "Yahoo Sports",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPVDhxcG5zRUk5ZmdyWFQ5TW9NMGhoYlBQQmU5RnFfRE1xaDI0a09FaGtUYUFMQVkzN052NW9MeUhoWlY1S2piLVZoYTJSZ09XZWduMEJlNHF0ODlaaTNHWVAxZzAyMnctXzlJb2lmNTZhOWk4SzE4U0w4VHdXOWF0Njh0UHkyX05YeGs0X2lrR1dnS2s?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 18:23:00 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Spurs vs Brighton live updates and analysis from the Tottenham Hotspur Stadium",
+      "source": "Football London",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQWm1yWi00QUVzMExHODhyRlJNcDlXdDlaSlI1bElLa01weFprZXVfa2wyUUFqeXhzc0o3SGNVVExjUmg0TjVEaGFmVTRIbFVyaG9pT1Z0ZGYtTzhpRnFkQlpnNXVwZnBKNnhrOEk3cTR3LUVLMzhlYXpwV2FwNXkzdWplRjNyQ2VUU3FfcTU5aFZGZ3M1MVg1b1dDbUN4cFRDckp1SWhReWdaVlc2blFQaA?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 16:33:05 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Galatasaray agree increased clause amount for Liverpool and Tottenham target",
+      "source": "Liverpool FC",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOYklJY1lQb2FFazJrb1FhY3JFSVJqX3F3U01UdnY0V2NfN3hQd1Jrb0tkYlBsby1MMDNMa28yVFVzd0hZeFo0eVdFcmswQkZqak9lU1ZpMEc4cG9jTEVZOXY0WEZGLUZkXzZIRlczWElEek83MU4tTm0xSnE3OWxqQTFvVGNhMGNEcElteTR5SjVBNjdUQngtdG82QklSUWZ6UVQ1QUpfcVpsOFRlMnc?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 10:05:14 GMT",
+      "category": "rumour"
     },
     {
       "title": "City v Tottenham Hotspur: Kick-off time and TV information",
@@ -52,52 +52,45 @@
       "category": "match"
     },
     {
-      "title": "Keep or sell? De Zerbi has FOUR untouchables as Tottenham squad assessed",
-      "source": "London Evening Standard",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSlI4a0NpTVJ1SzU0UWQtNnJId3NTWVBvTFFhMDlnVll5RTBCYmdINHJCLWlLU0p1d2hLTWhTbkRDT3UzcFB4VVZiNTlPdTRhTklWdWsya3liLUc0ZlR4OHZsRkplelZQd1d4eVI3bDRSRmV0S25hQnZaUmd1Q28yT1YxTDVnRTZpbHJoR3V5QzQ5S2V2TE5ScmdKM0dWVmFFRlE?oc=5",
-      "pubDate": "Tue, 15 Dec 2026 08:00:00 GMT",
+      "title": "Sheffield Wednesday link to Tottenham Hotspur defender addressed by Dave Challinor",
+      "source": "Yorkshire Post",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQd3lmaXZUSlhtdHpIT3RVbXVNOWlIT0M0WFJGRlFLYlMwTG5PdWY3c0dvUnFDOXNXX3ZkQW84THBJaEJhM1lJQm5tQUw0UTM5XzVrOEhocDVSR2ZEdnllOTZOX09fQmJrTkt5QTFrM1AyaGVxMEVXckFrRWJ4NDhtRGZndU1uRmktR2ZzeEhBd2gyd042aHpzd0p5aTQ3T3VoTWpUS1ZlTC1Tc0h3OVhfUEJ1aFNHT3E4NE93MzhyeTV0dw?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 12:03:00 GMT",
       "category": "general"
     },
     {
-      "title": "Spurs 1-0 Bournemouth | Every word of Roberto's post-match press conference",
-      "source": "Tottenham Hotspur",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNTllybmRza1Z6LU5oT0I3Q19EblVVYlF1QWVISXk2c05ldzZRZWtTRXVoS1AtUVZuLXJiSXZvbmN5TjE2c2hsRTJyTFU5ZzVoOHlUa3JJcFZaZ2hwT2dxU1I5bTdLaGc2cFBzSm1sbnVYX0czRGZwN0FIWmM2ODJyZ3Fvdk84RTB5RHJqRmZMVGJzV2xpbEZuUU5oekVJcGJfRkR2MnBhMkpXQ1NJbG5KX2RFTTFFOVVGY2c?oc=5",
-      "pubDate": "Sat, 26 Dec 2026 18:20:20 GMT",
-      "category": "manager"
-    },
-    {
-      "title": "Travel information | Spurs vs Brighton, Premier League",
-      "source": "Tottenham Hotspur",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOWlZmWXlMdE9xeExETTZkeERyanVNYURfXzhzSlpXSUpxZDh6dFVOQzdaRk80MUtrcXlYTzc0QnJWV0FySmNHLW5PcGNaUTg4ekpwTV8tc29fUElCbklSaEpjc2JMSW01OW9qcURXaGNyQ09PS0ZUb1VKSkxFVkljeXNVSnVud0JuWEU5emFNN3gxbF8zVkdxdWZZcndJQQ?oc=5",
-      "pubDate": "Sun, 27 Dec 2026 12:45:27 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Jan Paul van Hecke makes honest Tottenham transfer claim and sets Micky van de Ven huge target",
-      "source": "Football London",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPMUxkSlFlWWw4LXJoTFc5a3RzUEo5N3V4UURYU0FxMWllYjF0TjRsYVFSb29iVUM4cm9JeWRGSFdZcDRtdjNUVnlvVFlTOVNSVWt2Rm9Vd05lM3EwWTY4SEt1YkVKdDZHZ1ZqMlkwc0syN0Rkb2VyQy16R21VZWdadXBic2JmaEhoR0l5cURRV1VfeXk3U3JHcU9QSm8?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 10:03:51 GMT",
+      "title": "Tottenham are one transfer away from being Champions League contenders",
+      "source": "The i Paper",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBUUVNxN0FEbkVPN3k0ZkQ4bkJvTlFuSFRuTUpGQk0zLWdOSl9TWGxwTXljcVFqblJVOFRHY18zekxEaXBrWTRQVUduWUd2MG9zeWVSVC0tejNtT0Q2czMtVUZ6enZjeGdKNUZIT2wwZnIzNTQ4ZzJfZjRoNUNhc3c?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 06:00:00 GMT",
       "category": "transfer"
     },
     {
-      "title": "Spurs 1-1 Brighton | Premier League highlights",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObl9vc3JRTGlWbnc4M1dJcVJ2S3VKUFJaV29vaHlYZEd3VkdjVU9MdUp6SFZZX2RHcTBzODNzbkhTQVh1bWJza3pJWEpGMFhpN1hpTlpGMWc1QUZtaVd6U0N2eDI2RWdGeEJYUFo3ZWNheGQyMWk1MEM2VDNYSlJFOXBPaTNhRmVvdnJLdE5xbEZjZ2dqN3JZQndoWjBuZVd1S25SQkN5eFZRempYOVpINA?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 21:35:44 GMT",
+      "title": "Tottenham turn to FOUR signings from same club as Romano confirms statement deal 'almost done'",
+      "source": "TEAMtalk",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQbWpjMmRnNWN2a1hES0FhWEdacTlFZmJaTGt0cDlZbmxFcDlLVmpSb3QyMEdPbktlMURpX0o1a1Y5UEp6aEgtUGFRNUpycVRrc2Z0ejBjUHVOQ215Tm5NYVlVbE90NjIySkdyc1J3RTJCWGdLUUtCWWhZZkNsTXY2aDNwQlFtVmVPd19ZZDJmalM1OFZpSjNLNVlGZ3J5ZFh5YkVJaWpYbUE3S1diLXFpb3k3N0lQMGZoLWh1eWxNbzJ5TC1fU0Zxb3lKaDFLcHJB?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 16:58:52 GMT",
       "category": "general"
     },
     {
-      "title": "Spurs team confirmed vs Brighton - Tonali, Kudus and Udogie absences explained",
-      "source": "Football London",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQdGhqVXI2WGQ3dmpoMnpJTERJU3F6bnp5OXZyWFJIVjNlUlFVNlg5OTBvaVZCY1R0WUpqaUpWOWNUM3gzRlNLeHlFMGt6VXlZc0NRZGNoNnpQMWVVbHpsOWp1a2VnVmNiUW92NDhMSWpwRmFhZVJiM3kySXJmcEdkN2RxRGNOc1NhQVRpRnBQbThoZWxmZlZYWV9EckZiYkVfcExRRTRwNHg5SE1KZ1k5Mw?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 21:41:13 GMT",
+      "title": "Tottenham 1-1 Brighton: Omar Marmoush scores but misses big chance as Spurs' wastefulness costs them win",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQTUpIUlhmZjgtWW9hWG1zUlRERG85NGxWQTZ5THFqVGpmZEZuZnZvVTZYUXB3V19heFNwZkV5VWYyU3pfaFlxUVpvcm44OVJVYTdQaHM2cW1SUGx2a3UwWGZHbFBXdU5vMC1VUHZGZ3hhWjNzaURXcXJjQUZCYm1hcjVORWFzODlROGRjMzZQU1ZmZERFb250TXFFSVdLbXU4aE5FRkpqM3FVbHZTeXF1ZDVzWFJESm1Eb0NMT0ZCS0QyRWZPU3JmWk9wRDVsODFPR2dYSWdXOE4tOHhyZVdHNEE3M052dw?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 23:06:20 GMT",
       "category": "match"
     },
     {
-      "title": "De Zerbi claims two Tottenham stars had a great game but he didn't like one thing",
-      "source": "Football London",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZW1RYmZkLVVCQmJ2UzR2Umg2cVRobk1pUEdIT3RKUUFpdVZmc19OM2pDY1lDSU9wUmE1bHFJM3NNZlp2VkI4ZjI4U0t1cENsdjhrbXVHOUhIR1FCNUNTZXJyQlhLRHBnZHMwOEpYQmpqT2NxdkpPSEZwSWotRzVDaXJLazlmMTU0LVhIWndDbzB0YXhXRXYwWGRwcUxFYXpFdk9Sbm40WQ?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 22:23:54 GMT",
+      "title": "Women's First Team",
+      "source": "Tottenham Hotspur",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5oS1lhdzBGelJ4OVZJR2VPbTVObnZsZDZQSUpaamVKTFFhUFBnX3dwd21sOHoxczRmeGxyR0thYi1qWTBpbTRYOWtraDFlZTFfUFRxQ0NVRHY?oc=5",
+      "pubDate": "Thu, 24 Dec 2026 12:24:37 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Who is Piero Ausilio? Sporting director in talks with Tottenham",
+      "source": "London Evening Standard",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQOFJmY25obFVhVFJSSVZaYVhlTnJBOS14aXA2czN5QlhJNEw1eE1mZE53S01xYmRiMG1NUG0xSWlOZnlGZWgtd25XdUJudWlYa1AxR1F1YUk5MDRDWVdkcC1kaHgxTnFsYzk1UDl6QTJjdk11YVBXR0QzbHVsSjEyUnEwWG9FNUVZVk92ekN1dmxPZTc5cmVDZ1ZZcnVVdVg3cmNacUMxQQ?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 10:06:08 GMT",
       "category": "general"
     },
     {
@@ -106,6 +99,13 @@
       "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcWwxQ3dBQ280YTNWa0NBTFg0eUFnVDJxYURYN0RjVjJWbk9tVks4YnpiT3dYTURUSi1GZXV5WEwtWmlsWDE2OF9BXzZfbWpwTVNUbXRSbjdndmtsd1oxNmZGLUZKbS1LVExlN0RkaVpLTXlTRGVYUzI3MHBzWmhIUWJOeVJ6RzM5?oc=5",
       "pubDate": "Fri, 18 Dec 2026 08:00:00 GMT",
       "category": "general"
+    },
+    {
+      "title": "Tottenham Plotting January Move to Sign 85-Goal Dominic Solanke Upgrade",
+      "source": "GiveMeSport",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRnFlWF9BOGlpQkprSUpZdzVMZDhYOTRDcHljUWFYSlI1X1RwZEVSQVdYNFdWS2RPZER0LUZvZ1A4UVVPZGlLWXJfemdBUDhBYWJvblpzeGtvbWtzQi00OXpPdEJSVVdYeUg5SDlBVFozcGR3cVFCN3doLU93VDJoOG95VGd2MXA0?oc=5",
+      "pubDate": "Wed, 16 Dec 2026 08:00:00 GMT",
+      "category": "transfer"
     }
   ],
   "reddit": []
