@@ -652,7 +652,7 @@ function phoneConnect(){if(PL.ws||location.protocol==='https:')return;let ws;try
       ph.on=true;ph.name=m.name||ph.name;if(G.state==='party')partyJoin({kind:'pad',id,label:'Phone: '+ph.name});partyRefresh();phoneSync(id);updatePadInfo&&updatePadInfo();}
     else if(m.t==='leave'){const ph=PHONES.get('ph'+m.id);if(ph){ph.on=false;for(const b of ph.pad.buttons){b.pressed=false;b.value=0;}ph.pad.axes[0]=0;}if(G.state==='party')partyLeave('ph'+m.id);partyRefresh();}
     else if(m.t==='in'){const ph=PHONES.get('ph'+m.id);if(!ph)return;const P=ph.pad;for(let i=0;i<17;i++){const on=!!(m.b&(1<<i));P.buttons[i].pressed=on;P.buttons[i].value=on?1:0;}P.axes[0]=clamp(+m.x||0,-1,1);P.auto=m.auto!==0;}};}"""
-    new_phone_connect = """const PHONE_PORT=8777;const PAD_VERSION=5;/* bump when pad.html changes, so cached copies on phones/CDNs don't linger */
+    new_phone_connect = """const PHONE_PORT=8777;const PAD_VERSION=6;/* bump when pad.html changes, so cached copies on phones/CDNs don't linger */
 const PL={ws:null,peer:null,url:'',up:false,mode:'lan',retry:0,lastStat:0};
 function phoneMsg(m){if(PL.ws&&PL.ws.readyState===1)PL.ws.send(JSON.stringify(m));}
 function phoneTo(id,m){const ph=PHONES.get(id);if(ph&&ph.conn&&ph.conn.open){ph.conn.send(m);return;}phoneMsg({t:'to',id:id.replace(/^ph/,''),m});}
@@ -670,6 +670,8 @@ function phonePadInput(id,m){const ph=PHONES.get(id);if(!ph)return;const P=ph.pa
   for(let i=0;i<17;i++){const on=!!(m.b&(1<<i)),b=P.buttons[i];if(on){if(!b.pressed)P.downAt[i]=now;clearTimeout(P.relT[i]);P.relT[i]=0;b.pressed=true;b.value=1;}
     else if(b.pressed&&!P.relT[i]){const w=100-(now-(P.downAt[i]||0));if(w>0){P.relT[i]=setTimeout(()=>{P.relT[i]=0;b.pressed=false;b.value=0;},w);}else{b.pressed=false;b.value=0;}}}P.axes[0]=clamp(+m.x||0,-1,1);P.auto=m.auto!==0;P.kid=m.kid===1;}
 function loadPhonePeerJs(){if(window.Peer)return Promise.resolve(window.Peer);return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';s.onload=()=>resolve(window.Peer);s.onerror=()=>{const s2=document.createElement('script');s2.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s2.onload=()=>resolve(window.Peer);s2.onerror=()=>reject(new Error('offline'));document.head.appendChild(s2);};document.head.appendChild(s);});}
+function phonePadCodeKeep(){try{const s=JSON.parse(localStorage.getItem('wheeliefun.padCode')||'null');if(!PL.codeBad&&s&&/^[A-Z0-9]{6}$/.test(s.c)&&Date.now()-s.t<12*3600e3){localStorage.setItem('wheeliefun.padCode',JSON.stringify({c:s.c,t:Date.now()}));return s.c;}}catch(e){}
+  PL.codeBad=false;const c=phonePadCode();try{localStorage.setItem('wheeliefun.padCode',JSON.stringify({c,t:Date.now()}));}catch(e){}return c;}
 function phonePadCode(){const L='ABCDEFGHJKLMNPQRSTUVWXYZ',A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';for(let i=0;i<4;i++)o+=L[Math.floor(Math.random()*L.length)];for(let i=0;i<2;i++)o+=A[Math.floor(Math.random()*A.length)];return o;}
 // PeerJS defaults to STUN only, which can't traverse the carrier-grade NAT that's near-universal
 // on mobile data -- a friend's phone could complete signaling and still never open a data channel
@@ -683,7 +685,7 @@ const PHONE_PEER_ICE_CONFIG={config:{iceServers:[
 ]}};
 async function startPhonePadHost(){PL.mode='p2p';PL.up=false;
   let PeerCtor;try{PeerCtor=await loadPhonePeerJs();}catch(e){setTimeout(startPhonePadHost,8000);return;}
-  const code=phonePadCode();let peer;try{peer=new PeerCtor('wfpad-'+code,PHONE_PEER_ICE_CONFIG);}catch(e){setTimeout(startPhonePadHost,8000);return;}
+  const code=phonePadCodeKeep();PL.code=code;let peer;try{peer=new PeerCtor('wfpad-'+code,PHONE_PEER_ICE_CONFIG);}catch(e){setTimeout(startPhonePadHost,8000);return;}
   PL.peer=peer;let nextId=1;
   peer.on('open',()=>{PL.up=true;PL.url=phonePadHome()+'?v='+PAD_VERSION+'&room='+code;partyRefresh();});
   // each phone sends a lasting id (cid) when it joins, so a phone that reconnects after a blip gets its
@@ -696,7 +698,8 @@ async function startPhonePadHost(){PL.mode='p2p';PL.up=false;
       else if(m.t==='in'){const ph=PHONES.get(id);if(ph&&ph.conn===conn)phonePadInput(id,m);}});
     const gone=()=>{const ph=PHONES.get(id);if(ph&&ph.conn&&ph.conn!==conn)return;phonePadLeave(id);};
     conn.on('close',gone);conn.on('error',gone);});
-  peer.on('error',()=>{PL.up=false;PL.peer=null;partyRefresh();setTimeout(startPhonePadHost,6000);});
+  // the code is taken (another tab, or the old session hasn't let go yet): pick a fresh one next time
+  peer.on('error',err=>{if(err&&err.type==='unavailable-id'){PL.codeBad=true;try{localStorage.removeItem('wheeliefun.padCode');}catch(e){}}PL.up=false;PL.peer=null;partyRefresh();setTimeout(startPhonePadHost,err&&err.type==='unavailable-id'?500:6000);});
   // A brief signal drop (switching WiFi<->cellular, a backgrounded tab) only kills the signaling
   // socket, not phones already connected -- reconnect it quietly instead of treating the whole
   // lobby as dead.

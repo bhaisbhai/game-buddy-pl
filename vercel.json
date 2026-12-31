@@ -46,6 +46,12 @@
       "status": 308,
       "headers": { "Location": "https://first-touch-football-production.up.railway.app/$1" }
     },
+    {
+      "src": "/(?:games/wheelie-fun-turbo|wheelie-fun)/controller/?",
+      "headers": { "Cache-Control": "no-cache, must-revalidate" },
+      "dest": "/games/wheelie-fun-turbo/pad.html"
+    },
+    { "src": "/controller/?", "status": 308, "headers": { "Location": "/games/wheelie-fun-turbo/controller" } },
     { "src": "/pinning-ballz/?", "dest": "/games/pinning-ballz/index.html" },
     { "src": "/crossbar-challenge/?", "dest": "/games/crossbar-challenge/index.html" },
     { "src": "/(.*)", "dest": "/$1" }

@@ -72,6 +72,19 @@ body.kids .portraitHint{display:none!important}
 .opts button.on{border-color:var(--lagoon);background:rgba(38,211,208,.2)}
 .note{font-size:12.5px;color:var(--muted)}
 .done{font-family:'Bungee',sans-serif;font-size:16px;border:0;border-radius:12px;padding:12px;background:var(--ember);color:var(--night)}
+body.joining .portraitHint{display:none!important}
+.joinScr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;max-width:420px;margin:0 auto;width:100%}
+.jsLogo{font-size:54px;line-height:1}
+.joinScr h1{margin:0;font-family:Bungee,sans-serif;font-size:30px;color:var(--ember);line-height:1.05}.joinScr h1 small{display:block;font-family:Fredoka,sans-serif;font-size:15px;color:var(--muted);font-weight:600;margin-top:4px}
+.jsRejoin{width:100%;border:0;border-radius:20px;padding:18px;background:linear-gradient(180deg,#7bea6a,#3ab83a);color:#0d2a0d;font:700 18px Fredoka,sans-serif;box-shadow:0 6px 0 #1f6a1f;display:flex;flex-direction:column;align-items:center;gap:4px}
+.jsRejoin b{font-family:Bungee,sans-serif;font-size:30px;letter-spacing:.12em}
+.jsOr{color:var(--muted);font-size:13px}
+.jsLbl{color:var(--muted);font-size:14px;font-weight:700;margin-top:4px}
+.jsCode{width:100%;box-sizing:border-box;text-align:center;font-family:Bungee,sans-serif;font-size:34px;letter-spacing:.2em;padding:12px;border-radius:16px;border:2px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:var(--cream);text-transform:uppercase}
+.jsCode:focus{outline:none;border-color:var(--ember)}
+.jsJoin{width:100%;border:0;border-radius:18px;padding:16px;background:linear-gradient(180deg,#ffd23f,var(--ember));color:var(--night);font:400 22px Bungee,sans-serif;box-shadow:0 6px 0 #9a5a08}
+.jsJoin:disabled{opacity:.4}
+.jsNote{color:var(--muted);font-size:13px;margin:4px 0 0}
 .noRoom{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:16px;color:var(--muted)}
 .portraitHint{position:fixed;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom,0px));display:none;justify-content:center;pointer-events:none;z-index:9}
 .portraitHint span{background:rgba(255,91,31,.92);color:#fff;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px}
@@ -137,7 +150,23 @@ body.kids .portraitHint{display:none!important}
   const $=id=>document.getElementById(id);
   const room=(new URLSearchParams(location.search)).get('room');
   const slotBadge=$('slotBadge'),statTxt=$('statTxt'),coach=$('coach'),menu=$('menu'),race=$('race');
-  if(!room||!/^[A-Z0-9]{4,8}$/i.test(room)){$('wrap').innerHTML='<div class="noRoom">No room code in the link.<br>Scan the QR code on the "Who\'s playing?" screen of the game.</div>';return;}
+  // no code in the link: the permanent controller page. Type the code from the big screen, or rejoin your last game in one tap
+  if(!room||!/^[A-Z0-9]{4,8}$/i.test(room)){
+    let last=null;try{last=JSON.parse(localStorage.getItem('wf.pad.lastRoom')||'null');}catch(e){}
+    if(last&&!(/^[A-Z0-9]{4,8}$/.test(last.r)&&Date.now()-last.t<12*3600e3))last=null;
+    document.body.classList.add('joining');
+    const go=c=>{location.replace(location.pathname+'?room='+encodeURIComponent(c));};
+    $('wrap').innerHTML=`<div class="joinScr"><div class="jsLogo">🛞</div><h1>Wheelie Fun<small>Phone Controller</small></h1>
+      ${last?`<button class="jsRejoin" id="rejoinBtn">↻ Rejoin your game<b>${last.r}</b></button><div class="jsOr">or join a different one</div>`:''}
+      <label class="jsLbl" for="codeIn">Game code</label><input id="codeIn" class="jsCode" maxlength="12" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="text" placeholder="ABCD12">
+      <button class="jsJoin" id="joinBtn" disabled>Join</button>
+      <p class="jsNote">The code is on the big screen under <b>Join on your phone</b>, and on the pause screen.</p></div>`;
+    const ci=$('codeIn'),jb=$('joinBtn');
+    ci.addEventListener('input',()=>{const v=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(v!==ci.value)ci.value=v;jb.disabled=v.length<4;});
+    ci.addEventListener('keydown',e=>{if(e.key==='Enter'&&!jb.disabled)go(ci.value);});
+    jb.addEventListener('click',()=>go(ci.value));
+    if(last)$('rejoinBtn').addEventListener('click',()=>go(last.r));else setTimeout(()=>{try{ci.focus();}catch(e){}},300);
+    return;}
 
   const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
   let steerMode=LS.get('wf.pad2.steer','buttons'),autoGas=LS.get('wf.pad2.gas','1')==='1';
@@ -224,7 +253,7 @@ body.kids .portraitHint{display:none!important}
     if(my!==gen)return;
     const pr=new P(undefined,ICE);peer=pr;const live=()=>my===gen;
     pr.on('open',()=>{if(!live())return;const c=pr.connect('wfpad-'+room.toUpperCase(),{reliable:true});conn=c;
-      c.on('open',()=>{if(!live())return;joined=true;lastHeard=performance.now();c.send({t:'join',name:$('nameIn').value.trim()||'Racer',cid:CID});statTxt.innerHTML='<span>Connected</span>';keepAwake();coachTick();send();});
+      c.on('open',()=>{if(!live())return;joined=true;lastHeard=performance.now();try{localStorage.setItem('wf.pad.lastRoom',JSON.stringify({r:room.toUpperCase(),t:Date.now()}));}catch(e){}c.send({t:'join',name:$('nameIn').value.trim()||'Racer',cid:CID});statTxt.innerHTML='<span>Connected</span>';keepAwake();coachTick();send();});
       c.on('data',m=>{if(!live())return;lastHeard=performance.now();if(!m||typeof m!=='object')return;
         if(m.t==='you'||m.t==='stat'){if(m.slot){slot=m.slot;slotBadge.textContent='P'+m.slot;slotBadge.style.background=m.col||'#5a4677';}
           setMode(m.mode==='race'?'race':'menu');
@@ -235,7 +264,7 @@ body.kids .portraitHint{display:none!important}
         else if(m.t==='buzz')buzz(m.ms||120);});
       const lost=()=>{if(!live())return;gen++;drop('Lost the game. Reconnecting…');statTxt.innerHTML='<span>Reconnecting…</span>';retry(1500);};
       c.on('close',lost);c.on('error',lost);});
-    pr.on('error',err=>{if(!live())return;gen++;const unav=err&&err.type==='peer-unavailable';drop(unav?'Can\'t find the game. Is the "Who\'s playing?" screen open?':'Connection problem. Retrying…');retry(3000);});
+    pr.on('error',err=>{if(!live())return;gen++;const unav=err&&err.type==='peer-unavailable';drop(unav?'Can\'t find game <b>'+room.toUpperCase()+'</b>. Is it still open? <a href="'+location.pathname+'" style="color:var(--ember)">Use a different code</a>':'Connection problem. Retrying…');retry(3000);});
     pr.on('disconnected',()=>{if(!live())return;if(!joined){gen++;drop();retry(3000);}else{try{pr.reconnect();}catch(e){}}});}
   connect();
 })();

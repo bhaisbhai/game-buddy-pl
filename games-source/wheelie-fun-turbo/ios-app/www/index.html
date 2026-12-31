@@ -751,6 +751,8 @@ body.wfKids #ctrlTip{display:none!important}
 @keyframes kidPulse{to{box-shadow:0 10px 0 #7a0000,0 0 34px #ff4040}}
 
 #fsBtn .fsOut{display:none}#fsBtn.fsOn .fsOut{display:block}#fsBtn.fsOn .fsIn{display:none}
+#joinCode{display:block;margin-top:6px;font-size:13px;color:var(--muted)}#joinCode b{color:var(--cream)}#joinCode em{font-style:normal;font-family:var(--display);font-size:20px;letter-spacing:.14em;color:var(--ember);margin-left:4px}#joinCode[hidden]{display:none}
+.pauseCode{margin:12px 0 0;font-size:13px;color:var(--muted)}.pauseCode b{color:var(--cream)}.pauseCode em{font-style:normal;font-family:var(--display);letter-spacing:.14em;color:var(--ember);font-size:17px}.pauseCode[hidden]{display:none}
 
 /* ===== Kart Upgrade Styles: Toast Ticker, Wrong-Way, Track Atlas & Online Button ===== */
 .btn.online{background:linear-gradient(180deg,#26d3d0,#2a6fdb);color:#fff;box-shadow:0 6px 0 #143a78,0 10px 18px rgba(0,0,0,.35)}
@@ -966,7 +968,7 @@ characters before browsing freely. */
     <p class="partyHelp" id="partyHelpKeys"><b>Controller:</b> press any button to join. <b>Keyboard:</b> Enter (W A S D) or Right Shift (arrow keys). <b>Phone:</b> scan the code if a controller plays up.</p>
     <p class="partyHelp" id="partyHelpTouch">Ask up to 4 friends to scan the code below with their own phones to join in.</p>
     <div class="slots" id="slots"></div>
-    <div class="join"><div class="qr" id="qr"></div><div class="joinTxt"><b>Join on your phone</b><span id="joinUrl">Phone link is offline</span><small id="joinHint">Phones need the same Wi-Fi as this laptop.</small></div></div>
+    <div class="join"><div class="qr" id="qr"></div><div class="joinTxt"><b>Join on your phone</b><span id="joinUrl">Phone link is offline</span><small id="joinHint">Phones need the same Wi-Fi as this laptop.</small><span class="joinCode" id="joinCode" hidden></span></div></div>
     <div class="btns"><button class="btn" data-act="partyGo" id="partyGo">Start</button><button class="btn ghost" data-act="back">Back</button></div>
   </div>
 </div>
@@ -1034,6 +1036,7 @@ characters before browsing freely. */
       <button class="btn ghost" data-act="pauseHow">Controls</button>
       <button class="btn ghost" data-act="quit">Quit to title</button>
     </div>
+    <p class="pauseCode" id="pauseCode" hidden></p>
   </div>
 </div>
 
@@ -8058,7 +8061,7 @@ function itemRoll0(k){if(G.battle){const t=[['goo',6],['bee',5],['chili',5],['tr
 
 // ================= phone controllers: link to wheelie_phones.py on the laptop =================
 // The laptop runs a tiny server (port 8777). This page connects as the "game"; phones open http://<laptop>:8777 and send button states.
-const PHONE_PORT=8777;const PAD_VERSION=5;/* bump when pad.html changes, so cached copies on phones/CDNs don't linger */
+const PHONE_PORT=8777;const PAD_VERSION=6;/* bump when pad.html changes, so cached copies on phones/CDNs don't linger */
 const PL={ws:null,peer:null,url:'',up:false,mode:'lan',retry:0,lastStat:0};
 function phoneMsg(m){if(PL.ws&&PL.ws.readyState===1)PL.ws.send(JSON.stringify(m));}
 function phoneTo(id,m){const ph=PHONES.get(id);if(ph&&ph.conn&&ph.conn.open){ph.conn.send(m);return;}phoneMsg({t:'to',id:id.replace(/^ph/,''),m});}
@@ -8076,6 +8079,8 @@ function phonePadInput(id,m){const ph=PHONES.get(id);if(!ph)return;const P=ph.pa
   for(let i=0;i<17;i++){const on=!!(m.b&(1<<i)),b=P.buttons[i];if(on){if(!b.pressed)P.downAt[i]=now;clearTimeout(P.relT[i]);P.relT[i]=0;b.pressed=true;b.value=1;}
     else if(b.pressed&&!P.relT[i]){const w=100-(now-(P.downAt[i]||0));if(w>0){P.relT[i]=setTimeout(()=>{P.relT[i]=0;b.pressed=false;b.value=0;},w);}else{b.pressed=false;b.value=0;}}}P.axes[0]=clamp(+m.x||0,-1,1);P.auto=m.auto!==0;P.kid=m.kid===1;}
 function loadPhonePeerJs(){if(window.Peer)return Promise.resolve(window.Peer);return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';s.onload=()=>resolve(window.Peer);s.onerror=()=>{const s2=document.createElement('script');s2.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s2.onload=()=>resolve(window.Peer);s2.onerror=()=>reject(new Error('offline'));document.head.appendChild(s2);};document.head.appendChild(s);});}
+function phonePadCodeKeep(){try{const s=JSON.parse(localStorage.getItem('wheeliefun.padCode')||'null');if(!PL.codeBad&&s&&/^[A-Z0-9]{6}$/.test(s.c)&&Date.now()-s.t<12*3600e3){localStorage.setItem('wheeliefun.padCode',JSON.stringify({c:s.c,t:Date.now()}));return s.c;}}catch(e){}
+  PL.codeBad=false;const c=phonePadCode();try{localStorage.setItem('wheeliefun.padCode',JSON.stringify({c,t:Date.now()}));}catch(e){}return c;}
 function phonePadCode(){const L='ABCDEFGHJKLMNPQRSTUVWXYZ',A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';for(let i=0;i<4;i++)o+=L[Math.floor(Math.random()*L.length)];for(let i=0;i<2;i++)o+=A[Math.floor(Math.random()*A.length)];return o;}
 // PeerJS defaults to STUN only, which can't traverse the carrier-grade NAT that's near-universal
 // on mobile data -- a friend's phone could complete signaling and still never open a data channel
@@ -8089,7 +8094,7 @@ const PHONE_PEER_ICE_CONFIG={config:{iceServers:[
 ]}};
 async function startPhonePadHost(){PL.mode='p2p';PL.up=false;
   let PeerCtor;try{PeerCtor=await loadPhonePeerJs();}catch(e){setTimeout(startPhonePadHost,8000);return;}
-  const code=phonePadCode();let peer;try{peer=new PeerCtor('wfpad-'+code,PHONE_PEER_ICE_CONFIG);}catch(e){setTimeout(startPhonePadHost,8000);return;}
+  const code=phonePadCodeKeep();PL.code=code;let peer;try{peer=new PeerCtor('wfpad-'+code,PHONE_PEER_ICE_CONFIG);}catch(e){setTimeout(startPhonePadHost,8000);return;}
   PL.peer=peer;let nextId=1;
   peer.on('open',()=>{PL.up=true;PL.url=phonePadHome()+'?v='+PAD_VERSION+'&room='+code;partyRefresh();});
   // each phone sends a lasting id (cid) when it joins, so a phone that reconnects after a blip gets its
@@ -8102,7 +8107,8 @@ async function startPhonePadHost(){PL.mode='p2p';PL.up=false;
       else if(m.t==='in'){const ph=PHONES.get(id);if(ph&&ph.conn===conn)phonePadInput(id,m);}});
     const gone=()=>{const ph=PHONES.get(id);if(ph&&ph.conn&&ph.conn!==conn)return;phonePadLeave(id);};
     conn.on('close',gone);conn.on('error',gone);});
-  peer.on('error',()=>{PL.up=false;PL.peer=null;partyRefresh();setTimeout(startPhonePadHost,6000);});
+  // the code is taken (another tab, or the old session hasn't let go yet): pick a fresh one next time
+  peer.on('error',err=>{if(err&&err.type==='unavailable-id'){PL.codeBad=true;try{localStorage.removeItem('wheeliefun.padCode');}catch(e){}}PL.up=false;PL.peer=null;partyRefresh();setTimeout(startPhonePadHost,err&&err.type==='unavailable-id'?500:6000);});
   // A brief signal drop (switching WiFi<->cellular, a backgrounded tab) only kills the signaling
   // socket, not phones already connected -- reconnect it quietly instead of treating the whole
   // lobby as dead.
@@ -13628,7 +13634,7 @@ function qrSVG(url,cb,errCb){loadQrLib().then(()=>{const q=qrcode(0,'M');q.addDa
 function partyRefresh(){if(G.state!=='party')return;const B=G.bind||[];
   $('#slots').innerHTML=[0,1,2,3].map(i=>{const b=B[i];return b?`<div class="slot on" style="border-color:${PCOL[i]}"><b style="color:${PCOL[i]}">P${i+1}</b><span>${b.label}</span></div>`:`<div class="slot"><b style="opacity:.35">P${i+1}</b><span>${isTouch?'Scan to join':'Press a button to join'}</span></div>`;}).join('');
   const go=$('#partyGo');go.textContent=B.length?`Start: ${B.length} player${B.length>1?'s':''}`:'Start';go.classList.toggle('dim',!B.length);
-  if(PL.up&&PL.url){$('#joinUrl').textContent=PL.url.replace(/^https?:\/\//,'');$('#joinHint').textContent=PL.mode==='p2p'?'Scan from anywhere — the phone just needs internet.':'Same Wi-Fi as this laptop. Point the phone camera at the code.';
+  if(PL.up&&PL.url){$('#joinUrl').textContent=PL.url.replace(/^https?:\/\//,'');{const jc=$('#joinCode');if(jc){const on=PL.mode==='p2p'&&!!PL.code;jc.hidden=!on;if(on){jc.innerHTML='or open <b>'+PAD_SHORT+'</b> and type <em>'+PL.code+'</em>';$('#joinUrl').textContent='Scan the code with your phone camera';}}}$('#joinHint').textContent=PL.mode==='p2p'?'Scan from anywhere — the phone just needs internet.':'Same Wi-Fi as this laptop. Point the phone camera at the code.';
     // dataset.u is only marked once the QR actually renders -- previously it was set before the
     // attempt, so a single blocked/failed CDN load (ad blockers, a flaky mobile connection) left
     // the code permanently stuck on '…' with no retry, since later refreshes saw the same PL.url
@@ -14613,6 +14619,9 @@ const KIDS_TRACKS=[
   atmo:{bg:0x0a0a1e,fog:[0x141428,600,2600],sky:[0x02020a,0x141432,0x2a2a5a],sunCol:[.95,.95,1],sun:[.3,.75,.4],stars:1,hemi:[0xc0c8ff,0x3a3a50,.85],light:[0xffffff,.85],fill:[0x9f3dff,.3],env:{top:'#05050f',mid:'#1a1a3a',hor:'#5a4a8a',ground:'#6a6a78'}},
   theme:kidTheme({road:'#4a4a5a',sp:[70,100,[0,0,14]],edge:'#26d3ff',centre:'#ffd23f',roadAlt:0xd8d8e8,curb:[0x9f3dff,0xffffff],sh:[0x9a9aa8,0x8a8a98],arch:kidArch('MOON HOP','#1a1a3a','#ffd23f','#26d3ff',0x4a4a5a,0x9f3dff,0xffd23f)})}];
 WF_LATE_TRACKS.push(...KIDS_TRACKS);
+// the permanent controller page, and a reminder of the code on the pause screen (a phone that dropped can find its way back)
+const PAD_SHORT='game-buddy.co.uk/wheelie-fun/controller';
+{const _pg=pauseGame;pauseGame=function(){const r=_pg.apply(this,arguments);try{const el=document.getElementById('pauseCode');const phones=(G.bind||[]).some(b=>/^ph/.test(b.id));const on=!!(phones&&PL.mode==='p2p'&&PL.code);el.hidden=!on;if(on)el.innerHTML='Phone dropped out? Open <b>'+PAD_SHORT+'</b> and tap Rejoin, or type <em>'+PL.code+'</em>';}catch(e){}return r;};}
 // Kids Mode multiplayer stays simple: every party race is a kid track (each one once, shuffled) and there are
 // no party rules at all -- no giant or tiny karts, no brakes-off, no bees-only, no moon gravity
 {const _pt=partyTracks,_pr=partyRules;
