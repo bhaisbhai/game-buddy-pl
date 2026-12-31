@@ -1,6 +1,6 @@
 {
   "slug": "ipswich",
-  "updated": "2026-12-31T13:41:29.863Z",
+  "updated": "2026-12-31T23:00:45.834Z",
   "articles": [
     {
       "title": "Ipswich 0-4 Chelsea: Moises Caicedo scores twice as Chelsea win first Premier League game at Portman Road",
@@ -10,11 +10,18 @@
       "category": "match"
     },
     {
-      "title": "Ipswich Town transfer rumour - Blues star linked with shock Turkey switch",
-      "source": "Ipswich Star",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRDNBMWIxUG8welJwaGJQRkZyeTNzVnk4ZkpzQk9WcW5iTzQ0NEo4RWhOa1Jsb3NNMjIzRndoX3lvdUQyeUtIdUxlQVNHQmIyNmRxTmVsRVFsOEhtclRtU2NOZTdXellwRlJFaTJDRGN0REs1RmlGb0dQQU9FMUwtWkh2cmUwTEgtRS10TkVLWGl6QnlPazJRWmdaeGhiUGFPTlMxZFdkVQ?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 10:00:00 GMT",
+      "title": "'Encouraging signs' - How Ivan Azon has got on since his loan spell at Town ended?",
+      "source": "East Anglian Daily Times",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQYUxJRkNlTndyMkd1N1VGa0xib0RCZDktclN1UzVLZjQ1MWZoOTQ1SVRJR29hdm96YktSdlNnc0hvbmlkQmduNDJ6TEhuQS1OQWNtc2stbHdVejZEUFA2QlNFT19XaDF5bS1uNjJvWXdiaHFobjR1bFRvSHh4MGhTNXhaQWNEV2M0ajlpSg?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 15:00:00 GMT",
       "category": "transfer"
+    },
+    {
+      "title": "Town's First Black Player Stacey Dies",
+      "source": "TWTD",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxONmQ2N3poOVQ4bV8teFJfeFphQWJxMmFCSi1pbU5Ka3NkSHZIdlQ0b2pJMVc5SVVqOFlkQmo0bDFkNjltSHRJSFhDaEJmd0VNLXc0eVI2R0p1Z2hGZ2tpdV9UMWkxSXhhR2JSOFM2RndWVFN2b3daTnFBN0thMmxLN1NFU0RPRVQyR1dz?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 19:00:00 GMT",
+      "category": "general"
     },
     {
       "title": "Preview: Arsenal vs Ipswich Town - prediction, team news, lineups",
@@ -24,25 +31,53 @@
       "category": "match"
     },
     {
+      "title": "Eight Arsenal starting XI changes Mikel Arteta should consider for Ipswich clash",
+      "source": "Football London",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPOVZMMExGMWg5UHhkdVFHbjdqc2h3RGhPeExJeTZUM29CUnRCbHVrZUF6X2dKdXQ5aGIzMmYyYnFvYjE1ZVZHdFZtUkV6SzVFSlRId2xtMUZvQjlGeTFpRG4yNG41SkVJMnlzZEdFUWdvR2xyQVV4ek5kZDV3MmdwTHhVMUdUZktjbjFFaUVkRmtqQdIBlwFBVV95cUxNOEM5VFB1OXczNGlZZWE5MUxlTW43Z002bHA1cnJRZk1jQ3Bfa1QtMjRZTjJSNFRHdm9UT3RfQ3NaTUlHbmZsUXkxcjE1UzhmdWdKSVBBVmNoMzB5d2pMS2JoWXVkSGZjSHR2NzNxNXotLTNnRmFlZ3M4b3dad1Jva3JUSXlEcnVLUkpaZ2pIbWotXzZMa2pF?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 09:51:07 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Ipswich Town transfer rumour - Blues star linked with shock Turkey switch",
+      "source": "Ipswich Star",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRDNBMWIxUG8welJwaGJQRkZyeTNzVnk4ZkpzQk9WcW5iTzQ0NEo4RWhOa1Jsb3NNMjIzRndoX3lvdUQyeUtIdUxlQVNHQmIyNmRxTmVsRVFsOEhtclRtU2NOZTdXellwRlJFaTJDRGN0REs1RmlGb0dQQU9FMUwtWkh2cmUwTEgtRS10TkVLWGl6QnlPazJRWmdaeGhiUGFPTlMxZFdkVQ?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 10:00:00 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Sone Aluko likely to stay in charge of Ipswich for next two games despite Carlos Corberan links",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5sV3NhNmVEdnNHVjFZN0xWNk9rZ3d3Y2lYdV9YU21iRHp0eHcxajNyVjFpUEpLRUVjdElpSzBvd1FVZ3VCOF9jYi10bXJNUjdBZEF0em4xRWtkOUJpdEpDT1hhb0RmTjlW?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 16:42:39 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Aluko on 'fine margins' Chelsea loss and expecting to take charge of Arsenal trip",
+      "source": "East Anglian Daily Times",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPc2lIdGt6R1Y2eXRlWE9EX0RhM1FPcnR3Zlg5TmpQaTFrV3loX2V2R0dYcVZyMFJjUEhXRGE1MVVOOHVxaVFGM1BfeE1QUXUzTXZmeE9jUkRyb29DOG1ic3FTd21SdEpRN0poSVhtVnZrU2NXS285R2VVM1BEeDEzSlJyQWg3RDRWa2xULTh1ZDZpZE5TMnFfR2dCWkZadw?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 22:58:06 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Ipswich Town 0-0 Brentford: Managerless hosts earn goalless draw to halt losing run",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5uWUFmemZfelYwQTZxR3p6OGZjVnpFR3ZNakl0eXp0aEtHcDRpcUd0eG45NWNwb1c4UzFoVDA5SzN4MlByNlNueE1CMHZuMWtQMVpIRXNTdURuMThUdG9NY2U2T1JsUQ?oc=5",
+      "pubDate": "Sat, 26 Dec 2026 03:01:43 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Arsenal may have fully-fit squad for Ipswich Town clash",
+      "source": "Daily Cannon",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9hZVZkcUxmejd2TUdUQ1QxRmlncmpfVVFWeXQ5MTJHZE5aa2pwektHMU5KVVRaTUhCZzVXNXczQ0hRNFNpeF9rRU5yS2R3ZGlWU21yY1F4SmxUWjVvYU96Q3VYSmFZTEREY1NXX3E2RHlERHhIOHZj?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 11:01:00 GMT",
+      "category": "general"
+    },
+    {
       "title": "Jack Clarke reveals what he wants from Ipswich Town's next manager",
       "source": "East Anglian Daily Times",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQTFJScTVJeGstU3ZJQmxxclE5TEhZSDVieFdFdlRGZ3VfZFVnWjBMNm5aTWNSRTBoNzYzazlDWjlRVG1kY0xZR3d2Z0FieVhNRkpueXV2a3poQ2ZpcjlxcWJuY01UVjkxSTJwUkpZSUpDMGltanY5NlV6ZEFDQ2FGWml3TDQwVFl4TklWTVBmRlE?oc=5",
       "pubDate": "Thu, 31 Dec 2026 12:00:00 GMT",
       "category": "manager"
-    },
-    {
-      "title": "What Huddersfield boss said when asked about Town links and Corberan connection...",
-      "source": "East Anglian Daily Times",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPZllBZmNTRTR1NGlyejc0TzBNQlViOHpMOHpZMDhBT2NMaU5waEgyNEF2Y3JwQmx5OTU5YzBkR3JVV0c5QlBRSC16dDd2SmM1NG5aenZjUDh0eFo4d2U1eWplRjlYMHpBaWNsckxwNTczUnZXZU1ORGNrNHRkaDZ4Rk1SODhPdjB0Z2UxMUVrejhDVHk3cmw4MURpeWFmR1BLTGNn?oc=5",
-      "pubDate": "Wed, 30 Dec 2026 10:52:05 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Ipswich Town's predicted XI under Carlos Corberan to avoid relegation",
-      "source": "Planet Football",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVVdyTE8xODhrOHh6TGN0R1dERVZmUzYxLVZVOGR5Y0U1ZDZaYmFHRGZLQTB6U3ZPbnJrR0otVDlfeGVGNkFtUXVXVXRzQWJyTTJVUzBoMWs3amVZX296WDZpQ0tMdDQ2TkJCbkphcTFyUk9GaTk0RndZN3U3bV90VmJkNzNCWEdyc3dMRVdYZjJydHBqR05FTjZUbw?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 09:55:00 GMT",
-      "category": "general"
     },
     {
       "title": "Ipswich news: Next manager faces 'big ask'",
@@ -52,17 +87,10 @@
       "category": "manager"
     },
     {
-      "title": "Brighton 4-0 Ipswich Town: Gary O'Neil sacked as boss after defeat by Seagulls",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9Wa0ZZOWUxenRhOWJPWjlONzZLQUJxLXBkNGJvaW5XVk9TVGs1X1pfRGpqOTFDZmtCWXBqTU5wS3dUOVlKdkZ4VkczMDEwX2tuZFc1bUtKb0hxX2tvN181QzdZcw?oc=5",
-      "pubDate": "Sun, 20 Dec 2026 08:00:00 GMT",
-      "category": "manager"
-    },
-    {
-      "title": "Arsenal may have fully-fit squad for Ipswich Town clash",
-      "source": "Daily Cannon",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9hZVZkcUxmejd2TUdUQ1QxRmlncmpfVVFWeXQ5MTJHZE5aa2pwektHMU5KVVRaTUhCZzVXNXczQ0hRNFNpeF9rRU5yS2R3ZGlWU21yY1F4SmxUWjVvYU96Q3VYSmFZTEREY1NXX3E2RHlERHhIOHZj?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 11:01:00 GMT",
+      "title": "Ipswich Town's predicted XI under Carlos Corberan to avoid relegation",
+      "source": "Planet Football",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVVdyTE8xODhrOHh6TGN0R1dERVZmUzYxLVZVOGR5Y0U1ZDZaYmFHRGZLQTB6U3ZPbnJrR0otVDlfeGVGNkFtUXVXVXRzQWJyTTJVUzBoMWs3amVZX296WDZpQ0tMdDQ2TkJCbkphcTFyUk9GaTk0RndZN3U3bV90VmJkNzNCWEdyc3dMRVdYZjJydHBqR05FTjZUbw?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 09:55:00 GMT",
       "category": "general"
     },
     {
@@ -73,39 +101,11 @@
       "category": "match"
     },
     {
-      "title": "'We are not going to fail this test' - Ashton on sacking O'Neil and the future",
-      "source": "https://www.kingsofanglia.com/",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOU3BfZXdObFBrbnMwbm9BZmtWazNqaTNMaGdSMnpxU2QtbzBIUC1YOUFqU1h4NjUxLTRPQndlMTA5bmR4MDliWUdTM3lsQm5JVWFabHhZNEQ2VS1rWW5VQXBtUjZNZ2dUX0ZaYlVuRkt4UE1pT3V5c0JBOEpfaDRsRHhwcVA1cE5VcjJpcjhpT2NtRnVySlZMOVdDaVBIcVRt?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 17:12:04 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Aston Villa eyeing raid for 5-cap Southampton international as West Ham & Ipswich Town circle",
-      "source": "Football League World",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNcEpWQlB5ajRTalRlLXVhNWZWOU1lVUx4TGJGU0M3TG13WnhqUl90NmxzY0dwMFhqYXlpa2E3Q0t1V0pWTDVLYUlXUUhHWlZXZFY3VVlicmYtdURJSGNLQTFTWUZoUDJUb1ZpOEM4ZFBuWTJmX1VHYThzYmVNWlBQOVFkbUZ2em5ITWs4LUpIRGJuR3hEeEZLMXJpT2stUkJBYVFXWGhsb3U2Y29MSWhFQW80ZkU?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 11:23:04 GMT",
-      "category": "rumour"
-    },
-    {
       "title": "Match report: Ipswich Town 0-4 Chelsea | News | Official Site",
       "source": "Chelsea Football Club",
       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZlAzTU00N1k5Qklaby1mb0Q1ajBjZzdMX2ZXWDFUam5Va2Y2RFpLWk9sNW1maGxIdDFza3RpOV9Wak5MbmtxeDdxekxIVzRZc2h0Uk9wVVlPdkNSLW5UMjd4TmdyclVpODA4eFoydjNnd1E3TmpCWHlNQUFUWmRsLUQ2Y1NuQQ?oc=5",
       "pubDate": "Wed, 30 Dec 2026 22:16:00 GMT",
       "category": "match"
-    },
-    {
-      "title": "Ipswich Town 0-4 Chelsea | Premier League highlights",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQYmxqZWx3Rm83c2JNblhIRHlEdF9yVmFYZm1IdG9PSmM0eUkyOGliUEFBTjNyT2QtcWU1QWYta0x3Mm9WT3JOS1p2UlRyZkVFeC1kUlB6Rkgtdzl6MzYzZU9vQzNHUTd6TW5jU05hRk14WUE1NUF6eFJST1Q0MEFrV29faGtqTjNOaHpNQzJsVHFPSll6RGpHbHdlOWlwamdmU1o4MXhkVXd0XzdDeWxrdUJHTjlTX2pz?oc=5",
-      "pubDate": "Wed, 30 Dec 2026 22:28:55 GMT",
-      "category": "general"
-    },
-    {
-      "title": "How to watch Arsenal v Ipswich Town live on TV",
-      "source": "Arsenal.com",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNV0U2SWp2Ni1fU3hTa3ZoRm5QQ3ZxbEZnYkFRVFRkbUF3TEV6c183R2pfc2l1WjZxTDZDUGpoQkc1ZHVLSFc5YXp1Y1I4cmhiN2k2WEpIbHU5ZXVPdldvYXoxMGVhMnFyXzB5X2VrYjB5c0ZmdHFEQWV5cXhsV1hhVjM5UDZ4bkNfZkh3elV6azlfUQ?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 10:44:04 GMT",
-      "category": "general"
     }
   ],
   "reddit": []
