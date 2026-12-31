@@ -14112,7 +14112,7 @@ function partyStart(){G.battleNext=false;G.deathNext=false;G.cup=null;G.party={r
 function partyRound(){const P=G.party;partyUndoRule();const rule=P.rules[P.round],last=P.round===PARTY.rounds-1,L=LEVELS[P.tracks[P.round]];
   for(const s of screens){const el=$('#'+s);if(el)el.hidden=true;}G.state='loading';
   const c=document.createElement('div');c.id='ruleCard';c.className='ruleCard';
-  c.innerHTML=`<div class="rcIn"><div class="rcRound">Race ${P.round+1} of ${PARTY.rounds}${last?' · <b>Double points!</b>':''}</div><div class="rcIc">${rule?rule.ic:'🏁'}</div><div class="rcName">${rule?rule.name:'Warm-up'}</div><div class="rcSub">${rule?rule.sub:'Normal rules for the first race'}</div><div class="rcTrack">${L?L.name:''}</div></div>`;
+  c.innerHTML=`<div class="rcIn"><div class="rcRound">Race ${P.round+1} of ${PARTY.rounds}${last?' · <b>Double points!</b>':''}</div><div class="rcIc">${rule?rule.ic:'🏁'}</div><div class="rcName">${rule?rule.name:kidsOn()?'Jump race!':'Warm-up'}</div><div class="rcSub">${rule?rule.sub:kidsOn()?'Jump over everything!':'Normal rules for the first race'}</div><div class="rcTrack">${L?L.name:''}</div></div>`;
   const old=$('#ruleCard');if(old)old.remove();document.body.appendChild(c);try{audioInit();SFX.box&&SFX.box();}catch(e){}
   setTimeout(()=>{c.classList.add('out');setTimeout(()=>c.remove(),400);if(G.party!==P)return;startLevel(P.tracks[P.round]);},3200);}
 // rules apply once the karts exist, and are undone before the next race
@@ -14602,6 +14602,12 @@ const KIDS_TRACKS=[
   atmo:{bg:0x0a0a1e,fog:[0x141428,600,2600],sky:[0x02020a,0x141432,0x2a2a5a],sunCol:[.95,.95,1],sun:[.3,.75,.4],stars:1,hemi:[0xc0c8ff,0x3a3a50,.85],light:[0xffffff,.85],fill:[0x9f3dff,.3],env:{top:'#05050f',mid:'#1a1a3a',hor:'#5a4a8a',ground:'#6a6a78'}},
   theme:kidTheme({road:'#4a4a5a',sp:[70,100,[0,0,14]],edge:'#26d3ff',centre:'#ffd23f',roadAlt:0xd8d8e8,curb:[0x9f3dff,0xffffff],sh:[0x9a9aa8,0x8a8a98],arch:kidArch('MOON HOP','#1a1a3a','#ffd23f','#26d3ff',0x4a4a5a,0x9f3dff,0xffd23f)})}];
 WF_LATE_TRACKS.push(...KIDS_TRACKS);
+// Kids Mode multiplayer stays simple: every party race is a kid track (each one once, shuffled) and there are
+// no party rules at all -- no giant or tiny karts, no brakes-off, no bees-only, no moon gravity
+{const _pt=partyTracks,_pr=partyRules;
+  partyTracks=function(){if(!kidsOn())return _pt();const ids=KIDS_TRACKS.map(t=>t.id);for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
+    const out=[];for(let n=0;n<PARTY.rounds;n++)out.push(LEVELS.findIndex(L=>L.id===ids[n%ids.length]));return out.filter(i=>i>=0);};
+  partyRules=function(){if(!kidsOn())return _pr();return Array(PARTY.rounds).fill(null);};}
 {const _blK=buildLevel;buildLevel=function(){KH=[];return _blK.apply(this,arguments);};}
 // the Kids Cup sits at the end of the cup list, and only while Kids Mode is on, so normal cups keep their order, locks and trophies
 const KIDS_CUP={id:'kids',name:'Kids Cup',ids:KIDS_TRACKS.map(t=>t.id),col:'#ff4fd8',kids:true};
