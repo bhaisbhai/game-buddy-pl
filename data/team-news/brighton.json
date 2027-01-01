@@ -1,75 +1,19 @@
 {
   "slug": "brighton",
-  "updated": "2027-01-01T14:13:14.616Z",
+  "updated": "2027-01-01T23:05:41.168Z",
   "articles": [
     {
-      "title": "How to watch and follow: Brighton v United",
-      "source": "Manchester United",
-      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBUOGN1RmFTZWlZOVFTV2JRUHFLME0wRjc2MXA1Q2VrY0FYcWV1cE12UllST0Vrb1dIc1lmbDV5eDBOTzBpeW9waXppc0x6V3NTdmdkVGdMUUV0NVA3SzVkMEhNOWdzSzg3TzJmLUhxaWR2eW9NemxYZU1RQWY?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 23:54:09 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Brighton and Hove Albion boss warns about test posed by Manchester United",
-      "source": "Brighton and Hove News",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdlpNM3dJbzBvcTVSZDk5cno0SGx6S25rS19YdmNvU25oNHYwTTZWb2U4dE11X3JrTVppX0Zwdm55U281SlhYUThfdHlzNjZ6Sk1qZnlZSmF1M2FrLWFOY3NIanJVTktmUjgzRUYyLThraDFnUnc1LUxvaE1SRHJnZmctbENndmRKWlVQY3VJUlNsRmFnd3VZMDg2VTlPSWpIMVhGd053U2xSYng5cEI1MkxodzFnQVlYZFZZcGpB?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 19:42:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Brighton v Manchester United LIVE commentary and team news for New Year clash",
-      "source": "talkSPORT",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPcEFsTy05SG1VZHRoczRMaVhKTWtRR18zdGgzM2NpMnlzbnBDdGZCcHdrRnJTR0NqM1Z5Z1B0LTRwSHNYem9kZnZlSnJ0Q0FHZ29KVWNFYzlDbUtVSnNHajBTT19Oa2JFZFByOGg1YXR5TGlUemdlUjBxdTljSHhLZWF2N0VEcy1YZTllOFZKcjl6eG9DcjhRVXdMX0E?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 13:10:50 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Why Brighton's 'black box' tactics are breaking Premier League managers' brains",
-      "source": "FourFourTwo",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNnVZZFFCNkQzYjcyN2lxaHZlUHZMTFFES2lhX3p5N2djbTd2M3p6NTVUMlltOHlBN1hLWDYzaVdOeE92ck55dm93RFhMd1NZV05tU3ZkWW5pdlVGdUFMLXdLVzlIRnhvRXVPMUNRSi1lRGNTX25JeG1iOGtYM0VMaTZZaXB5SkV5MVN2SGNFdE01RTFJcVlWV09ITGFCZzVpRndtb2VFNDJXcU41NVhj?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 14:36:35 GMT",
-      "category": "manager"
-    },
-    {
-      "title": "Solly March joins the Addicks",
-      "source": "Charlton Athletic Football Club",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBkU1NvS0JhSnRZdC1qZVpDTG1FRUNZbk1NLTdYWUJoWU1mWklwT3JMWkR1RENPMl9nb2RYMzVaOTdZS2NsdFZfUHRQSVFxek0yeHBHcHZBUnd4dEZqTGZGVGtvaw?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 11:33:35 GMT",
-      "category": "general"
+      "title": "Preview: Brighton & Hove Albion vs Manchester United - prediction, team news, lineups",
+      "source": "Sports Mole",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2ZhTUhkeEhmSFp3RTM1WTR4VXJLTTBmNVJiWjZNcXhERmxWRGhjUG4ybURhMGhUTEVLQ2NIdFB3UWxaSTFvcTN3Nkdnem1yU0hNMEswT0tGTnRka2hnNFpyMDRKWTZZQUtlYmhacklJakxHRTZqOVVqZjByc0o3RXo5MFUzTVU1N0xsNjNwUi00VGI1M2tSRmRZYzZCRDA0TFQ2UGV4d2RCanh4d3JjOFhySk0?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 15:57:00 GMT",
+      "category": "match"
     },
     {
       "title": "Marmoush strikes but Brighton fightback denies Spurs",
       "source": "BBC",
       "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBVWTNVUEpUZDF4MEdvVDQzbFpSX3M5a1pYSUF6WnVQUFI1WjN3ajNMb0U4ZXl6Tjh0WXRJQldoVUJqWWlYbF90SWk3ZlM3Z1liU3E4WDJ6TGs1bEhJN2N1NU8tNA?oc=5",
       "pubDate": "Tue, 29 Dec 2026 03:08:27 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Solly March: Charlton Athletic sign former Brighton winger",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxObXZvWldJc2tzQ1hNVjJMbnkzQXE3T3NOMkVoMmhyWEQ3dUk5WEp5aWxzOHlpaFdNWGIwR2pOVTZyYWdlUW5RQndtY29hNGlOcFN1dnlmakNldjVIYmFZMWQyWjJSS1VUQ3pyRzl2MFFpb2VkMFpvTjhldkhva3Yzai1DbjF5R3RheGZmTEFGUzZ5WmtpYllvV2ZLcTB1UFZJRU1ralQ3MjNwQUpNMHdWcjhobWZWeU1DYnc2TE5hZG1ZSFBkZXlQRFdxSkF1R0U5RVB4MWRNU1BiZFc5aG44RUxmczBpVGZQNDFKb3FwdGJIUQ?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 13:16:30 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "FotMob Premier League Team of the Month: Brighton Stars Impress in December",
-      "source": "Opta Analyst",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNN0stdXF3S0hSUGxQQlU2WHFicWI2UWY4d01nR0pScDBmLUxkWEJOVTd0RWpwbXh5ODJiRE9DUS1rTDdYel9iV0V2X2xXNjgyQ25DMWl1MlNTWHFQY3hjd2c3ME1UUnJNX2RtLXRQS2RLRHdxZjQzeUlXZUIxUGRFYUw3NEJmODNHVS0tcTFvMTV5ZkdMeTN6T21uTlkxX2N1ZWpjUjRUUndoZw?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 13:37:51 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Panathinaikos vs Brighton | UEFA Conference League 2026/27",
-      "source": "UEFA.com",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxORG1VLWVsQVVfNGRaX2IySlJ5V3ZfeXNXMWtlUEhab1ROZ2ZESlVMMG1EU2JUZVZqRmRLRGx0V3pWaE1RYmwzUEp0NDU5eVFtS1FJM0k2S05OdkNrSDh1MGNoX2VfYUtWU1dYRGVMQnk3eXJrMVFmMFVtSnlETUJWR0x0emZnRjQ4UXZ3?oc=5",
-      "pubDate": "Sat, 29 Aug 2026 19:57:22 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Brighton v Man Utd tips: Saturday’s 25/1 Bet Builder",
-      "source": "Paddy Power News",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOeEVjbDM3Ujk1c2Jpa1JubWlUSkd4eFFGRUcyYklrZmF6RzFySnZmVml3UFFBMDZMWlUwamFVLVFlZlhtNkFrV2ltZHROaEU5R3EweWU4RmZtNTBxS2VoNGxEQVlnSEpDMDN0Q1VlekNTQkJ1RUNsUWlHd1AyZExjVjhVLUVuUHBmdHdybktQMVlVNGFBX3JEN0Z5ODMxUXZ0bVE?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 10:00:10 GMT",
       "category": "general"
     },
     {
@@ -80,32 +24,88 @@
       "category": "general"
     },
     {
-      "title": "Brighton new signings January 2027: Full list of confirmed transfers in and out, plus net spend",
-      "source": "Sports Mole",
-      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOMjJQbC1tb2Z5M1h6R2Z4WjYxMXA0b2hDN1R2YzliU09WejROeURySFVmTTFhZkRWZGpkSk1JTEYxTGZxbXlOSWVEenhfZEoweGUxTE41NExwc0NGbjRrNnNEWS1DYS1rTEZBcmxuU0w1ZTNReDBMUlJkOW0yZjJzWjZQd3ZuSG1yQ09BNkhCeElIZG9rb25uODMtUnMzNmxzbUZkSHRQM1cxcmY2REs4R19TRVR0M01ickhJc0N3UFdvbzlkYnJ0Tm1ZQmhwZGFfQkU2cnVBQ1p0SU9sREctdU9JbjM0SHRNM0NmMDlXcw?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 06:20:00 GMT",
-      "category": "general"
+      "title": "Prem icon, 32, completes free transfer to EFL club after six months unemployed",
+      "source": "The Sun",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPeURIcExfcVJrZTBQTHdqMlRIdGRGVzQzRWtvRjIzM29PZi1XVkJfWDRlXzRHRWNvbGdKalFfYUtVUjM3dUZRVVpJNHRNV3otcjBQcnBpanI0Rk5MX2psRWZYZ0ZydmxrWDBoUnNpbjR4OHd4TGYxRDhqaVMtWDNZVzhnQkZNdEtJX1pBWFRhSFlkNV8zV3VWc2plODFlU1pkcHZzdlBnWDZBYUVCamc?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 14:41:00 GMT",
+      "category": "transfer"
     },
     {
-      "title": "In-form Brighton take on improved Man Utd - all the key details",
-      "source": "TNT Sports",
-      "link": "https://news.google.com/rss/articles/CBMivAJBVV95cUxNNUJVa3gyRWE0ODBvN1pRcWI4NFNqdERTVjgwekJMZ2NVZFR6VEx6cXlHd2JGaUNpM3h2NDB3eHplcVBWSmc0QkluTGxSVVNoQWVVRTRGS1d4U250Nm40NjFZYVNaUEpnT01RWFEzZ1duTm42a0FCdXAwUHNKTkMtajFxVm1zVVZZQzh5U3dwZ0xVN1pqWTA4a2pNWHVhWWp6blJ3VDVrX3lPeTNjVUNIajN6bmdEWVZuS0hPVkM3UVJjMWpxVlotRU02RVI2a1JQNXMtUU9TbmpINDJuVEtHSnU2RFpGUllTNDQ5bkc3ZFZvel9GeWhzcVpySUF2U2FUS1B0ZFVJVlFxYjlhdGJrZFdZMXIxM1ptemlVVDJqUGxscDRxWnJqT2RGWVZRNUJRYWFta0dRZm5VV05o?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 12:25:00 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Preview: Brighton & Hove Albion vs Manchester United - prediction, team news, lineups",
-      "source": "Sports Mole",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2ZhTUhkeEhmSFp3RTM1WTR4VXJLTTBmNVJiWjZNcXhERmxWRGhjUG4ybURhMGhUTEVLQ2NIdFB3UWxaSTFvcTN3Nkdnem1yU0hNMEswT0tGTnRka2hnNFpyMDRKWTZZQUtlYmhacklJakxHRTZqOVVqZjByc0o3RXo5MFUzTVU1N0xsNjNwUi00VGI1M2tSRmRZYzZCRDA0TFQ2UGV4d2RCanh4d3JjOFhySk0?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 15:59:38 GMT",
-      "category": "match"
-    },
-    {
-      "title": "Premier League: Tottenham Hotspur 1-1 Brighton & Hove Albion - Roberto De Zerbi post match interview",
+      "title": "Solly March: Charlton Athletic sign former Brighton winger",
       "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5LbW5ZYWNyWGZ2MFdMWHVhNTdTRVhfZUZ6VHQwUWZqVW9IajVlZ1lORTdHb0JfNl9VOEpVNS16N1ZBNWhpZ3BEbFFPbTl3SVJsRVNfdjVxbjNSc3RIcURKOVRweFFmMURD?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 22:12:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5hRzhCbE1ReWtjaVI3OURHSlQ2VE9jN2MzY1JNeGF4ZmdDMmZoYXJ1VlV0dXFIWmFWN1dVNXM0Sm9ndzAwbDJ0dWRZcEhaUUhJMHdpWTlyRFJVVmVTek1wVkpHa2pnamlx?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 13:16:30 GMT",
+      "category": "transfer"
+    },
+    {
+      "title": "Former Brighton favourite Solly March makes football return after Charlton move",
+      "source": "SussexWorld",
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNRWlwanlmcWowRFZYN3o2SHp2Zm54UDRIODZsUVdJejExZ3FxcWdDNU5hd29GN0RRSUJhamtEYVR2MW50Tld6empCdk40ZXk1NWYwU0NZaWFzaUZFYnNlVkFSTDdUQmlXRTdxTWtrTlNBZ0ZoekNSTXBLY0xRMGVVeVJmTjJtd1Z3b05pa1NjUGZoSnhjeGVhOFFQVElRcno1MFVaUEJsT1dGWTZvVWx1V2EwTllnNjFoNHZEVGZ4UHJWNENsVFpLUWNyWXNkcVZlcmpRSzlhSkNhU2tfS1VSN0RGV2R1NVk?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 17:32:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Why Brighton's 'black box' tactics are breaking Premier League managers' brains",
+      "source": "FourFourTwo",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNnVZZFFCNkQzYjcyN2lxaHZlUHZMTFFES2lhX3p5N2djbTd2M3p6NTVUMlltOHlBN1hLWDYzaVdOeE92ck55dm93RFhMd1NZV05tU3ZkWW5pdlVGdUFMLXdLVzlIRnhvRXVPMUNRSi1lRGNTX25JeG1iOGtYM0VMaTZZaXB5SkV5MVN2SGNFdE01RTFJcVlWV09ITGFCZzVpRndtb2VFNDJXcU41NVhj?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 14:36:35 GMT",
+      "category": "manager"
+    },
+    {
+      "title": "Brighton v Man Utd tips: Saturday’s 25/1 Bet Builder",
+      "source": "Paddy Power News",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOeEVjbDM3Ujk1c2Jpa1JubWlUSkd4eFFGRUcyYklrZmF6RzFySnZmVml3UFFBMDZMWlUwamFVLVFlZlhtNkFrV2ltZHROaEU5R3EweWU4RmZtNTBxS2VoNGxEQVlnSEpDMDN0Q1VlekNTQkJ1RUNsUWlHd1AyZExjVjhVLUVuUHBmdHdybktQMVlVNGFBX3JEN0Z5ODMxUXZ0bVE?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 10:00:10 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Spurs vs Brighton live updates and analysis from the Tottenham Hotspur Stadium",
+      "source": "Football London",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQWm1yWi00QUVzMExHODhyRlJNcDlXdDlaSlI1bElLa01weFprZXVfa2wyUUFqeXhzc0o3SGNVVExjUmg0TjVEaGFmVTRIbFVyaG9pT1Z0ZGYtTzhpRnFkQlpnNXVwZnBKNnhrOEk3cTR3LUVLMzhlYXpwV2FwNXkzdWplRjNyQ2VUU3FfcTU5aFZGZ3M1MVg1b1dDbUN4cFRDckp1SWhReWdaVlc2blFQaA?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 16:33:05 GMT",
       "category": "match"
+    },
+    {
+      "title": "Tottenham Hotspur 1-1 Brighton - Premier League result and reaction as Charalampos Kostoulas earns Seagulls a point following Omar Marmoush's opener",
+      "source": "TNT Sports",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQYS1oVWFuaTlWaUJHeFJCSGF0dVI4YnZwNWhvdmlMNmQweDJVa2FnT3NYZWp2RGQ2WDJZSjBCb20tbTc5bG1fN0FaUlJZcGtDenRHbHdVUHBzR0VaRmE1MFJadTBxQmYzbE0zbzd2S3hGSGg4Rm84T2dZZFhnblMxSHh0Q3l0X1BWOFh5M1ljb3ZkbWN5cl8tNGV6UzVreWhJbzJUNGNzckk3Z1c5NjJlRHJCTFowd1ZEQUZvVVpyNmFhdXZGN2drelZTMGpobXc?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 21:26:04 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Live Commentary - Spurs vs Brighton | 29.12.2026",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQkJ0ZGxldnBhdndjaVBJUkNWczRWNzVrUXg0OENjQTFjMFhJT0dzZVhIX1R6aGdxamFhT1lINWFHYXFhWUpGWGZla2thNVdCVGNIVUVsem5QZHVRNXdoX1Z2MUxXR21tb3RPa2dtRlVkOFo5dVJENzR3NEdtdGg2M2laZ0ZNYjFXbnJwb1o5NFprNGhGU2Fv?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 18:00:13 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Brighton 4-0 Ipswich Town: Gary O'Neil sacked as boss after defeat by Seagulls",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1oaG9DeHNYWUNzUGU1QnlWcE80dE5SOE9GY0ZkSzFPMXlZeWtSQ2htckcxWjExX0hhMjFOUWRoMVdsWHNsbXhWbkJXOTNsVUczYzRtZHl5WmtTOGNKRTJDVDhDMHYxZw?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 08:00:00 GMT",
+      "category": "manager"
+    },
+    {
+      "title": "How to watch and follow: Brighton v United",
+      "source": "Manchester United",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBUOGN1RmFTZWlZOVFTV2JRUHFLME0wRjc2MXA1Q2VrY0FYcWV1cE12UllST0Vrb1dIc1lmbDV5eDBOTzBpeW9waXppc0x6V3NTdmdkVGdMUUV0NVA3SzVkMEhNOWdzSzg3TzJmLUhxaWR2eW9NemxYZU1RQWY?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 08:55:32 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Brighton & Hove Albion - Manchester United Live - Premier League: Football Scores & Highlights - 02/01/2027",
+      "source": "TNT Sports",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPck51Wmt0QVlhdm50UHlOSG9GWGdkQWxmX0xUYTNhdVFmYmZrR3BEOWh5cjNWTlJKSkU1OV9UTmJPdWVxQzIwVFVBYlpZdzBnUHMyeDZ1dnA0bER4LVMwd200VWJzNS1jRXhic3NmeWdGMmRpaDVtTDE5Q0NjTDQzcGk2c054SThxUjRvRGNYeDVPX1oxaXc4VjIxZGcwclFwVEdnYmRFTkhWdGY2UW1VTHBBVTFHX19ielY4NHR3U18?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 21:52:35 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Team News: Brighton & Hove Albion vs. Man United injury, suspension list, predicted XIs",
+      "source": "Sports Mole",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPMVZEb01RTHZmdTl2U1hHUFBadnVGZW9jUVRQNVhWVWpmNTFrQnFkZXNxeENvMGVWSWFJZkVGUGI4UFc3Q0xUWjlEdlB0bmtZNmhRRnBRQzlvOHpQN0JsZ2NkcDBUUXd5SFA0MmQ3OGJ2WjZLYVhfOUVjVC12YkVWUlB0alBNc002NHJ1R0VLMXJueGtaMzZtaUxtM3piQkNfTy1yY21IZ1NUaHRVNWtvTEc3RndmUXhzd3lzTWU3WXd3SHBVRU11OHJKUkRvR2QtaXFid3Nn?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 20:36:32 GMT",
+      "category": "fitness"
     }
   ],
   "reddit": []

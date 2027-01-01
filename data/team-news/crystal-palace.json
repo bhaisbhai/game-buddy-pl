@@ -1,21 +1,7 @@
 {
   "slug": "crystal-palace",
-  "updated": "2027-01-01T14:13:14.616Z",
+  "updated": "2027-01-01T23:05:41.168Z",
   "articles": [
-    {
-      "title": "Bournemouth end winless run at struggling Crystal Palace",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1jU1RfNE0zQlpmaUhnN3dNZFFZS2JrSHRmMTJJVlNJby14aGQ0NWlQSjl5aElJYUZDcHdJRXpocHo4eG15dzVETkNZRmFILWZFWTAzcTlveUtqYy1ZVDI0dk9UVQ?oc=5",
-      "pubDate": "Wed, 30 Dec 2026 04:35:56 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Premier League highlights: Crystal Palace 0-2 Bournemouth",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9fcElWM0VfQ3JJdGtzWDR2R0xJdzltMUFONG1SYnh6ZzZFWGxvODI4X1hiMWFYb0VnTWlvYXQ5UEVDdlhJRlpMQkJaZV9SOXJ6WjB3UFYtSzFXbDl2OTA2c1J0eFB5V3lr?oc=5",
-      "pubDate": "Wed, 30 Dec 2026 22:33:08 GMT",
-      "category": "general"
-    },
     {
       "title": "Match recap & highlights - Crystal Palace 0-2 Bournemouth",
       "source": "Sky Sports",
@@ -24,10 +10,31 @@
       "category": "match"
     },
     {
+      "title": "Palace 0 Bournemouth 2: Brooks and Kluivert get Cherries back to winning ways",
+      "source": "The Sun",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObmV0SzR5X0xvU3pKd0dVWWtVVUNGRnFpRTFiSWxlbXZrb1hxTF9MOWJkQmdXQkI2a09pXzg5aS1wUUxEajVSa1FLTkxfRV81MjRpTzV3Unlqb3VBYTZpVHhLcVQ3R2QyZTZzdFBWVFRVV3dMOU1PTHhnNXRLRENlWFFGWjNxM2NkNUoyamM1R3IzTEtUeVZncg?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 22:25:00 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Cherries defeat Palace to return to winning ways - As it happened",
+      "source": "Bournemouth Echo",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPb2FhTWQ4TUpPSXRpU3dSR21OT3NXVG9yMS1PeWZZQ3hLbkhrakFGeXVKUUtJTWRSY2NBWU10RkZhWHppZFQ0S004ek5rNmZVNndWd25JRDR0LWhVWEUwVVFXemE3MlJtMXQ0czFLblhvczRiZUhBWF9IazlQZlJmU3MzMXh3OUEtSlNwSlNTSkZ4V19tME42YWt3bHVBTlQ3OHBvLXQyWDJyczg?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 17:30:00 GMT",
+      "category": "match"
+    },
+    {
       "title": "Brentford v Crystal Palace - Match Preview, Kick-off time & More",
       "source": "Brentford FC",
       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQeDVRampPckI5Tks3MlZYNjh4NTlUamliOTVrZ1o4WjJ0YldBaXFqWWhRUEJZU2FGNUFIYnQxeS1SQUFpOGRpWk1xOWpYRkp0TzhHMWJwd1V5dTNlcU1sbExZVFNyWVNJSHJtXzkwakMyUkhvckRKMmZJVE5PTjZJUjVMVDhsU3FfZDM1eFJSRlBrX293TkxyREUyVkFROHhWalYwN2Zn?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 12:10:45 GMT",
+      "pubDate": "Fri, 01 Jan 2027 21:19:23 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Crystal Palace 2-1 Man Utd: Eagles win battle between bottom two clubs",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1uUEVkVVJSV241UnRWNThlM2ZtaGRPWjJzc0t5XzUwUHdoMnFxandnZjZ5a0tvMEZlVExXUG1JalQ2NnBfckwtLWhsUDZhMENMU0NEaFRSVHhMcWpyUUlVZG5MbXo0dw?oc=5",
+      "pubDate": "Sun, 13 Dec 2026 08:00:00 GMT",
       "category": "match"
     },
     {
@@ -35,27 +42,6 @@
       "source": "Football Insider",
       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOcUE1NEFVNzh4cTU5UlluRGUzczQwVVBmdDh5cWFFcGJueVRtVFhrdHYxb0hmSVV5RjBQTWxSOFk5SDZJbVNXQkNYWS02dlYwS0dVb3VXOUg1UW80Nk15X0NBZHFTX3FqOTZCLTdHQWlacXZQcVl4UlFvUXpNSTVQNEk4cms3dFhKbjRUWVF5X3hDd0N6TmttNFpYTDQ3MnJEYmlZdHM4eU9qMnExRVBhWlRmSkhmbHhqVm9lRDdqVnl2V2FralZfZEFER0VqTUpxaXc?oc=5",
       "pubDate": "Fri, 01 Jan 2027 10:45:20 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Thomas Frank admits Crystal Palace 'need some help' in January but insists he is happy with his striker options",
-      "source": "Yahoo",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNcnFqV3pKeFd4ajBrN05VQnQ3WDdLR18tTXBrUU1xenJIdWI3bkp5Z0cxc0tVWHBzVjFwSEkwOHhkRFlJa0NuQTBjT3ZVSWR4RUsxY2lreWl1MlM3dVl5d2RIa1RqdXIzOVdUWHpyNE9pdHJiemdDWjZBX01yWGpmRDUzaXpUcHllSkE?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 10:00:05 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Brentford team news: Fábio Carvalho ‘pushing hard’ ahead of Crystal Palace visit, says Keith Andrews",
-      "source": "Brentford FC",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNYUVVVktSek9ZMDNJUktPaXdBLW5TdUdCcFZjT19KUU9YM1IyY01tdGZLdGI4MVJzb254N3o2Q0dFc2RTeksxems1aXpHWFMzZjZQNjgtUlNoOWduLWh2Mi1ZcUVaYmdRX1dMZHFOenJEVWI4N2lSQ3RENWJxT2l6T1g0akNxaXdxYTc2Z3B2VkJtdmh0N0xWamJXZ2JMOEU4bm9QZVV0MXUzNTdzQ2dEZEdVQW1FZXR0bkVNQTdLUHlQdw?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 14:06:25 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Sunderland 2-2 Crystal Palace: Late Kevin Danso equaliser for Black Cats in Premier League",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5wTjJ6Yl9xQXdnTXdWSDBKeUFwRHlQc21iMzZWQXlJX1VfTThKQVJ1UzJFV2xKNzlxSlpkYTZCMTFMNFFTMk9weXBpblVodXJ6Qnc0ZzJpWHhyNmpKOHNaNlBXYy1Wdw?oc=5",
-      "pubDate": "Sun, 20 Dec 2026 08:00:00 GMT",
       "category": "general"
     },
     {
@@ -80,10 +66,24 @@
       "category": "general"
     },
     {
+      "title": "Arsenal look anything but champions in stodgy draw with Crystal Palace",
+      "source": "The Telegraph",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRFdfQnFTTkNDOW51eTA5eVVPMDZPUFFIX0U0dHI2N1pkVVVCcTNPQXp5QzBPMzRXeWRzM1BTQktxMTJTbk5SUjZCMjNKZVFLVmVjNjNWS1NPRmdhdjZpbFRCU1hDVFVDQVpoeHdYc2FYTXlxZE1SSU5adEVTRW84eVEyZU02NE05UEgyTUgzbkVyY1RwX3JwQzUzcUMtOTlRTkZ1RkZYNV9NTE0?oc=5",
+      "pubDate": "Sun, 27 Dec 2026 23:03:00 GMT",
+      "category": "match"
+    },
+    {
       "title": "Pundits complain of ‘scandalous’ decision to allow Crystal Palace goal vs Arsenal",
       "source": "Daily Cannon",
       "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5kSVVxWnV6eTBUTW9Fcnh0X3ZTVGMwWVNFUXFiSG52cVowdlNpc3BjZ2JYVkFGVHc5ZEtVUXczbHRhUUJTUEowWFFDVTN3N1YtaHUyNjlLdUFNZjNtUHZaLXdVd0p0cFFQLU92ZUtsVGY3Vjg?oc=5",
       "pubDate": "Wed, 30 Dec 2026 11:16:00 GMT",
+      "category": "match"
+    },
+    {
+      "title": "Brentford vs Crystal Palace Prediction, Betting Tips, Lineups & Odds | 02 Jan 2027",
+      "source": "Sportsgambler",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPby1QOVJjV2R0Y3gzWWgzMVVkWENJakl3V19zREUzOFdDbjlXdjBlUmFVT25TM1NwUGdjeHltYzktTTE1RDNQbGNHTE1sUnpaUk00a2xxWTZsUkR6YV92bFlhNFBmbndKNGxVek5ZTFVzbkY2NkxENC1jZG5KN3hDdUs4U3ZSb1BLWkVhX2RSQ2pwR3VoWnZ0VWc0NmJRbm15Zlg3alBUQUpielUzYkhmNXhNT0dOQQ?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 21:29:10 GMT",
       "category": "match"
     },
     {
@@ -97,14 +97,14 @@
       "title": "Brentford v Crystal Palace",
       "source": "Brentford FC",
       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONUZKeDRwZmE3bnU1MlJHdHdoX09RbnpleEZUYUFNYzVsY2JXYlhJMDVEVHEyR2liLVo3cC1FODRnNnUtMWVyNjdNRUhQREhsNWF2b04wMTlyVmNNNGRybW5SRzJlWVRqUVBkMk5idkprYjBicFl0dFlPQVV4dUY4ZTVuck5pU1d2a0txRnMzZGNXRlR1TmF6RDNB?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 08:33:30 GMT",
+      "pubDate": "Fri, 01 Jan 2027 15:12:03 GMT",
       "category": "general"
     },
     {
-      "title": "Crystal Palace transfers, latest news, rumours and gossip: Live updates, goals and highlights",
-      "source": "Sky Sports",
-      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOTWdqUjMtVWh1alMtV0FiLWoxNjN2MzVWQ2V5VWE4eXN1ZmxxYzNaQWthdktxeG0yVktQZ0g4NEstV0VZQzc5cTJ6OFgzRXJlS2xhcFpxQ1FvYk15QUNmYnlyLVdJM1dPQXZvQXdVczUxRFdoQ0g4ZUhPT2w2Y1dvRmNQUWhhMVpheFZyZmF2UEV6M0lubDJpLVFjMFJKNGpSNzA1QWNCNmRTWVB5dVdyNllJR1Q4dXljVmVhcE9MUU9VcTF0T1pQbU80bDZ2ejU3S2tVLXJSUDRqdW8?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 15:44:49 GMT",
+      "title": "Premier League highlights: Crystal Palace 0-2 Bournemouth",
+      "source": "BBC",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9fcElWM0VfQ3JJdGtzWDR2R0xJdzltMUFONG1SYnh6ZzZFWGxvODI4X1hiMWFYb0VnTWlvYXQ5UEVDdlhJRlpMQkJaZV9SOXJ6WjB3UFYtSzFXbDl2OTA2c1J0eFB5V3lr?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 22:33:08 GMT",
       "category": "general"
     }
   ],
