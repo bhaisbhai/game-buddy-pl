@@ -1,47 +1,26 @@
 {
   "slug": "leicester",
-  "updated": "2026-12-31T23:00:45.834Z",
+  "updated": "2027-01-01T14:13:14.616Z",
   "articles": [
     {
-      "title": "Former Leicester City interim boss lands League One job after shock manager exit",
+      "title": "11 players set to miss Leicester City's clash with Wycombe as Russell Martin hopes for boost",
       "source": "Leicester Mercury",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUEc3MjVUZlZYVUVQUFhLTGF4OGJ2QlpHd2ZrZGlzNnVUTDJaY2t6Sk1ILXcySnk1WkFxOF9UY2pjMWtqMF9MRFRPWEhqS19NWU14bEF2MzJQdG9kbWotTHVuaGRTUHhweUswT3ctdjJ3blJQaEhWd1RWZVJJYVFqYjZvWkEzZXk1aC1GbDJQNHdac0JSZDR5Zmd4aEhfeUFzVngtOHJ3eWh0bFk5aGRvYtIBtgFBVV95cUxPcTRJSVhvQnVvQTBCTy02N2RzM28xc2JucWxhSGhueTN2bnl0NUczWGJQWG1GR2Q4Ml9sa1ZfYURSUzBNV3d3TUxtOUFuNERILUFSbklNdHdQcUVva1hyUlFiZmdad0U1b2FfU1g4bnNxT3phaEp6dUM2LWY1Y0VpdTQ5WTBCOTN3OUQ4dloxbUctWDhaeEtwWExCM3pkc1pEU29ObkI3Qjc4NjFuYlBhSGw3YzdJUQ?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 10:29:00 GMT",
-      "category": "manager"
-    },
-    {
-      "title": "22 goals conceded: Leicester City man finds regular starting role after long-awaited departure",
-      "source": "The72",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNSDdGMmxqU2NQSGE0VzhNWGRXWFZMcllhNURZUmpuOGNzVjNNamcwbEViRm9rTHNkb05jQkMtdE1LX3hZd3hHVHlDLW9NdlRyZkw3TDJGSXhxeWFjV3hjS2F3M3A3dm4xanhwQmotdFVVb3hIaGg2UnExejJockRMX0d4c2ZzdXZUWGllT1Q2UQ?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 14:30:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSlpOS01zQTV4NFREY08zZzRNWDUwSFFjaXJPQjAxN2k4RUVsQk9DNVktQ2w2NkpzTnFKb0FsenhhLUV0dmI5ckQ5MGNuTHRQTlVXd2lTTHBQRlpobmh3emtfdVZvTWdMN0hWbFI3WTVDU1lmaERlNVJkNnlWN1pvSlJDRzRiREpwWnRaZGNjalV5LTJmdnpzMy1HTF9Ib2ExRERQN1BfdFp0QlN1OUpF0gG0AUFVX3lxTE5iSjVBNzE1Wl9QWVJYbllMVDZ1OURCUkdsVm0wdmg2VDlsWHNXbU5SdEI2bTVPUWtxak5MNFRFWEkwWTJaV3h4SEowaS1CQ1BwTHFXSGN6S1RMaGhFSWJpVGZ2a2llYWl5Y2tfdkJqWm9LSWhNTXN4cnNlQTBMRGlCbjVGak5Vd0RkRUxlTWlpd2k3eWw5ZS1fM1NkYkdMS1BTSm15NlBwbDFCUUlYLTlSN0hmLQ?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 13:00:00 GMT",
       "category": "general"
     },
     {
-      "title": "Leicester City fans rate their chances of promotion under Russell Martin",
-      "source": "LiveScore",
-      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNQnBnajRQYW15VVQzZEcyVkZScWRxS1NkRmo2VUh2V3lFSHVyLWhwbGIzZWktR2hFd1NVeTZlS0Q2Mk1aSDM4clZlSm96STUtMFhoZGJ3SDRfaDhkVDVxX0ZxaXpqQjBqMlM5M0V6bnNjckpCdW9RMHQydWIzcV9yT1ZhYjI1Zm00NDc4dkZrbm1OMlJLcUhGSnQwbldSNE9OUUZxdWdHa3lQakVXMk1TQ3pVRVVzOERMT1ZBaVJGRjg4ZE1iUm1wSVN4S3lFeE84eVdtbGFtSllDMmRKUDhVdHN3WWZ2VzBsNXc?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 15:14:17 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Tottenham are ‘advancing’ in a four-horse race to sign England U20 midfielder",
-      "source": "Spurs Web",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNc3lPdW9kSDNfaGJhTUtlQU5ELVh6azBudnRrdkFONWpxYVJIc3hmeFZBT3JmLUUxUkZRbkRqYi1lYkl6VWEzbmtwbFRndE1vU0pPWGc2SVNDMHA5QUpuUTA4RGlWLVpxa05PNFF2OVVMRHNjcmlXR0VBU2xMVW5oQkNVaC02Z3RvS0d1a09mMTRIUFAwU3NoSWZfYW9HYzdIaE9QZThYZUgyV3pGWnI1ZmFzUQ?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 18:30:00 GMT",
-      "category": "transfer"
-    },
-    {
-      "title": "Leicester City predicted XI vs Wycombe Wanderers as ruthless changes are mad",
-      "source": "LiveScore",
-      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPSng1eElWeFNfR3NjdTBQTzNCZy1ielVHcEptS2lnNlJqSXVoRXFGeEVKRXRsN2tORm1mTWJfSk16cTFCS0x5Q0ZVOU9MOGFMTXJHSl82aE5fSl9laHFUZDhYMHhYWG9iczZScEdQUXFoc0x5a01GTUgxMXhodWNiUUpubGRfTnFLY19WUmRfZjgxendxT0dDVEtlWEplM2VsTlRFdmhzOE5veEtfRVR6dHl0TzBFS0FCSDVwNm9heDZweVU4MENvaTZTVHBGNVBZdEpTOVA3NFNFbllTSnJoMWVIMS1yRVF3T2F6Z1NGYw?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 15:47:25 GMT",
+      "title": "What channel is Wycombe v Leicester City League One match on? TV coverage, live stream and kick-off time",
+      "source": "Radio Times",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQOG1NaUFZYkpXYk5oczZLUFRYU1htR1BEVzRjczdPQW1yeEdoNDJVU0swNDNqREY5a0pZNkl2Y0k5bzlRdjhaY3o5SHRIRWhZdnNmNWNyUDBTb2g0Ny03elJULXJZeVJRb3NXRVZRa2ZPbDdhNWhpOFJ2eGpEVzNCeTNvajVtUG5SQlY2U01KZ3B2QUdwSU1GNElPaw?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 11:34:21 GMT",
       "category": "match"
     },
     {
-      "title": "Jayden Joseph's late equaliser earns Leicester City a point at Leyton Orient",
+      "title": "Wycombe Wanderers v Leicester City: League One stats & head-to-head",
       "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE53Y3pTLVMyRGY4QTlmOEF4bldiT2c3SFhROVh0X0VlT2NyTFJTZGgyTnByMHdkZ0VZNks2VjB4bEREVFdDdEVjNXRwWUVjbXhIdUhGOWZEa2JHYmtBYXVXRlBodERTUQ?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 22:45:32 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1JM3NNbFRYX3JkUFRlX0pBc01OWGhBTjExS3hNUTNCbGtfRmtOQkhpeVFpTEJNMkRHazJicktNR1hIbC1LU1NqeThPQnFaQlJ1eHpncVNYTklxbHZJWHV1T3hvbVQ1dw?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 17:28:00 GMT",
       "category": "general"
     },
     {
@@ -52,6 +31,27 @@
       "category": "match"
     },
     {
+      "title": "Leicester City fans rate their chances of promotion under Russell Martin",
+      "source": "LiveScore",
+      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNQnBnajRQYW15VVQzZEcyVkZScWRxS1NkRmo2VUh2V3lFSHVyLWhwbGIzZWktR2hFd1NVeTZlS0Q2Mk1aSDM4clZlSm96STUtMFhoZGJ3SDRfaDhkVDVxX0ZxaXpqQjBqMlM5M0V6bnNjckpCdW9RMHQydWIzcV9yT1ZhYjI1Zm00NDc4dkZrbm1OMlJLcUhGSnQwbldSNE9OUUZxdWdHa3lQakVXMk1TQ3pVRVVzOERMT1ZBaVJGRjg4ZE1iUm1wSVN4S3lFeE84eVdtbGFtSllDMmRKUDhVdHN3WWZ2VzBsNXc?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 15:14:17 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Lee Hendrie has made a Leicester City prediction that now looks increasingly distant",
+      "source": "Football League World",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPV01rX3VmdU9fMTlxaHdGSzI2cU82M0V0UHk1Z0VUTnpKRW5jbmdGU1dVYkJxWlBfTnBYOHFPc05EODZsd1Vaa05nTHpOX2FDLXQtOHlEaHNpTDYybDVfRkIwc2ZMZW1KZXJDbDJBakxVWGJ4Q2dWMTdSbnpVbkRFbDNOTHlrQUlCRXZpcU1rdlpuMTlMY1Blb0Z6Y1QtRG5CN3VTQjhzaHhyOWJfeTREMXJIdURSNHBScEhN?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 09:00:18 GMT",
+      "category": "general"
+    },
+    {
+      "title": "Leyton Orient 1-1 Leicester",
+      "source": "Sky Sports",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMlNDUXQ4N0lQbjJMMHh5SVRTUjVPdVJHVnpCVmxTd2NxWVdGMXlCQzFqRWx6amF5MTNMenM5TzZwd1llcXpsdjY2YXZrMGgwLXJQNmdsNU5aYmI1MTdnOHdqanRaemZ4RzZfalFUTElydXRnWG1wNzhOXzkxYlVkSUxn?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 08:00:00 GMT",
+      "category": "general"
+    },
+    {
       "title": "Leicester City Injury Blow Ahead Of New Year's Day Trip",
       "source": "Football Lowdown",
       "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPU1BOTW1UMG9vVnB6S05PX09oQ3dJU1JqWGZQWWZOa3llT0dTcDM3bDhOZ0s2akJ2MWdmaklpRVNNV01vVG1POXQ3Vzk0QktzY2FqTzdSejhIWnd4c29uY0NNTjFUNTBGc2FYRVhaemVNR01TU1Q3dkc2NzdqRlZGQjNxVTJ2bTBSYXpr?oc=5",
@@ -59,24 +59,17 @@
       "category": "fitness"
     },
     {
-      "title": "What channel is Leyton Orient v Leicester League One match on? TV coverage, live stream and kick-off time",
-      "source": "Radio Times",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxORlBTXy1NTE5senFaX1VHU0ZOU1Rld0hYU0ZmdHZTQ1drQ19DY3ZKRkJweW8wV0FlaV8wM3pjRWxndkVUVm9hb2pVZkJIX1FoNXZBcVFxeDVuR21zTFREdm56VjFrUEQxeE01cm9PMEVyVWR6ZkRoS1hXelFrbUd0OWRzcnhBMk13bTJRbHZYdnVKR1dUYzhoVUZwYVA?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 12:29:01 GMT",
-      "category": "match"
+      "title": "22 goals conceded: Leicester City man finds regular starting role after long-awaited departure",
+      "source": "The72",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNSDdGMmxqU2NQSGE0VzhNWGRXWFZMcllhNURZUmpuOGNzVjNNamcwbEViRm9rTHNkb05jQkMtdE1LX3hZd3hHVHlDLW9NdlRyZkw3TDJGSXhxeWFjV3hjS2F3M3A3dm4xanhwQmotdFVVb3hIaGg2UnExejJockRMX0d4c2ZzdXZUWGllT1Q2UQ?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 14:30:00 GMT",
+      "category": "general"
     },
     {
       "title": "Russell Martin sends 'difficult to accept' message to Leicester City fans after fresh frustration",
       "source": "Leicester Mercury",
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOM1dDT2d1SERyYUtXMnNEeVFncUtxazFyRExYbWktdWdKeDh2Y2VsN3lfZnVydjVFenBmLTF0Y1pvb0hFYVRRX3pMX2JUUlNuTWVvRjFkVThMQUF1OU9vSVRjT01mZGVkNUE5VHRUSHNEc25xYlhVM1JIcnJ6cjdwMXotd3Rtam9HZDh6RmlwTmw0Uko1T0hRZnppNHdyY1pJbmNwZ0s4Y1lzTVHSAbABQVVfeXFMUEhnZWpnMGpHRlpQcllBZ09nbGFoeXJkNWtiQ2lOc1NCS3UtTElva0Y3WjZ0cWlPMTVVdzdjZExoZ3lEcjV6dmtGeDA5dHlaUnNNcXFCNzIyaEtoT29vLXNreEJ3ZVRQSXh1M3Q4djBKMjlhN1JpNVVxYkRXc3AtSnQ4Y1pBMXVtOC1yWWJsLVBzSzFkODNQcjR5UFVGNS1fbk1lSDYzaXBxbzJ5MmpWU0Y?oc=5",
       "pubDate": "Wed, 30 Dec 2026 16:05:18 GMT",
-      "category": "general"
-    },
-    {
-      "title": "Three bold Leicester City predictions for 2027",
-      "source": "Leicester City News",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxORlh2TmlGTGl4QnhuVmNvTXJrQ2ltUDM1RERad1RELWJWN1dJQ25jcU91LVp1ZkJvOFl2aml2RzM5eGkxUGIweWNUV3REbEhTOGRXeVYxcExaMW9Nc2JhR2hEMDVYVmUzNXFDUFpQcXBrVlBQNTdubEJCMW1HUW5sT0xZbTM1ZW5sbTJTaVNWaw?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 16:02:49 GMT",
       "category": "general"
     },
     {
@@ -94,10 +87,10 @@
       "category": "general"
     },
     {
-      "title": "Wycombe Wanderers v Leicester City: League One stats & head-to-head",
-      "source": "BBC",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1JM3NNbFRYX3JkUFRlX0pBc01OWGhBTjExS3hNUTNCbGtfRmtOQkhpeVFpTEJNMkRHazJicktNR1hIbC1LU1NqeThPQnFaQlJ1eHpncVNYTklxbHZJWHV1T3hvbVQ1dw?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 15:07:34 GMT",
+      "title": "Three bold Leicester City predictions for 2027",
+      "source": "Leicester City News",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxORlh2TmlGTGl4QnhuVmNvTXJrQ2ltUDM1RERad1RELWJWN1dJQ25jcU91LVp1ZkJvOFl2aml2RzM5eGkxUGIweWNUV3REbEhTOGRXeVYxcExaMW9Nc2JhR2hEMDVYVmUzNXFDUFpQcXBrVlBQNTdubEJCMW1HUW5sT0xZbTM1ZW5sbTJTaVNWaw?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 16:02:49 GMT",
       "category": "general"
     },
     {
@@ -106,6 +99,13 @@
       "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOa18xYTJmYVYyWmZhRUotQmFDOUd5MkI2Y3h1X0taMGZMenVhdzl1WC1BQ19EV1diU1JqMmpDb2NyYlhBT0F6bHlyMVd5TFRzV0V0enYyN0VmUmYzTlM5VWkzOHJoeG1EdThZeHZzTTc4LWEtZ0R2ZngtY01TUnA0S2R4SnFJRk54NHZtZ3FFamNOQTlqbUYwalp4bDRBLXZ6bTFSR2t4VnpIc3RHN1lTSkJWd2JtdEhQY0ZjR3lENjZBWkJOcGQ0OU1iNGpqVTNpOC1yY1BkT3o5Y3BFYzN5WU5hVFNwai10dU9pNTF2Y0hFNElJUGpmMHlQT2UzY21n?oc=5",
       "pubDate": "Sat, 05 Dec 2026 08:00:00 GMT",
       "category": "general"
+    },
+    {
+      "title": "Wycombe vs Leicester City: Confirmed Lineups for Jan 1",
+      "source": "Last Word On Sports",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOTVZWTUhQeTljel84VFdGRTV6aDJmYktBcGVxQXlUb2hDRmxINEVOcmltaDJkR2lGRXdxTjRBblNwVUhmTms1OHpySWZwR1BMd3ZPWVE2VkswVFRJcjU0bTBMWkNwRzJFSXBfb1J1Y2wyQ1R1UDQySGd4cW9RaFBwZGJqNXVJX1puTXRCNFpvQnNITXB4WHMtVg?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 13:15:20 GMT",
+      "category": "match"
     }
   ],
   "reddit": []
