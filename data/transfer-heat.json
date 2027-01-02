@@ -1,21 +1,16 @@
 {
   "window": "winter",
-  "updated": "2027-01-01T23:05:41.168Z",
+  "updated": "2027-01-02T12:49:45.988Z",
   "clubs": [
     {
-      "slug": "liverpool",
-      "name": "Liverpool",
-      "heat": 17
+      "slug": "chelsea",
+      "name": "Chelsea",
+      "heat": 16
     },
     {
       "slug": "man-united",
       "name": "Manchester United",
-      "heat": 14
-    },
-    {
-      "slug": "chelsea",
-      "name": "Chelsea",
-      "heat": 12
+      "heat": 16
     },
     {
       "slug": "arsenal",
@@ -23,24 +18,24 @@
       "heat": 10
     },
     {
-      "slug": "west-ham",
-      "name": "West Ham United",
+      "slug": "nottm-forest",
+      "name": "Nottingham Forest",
       "heat": 9
     },
     {
-      "slug": "newcastle",
-      "name": "Newcastle United",
+      "slug": "liverpool",
+      "name": "Liverpool",
       "heat": 8
+    },
+    {
+      "slug": "west-ham",
+      "name": "West Ham United",
+      "heat": 7
     },
     {
       "slug": "bournemouth",
       "name": "Bournemouth",
-      "heat": 6
-    },
-    {
-      "slug": "tottenham",
-      "name": "Tottenham Hotspur",
-      "heat": 6
+      "heat": 5
     },
     {
       "slug": "brighton",
@@ -48,19 +43,24 @@
       "heat": 4
     },
     {
-      "slug": "leicester",
-      "name": "Leicester City",
+      "slug": "newcastle",
+      "name": "Newcastle United",
       "heat": 4
     },
     {
-      "slug": "nottm-forest",
-      "name": "Nottingham Forest",
-      "heat": 4
+      "slug": "man-city",
+      "name": "Manchester City",
+      "heat": 3
     },
     {
-      "slug": "southampton",
-      "name": "Southampton",
-      "heat": 4
+      "slug": "tottenham",
+      "name": "Tottenham Hotspur",
+      "heat": 3
+    },
+    {
+      "slug": "brentford",
+      "name": "Brentford",
+      "heat": 2
     },
     {
       "slug": "everton",
@@ -68,13 +68,18 @@
       "heat": 2
     },
     {
-      "slug": "ipswich",
-      "name": "Ipswich Town",
+      "slug": "leicester",
+      "name": "Leicester City",
       "heat": 2
     },
     {
-      "slug": "man-city",
-      "name": "Manchester City",
+      "slug": "southampton",
+      "name": "Southampton",
+      "heat": 2
+    },
+    {
+      "slug": "wolves",
+      "name": "Wolverhampton Wanderers",
       "heat": 2
     },
     {
@@ -83,9 +88,9 @@
       "heat": 1
     },
     {
-      "slug": "brentford",
-      "name": "Brentford",
-      "heat": 0
+      "slug": "ipswich",
+      "name": "Ipswich Town",
+      "heat": 1
     },
     {
       "slug": "crystal-palace",
@@ -95,11 +100,6 @@
     {
       "slug": "fulham",
       "name": "Fulham",
-      "heat": 0
-    },
-    {
-      "slug": "wolves",
-      "name": "Wolverhampton Wanderers",
       "heat": 0
     }
   ]
